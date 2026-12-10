@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.1 |
+| Version | 1.2 |
 | Date | 2026-12-10 |
 | Sources | `docs/00-input/business-requirements.md`, `docs/01-business-analysis/clarifications.md` (Q-01 … Q-22, A-09, A-10); `docs/02-product-design/design.md` DQ-04 (v1.1) |
 | Status | **Approved** — Business Owner, 2026-12-10 (see section 11) |
@@ -14,6 +14,7 @@
 | 1.0 | 2026-12-10 | Business Owner answered Round 2 (Q-13 … Q-22, A-09, A-10). All assumptions confirmed and turned into rules. New rules: asset names may repeat, category names unique per language, Admin cannot change own role, at least one active Admin, nearby check excludes the asset being edited, Arabic default language, performance numbers are targets. |
 | 1.0 | 2026-12-10 | Status changed to **Approved**: the Business Owner reviewed the final version and replied «كمل» ("continue"). No content change. |
 | 1.1 | 2026-12-10 | REQ-MAP-01 AC3 changed: "My location" (GPS) is an optional enhancement (priority **Could**), and the location is picked on the map only, with no manual coordinate entry. Source: Phase 02 design question DQ-04, Business Owner decision of 2026-12-10. The rest of REQ-MAP-01 stays **Must**. |
+| 1.2 | 2026-12-10 | REQ-AST-02 AC2 reworded: the asset number is not shown on the Add form (assigned on save) and is shown read-only on the Edit form. Source: Phase 02 design review finding DR-10. This is a design change only; no business rule changed (BR-01 still applies: system-generated, unique, not editable). To be confirmed by the Business Owner in the Phase 02 review. |
 
 ---
 
@@ -161,7 +162,7 @@ Notes:
 #### REQ-AST-02 — Automatic asset number
 *As an Admin, I want the system to generate the asset number, so that numbers are unique without manual effort.* (Q-01)
 - **AC1** Given a new asset is saved, Then it receives an asset number that no other asset (active or archived) has.
-- **AC2 (negative)** Given the Add or Edit form, Then the asset number cannot be entered or changed.
+- **AC2 (negative)** Given the Add form, Then the asset number is not shown and cannot be entered (it is assigned when the asset is saved). Given the Edit form, Then the asset number is shown read-only and cannot be changed. (DR-10)
 - Priority: **Must**
 
 #### REQ-AST-03 — Asset list
@@ -415,7 +416,7 @@ All business questions (Q-01 … Q-22) are answered.
 | Item | Value |
 |---|---|
 | Status | **Approved** |
-| Version | 1.1 |
+| Version | 1.2 |
 | Date | 2026-12-10 |
 | Approver (Business Owner) | Business Owner |
 | Approval date | 2026-12-10 |
@@ -426,6 +427,8 @@ On the same day, after reviewing this final version 1.0, the Business Owner appr
 Phase 02 (Product Design) may start.
 
 Version 1.1 (2026-12-10): REQ-MAP-01 AC3 was changed by a Business Owner decision during Phase 02 (DQ-04). The Business Owner made this decision, so the Approved status stays; the change is listed in the version history.
+
+Version 1.2 (2026-12-10): REQ-AST-02 AC2 was reworded after the Phase 02 design review (DR-10). It changes only where the number is shown, not any business rule. The Business Owner confirms it during the Phase 02 review.
 
 ---
 
@@ -460,7 +463,7 @@ Version 1.1 (2026-12-10): REQ-MAP-01 AC3 was changed by a Business Owner decisio
 
 | Decision | Covered by |
 |---|---|
-| Q-01 Asset number auto, unique, not editable | BR-01, REQ-AST-02 |
+| Q-01 Asset number auto, unique, not editable | BR-01, REQ-AST-02 (AC2 wording v1.2, DR-10) |
 | Q-02 One optional image | BR-03, REQ-AST-07 |
 | Q-03 Delete = archive, hidden everywhere, no archive UI | BR-04, BR-05, REQ-AST-06 |
 | Q-04 Current status only | BR-06, REQ-AST-05 |

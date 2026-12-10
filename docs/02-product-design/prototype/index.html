@@ -27,7 +27,7 @@
   #proto button{background:#5F6368;color:#fff;border:1px solid #80868B;border-radius:4px;padding:3px 8px;cursor:pointer;min-height:30px}
   #proto button.on{background:#F9AB00;color:#000}
   /* app frame */
-  .topbar{display:flex;align-items:center;gap:8px;background:var(--surface);border-bottom:1px solid var(--border);padding:8px 16px;min-height:56px}
+  .topbar{display:flex;align-items:center;gap:8px;background:var(--surface);border-bottom:1px solid var(--border);padding:8px 16px;min-height:56px;position:sticky;top:0;z-index:20}
   .topbar .brand{font-weight:700;color:var(--primary);flex:1}
   .topbar .who{color:var(--text2);font-size:14px}
   .menu-btn{display:none}
@@ -35,15 +35,19 @@
   .side{width:220px;background:var(--surface);border-inline-end:1px solid var(--border);padding:16px 8px;flex-shrink:0}
   .side a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:6px;text-decoration:none;color:var(--text)}
   .side a.active{background:#E3EEF6;color:var(--primary);font-weight:700}
-  .side .drawer-extra{display:none}
+  .side .drawer-extra,.drawer-close,.backdrop{display:none}
   .content{flex:1;padding:24px;min-width:0}
+  /* DR-02: all user-entered text wraps and never widens the page */
+  bdi,.ut,td,dd,h1,.item,.popup,.ro,.overlay-msg,.dialog p,.toast,.banner{overflow-wrap:anywhere}
+  .ltr{overflow-wrap:anywhere;max-width:100%}
+  .spacer{min-width:0}
   h1{font-size:22px;margin:0 0 16px}
   h2{font-size:18px;margin:0 0 12px}
   .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   .spacer{flex:1}
   .card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:16px}
   /* buttons */
-  .btn{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--primary);background:var(--surface);color:var(--primary);cursor:pointer}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--primary);background:var(--surface);color:var(--primary);cursor:pointer;text-decoration:none;line-height:1.2}   /* DR-05 */
   .btn.primary{background:var(--primary);color:#fff}
   .btn.danger{background:var(--danger);border-color:var(--danger);color:#fff}
   .btn.link{border:none;background:none;text-decoration:underline;padding:0 4px}
@@ -61,10 +65,11 @@
   .banner{border-radius:6px;padding:12px;margin-bottom:12px}
   .banner.error{background:#FCE8E6;color:var(--danger);border:1px solid #F4B4AE}
   .banner.info{background:#E8F0FE;color:#174EA6;border:1px solid #AECBFA}
-  .toast{position:fixed;top:56px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--success);color:#fff;padding:10px 16px;border-radius:6px;z-index:50}
-  /* status badge: color + shape + label (REQ-MAP-03) */
-  .badge{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-  .shape{display:inline-block;width:12px;height:12px}
+  /* DR-03: one toast position — top of the content area, just below the sticky app header */
+  .toast{position:sticky;top:64px;z-index:15;background:var(--success);color:#fff;padding:10px 16px;border-radius:6px;margin-bottom:12px}
+  /* status badge: color + shape + label (REQ-MAP-03); label may wrap (DR-01) */
+  .badge{display:inline-flex;align-items:center;gap:6px}
+  .shape{display:inline-block;width:12px;height:12px;flex-shrink:0}
   .s-good .shape{background:var(--good);border-radius:50%}
   .s-maint .shape{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid var(--maint)}
   .s-out .shape{background:var(--out)}
@@ -95,8 +100,8 @@
   .mk .shape{width:14px;height:14px;outline:2px solid #fff}
   .mk.s-maint .shape{outline:none;border-left-width:8px;border-right-width:8px;border-bottom-width:14px}
   .pin{position:absolute;transform:translate(-50%,-100%);font-size:28px;line-height:1;pointer-events:none}
-  .legend{position:absolute;bottom:8px;right:8px;background:#fff;border:1px solid var(--border);border-radius:6px;padding:8px;font-size:13px;direction:inherit}
-  .legend div{margin:2px 0}
+  /* DR-06: legend is a row above the map, wraps, always fully visible */
+  .legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;background:#fff;border:1px solid var(--border);border-radius:6px;padding:8px 12px;margin-bottom:8px;font-size:14px}
   .overlay-msg{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);background:#fff;padding:12px 16px;border-radius:6px;border:1px solid var(--border);text-align:center;max-width:80%}
   .popup{position:absolute;background:#fff;border:1px solid var(--border);border-radius:8px;padding:12px;width:240px;box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:5;font-size:14px}
   .thumb{width:100%;height:90px;background:#DADCE0;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#5F6368;font-size:13px;margin-bottom:6px;overflow:hidden}
@@ -104,12 +109,15 @@
   .map-note{font-size:12px;color:var(--text2);margin-top:4px}
   /* dashboard */
   .big{font-size:32px;font-weight:700}
-  .bar-row{display:grid;grid-template-columns:minmax(120px,1fr) 48px 2fr;gap:8px;align-items:center;margin:8px 0}
+  /* DR-01: label column can shrink and wrap; the count has its own column */
+  .bar-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(3ch,auto) minmax(0,2fr);gap:8px;align-items:center;margin:8px 0}
+  .bar-row>span{min-width:0}
+  .bar-row>b{text-align:end}
   .bar{height:12px;background:#E3EEF6;border-radius:6px;overflow:hidden}
   .bar i{display:block;height:100%;background:var(--primary)}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
   /* details */
-  .dl{display:grid;grid-template-columns:160px 1fr;gap:8px 16px}
+  .dl{display:grid;grid-template-columns:160px minmax(0,1fr);gap:8px 16px}
   .dl dt{color:var(--text2)} .dl dd{margin:0}
   .photo{width:100%;height:220px;background:#DADCE0;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#5F6368;overflow:hidden;margin-bottom:12px}
   .photo img{width:100%;height:100%;object-fit:cover}
@@ -124,21 +132,22 @@
     .topbar .who,.topbar .lang-top,.topbar .logout-top{display:none}
     .side{position:fixed;top:0;bottom:0;inset-inline-start:0;z-index:30;width:260px;transform:translateX(var(--off));transition:transform .2s}
     html[dir=rtl] .side{--off:100%} html[dir=ltr] .side{--off:-100%}
-    .side.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.4)}
+    .side.open{transform:none;box-shadow:0 0 16px rgba(0,0,0,.3)}
+    /* DR-04: tap outside or ✕ closes the drawer */
+    .backdrop.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:25}
+    .drawer-close{display:flex;justify-content:flex-end;margin-bottom:8px}
     .side .drawer-extra{display:block;border-top:1px solid var(--border);margin-top:12px;padding-top:12px}
     .content{padding:16px}
     .filters{grid-template-columns:1fr 1fr;display:none}
     .filters.open{display:grid}
     .filters .f-q{grid-column:1/-1}
     .filters-toggle{display:inline-flex}
-    .search-mobile{display:block!important}
-    .grid2{grid-template-columns:1fr}
+    .grid2{grid-template-columns:minmax(0,1fr)}
   }
-  .search-mobile{display:none;margin-bottom:8px}
   @media (max-width:599px){
     .only-desktop{display:none}
     .only-mobile{display:block}
-    .dl{grid-template-columns:1fr}
+    .dl{grid-template-columns:minmax(0,1fr)}
     .dl dt{margin-top:8px}
     .dim{align-items:flex-end}
     .dialog{width:100%;max-width:100%;border-radius:12px 12px 0 0}
@@ -160,7 +169,7 @@ const I18N = {
   ar: {
     proto:'نموذج أولي — أدوات العرض:', asAdmin:'الدخول كمدير', asViewer:'الدخول كمستخدم استعراض', emptyData:'بيانات فارغة',
     mapErr:'محاكاة خطأ الخريطة', simDeact:'محاكاة إيقاف حسابي', reset:'إعادة البيانات', simDeactDone:'تم إيقاف حسابك من مدير آخر. الإجراء التالي سينهي الجلسة.',
-    app:'GeoAssets — إدارة الأصول الجغرافية', otherLang:'English', menu:'القائمة',
+    app:'GeoAssets — إدارة الأصول الجغرافية', otherLang:'English', menu:'القائمة', closeMenu:'إغلاق القائمة',
     mDash:'لوحة المؤشرات', mList:'قائمة الأصول', mMap:'الخريطة', mAdd:'إضافة أصل', mCats:'التصنيفات', mUsers:'المستخدمون', logout:'تسجيل الخروج',
     loginTitle:'تسجيل الدخول', username:'اسم المستخدم', password:'كلمة المرور', loginBtn:'دخول', demoLogins:'حسابات تجريبية: admin / admin1234 · viewer / viewer1234 · khalid / khalid1234 (موقوف)',
     total:'إجمالي الأصول', byStatus:'الأصول حسب الحالة', byCat:'الأصول حسب التصنيف',
@@ -169,7 +178,7 @@ const I18N = {
     from:'من تاريخ', to:'إلى تاريخ', apply:'تطبيق', clear:'مسح عوامل التصفية', count:'{n} أصل', number:'رقم الأصل', name:'اسم الأصل', regDate:'تاريخ التسجيل',
     page:'صفحة {p} من {n}', prev:'السابق', next:'التالي', legend:'دليل الحالات', details:'عرض التفاصيل', cluster:'عند التصغير تُجمَّع العلامات المتقاربة (لا يظهر في النموذج الأولي).', mapPh:'مكان الخريطة — يتم اختيار تقنية الخريطة في المرحلة 03',
     back:'العودة إلى الأصول', edit:'تعديل', del:'حذف', location:'الموقع', notes:'الملاحظات', image:'الصورة',
-    addTitle:'إضافة أصل', editTitle:'تعديل الأصل', auto:'يُحدَّد تلقائيًا', choose:'اختر…', mapHint:'انقر على الخريطة لتحديد الموقع، وانقر مرة أخرى لتغييره. لا يمكن إدخال الإحداثيات يدويًا.',
+    addTitle:'إضافة أصل', editTitle:'تعديل الأصل', choose:'اختر…', mapHint:'انقر على الخريطة لتحديد الموقع، وانقر مرة أخرى لتغييره. لا يمكن إدخال الإحداثيات يدويًا.',
     myLoc:'موقعي (اختياري)', demoNear:'تجربة: ضع الموقع على بعد 6 م من GA-000001', photo:'التقاط أو اختيار صورة', removeImg:'إزالة الصورة', save:'حفظ', cancel:'إلغاء', coords:'الإحداثيات', ksa:'السعودية (تقريبي)', chars:'{n} / {max}',
     saveAnyway:'حفظ على أي حال', distance:'المسافة', meters:'{n} م', delAssetTitle:'حذف الأصل',
     catsTitle:'التصنيفات', addCat:'إضافة تصنيف', rename:'إعادة تسمية', nameAr:'الاسم بالعربية', nameEn:'الاسم بالإنجليزية', noCatsYet:'لا توجد تصنيفات بعد.', delCatTitle:'حذف التصنيف', renameCat:'إعادة تسمية التصنيف',
@@ -180,7 +189,7 @@ const I18N = {
     MSG01:'هذا الحقل مطلوب.', MSG02:'الحد الأقصى {n} حرفًا.', MSG03:'اسم المستخدم أو كلمة المرور غير صحيحة.', MSG04:'هذا الحساب موقوف. يرجى التواصل مع مدير النظام.',
     MSG05:'انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.', MSG06:'يجب أن يكون الموقع داخل حدود المملكة العربية السعودية.', MSG07:'حدد الموقع على الخريطة.',
     MSG08:'استخدم صورة بصيغة JPG أو PNG بحجم 5 ميجابايت أو أقل.', MSG09t:'يوجد أصل مشابه قريب', MSG09:'توجد أصول من نفس التصنيف على بعد 10 أمتار أو أقل. هل هذا أصل مختلف؟',
-    MSG10:'تم حفظ الأصل.', MSG11:'حذف الأصل {number} – {name}؟ لن يظهر بعد ذلك في القائمة أو الخريطة أو لوحة المؤشرات.', MSG12:'تم حذف الأصل.',
+    MSG10:'تمت إضافة الأصل.', MSG33:'تمت إضافة التصنيف.', MSG34:'تمت إعادة تسمية التصنيف.', MSG35:'تم حذف التصنيف.', MSG36:'تم إنشاء المستخدم.', MSG37:'تم إيقاف المستخدم.', MSG38:'تمت إعادة تفعيل المستخدم.', MSG11:'حذف الأصل {number} – {name}؟ لن يظهر بعد ذلك في القائمة أو الخريطة أو لوحة المؤشرات.', MSG12:'تم حذف الأصل.',
     MSG13:'لا توجد أصول بعد.', MSG14:'لا توجد نتائج. غيّر البحث أو امسح عوامل التصفية.', MSG15:'يجب أن يكون تاريخ «من» قبل تاريخ «إلى» أو مساويًا له.',
     MSG16:'الأصل غير موجود.', MSG17:'ليس لديك صلاحية لفتح هذه الصفحة.', MSG18:'هذا الاسم مستخدم لتصنيف آخر.', MSG19:'لا يمكن حذف هذا التصنيف لأنه مرتبط بأصول.',
     MSG20:'حذف التصنيف {name}؟', MSG21:'اسم المستخدم مستخدم مسبقًا.', MSG22:'يجب ألا تقل كلمة المرور عن 8 أحرف.', MSG23:'لا يمكنك تغيير دورك أو إيقاف حسابك.',
@@ -191,7 +200,7 @@ const I18N = {
   en: {
     proto:'Prototype — demo controls:', asAdmin:'Log in as Admin', asViewer:'Log in as Viewer', emptyData:'Empty data',
     mapErr:'Simulate map error', simDeact:'Simulate: my account deactivated', reset:'Reset demo data', simDeactDone:'Another Admin deactivated your account. Your next action ends the session.',
-    app:'GeoAssets', otherLang:'العربية', menu:'Menu',
+    app:'GeoAssets', otherLang:'العربية', menu:'Menu', closeMenu:'Close menu',
     mDash:'Dashboard', mList:'Asset list', mMap:'Map', mAdd:'Add asset', mCats:'Categories', mUsers:'Users', logout:'Log out',
     loginTitle:'Log in', username:'Username', password:'Password', loginBtn:'Log in', demoLogins:'Demo accounts: admin / admin1234 · viewer / viewer1234 · khalid / khalid1234 (inactive)',
     total:'Total assets', byStatus:'Assets by status', byCat:'Assets by category',
@@ -200,7 +209,7 @@ const I18N = {
     from:'From date', to:'To date', apply:'Apply', clear:'Clear filters', count:'{n} assets', number:'Asset number', name:'Asset name', regDate:'Registration date',
     page:'Page {p} of {n}', prev:'Previous', next:'Next', legend:'Status legend', details:'View details', cluster:'When zoomed out, close markers are grouped (not shown in the prototype).', mapPh:'Map placeholder — map technology is chosen in Phase 03',
     back:'Back to assets', edit:'Edit', del:'Delete', location:'Location', notes:'Notes', image:'Image',
-    addTitle:'Add asset', editTitle:'Edit asset', auto:'Set automatically', choose:'Choose…', mapHint:'Click the map to place the location; click again to move it. Coordinates cannot be typed.',
+    addTitle:'Add asset', editTitle:'Edit asset', choose:'Choose…', mapHint:'Click the map to place the location; click again to move it. Coordinates cannot be typed.',
     myLoc:'My location (optional)', demoNear:'Demo: place 6 m from GA-000001', photo:'Take or choose photo', removeImg:'Remove image', save:'Save', cancel:'Cancel', coords:'Coordinates', ksa:'Saudi Arabia (approx.)', chars:'{n} / {max}',
     saveAnyway:'Save anyway', distance:'Distance', meters:'{n} m', delAssetTitle:'Delete asset',
     catsTitle:'Categories', addCat:'Add category', rename:'Rename', nameAr:'Arabic name', nameEn:'English name', noCatsYet:'No categories yet.', delCatTitle:'Delete category', renameCat:'Rename category',
@@ -211,7 +220,7 @@ const I18N = {
     MSG01:'This field is required.', MSG02:'Maximum {n} characters.', MSG03:'Invalid username or password.', MSG04:'This account is inactive. Contact the system administrator.',
     MSG05:'Your session has ended. Please log in again.', MSG06:'The location must be inside Saudi Arabia.', MSG07:'Pick the location on the map.',
     MSG08:'Use a JPG or PNG image of 5 MB or less.', MSG09t:'Similar asset nearby', MSG09:'There are assets of the same category within 10 m. Is this a different asset?',
-    MSG10:'Asset saved.', MSG11:'Delete asset {number} – {name}? It will no longer appear in the list, map or dashboard.', MSG12:'Asset deleted.',
+    MSG10:'Asset added.', MSG33:'Category added.', MSG34:'Category renamed.', MSG35:'Category deleted.', MSG36:'User created.', MSG37:'User deactivated.', MSG38:'User reactivated.', MSG11:'Delete asset {number} – {name}? It will no longer appear in the list, map or dashboard.', MSG12:'Asset deleted.',
     MSG13:'No assets yet.', MSG14:'No results. Change the search or clear the filters.', MSG15:'The "From" date must be on or before the "To" date.',
     MSG16:'Asset not found.', MSG17:'You do not have permission to open this page.', MSG18:'This name is already used by another category.', MSG19:'This category cannot be deleted because it is linked to assets.',
     MSG20:'Delete category {name}?', MSG21:'This username is already used.', MSG22:'Password must be at least 8 characters.', MSG23:'You cannot change your own role or deactivate your own account.',
@@ -338,14 +347,17 @@ const A = {
     if (Object.keys(S.loginErr).length){ render(); return; }
     const usr = DB.users.find(x=>x.username===u && x.pw===p);
     if (!usr){ S.loginMsg='MSG03'; render(); return; }                // does not say which field is wrong
+    // DR-08: logging in as another user resets the simulated deactivation; the deactivated user stays refused (demo of BR-19)
+    if (S.simDeactId && usr.id!==S.simDeactId) resetSimDeact();
     if (!usr.active){ S.loginMsg='MSG04'; render(); return; }         // BR-19
     S.user = usr; S.loginErr={}; S.loginUser=''; go('#/dashboard');
   },
-  quickLogin(role){ const usr = DB.users.find(x=>x.username===(role==='admin'?'admin':'viewer'));
+  quickLogin(role){ resetSimDeact(); const usr = DB.users.find(x=>x.username===(role==='admin'?'admin':'viewer'));   // DR-08
     if (!usr.active){ S.user=null; S.route='login'; S.loginMsg='MSG04'; go('#/login'); return; }
     S.dirty=false; S.user=usr; go('#/dashboard'); },
   logout(){ S.dirty=false; S.user=null; S.loginMsg=null; go('#/login'); },
   toggleDrawer(){ S.drawer=!S.drawer; render(); },
+  closeDrawer(){ S.drawer=false; document.querySelectorAll('.side,.backdrop').forEach(e=>e.classList.remove('open')); },   // DR-04 (no re-render: a menu link can still navigate)
   // filters (shared by list and map, REQ-MAP-05)
   fd(k,v){ S.fd[k]=v; },
   applyF(){ if (guard()) return;
@@ -393,7 +405,7 @@ const A = {
     if (orig){ Object.assign(orig, {name:f.name.trim(), cat:+f.cat, status:f.status, lat:f.lat, lng:f.lng, img:f.img, notes:f.notes}); id=orig.id; }
     else { id = Math.max(0,...DB.assets.map(a=>a.id))+1;
       DB.assets.push({id, number:'GA-'+String(id).padStart(6,'0'), name:f.name.trim(), cat:+f.cat, status:f.status, lat:f.lat, lng:f.lng, img:f.img, notes:f.notes, date:todayRiyadh(), archived:false}); }
-    S.dirty=false; S.dialog=null; go('#/asset/'+id); toast('MSG10');
+    S.dirty=false; S.dialog=null; go('#/asset/'+id); toast(orig?'MSG30':'MSG10');   // DR-09
   },
   cancelForm(){ go(S.form.id ? '#/asset/'+S.form.id : '#/assets/list'); },
   askDelete(id){ if (guard()) return; S.dialog={type:'delAsset', id}; render(); },
@@ -409,11 +421,11 @@ const A = {
     if (Object.keys(d.err).length){ render(); return; }
     if (d.id) Object.assign(DB.cats.find(c=>c.id===d.id), {ar:d.ar, en:d.en});
     else DB.cats.push({id:Math.max(0,...DB.cats.map(c=>c.id))+1, ar:d.ar, en:d.en});
-    S.dialog=null; toast('MSG30'); },
+    S.dialog=null; toast(d.id?'MSG34':'MSG33'); },
   askDelCat(id){ if (guard()) return; S.dialog={type:'delCat', id}; render(); },
   doDelCat(id){ if (guard()) return; S.dialog=null;
     if (DB.assets.some(a=>a.cat===id)){ S.pageMsg='MSG19'; render(); return; }    // BR-11 incl. archived
-    DB.cats = DB.cats.filter(c=>c.id!==id); toast('MSG30'); },
+    DB.cats = DB.cats.filter(c=>c.id!==id); toast('MSG35'); },
   // users
   userForm(id){ if (guard()) return; const u = DB.users.find(u=>u.id===id); S.dialog={type:'user', id:id||null, fullName:u?u.fullName:'', username:u?u.username:'', role:u?u.role:'viewer', err:{}, top:null}; render(); },
   saveUser(){ if (guard()) return; const d=S.dialog, self = d.id===S.user.id;
@@ -429,20 +441,23 @@ const A = {
     if (adminsLeft<1){ d.top='MSG24'; render(); return; }                                        // BR-18
     if (u) Object.assign(u, {fullName:d.fullName, username:d.username, role:d.role}, pw?{pw}:{});
     else DB.users.push({id:Math.max(...DB.users.map(x=>x.id))+1, fullName:d.fullName, username:d.username, pw, role:d.role, active:true});
-    S.dialog=null; toast('MSG30'); },
+    S.dialog=null; toast(u?'MSG30':'MSG36'); },
   askDeact(id){ if (guard()) return; S.dialog={type:'deact', id}; render(); },
   doDeact(id){ if (guard()) return; const u=DB.users.find(u=>u.id===id);
     if (id===S.user.id){ S.dialog=null; S.pageMsg='MSG23'; render(); return; }                          // BR-17
     if (u.role==='admin' && DB.users.filter(x=>x.active && x.role==='admin' && x.id!==id).length<1){ S.dialog=null; S.pageMsg='MSG24'; render(); return; }  // BR-18
-    u.active=false; S.dialog=null; toast('MSG30'); },
-  reactivate(id){ if (guard()) return; DB.users.find(u=>u.id===id).active=true; toast('MSG30'); },       // DQ-08: no confirmation
+    u.active=false; S.dialog=null; toast('MSG37'); },
+  reactivate(id){ if (guard()) return; DB.users.find(u=>u.id===id).active=true; toast('MSG38'); },       // DQ-08: no confirmation
   closeDialog(){ S.dialog=null; render(); },
   // prototype controls
   toggleEmpty(){ S.emptyMode=!S.emptyMode; if (S.emptyMode){ DB.assets=[]; DB.cats=[]; } else seed(); S.dirty=false; onRoute(); },
-  toggleMapErr(){ S.mapError=!S.mapError; render(); },
-  simDeact(){ if (!S.user) return; S.user.active=false; S.protoNote='simDeactDone'; render(); },
-  reset(){ seed(); S.emptyMode=false; S.mapError=false; S.dirty=false; S.protoNote=null; S.f={q:'',cat:'',status:'',from:'',to:''}; S.fd={...S.f}; S.user=null; go('#/login'); }
+  toggleMapErr(){ S.mapError=!S.mapError; if (S.mapError && S.user && !['map','asset','new','edit'].includes(S.route)) go('#/assets/map'); else render(); },   // DR-07
+  simDeact(){ if (!S.user) return; S.user.active=false; S.simDeactId=S.user.id; S.protoNote='simDeactDone'; render(); },
+  reset(){ seed(); S.emptyMode=false; S.mapError=false; S.dirty=false; S.protoNote=null; S.simDeactId=null; S.f={q:'',cat:'',status:'',from:'',to:''}; S.fd={...S.f}; S.user=null; go('#/login'); }
 };
+
+// DR-08: every demo login undoes the simulated deactivation and clears its banner
+function resetSimDeact(){ if (S.simDeactId){ const u=DB.users.find(x=>x.id===S.simDeactId); if (u) u.active=true; } S.simDeactId=null; S.protoNote=null; }
 
 function initForm(){
   S.errors={}; S.dirty=false;
@@ -458,7 +473,7 @@ function render(){
   document.documentElement.lang = LANG; document.documentElement.dir = LANG==='ar'?'rtl':'ltr';
   document.getElementById('proto').innerHTML = protoBar();
   document.getElementById('app').innerHTML = S.route==='login' ? vLogin() : frame(view());
-  document.getElementById('dialog-root').innerHTML = dialog() + (S.toast?`<div class="toast" role="status">${esc(S.toast)}</div>`:'');
+  document.getElementById('dialog-root').innerHTML = dialog();
 }
 function protoBar(){
   const on = b => b?'on':'';
@@ -473,7 +488,7 @@ function protoBar(){
     ${S.protoNote && S.user ? `<span>⚑ ${t(S.protoNote)}</span>`:''}`;
 }
 function frame(inner){
-  const m = (r,h,k) => `<a href="${h}" class="${S.route===r?'active':''}">${t(k)}</a>`;
+  const m = (r,h,k) => `<a href="${h}" class="${S.route===r?'active':''}" onclick="A.closeDrawer()">${t(k)}</a>`;
   return `<div class="topbar">
       <button class="btn menu-btn" onclick="A.toggleDrawer()" aria-label="${t('menu')}">☰</button>
       <span class="brand">${t('app')}</span>
@@ -482,7 +497,9 @@ function frame(inner){
       <button class="btn logout-top" onclick="A.logout()">${t('logout')}</button>
     </div>
     <div class="layout">
+      <div class="backdrop ${S.drawer?'open':''}" onclick="A.closeDrawer()"></div>
       <nav class="side ${S.drawer?'open':''}">
+        <div class="drawer-close"><button class="btn" onclick="A.closeDrawer()" aria-label="${t('closeMenu')}" title="${t('closeMenu')}">✕</button></div>
         ${m('dashboard','#/dashboard','mDash')}${m('list','#/assets/list','mList')}${m('map','#/assets/map','mMap')}
         ${isAdmin()?m('new','#/new','mAdd'):''}${m('categories','#/categories','mCats')}${isAdmin()?m('users','#/users','mUsers'):''}
         <div class="drawer-extra">
@@ -491,7 +508,7 @@ function frame(inner){
           <a href="javascript:void 0" onclick="A.logout()">${t('logout')}</a>
         </div>
       </nav>
-      <main class="content">${S.pageMsg?`<div class="banner error" role="alert">${t(S.pageMsg)}</div>`:''}${inner}</main>
+      <main class="content">${S.toast?`<div class="toast" role="status">${esc(S.toast)}</div>`:''}${S.pageMsg?`<div class="banner error" role="alert">${t(S.pageMsg)}</div>`:''}${inner}</main>
     </div>`;
 }
 function view(){
@@ -584,18 +601,22 @@ function vAssets(){
         <button class="btn" ${p>=pages?'disabled':''} onclick="A.pageTo(${p+1})">${t('next')}</button></div>`;
   }
   // map view
-  if (S.mapError) return head + `<div class="map"><div class="overlay-msg"><p>${t('MSG29')}</p><div class="row" style="justify-content:center">
-      <button class="btn" onclick="render()">${t('tryAgain')}</button><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#/assets/list">${t('useList')}</a></div></div></div>`;
+  if (S.mapError) return head + mapErrBox('', true);
   const marks = res.map(a=>{ const q=pos(a.lat,a.lng); return `<button class="mk s-${a.status}" style="left:${q.x}%;top:${q.y}%" onclick="A.popup(${a.id})" title="${esc(a.number)}" aria-label="${esc(a.number)} ${t(a.status)}"><span class="shape"></span></button>`; }).join('');
   let pop = '';
   if (S.popup){ const a = DB.assets.find(x=>x.id===S.popup), q = pos(a.lat,a.lng);
     pop = `<div class="popup" style="left:${Math.min(q.x,70)}%;top:${Math.min(q.y,55)}%" dir="${LANG==='ar'?'rtl':'ltr'}">
       <div class="thumb">${thumb(a.img)}</div><div><span class="ltr">${a.number}</span></div><b><bdi>${esc(a.name)}</bdi></b>
       <div>${esc(catName(a.cat))}</div><div>${badge(a.status)}</div><a href="#/asset/${a.id}">${t('details')}</a></div>`; }
-  const legend = `<div class="legend" dir="${LANG==='ar'?'rtl':'ltr'}"><b>${t('legend')}</b>${['good','maint','out'].map(s=>`<div>${badge(s)}</div>`).join('')}</div>`;
+  const legend = `<div class="legend"><b>${t('legend')}</b>${['good','maint','out'].map(s=>badge(s)).join('')}</div>`;   // DR-06: above the map
   const over = noneAtAll ? `<div class="overlay-msg">${t('MSG13')}</div>` : noRes ? `<div class="overlay-msg"><p>${t('MSG14')}</p><button class="btn" onclick="A.clearF()">${t('clear')}</button></div>` : '';
   return head + `${!noneAtAll&&!noRes?`<p class="hint">${t('count',{n:res.length})}</p>`:''}
-    <div class="map">${ksaBox()}${marks}${pop}${legend}${over}</div><div class="map-note">${t('mapPh')} · ${t('cluster')}</div>`;
+    ${legend}<div class="map">${ksaBox()}${marks}${pop}${over}</div><div class="map-note">${t('mapPh')} · ${t('cluster')}</div>`;
+}
+// DR-07: map error state, used by every map (SCR-04, SCR-05, SCR-06)
+function mapErrBox(cls, withList){
+  return `<div class="map ${cls}"><div class="overlay-msg"><p>${t('MSG29')}</p><div class="row" style="justify-content:center">
+    <button type="button" class="btn" onclick="render()">${t('tryAgain')}</button>${withList?`<a class="btn" href="#/assets/list">${t('useList')}</a>`:''}</div></div></div>`;
 }
 function thumb(img){ return img==='sample' ? `📷 ${t('samplePhoto')}` : img ? `<img src="${img}" alt="">` : t('MSG31'); }
 
@@ -616,7 +637,7 @@ function vDetails(){
       <dt>${t('notes')}</dt><dd><bdi>${a.notes?esc(a.notes):t('none')}</bdi></dd>
       <dt>${t('regDate')}</dt><dd><span class="ltr">${fmtDate(a.date)}</span></dd></dl></div>
     <div><div class="photo">${thumb(a.img)}</div>
-      <div class="map small">${ksaBox()}<span class="pin" style="left:${q.x}%;top:${q.y}%">📍</span></div></div></div>`;
+      ${S.mapError ? mapErrBox('small', false) : `<div class="map small">${ksaBox()}<span class="pin" style="left:${q.x}%;top:${q.y}%">📍</span></div>`}</div></div>`;
 }
 
 /* SCR-06 Asset form */
@@ -632,8 +653,8 @@ function vForm(){
   return `<h1>${t(isEdit?'editTitle':'addTitle')}</h1>
     <form onsubmit="A.saveAsset(false);return false" novalidate><div class="grid2">
     <div class="card">
-      <label>${t('number')}</label><div class="ro"><span class="ltr">${isEdit?f.number:t('auto')}</span></div>
-      <label>${t('regDate')}</label><div class="ro"><span class="ltr">${isEdit?fmtDate(f.date):t('auto')}</span></div>
+      ${isEdit ? `<label>${t('number')}</label><div class="ro"><span class="ltr">${f.number}</span></div>
+      <label>${t('regDate')}</label><div class="ro"><span class="ltr">${fmtDate(f.date)}</span></div>` : ''}<!-- DR-10: hidden on Add, read-only on Edit -->
       <label for="fn">${t('name')} <span class="req">*</span></label>
       <input type="text" id="fn" maxlength="200" value="${esc(f.name)}" oninput="A.setF('name',this.value)" class="${fld('name')}">${errTxt(e.name)}
       <label for="fcat">${t('category')} <span class="req">*</span></label>
@@ -646,7 +667,7 @@ function vForm(){
     </div>
     <div class="card">
       <label>${t('location')} <span class="req">*</span></label>
-      <div class="map pick ${fld('loc')}" onclick="A.pick(event)" tabindex="0" aria-label="${t('mapHint')}">${ksaBox()}${q?`<span class="pin" style="left:${q.x}%;top:${q.y}%">📍</span>`:''}</div>
+      ${S.mapError ? mapErrBox('pick', false) : `<div class="map pick ${fld('loc')}" onclick="A.pick(event)" tabindex="0" aria-label="${t('mapHint')}">${ksaBox()}${q?`<span class="pin" style="left:${q.x}%;top:${q.y}%">📍</span>`:''}</div>`}
       <div class="hint">${t('mapHint')}</div>${errTxt(e.loc)}
       <div class="row" style="margin-top:8px"><button type="button" class="btn" onclick="A.myLocation()">${t('myLoc')}</button>
         <button type="button" class="btn link" onclick="A.demoNear()">${t('demoNear')}</button></div>
@@ -721,7 +742,8 @@ function dialog(){
   }
   return '';
 }
-document.addEventListener('keydown', e => { if (e.key==='Escape' && S.dialog){ A.closeDialog(); } });
+document.addEventListener('keydown', e => { if (e.key!=='Escape') return;
+  if (S.dialog) A.closeDialog(); else if (S.drawer) A.closeDrawer(); });            // DR-04
 
 applyLang(LANG);
 if (!location.hash) location.hash = '#/login'; else onRoute();
