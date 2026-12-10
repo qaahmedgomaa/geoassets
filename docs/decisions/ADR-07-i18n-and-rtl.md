@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Status | **Accepted (pending joint Business Owner review)** |
-| Date | 2026-12-10 (revision 2 — React front end) |
+| Date | 2026-12-10 (revision 3 — front end unchanged; ASP.NET Core back end) |
 | Serves | NFR-02, NFR-03, NFR-04; Q-17, Q-19, Q-21; DQ-01; DR-12 (E-07); E-06; design.md 4.10, 5.3, 5.6b, 5.7 |
 | Related | ADR-01, ADR-02 |
 
@@ -12,6 +12,7 @@
 |---|---|---|
 | 1 | 2026-12-10 | Front-end JSON catalogs from the prototype, plain JS `t()`. |
 | 2 | 2026-12-10 | React front end (ADR-01 rev 2): **react-i18next** with the prototype catalog reused unchanged (same keys, same `{n}` placeholders). |
+| 3 | 2026-12-10 | Back end changed to ASP.NET Core (ADR-01 rev 3). **Front-end decision unchanged** (react-i18next). Only the server-side Riyadh date moves to C# (`TimeZoneInfo` + `TimeProvider`). |
 
 ## Context
 - Arabic (RTL) is the default; English (LTR) can be chosen at any time; the choice is remembered on the device
@@ -46,7 +47,7 @@
   show direction (design.md 5.7). Leaflet controls stay in fixed map corners (not mirrored), as in the prototype.
 - **Category names:** stored in two columns (Arabic, English) and shown by language (Q-17, BR-15).
 - **Dates:** the server stores the registration **date** computed in Asia/Riyadh at creation (BR-14) — using the
-  built-in `Intl.DateTimeFormat` with `timeZone: 'Asia/Riyadh'` (no date library) — and returns ISO `YYYY-MM-DD`.
+  built-in `TimeZoneInfo` (`Asia/Riyadh`; Windows ID `Arab Standard Time` as fallback on servers without ICU) and `TimeProvider` (no date library) — and returns ISO `YYYY-MM-DD`.
   The front end shows DD/MM/YYYY. Date filter fields are **text fields with DD/MM/YYYY** (no browser date picker), validated
   as in the prototype (`MSG-39`); the server validates the ISO dates it receives (E-07).
 - **Digits:** Western digits (0–9) in both languages (design.md 5.3).
@@ -66,5 +67,5 @@
 |---|---|---|
 | i18next | Translation core | MIT |
 | react-i18next | React binding | MIT |
-| Intl (built into browsers and Node.js) | Dates, time zone | — (platform) |
+| Intl (browsers), `TimeZoneInfo` / `TimeProvider` (.NET) | Dates, time zone | — (platform) |
 | Noto Sans Arabic, Noto Sans | Fonts | SIL OFL 1.1 |

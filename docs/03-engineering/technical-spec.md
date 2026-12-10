@@ -2,11 +2,11 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.3 |
+| Version | 0.4 |
 | Date | 2026-12-10 |
-| Inputs | `requirements.md` v1.3 (Approved) · `design.md` v1.4 (Complete — pending joint review) · `technical-decisions.md` v0.3 and ADR-01 … ADR-09 (Accepted, pending joint BO review) · prototype |
+| Inputs | `requirements.md` v1.3 (Approved) · `design.md` v1.4 (Complete — pending joint review) · `technical-decisions.md` v0.8 and ADR-01 … ADR-09 (ADR-01 rev 3) · prototype |
 | Status | **Complete — pending joint review.** Reviewed by the user on 2026-12-10 and accepted with fixes (v0.2). The Business Owner reviews Phases 01–03 together. |
-| Stack | React (Vite, no SSR) · Node.js current LTS · Fastify · SQLite via Knex · Leaflet (ADR-01, ADR-02). Framework / language / database may change at T-01 if TQ-09 says so; this spec does not depend on Fastify-only features except where noted. |
+| Stack | React (Vite, no SSR) · **ASP.NET Core Web API (C#)** on the .NET LTS line chosen in TQ-12 (recommended .NET 10) · **EF Core + SQLite** (Oracle-ready) · Leaflet (ADR-01 rev 3, ADR-02). |
 
 ## Change log
 | Version | Date | Change |
@@ -14,9 +14,10 @@
 | 0.1 | 2026-12-10 | First version (Step 2). |
 | 0.2 | 2026-12-10 | User review fixes: session store named (custom Knex store, 2.2, 5.1); scrypt parameters N=2^16, r=8, p=2 with explicit `maxmem` 128 MiB and memory per concurrent login (5.2, ADR-05); unknown routes show new **MSG-40** "Page not found" instead of MSG-16 (1.4, 7.2, P-10); libvips LGPL note for the joint review (P-11). |
 | 0.3 | 2026-12-10 | Step 3 review: Arabic search normalization for `name_key` and `q` (TQ-11 default, 2.4, 3.5); 5 MB defined as 5,242,880 bytes (P-12); XSS, boundary-pair, security-negative and load tests added in `test-strategy.md`. |
+| 0.4 | 2026-12-10 | **Stack corrected to ASP.NET Core (TQ-09 answer, ADR-01 rev 3).** Rewritten for .NET: architecture and folder structure (1.1, 1.3), data model as EF Core entities (2), sessions with a ticket store (2.2, 5.1), passwords (5.2), security implementation (5.3–5.7), logging (7.1), configuration and environments (8), risks (9: R-01, R-10 updated; R-15 … R-17 new), review points (P-11 withdrawn). **Unchanged:** business rules, API paths and payloads, error envelope, MSG IDs, check order, screens, NFR approach and test cases. |
 
 Conventions: IDs as in the requirements (REQ, BR, NFR), design (SCR, DLG, MSG, FLOW, DQ, DR, E) and decisions (ADR, TQ).
-"Server" means the Node.js API; it is always the source of truth. No code is written in this phase; snippets show
+"Server" means the ASP.NET Core API; it is always the source of truth. No code is written in this phase; snippets show
 shapes only.
 
 ---
@@ -40,31 +41,30 @@ flowchart LR
     TILES["Tile provider<br/>OSM (dev/demo) or Esri basemap<br/>(config, ADR-02)"]
     MAP -- "HTTPS tile images (direct from browser)" --> TILES
 
-    PROXY["Organization HTTPS reverse proxy<br/>(production only, TQ-07)"]
-    API_C -- "HTTPS JSON /api/*<br/>session cookie + x-csrf-token" --> PROXY
+    API_C -- "HTTPS JSON /api/*<br/>session cookie + X-CSRF-TOKEN" --> MW
 
-    subgraph Server["One Node.js process (Fastify)"]
-        HOOKS["Hooks: security headers, session,<br/>auth → role → CSRF/Origin"]
-        ROUTES["Routes /api/*<br/>JSON schema validation"]
+    subgraph Server["One ASP.NET Core process (Kestrel locally · IIS in-process in production)"]
+        MW["Middleware: errors, security headers,<br/>Origin check, authentication (cookie + ticket store),<br/>authorization (roles), antiforgery"]
+        CTRL["Controllers /api/*<br/>DTO validation → MSG codes"]
         SVC["Services (business rules)<br/>users · categories · assets · nearby ·<br/>boundary · images · dashboard"]
-        REPO["Data access (Knex)"]
-        STATIC["Static files: built SPA (dist/)"]
-        HOOKS --> ROUTES --> SVC --> REPO
+        DATA["EF Core DbContext"]
+        STATIC["Static files: built SPA (wwwroot)"]
+        MW --> CTRL --> SVC --> DATA
     end
-    PROXY --> HOOKS
-    PROXY --> STATIC
+    MW --> STATIC
 
-    DB[("SQLite file (WAL)<br/>data/geoassets.db")]
-    IMG[("Image folder<br/>data/images, data/tmp")]
-    POLY["SAU ADM0 polygon<br/>(loaded in memory at start)"]
-    REPO --> DB
+    DB[("SQLite file (WAL)<br/>data/geoassets.db<br/>(Oracle later, ADR-01)")]
+    IMG[("Data folder<br/>images, tmp, keys, logs")]
+    POLY["SAU ADM0 polygon<br/>(NetTopologySuite, in memory)"]
+    DATA --> DB
     SVC --> IMG
     SVC --> POLY
 ```
 
-- **One process, one database file, one image folder.** No queues, no separate front-end server in production (ADR-01).
+- **One process, one database file, one data folder.** No queues, no separate front-end server in production (ADR-01).
+  In production the process runs under IIS with the organization's HTTPS binding (ADR-09, TQ-07).
 - **The server makes no outbound calls.** Map tiles go from the browser straight to the tile provider (no SSRF surface).
-- In development, the Vite dev server serves the SPA and proxies `/api` to Fastify (`npm run dev`, ADR-09).
+- In development, the Vite dev server serves the SPA and proxies `/api` to Kestrel (`dotnet watch` + `npm run dev`, ADR-09).
 
 ### 1.2 Request flow — add asset with nearby warning (FLOW-02, REQ-AST-01, REQ-MAP-06)
 
@@ -73,7 +73,7 @@ sequenceDiagram
     autonumber
     actor A as Admin
     participant W as React (SCR-06)
-    participant S as Fastify API
+    participant S as ASP.NET Core API
     participant D as SQLite
     A->>W: picks image
     W->>S: POST /api/uploads/images (multipart, CSRF)
@@ -96,51 +96,63 @@ sequenceDiagram
 
 ### 1.3 Folder structure
 
-One repository, one `package.json` at the root (no workspaces).
+One repository: one .NET solution for the server and its tests, one `package.json` at the root for the React app and
+the JavaScript test tools.
 
 ```
-package.json, package-lock.json, .nvmrc, .env.example, .gitignore
-eslint.config.js, vitest.config.js, playwright.config.js, vite.config.js
+GeoAssets.sln, global.json (.NET SDK pin, TQ-12), Directory.Build.props (nullable, warnings as errors, analyzers),
+Directory.Packages.props (central package versions), .config/dotnet-tools.json (dotnet-ef)
+package.json, package-lock.json, .nvmrc, eslint.config.js, vite.config.js, vitest.config.js, playwright.config.js
+.gitignore (data/, publish/, wwwroot build output, appsettings.*.local.json), .editorconfig
 src/
-  server/
-    app.js                 buildApp(config): registers plugins and routes; used by start.js and by API tests
-    start.js               reads config, runs migrations, starts listening
-    config.js              reads and validates environment settings (section 8)
-    plugins/
-      security.js          helmet + CSP from map settings, Origin check (ADR-05)
-      session.js           @fastify/cookie + @fastify/session + SQLite session store
-      auth.js              loads user each request; role check from route config; CSRF (ADR-05)
-      errors.js            error envelope, not-found handler, logging
-    routes/                auth.js · config.js · users.js · categories.js · assets.js · map.js · images.js · uploads.js · dashboard.js · health.js
-    schemas/               JSON schemas per route (shared field limits from rules/limits.js)
-    services/              users.js · categories.js · assets.js · nearby.js · boundary.js · images.js · dashboard.js
-    rules/                 limits.js (100 / 1000 / 50 / 8 …) · text.js (trim, keys, char count) · dates.js (Riyadh date, ISO) · passwords.js (scrypt)
-    db/
-      knex.js              Knex instance (better-sqlite3, WAL, foreign keys ON)
-      migrations/          001_users_sessions.js · 002_categories.js · 003_assets.js · 004_counters.js
-    data/
-      sau-adm0.geojson     geoBoundaries gbOpen SAU ADM0 (ADR-03)
-      README.md            source, version date, licence ODbL 1.0
-    scripts/               setup.js · create-admin.js · seed-demo.js · seed-10k.js · backup.js
+  GeoAssets.Api/
+    GeoAssets.Api.csproj
+    Program.cs              host, DI, middleware order (section 5), start-up checks; CLI commands (setup, seed-…, backup)
+    appsettings.json        defaults, no secrets (section 8); appsettings.Development.json (local, no secrets)
+    web.config              IIS: hosting model in-process, maxAllowedContentLength (ADR-06, ADR-09)
+    Configuration/          AppOptions, SessionOptions, MapOptions, AdminOptions (validated at start)
+    Security/               DbTicketStore (ITicketStore), CookieEvents (validate user, idle check, 401/403 JSON),
+                            EndpointRoleCheck (start-up), SecurityHeadersMiddleware (CSP), OriginCheckMiddleware,
+                            PasswordService (PasswordHasher, 210,000 iterations, dummy hash)
+    Errors/                 ApiError envelope, ErrorHandlingMiddleware, RuleException, validation → MSG mapping
+    Controllers/            Auth · Config · Health · Users · Categories · Assets · Map · Uploads · Dashboard
+    Contracts/              request / response records (DTOs), one file per area
+    Services/               UserService · CategoryService · AssetService · NearbyService · BoundaryService ·
+                            ImageService (SkiaSharp) · DashboardService · SessionCleanupService (hourly)
+    Rules/                  Limits.cs (100 / 1000 / 50 / 8 …) · TextRules.cs (trim, NFKC keys, code points, Arabic
+                            search key) · RiyadhDate.cs (TimeZoneInfo + TimeProvider) · AssetNumber.cs
+    Data/
+      GeoAssetsDbContext.cs
+      Entities/             User · Session · Category · Asset · Counter
+      Configurations/       one IEntityTypeConfiguration per entity (keys, indexes, check constraints, FKs)
+      Migrations/           EF Core migrations (SQLite)
+    Resources/
+      sau-adm0.geojson      geoBoundaries gbOpen SAU ADM0 (ADR-03)
+      README.md             source, version date, licence ODbL 1.0
+    Commands/               Setup · CreateAdmin · SeedDemo · Seed10k · Backup (run as `dotnet run -- <command>`)
+    wwwroot/                built React app (output of `npm run build`, not committed)
   web/
     index.html
-    public/fonts/          Noto Sans Arabic, Noto Sans (OFL 1.1)
+    public/fonts/           Noto Sans Arabic, Noto Sans (OFL 1.1)
     src/
-      main.jsx, App.jsx    router, providers, error boundary
-      api/client.js        fetch wrapper (section 7.2)
-      i18n/                index.js · ar.json · en.json (from the prototype catalog, ADR-07)
-      session/             SessionContext (user, role, csrfToken), RequireAuth, RequireAdmin
-      lib/                 dates.js (DD/MM/YYYY ↔ ISO), text.js (char count), filters.js (URL ⇄ filters)
-      components/          AppFrame, Menu, Toast, Dialog, ConfirmDialog, StatusBadge, PasswordField, DateField, Pager, FilterBar, ErrorBox, Loading
-      map/                 basemap.js · markers.js · AssetMap.jsx · LocationPicker.jsx · SmallMap.jsx
-      pages/               Login, Dashboard, AssetList, AssetMapPage, AssetDetails, AssetForm, Categories, Users, NotFound, AccessDenied
-      styles/              base.css (from prototype; logical properties, 5.4 breakpoints), map.css
+      main.jsx, App.jsx     router, providers, error boundary
+      api/client.js         fetch wrapper (section 7.2)
+      i18n/                 index.js · ar.json · en.json (from the prototype catalog, ADR-07)
+      session/              SessionContext (user, role, csrfToken), RequireAuth, RequireAdmin
+      lib/                  dates.js (DD/MM/YYYY ↔ ISO), text.js (char count), filters.js (URL ⇄ filters)
+      components/           AppFrame, Menu, Toast, Dialog, ConfirmDialog, StatusBadge, PasswordField, DateField, Pager, FilterBar, ErrorBox, Loading
+      map/                  basemap.js · markers.js · AssetMap.jsx · LocationPicker.jsx · SmallMap.jsx
+      pages/                Login, Dashboard, AssetList, AssetMapPage, AssetDetails, AssetForm, Categories, Users, NotFound, AccessDenied
+      styles/               base.css (from prototype; logical properties, 5.4 breakpoints), map.css
 tests/
-  unit/                    rules, services (nearby, boundary, usernames, dates, images, passwords), i18n parity
-  api/                     one file per route group + permissions.matrix.test.js
-  e2e/                     smoke specs (ADR-08) + helpers
-  fixtures/                images (valid JPG with GPS EXIF, PNG, GIF, PDF renamed .jpg, 6 MB JPG, pixel bomb), seed helpers
-data/                      runtime data folder (git-ignored): geoassets.db, images/, tmp/
+  GeoAssets.UnitTests/      xUnit: Rules, Services (nearby, boundary, usernames, dates, images, passwords, ticket store)
+  GeoAssets.ApiTests/       xUnit + WebApplicationFactory: one class per controller + PermissionMatrixTests
+  web/                      Vitest: i18n parity, dates, basemap config, XSS rendering
+  e2e/                      Playwright smoke specs (ADR-08) + helpers
+  load/                     autocannon script (TC-74)
+  postman/                  optional collection (TC-84)
+  fixtures/                 images (valid JPG with GPS EXIF, EXIF-rotated JPG, PNG, GIF, PDF renamed .jpg, 6 MB JPG, pixel bomb)
+data/                       runtime data folder (git-ignored): geoassets.db (+ -wal, -shm), images/, tmp/, keys/, logs/
 ```
 
 ### 1.4 Front-end routes and screens
@@ -165,78 +177,85 @@ Map pages and the location picker load the map module with `React.lazy` (smaller
 
 ## 2. Data model
 
-Database: SQLite 3 (WAL mode, `foreign_keys = ON`), created by Knex migrations. Only portable SQL is used
-(text, integer, real, boolean, check, unique, partial index), so the same migrations run on PostgreSQL (ADR-01).
-Times are stored as ISO-8601 UTC text; the registration **date** is a Riyadh calendar date (`YYYY-MM-DD`, BR-14, NFR-04).
+Database: **SQLite 3** (WAL mode, foreign keys ON) through **EF Core** (`Microsoft.EntityFrameworkCore.Sqlite`); schema
+created by **EF Core migrations**. Entities are C# classes in `Data/Entities`; keys, indexes, check constraints and
+foreign keys are set in `Data/Configurations` (Fluent API), so the database enforces them, not only the code.
 
-### 2.1 `users`
+**Portability (ADR-01):** only features that also exist on Oracle are relied on, except the filtered index noted in
+2.4. Table and column names are snake_case (`users`, `username_key`) and ≤ 30 characters; Oracle needs its own migration
+set later. Empty optional text is stored as NULL.
 
-| Column | Type | Null | Constraint / rule | Source |
+**Types:** `int` keys (identity); `string` → TEXT; `bool` → INTEGER 0/1; `double` → REAL; UTC times as
+`DateTime` (kind UTC, stored as ISO-8601 text — sortable; `DateTimeOffset` is avoided because the SQLite provider
+cannot order or compare it in SQL); the registration **date** as `DateOnly` (`YYYY-MM-DD`, Riyadh calendar date, BR-14,
+NFR-04). The tables below give the column name, the C# property and the rule.
+
+### 2.1 `users` — entity `User`
+
+| Column (property) | C# type | Null | Constraint / rule | Source |
 |---|---|---|---|---|
-| `id` | integer | no | primary key, auto-increment | — |
-| `full_name` | text | no | 1–100 characters after trim | data model 4.3 |
-| `username` | text | no | as entered, trimmed (TQ-06 default), 1–50 characters *(technical limit, section 10)* | BR-22 |
-| `username_key` | text | no | **unique**; = NFKC-normalized, trimmed, lower-cased `username` | BR-22, E-08 |
-| `password_hash` | text | no | `scrypt$N$r$p$salt$hash` (ADR-05); never returned or logged | NFR-07 |
-| `role` | text | no | check in (`ADMIN`, `VIEWER`) | BR-12 |
-| `is_active` | boolean | no | default `true`; users are never deleted | BR-19 |
-| `created_at`, `updated_at` | text | no | ISO UTC | — |
+| `id` (Id) | int | no | primary key, identity | — |
+| `full_name` (FullName) | string | no | 1–100 characters after trim | data model 4.3 |
+| `username` (Username) | string | no | as entered, trimmed (TQ-06 default), 1–50 characters *(technical limit, section 10)* | BR-22 |
+| `username_key` (UsernameKey) | string | no | **unique**; = NFKC-normalized, trimmed, lower-cased `Username` | BR-22, E-08 |
+| `password_hash` (PasswordHash) | string | no | ASP.NET Core Identity V3 format (PBKDF2-HMAC-SHA512, 210,000 iterations, ADR-05); never returned or logged | NFR-07 |
+| `role` (Role) | string | no | check in (`ADMIN`, `VIEWER`); C# enum stored as text | BR-12 |
+| `is_active` (IsActive) | bool | no | default `true`; users are never deleted | BR-19 |
+| `created_at`, `updated_at` | DateTime (UTC) | no | — | — |
 
 Index: unique on `username_key`. Only the minimum personal data is stored (NFR-08): no e-mail, phone or login history.
 
-### 2.2 `sessions`
+### 2.2 `sessions` — entity `Session` (server-side ticket store, ADR-05)
 
-| Column | Type | Null | Constraint / rule |
+| Column (property) | C# type | Null | Constraint / rule |
 |---|---|---|---|
-| `sid` | text | no | primary key (random session ID from @fastify/session) |
-| `user_id` | integer | yes | FK → `users.id`; lets the server end all sessions of a deactivated user at once (DQ-06) |
-| `data` | text | no | JSON: user ID, CSRF secret, `lastSeen` |
-| `expires_at` | integer | no | epoch ms = `lastSeen` + idle timeout; index for clean-up |
+| `id` (Id) | string | no | primary key; random 256-bit session key (Base64URL). The cookie carries only this key, protected by Data Protection |
+| `user_id` (UserId) | int | no | FK → `users.id`; index; lets the server end all sessions of a deactivated user at once (DQ-06) |
+| `ticket` (Ticket) | byte[] (BLOB) | no | serialized authentication ticket (`TicketSerializer`); holds user ID and role claim only — no password, no personal data beyond the user ID |
+| `last_seen_utc` (LastSeenUtc) | DateTime (UTC) | no | updated on each authenticated request; idle check (DQ-07) |
+| `expires_utc` (ExpiresUtc) | DateTime (UTC) | no | = `last_seen_utc` + idle timeout; index for clean-up |
 
-**How sessions are stored:** a **small custom store in our own code** (`src/server/plugins/session-store.js`, about 40
-lines) that implements the store interface of `@fastify/session` — `get(sid, cb)`, `set(sid, session, cb)`,
-`destroy(sid, cb)` — with Knex on this table. `get` returns nothing for a missing or expired row (and deletes it);
-`set` upserts `data`, `user_id` and `expires_at`; `destroy` deletes the row. Extra functions: `destroyByUser(userId)`
-(deactivation, DQ-06) and `deleteExpired()` (start-up and hourly).
-*Why custom:* the existing packages either talk to SQLite directly instead of through Knex (not portable to PostgreSQL,
-ADR-01) or are Knex stores whose maintenance and licence would need checking for a few lines of code; the default
-`MemoryStore` of `@fastify/session` is not for production (lost on restart, grows without limit). The store is
-covered by unit tests (Step 3: TC list in `traceability-matrix.md`).
+**How sessions are stored:** `DbTicketStore` — **our own small class** (~40 lines, `Security/DbTicketStore.cs`) that
+implements ASP.NET Core's `ITicketStore`: `StoreAsync` (new random key, insert), `RenewAsync` (update ticket),
+`RetrieveAsync` (returns nothing for a missing or expired row and deletes it), `RemoveAsync` (delete). Extra methods:
+`RemoveByUserAsync(userId)` (deactivation, DQ-06) and `DeleteExpiredAsync()` (start-up and hourly).
+*Why own code:* ASP.NET Core has no database ticket store built in; the alternative `AddDistributedSqlServerCache` is for
+SQL Server only, and an in-memory store loses sessions on restart / IIS recycle. Covered by unit tests (TC-04).
 
-### 2.3 `categories`
+### 2.3 `categories` — entity `Category`
 
-| Column | Type | Null | Constraint / rule | Source |
+| Column | C# type | Null | Constraint / rule | Source |
 |---|---|---|---|---|
-| `id` | integer | no | primary key | — |
-| `name_ar` | text | no | 1–50 characters after trim | data model 4.2 |
-| `name_en` | text | no | 1–50 characters after trim | data model 4.2 |
-| `name_ar_key` | text | no | **unique**; NFKC, trimmed, lower-cased (no effect on Arabic letters) | BR-15 |
-| `name_en_key` | text | no | **unique**; NFKC, trimmed, lower-cased ("Trees" = "trees", as in the prototype) | BR-15 |
-| `created_at`, `updated_at` | text | no | ISO UTC | — |
+| `id` | int | no | primary key | — |
+| `name_ar` | string | no | 1–50 characters after trim | data model 4.2 |
+| `name_en` | string | no | 1–50 characters after trim | data model 4.2 |
+| `name_ar_key` | string | no | **unique**; NFKC, trimmed, lower-cased (no effect on Arabic letters) | BR-15 |
+| `name_en_key` | string | no | **unique**; NFKC, trimmed, lower-cased ("Trees" = "trees", as in the prototype) | BR-15 |
+| `created_at`, `updated_at` | DateTime (UTC) | no | — | — |
 
 Uniqueness is **per language**: the same text may appear once as an Arabic name and once as an English name (BR-15).
 
-### 2.4 `assets`
+### 2.4 `assets` — entity `Asset`
 
-| Column | Type | Null | Constraint / rule | Source |
+| Column | C# type | Null | Constraint / rule | Source |
 |---|---|---|---|---|
-| `id` | integer | no | primary key, auto-increment (never reused) | — |
-| `asset_number` | text | no | **unique**; `GA-` + 6-digit sequence (`GA-000001`), from `counters` (2.5); never updated | BR-01, REQ-AST-02 |
-| `name` | text | no | 1–100 characters after trim; duplicates allowed | BR-13, BR-20 |
-| `name_key` | text | no | **Search key only** (the stored `name` is never changed): NFKC, lower-cased, and — **TQ-11 default** — Arabic letter variants and marks normalized: diacritics U+064B–U+065F and U+0670 removed, tatweel U+0640 removed, أ إ آ ٱ → ا, ة → ه, ى → ي. Recomputed for all rows by a migration if TQ-11 is answered differently | REQ-AST-08, TQ-11 |
-| `category_id` | integer | no | FK → `categories.id` **ON DELETE RESTRICT** | BR-11, BR-13 |
-| `status` | text | no | check in (`GOOD`, `NEEDS_MAINTENANCE`, `OUT_OF_SERVICE`) | BR-02, BR-06 |
-| `latitude` | real | no | check between -90 and 90; WGS 84 decimal degrees, rounded to 6 decimals (≈ 0.1 m) | REQ-MAP-01 |
-| `longitude` | real | no | check between -180 and 180; same | REQ-MAP-01 |
-| `notes` | text | yes | ≤ 1,000 characters; empty → null | BR-13 |
-| `image_key` | text | yes | random UUID of the stored image (file name on disk) | BR-03 |
-| `image_type` | text | yes | check in (`jpeg`, `png`); set together with `image_key` | BR-03 |
-| `registration_date` | text | no | `YYYY-MM-DD`, Asia/Riyadh date at creation; never updated | BR-14, NFR-04 |
-| `is_archived` | boolean | no | default `false`; set to `true` by Delete | BR-04 |
-| `archived_at` | text | yes | ISO UTC | BR-04 |
-| `created_at`, `updated_at` | text | no | ISO UTC | — |
+| `id` | int | no | primary key, auto-increment (never reused) | — |
+| `asset_number` | string | no | **unique**; `GA-` + 6-digit sequence (`GA-000001`), from `counters` (2.5); never updated | BR-01, REQ-AST-02 |
+| `name` | string | no | 1–100 characters after trim; duplicates allowed | BR-13, BR-20 |
+| `name_key` | string | no | **Search key only** (the stored `name` is never changed): NFKC, lower-cased, and — **TQ-11 default** — Arabic letter variants and marks normalized: diacritics U+064B–U+065F and U+0670 removed, tatweel U+0640 removed, أ إ آ ٱ → ا, ة → ه, ى → ي. Recomputed for all rows by a migration if TQ-11 is answered differently | REQ-AST-08, TQ-11 |
+| `category_id` | int | no | FK → `categories.id` **ON DELETE RESTRICT** | BR-11, BR-13 |
+| `status` | string | no | check in (`GOOD`, `NEEDS_MAINTENANCE`, `OUT_OF_SERVICE`) | BR-02, BR-06 |
+| `latitude` | double | no | check between -90 and 90; WGS 84 decimal degrees, rounded to 6 decimals (≈ 0.1 m) | REQ-MAP-01 |
+| `longitude` | double | no | check between -180 and 180; same | REQ-MAP-01 |
+| `notes` | string | yes | ≤ 1,000 characters; empty → null | BR-13 |
+| `image_key` | string | yes | random GUID of the stored image (file name on disk) | BR-03 |
+| `image_type` | string | yes | check in (`jpeg`, `png`); set together with `image_key` | BR-03 |
+| `registration_date` | DateOnly | no | `YYYY-MM-DD`, Asia/Riyadh date at creation; never updated | BR-14, NFR-04 |
+| `is_archived` | bool | no | default `false`; set to `true` by Delete | BR-04 |
+| `archived_at` | DateTime (UTC) | yes | — | BR-04 |
+| `created_at`, `updated_at` | DateTime (UTC) | no | — | — |
 
-**Location type:** two `real` columns (no spatial type). Distance and boundary checks are done in the service layer
+**Location type:** two `double` columns (REAL; no spatial type). Distance and boundary checks are done in the service layer
 (ADR-03, ADR-04). Only the current status is stored; there is no history table (BR-06).
 
 **Indexes**
@@ -245,19 +264,21 @@ Uniqueness is **per language**: the same text may appear once as an Arabic name 
 |---|---|---|
 | unique | `asset_number` | BR-01; search by number |
 | `ix_assets_list` | `(is_archived, registration_date DESC, id DESC)` | list "newest first", 20 per page (DQ-02), date filter (REQ-AST-09) |
-| `ix_assets_nearby` | `(category_id, latitude, longitude)` **where `is_archived = false`** (partial index) | nearby bounding-box query (ADR-04) |
+| `ix_assets_nearby` | `(category_id, latitude, longitude)` **where `is_archived = 0`** (filtered index, EF Core `HasFilter`; on Oracle later a normal index on `(category_id, is_archived, latitude, longitude)`) | nearby bounding-box query (ADR-04) |
 | `ix_assets_status` | `(is_archived, status)` | status filter, dashboard by status |
 | (FK) `category_id` | covered by `ix_assets_nearby` leading column; a plain index `ix_assets_category (category_id)` also covers archived rows | BR-11 "in use" check, category filter, dashboard by category |
 
-### 2.5 `counters` — asset number generation (BR-01)
+### 2.5 `counters` — entity `Counter` — asset number generation (BR-01)
 
-| Column | Type | Constraint |
+| Column | C# type | Constraint |
 |---|---|---|
-| `name` | text | primary key (`asset_number`) |
-| `value` | integer | not null |
+| `name` | string | primary key (`asset_number`) |
+| `value` | int | not null |
 
-Inside the create transaction: `UPDATE counters SET value = value + 1 WHERE name = 'asset_number' RETURNING value`
-→ `GA-` + value padded to 6 digits (7+ digits after 999,999). The row update is atomic in SQLite and PostgreSQL, numbers
+Inside the create transaction: `UPDATE counters SET value = value + 1 WHERE name = 'asset_number'` (EF Core
+`ExecuteUpdateAsync`), then read `value` in the same transaction → `GA-` + value padded to 6 digits (7+ digits after
+999,999). The update holds the write lock (SQLite) or the row lock (Oracle) until commit, so two creates never get the
+same number; numbers
 are never reused (archived assets keep theirs), and the number is never accepted from the client.
 Format `GA-000001` follows the prototype; BR-01 requires no format (section 10).
 
@@ -265,9 +286,9 @@ Format `GA-000001` follows the prototype; BR-01 requires no format (section 10).
 
 | Path | Content |
 |---|---|
-| `data/images/<uuid>.<jpg|png>` | re-encoded image (metadata removed) |
-| `data/images/<uuid>_thumb.<jpg|png>` | thumbnail, longest side 320 px |
-| `data/tmp/<uuid>.*` | uploaded, validated image not yet attached to an asset; deleted after 1 hour |
+| `data/images/<guid>.<jpg|png>` | re-encoded image (metadata removed) |
+| `data/images/<guid>_thumb.<jpg|png>` | thumbnail, longest side 320 px |
+| `data/tmp/<guid>.*` | uploaded, validated image not yet attached to an asset; deleted after 1 hour |
 
 ---
 
@@ -276,13 +297,14 @@ Format `GA-000001` follows the prototype; BR-01 requires no format (section 10).
 ### 3.1 Conventions
 - Base path `/api`. JSON in and out (UTF-8), except image upload (multipart) and image download (binary).
 - **Authentication:** session cookie `ga_sid` (ADR-05). **CSRF:** every POST / PUT / PATCH / DELETE except
-  `POST /api/auth/login` sends header `x-csrf-token` (token returned by login and `GET /api/auth/me`).
+  `POST /api/auth/login` sends header `X-CSRF-TOKEN` (token returned by login and `GET /api/auth/me`).
   *(Refines ADR-05, which named a separate `GET /api/auth/csrf`; one call less, same protection.)*
-- **Check order on every protected route** (in Fastify `onRequest` hooks, before body validation):
-  1 session/user → **401** · 2 role → **403 MSG-17** · 3 CSRF token and Origin → **403 CSRF** · 4 JSON schema → **400** ·
+- **Check order on every protected route** (ASP.NET Core pipeline: Origin middleware, authentication and authorization
+  middleware, then the antiforgery filter, then model binding and validation):
+  1 session/user → **401** · 2 role → **403 MSG-17** · 3 CSRF token and Origin → **403 CSRF** · 4 request body / DTO → **400** ·
   5 business rules → 400 / 404 / 409 · 6 save.
   An unauthorized caller therefore never learns validation details.
-- **Request schemas** use `additionalProperties: false` (unknown fields refused, no mass assignment). Text is trimmed
+- **Request DTOs** refuse unknown fields (System.Text.Json `UnmappedMemberHandling.Disallow`; no mass assignment). Text is trimmed
   before length checks; lengths count **characters (Unicode code points)**, the same way as the form counters.
 - **Message IDs, not text** (ADR-07). The front end shows the text in the user's language.
 
@@ -324,7 +346,7 @@ Format `GA-000001` follows the prototype; BR-01 requires no format (section 10).
 | `GET /api/health` | anonymous | — | **200** `{ status: "ok" }` (no version or data) | — |
 
 Login rules: `username_key` lookup (BR-22: any letter case, spaces trimmed per TQ-06); password compared exactly
-(case-sensitive, **never trimmed**). Unknown usernames still run one scrypt hash against a dummy hash, so response time does
+(case-sensitive, **never trimmed**). Unknown usernames still run one password verification against a dummy hash, so response time does
 not reveal which usernames exist.
 
 ### 3.3 Users — Admin only (REQ-USR-03 … 05)
@@ -370,7 +392,7 @@ Errors for filters: 400 MSG-39 (not a real date) · 400 MSG-15 (`from` > `to`, R
 | `GET /api/map/assets` | Admin, Viewer | filters | **200** `{ total, items: [{ id, n: assetNumber, name, c: categoryId, s: status, lat, lng, img: bool }] }` — all matching active assets, compact, gzip (NFR-06) | 400 · 401 |
 | `GET /api/assets/:id` | Admin, Viewer | — | **200** `{ id, assetNumber, name, category, status, latitude, longitude, notes, hasImage, registrationDate, updatedAt }` | 404 MSG-16 (unknown **or archived**, REQ-AST-04 AC3) · 401 |
 | `POST /api/assets` | Admin | `{ name, categoryId, status, latitude, longitude, notes?, imageUploadId?, confirmNearby?: bool }` | **201** asset (number + Riyadh registration date assigned by the server) | see save sequence · 403 for Viewer (REQ-AST-01 AC5) |
-| `PUT /api/assets/:id` | Admin | same as POST, plus `removeImage?: bool`; `imageUploadId` replaces the image | **200** asset | save sequence · 404 MSG-16 (archived/unknown) · `assetNumber` and `registrationDate` are not accepted (schema refuses them, BR-01, BR-14) |
+| `PUT /api/assets/:id` | Admin | same as POST, plus `removeImage?: bool`; `imageUploadId` replaces the image | **200** asset | save sequence · 404 MSG-16 (archived/unknown) · `assetNumber` and `registrationDate` are not accepted (unknown fields refused, BR-01, BR-14) |
 | `DELETE /api/assets/:id` | Admin | — | **204**; `is_archived = true`, `archived_at` set; image kept (BR-04) | 404 MSG-16 · 403 for Viewer (REQ-AST-06 AC4) |
 | `GET /api/assets/:id/image` | Admin, Viewer | — | **200** image bytes, correct `Content-Type`, `Cache-Control: private, max-age=3600`, `nosniff` | 404 (no image / archived) · 401 |
 | `GET /api/assets/:id/thumbnail` | Admin, Viewer | — | **200** thumbnail bytes (popup, REQ-MAP-04) | 404 · 401 |
@@ -427,9 +449,9 @@ Server = source of truth. UI checks exist only for quick feedback and are never 
 
 | BR | Rule (short) | Server | Database | UI | Main tests |
 |---|---|---|---|---|---|
-| BR-01 | Asset number system-generated, unique, not editable | `counters` in create transaction; schemas refuse `assetNumber` | unique `asset_number` | Not shown on Add; read-only on Edit (DR-10) | unit + API |
-| BR-02 | Status one of three | schema enum | check constraint | select with 3 values | API |
-| BR-03 | ≤ 1 image, JPG/PNG, ≤ 5 MB | multipart limit, sharp format/pixels, replace/remove logic | `image_key`, `image_type` check | pre-check type/size; camera or file (REQ-AST-07 AC5: `accept="image/jpeg,image/png"`) | unit + API |
+| BR-01 | Asset number system-generated, unique, not editable | `counters` in create transaction; DTO refuses `assetNumber` | unique `asset_number` | Not shown on Add; read-only on Edit (DR-10) | unit + API |
+| BR-02 | Status one of three | DTO enum check | check constraint | select with 3 values | API |
+| BR-03 | ≤ 1 image, JPG/PNG, ≤ 5 MB | multipart limit, SkiaSharp format/pixels, replace/remove logic | `image_key`, `image_type` check | pre-check type/size; camera or file (REQ-AST-07 AC5: `accept="image/jpeg,image/png"`) | unit + API |
 | BR-04 | Delete = archive; archived hidden everywhere | every query filters `is_archived = false`; `GET /assets/:id` 404 for archived; nearby ignores archived | `is_archived` + partial index | no archive screen | API |
 | BR-05 | No view/restore of archived assets | no route exists | — | no screen | API (route absent) |
 | BR-06 | Only current status | update in place, no history | no history table | — | API |
@@ -438,11 +460,11 @@ Server = source of truth. UI checks exist only for quick feedback and are never 
 | BR-09 | Warning only; Admin can save | 409 unless `confirmNearby: true` | — | DLG-01 "Save anyway" re-sends | API + E2E |
 | BR-10 | Only Admin creates users; no sign-up | no sign-up route; `POST /users` Admin only | — | no "Sign up" on SCR-01 | API + E2E |
 | BR-11 | Category in use (incl. archived) cannot be deleted | count of all assets with that category → 409 MSG-19 | FK `ON DELETE RESTRICT` | DLG-04 shows MSG-19 | API |
-| BR-12 | Viewer cannot change data | role per route (`onRequest`), start-up check that every route declares roles | — | actions hidden; SCR-09 | API permission matrix + E2E |
-| BR-13 | Required fields and lengths | schemas + service checks | `NOT NULL`, FK | field errors | API |
-| BR-14 | Registration date by system, not editable | set at create (Riyadh), schemas refuse it | `NOT NULL` | read-only on Edit | unit + API |
+| BR-12 | Viewer cannot change data | `[Authorize(Roles)]` per action, fallback policy, start-up check that every endpoint declares roles | — | actions hidden; SCR-09 | API permission matrix + E2E |
+| BR-13 | Required fields and lengths | DTO validators + service checks | `NOT NULL`, FK | field errors | API |
+| BR-14 | Registration date by system, not editable | set at create (Riyadh), DTO refuses it | `NOT NULL` | read-only on Edit | unit + API |
 | BR-15 | Category names unique per language; both required | key comparison per language | unique `name_ar_key`, unique `name_en_key` | MSG-18 under the field | API |
-| BR-16 | Location inside Saudi Arabia | Turf point-in-polygon, server only (ADR-03) | — | shows MSG-06 from API | unit (test points) + API (Amman) |
+| BR-16 | Location inside Saudi Arabia | NetTopologySuite prepared `Covers`, server only (ADR-03) | — | shows MSG-06 from API | unit (test points) + API (Amman) |
 | BR-17 | Admin cannot change own role / deactivate self | service check → 409 MSG-23 | — | own role read-only, no Deactivate on own row | API |
 | BR-18 | At least one active Admin | count of other active Admins in the same transaction → 409 MSG-24 | writes serialized (SQLite) | MSG-24 box | unit + API (sequential "both deactivate") |
 | BR-19 | Users deactivated, never deleted; inactive cannot log in | login refuses MSG-04; every request re-checks `is_active` | no delete route | no Delete action | API |
@@ -455,34 +477,37 @@ Server = source of truth. UI checks exist only for quick feedback and are never 
 ## 5. Security
 
 ### 5.1 Authentication and sessions (ADR-05)
-- Session storage: `@fastify/session` (MIT) + `@fastify/cookie` (MIT) with the **custom Knex session store** of 2.2
-  (own code, no extra package); `saveUninitialized: false` (no row before login).
-- Login → `request.session.regenerate()` (new ID, no fixation) → stores user ID, CSRF secret, `lastSeen`.
-- Cookie `ga_sid`: `HttpOnly`, `SameSite=Lax`, `Path=/`, `Secure` when `HTTPS=true`, signed with `SESSION_SECRET`.
-- **Every request** loads the user by ID (`id, role, is_active, full_name, username`). Not found or inactive → session
-  destroyed → 401 (DQ-06). The role used for checks is always the one in the database (TQ-03).
-- **Idle timeout 30 minutes (DQ-07):** `lastSeen` is updated on each authenticated request; if `now − lastSeen` > timeout
-  → session destroyed → 401. Store rows expire at `lastSeen + timeout`; expired rows are deleted at start and hourly.
-- Logout deletes the session row and clears the cookie. All `/api` JSON responses carry `Cache-Control: no-store`, so
+- **Cookie authentication** (built into ASP.NET Core) with the **server-side ticket store** `DbTicketStore` of 2.2. The
+  cookie holds only the session key, protected by Data Protection (keys in `DataDir/keys`, DPAPI on Windows). No
+  session row exists before login.
+- Login → old session removed → `SignInAsync` → **new** session key (no fixation) → antiforgery token created for the
+  new user and returned.
+- Cookie `ga_sid`: `HttpOnly`, `SameSite=Lax`, `Path=/`, `Secure` when `Https:Enabled = true`; not persistent.
+- **Every request** (`OnValidatePrincipal`) loads the user by ID (`Id, Role, IsActive, FullName, Username`). Not found
+  or inactive → principal rejected, session row deleted → 401 (DQ-06). The role used for checks is always the one in the
+  database (TQ-03).
+- **Idle timeout 30 minutes (DQ-07):** `LastSeenUtc` is updated on each authenticated request; if `now − LastSeenUtc`
+  > timeout → session deleted → 401. (A sliding cookie alone would expire after 15–30 minutes, ADR-05.) The clock is
+  `TimeProvider`, replaced by `FakeTimeProvider` in tests. Expired rows are deleted at start and hourly.
+- 401 / 403 are JSON envelopes (cookie events `OnRedirectToLogin` / `OnRedirectToAccessDenied`), never redirects.
+- Logout deletes the session row and the cookie. All `/api` JSON responses carry `Cache-Control: no-store`, so
   the Back button after logout shows no data (REQ-USR-02 AC2); the SPA re-checks `GET /api/auth/me` on load.
-- Brute-force protection: **not implemented** until TQ-05 is answered (proposal: per username + IP). Slow scrypt hashing
-  and logging of failed logins (section 7) are in place from the start.
+- Brute-force protection: **not implemented** until TQ-05 is answered (proposal: per username + IP). Slow password
+  hashing and logging of failed logins (section 7) are in place from the start.
 
 ### 5.2 Passwords
 - Min 8 characters (MSG-22, data model 4.3); max 128 *(technical limit against very long inputs; section 10)*.
 - Case-sensitive (BR-22), never trimmed, never logged, never returned.
-- **scrypt parameters (ADR-05, revised):** **N = 2^16, r = 8, p = 2**, 16-byte random salt, 64-byte key,
-  **`maxmem` = 128 MiB set explicitly**; compared with `timingSafeEqual`.
-  - *Why not N=2^17, r=8, p=1:* it needs 128 × N × r = **128 MiB per hash**, above Node's default `maxmem` of 32 MiB,
-    so `crypto.scrypt` would throw. N=2^16, r=8, p=2 is one of the equal-strength settings in the OWASP Password Storage
-    Cheat Sheet and needs **64 MiB per hash** (p only adds time, not memory). `maxmem` 128 MiB leaves headroom.
-  - *Memory per concurrent login:* 64 MiB each. `crypto.scrypt` runs on the libuv thread pool (4 threads by default),
-    so at most 4 hashes run at once → **≤ 256 MiB peak**, then requests wait. Hashing runs only on login, user create
-    and password reset (50 users), so this is acceptable. Expected time ~100–300 ms per hash (measured in Phase 05).
-  - Parameters are stored in each hash (`scrypt$N$r$p$salt$hash`), so they can be changed later without breaking
-    existing passwords.
-  - Unit test (Step 3): hashing and verifying with the production parameters does **not** throw (guards the `maxmem`
-    setting), the stored string carries the parameters, and a hash made with other parameters still verifies.
+- **ASP.NET Core Identity `PasswordHasher<User>`** (package `Microsoft.Extensions.Identity.Core`; no Identity tables or
+  UI) with **`IterationCount = 210_000`**: PBKDF2-HMAC-SHA512, 128-bit random salt, 256-bit subkey — the current OWASP
+  setting for PBKDF2-HMAC-SHA512. The library default (100,000) is lower, so it is set explicitly.
+  - Format and iteration count are stored in each hash; `VerifyHashedPassword` returns `SuccessRehashNeeded` when the
+    settings are raised later, and the hash is re-saved at the next login.
+  - Constant-time comparison (built in). Unknown usernames are verified against a fixed dummy hash.
+  - Memory per hash is negligible (the scrypt memory concern of v0.2 does not apply); expected time ~100–200 ms
+    (measured in Phase 05). Hashing runs only on login, user create and password reset (50 users).
+  - Unit test (TC-03): hash + verify with the production settings; stored iteration count = 210,000; wrong-case
+    password refused; a hash with fewer iterations still verifies and reports "rehash needed".
 - No other complexity rules (would be new business rules). Admin reset (REQ-USR-04 AC3) sets a new hash; old password stops working at once.
 
 ### 5.3 Authorization matrix (enforced by the server)
@@ -502,42 +527,47 @@ A **deactivated** user is treated as anonymous (401) on every route. `Viewer` = 
 | `GET /api/users`, `POST /api/users`, `PATCH /api/users/:id`, `POST /api/users/:id/deactivate`, `/reactivate` | 401 | **403** | ✅ (BR-17 / BR-18 → 409) |
 | `DELETE /api/users/:id`, any sign-up or archive route | 404 (does not exist) | 404 | 404 |
 
-Implementation: each route declares `config: { roles: ['ADMIN'] }` or `['ADMIN','VIEWER']` or `public: true`;
-the app **refuses to start** if a route declares none. The API test `permissions.matrix.test.js` is generated from
-this table and fails if a registered route is missing from it (ADR-08, DR-17).
+Implementation: each controller action declares `[Authorize(Roles = "ADMIN")]`, `[Authorize(Roles = "ADMIN,VIEWER")]`
+or `[AllowAnonymous]`; the fallback policy requires an authenticated user; the app **refuses to start** if an endpoint
+declares none (start-up check over `EndpointDataSource`). The API test `PermissionMatrixTests` is driven by this table
+and fails if a registered endpoint is missing from it (ADR-08, DR-17).
 
 ### 5.4 CSRF and Origin
-- `@fastify/csrf-protection`, secret in the session; header `x-csrf-token` on all unsafe methods except login.
-- Extra check on all unsafe methods **including login**: if an `Origin` header is present it must equal the app's own
-  origin; JSON routes require `Content-Type: application/json` (a cross-site HTML form cannot send it without CORS
-  pre-flight, which the server does not allow). No CORS headers are sent.
+- Built-in **antiforgery** with `HeaderName = "X-CSRF-TOKEN"`; global `AutoValidateAntiforgeryToken` filter (all unsafe
+  methods); login marked `[IgnoreAntiforgeryToken]`. The token is bound to the signed-in user.
+- Extra check on all unsafe methods **including login** (`OriginCheckMiddleware`): if an `Origin` header is present it
+  must equal the app's own origin; JSON routes require `Content-Type: application/json` (a cross-site HTML form cannot
+  send it without CORS pre-flight, which the server does not allow). No CORS policy is registered.
 
 ### 5.5 Upload checks (ADR-06, BR-03, NFR-07)
-Multipart limits (1 file, 5 MB, small field sizes) → sharp format by content (`jpeg`/`png` only) → `limitInputPixels`
-40 MP → re-encode with auto-rotate (metadata incl. GPS removed; JPEG quality 85) → thumbnail 320 px → random UUID
-names. Upload IDs are validated as UUIDs (no path traversal). Images are served only through authenticated routes with
-`nosniff` and the stored content type.
+Request limits (`[RequestSizeLimit]`, `MultipartBodyLengthLimit` = 5,242,880 bytes, 1 file; IIS
+`maxAllowedContentLength` just above) → SkiaSharp `SKCodec`: format by content (`Jpeg` / `Png` only) → 40 MP limit read
+**before** decoding → decode, apply EXIF orientation, re-encode (metadata incl. GPS removed; JPEG quality 85) →
+thumbnail 320 px → random GUID names. Upload IDs are validated as GUIDs (no path traversal). Images are served only
+through authenticated routes with `nosniff` and the stored content type.
 
 ### 5.6 HTTPS and headers
-- Production behind the organization's HTTPS reverse proxy (TQ-07): `TRUST_PROXY=true`, `HTTPS=true` → `Secure` cookie
-  and HSTS (`max-age=31536000`). Local demo on `http://localhost` only.
-- `@fastify/helmet` with the CSP of ADR-05: `default-src 'self'`; `script-src 'self'`; `style-src 'self' 'unsafe-inline'`
-  (Leaflet / markercluster inline styles); `img-src 'self' data: blob:` + configured tile host(s); `connect-src 'self'`
-  (+ Esri host only when `MAP_PROVIDER=esri`); `font-src 'self'`; `object-src 'none'`; `base-uri 'self'`;
-  `form-action 'self'`; `frame-ancestors 'none'`. Plus `nosniff`, `Referrer-Policy: same-origin`,
-  `Permissions-Policy: geolocation=(self), camera=(), microphone=()` ("My location", REQ-MAP-01 AC3).
+- Production on IIS with the organization's HTTPS binding (TQ-07): `Https:Enabled = true` → `Secure` cookie and HSTS
+  (`UseHsts`, `max-age=31536000`). If another reverse proxy is in front, `ForwardedHeaders` with known proxies only.
+  Local demo on `http://localhost` only.
+- `SecurityHeadersMiddleware` (own code) with the CSP of ADR-05: `default-src 'self'`; `script-src 'self'`;
+  `style-src 'self' 'unsafe-inline'` (Leaflet / markercluster inline styles); `img-src 'self' data: blob:` + configured
+  tile host(s); `connect-src 'self'` (+ Esri host only when `Map:Provider = esri`); `font-src 'self'`;
+  `object-src 'none'`; `base-uri 'self'`; `form-action 'self'`; `frame-ancestors 'none'`. Plus `nosniff`,
+  `X-Frame-Options: DENY`, `Referrer-Policy: same-origin`, `Permissions-Policy: geolocation=(self), camera=(), microphone=()`
+  ("My location", REQ-MAP-01 AC3). The `Server: Kestrel` header is removed (`AddServerHeader = false`).
 
 ### 5.7 OWASP Top 10 basics — how each is addressed
 
 | Risk area | Measures |
 |---|---|
 | Broken access control | Server role check per route + start-up check + permission-matrix test; BR-17/18 in service; archived assets 404; no IDOR concern beyond design (all logged-in users may read all assets by design) |
-| Cryptographic failures | scrypt hashes; HTTPS + HSTS in production; signed `HttpOnly` cookie; no secrets in Git |
-| Injection | Knex bound parameters only; `LIKE` wildcards escaped; JSON schemas; no shell or `eval` |
+| Cryptographic failures | PBKDF2-HMAC-SHA512 (210,000 iterations); HTTPS + HSTS in production; `HttpOnly` cookie protected by Data Protection; no secrets in Git |
+| Injection | EF Core LINQ / parameterized SQL only; `LIKE` wildcards escaped (`EF.Functions.Like` with escape character); DTO validation; no shell or dynamic code |
 | Cross-site scripting | React escaping; no `dangerouslySetInnerHTML`; Leaflet popups built with `textContent`; strict `script-src 'self'` |
 | Insecure design | Rules on the server, warning flow with explicit confirm (BR-09), threat points reviewed in this section |
-| Security misconfiguration | Config validated at start (no default secret in production, debug off); helmet headers; CSP checked by E2E smoke; no directory listing; errors without stack traces |
-| Vulnerable / outdated components, supply chain | Node LTS pinned; `package-lock.json` + `npm ci`; `npm audit --omit=dev --audit-level=high` in CI; licences re-checked at pinning |
+| Security misconfiguration | Options validated at start (`ValidateOnStart`; no secrets in committed files; developer exception page only in Development); security-headers middleware; CSP checked by E2E smoke; no directory listing; errors without stack traces |
+| Vulnerable / outdated components, supply chain | **Supported** .NET LTS (TQ-12) and Node LTS pinned (`global.json`, `.nvmrc`); central package versions + `packages.lock.json`; `package-lock.json` + `npm ci`; `dotnet list package --vulnerable --include-transitive` and `npm audit --omit=dev --audit-level=high` in CI; licences re-checked at pinning |
 | Identification and authentication failures | Session regeneration at login; idle timeout; deactivation ends sessions; generic MSG-03; dummy hash for unknown users; lockout per TQ-05 |
 | Software and data integrity | No CDN scripts (bundled); lockfile; images re-encoded |
 | Logging and monitoring | Security events logged (section 7); secrets redacted |
@@ -552,12 +582,12 @@ names. Upload IDs are validated as UUIDs (no path traversal). Images are served 
 | Target (NFR-06, 10,000 assets) | How it is met | Server budget (dev machine) |
 |---|---|---|
 | List first page ≤ 3 s | 20 rows per page (DQ-02); `ix_assets_list`; `COUNT` for total | ≤ 200 ms |
-| Map ≤ 3 s | One compact request for all matching markers (~10 k × ~80 bytes, **gzip** via `@fastify/compress`); Leaflet.markercluster with `chunkedLoading`; map module lazy-loaded | ≤ 500 ms |
+| Map ≤ 3 s | One compact request for all matching markers (~10 k × ~80 bytes, **gzip / Brotli** via the built-in response compression middleware (only on map and list JSON, which carry no secrets — BREACH)); Leaflet.markercluster with `chunkedLoading`; map module lazy-loaded | ≤ 500 ms |
 | Dashboard ≤ 3 s | Three aggregate queries on indexed columns | ≤ 200 ms |
 | Search / filter ≤ 2 s | `name_key LIKE` over ≤ 10 k rows + indexed filters; debounced input (300 ms) | ≤ 300 ms |
-| 50 users online (NFR-05) | One Node process, SQLite WAL (many readers, one writer); writes are rare | — |
+| 50 users online (NFR-05) | One ASP.NET Core process (one IIS worker), `DbContext` per request (pooled), SQLite WAL (many readers, one writer); writes are rare | — |
 
-**Measurement (Phase 05):** `npm run seed:10k` creates 10,000 active assets spread over Saudi cities (all categories and
+**Measurement (Phase 05):** `dotnet run --project src/GeoAssets.Api -- seed-10k` creates 10,000 active assets spread over Saudi cities (all categories and
 statuses, plus some archived ones and 50 users). Timings are taken in the browser (Playwright `performance` entries:
 navigation to data shown) and per API call, under documented conditions (data volume, device, browser, network
 throttling, server setup), as NFR-06 requires.
@@ -595,21 +625,25 @@ throttling, server setup), as NFR-06 requires.
 ## 7. Error handling and logging
 
 ### 7.1 Server
-- One error handler: known errors → envelope of 3.1; schema errors mapped to field codes (`required` → MSG-01,
-  `maxLength` → MSG-02 with `n`, enum → MSG-01); unknown errors → 500 MSG-28 with a request ID; **no stack traces or
-  SQL text** in responses.
-- Unknown `/api/*` path → 404 JSON. Non-`/api` paths → SPA `index.html` (client-side routing).
-- **Logging:** Fastify's built-in logger (pino, MIT), JSON lines to stdout; the process manager or container collects
-  them (ADR-09). Each line has time, level, request ID, method, path, status, duration, user ID (if any).
-- **Security events (level `info`/`warn`):** login success/failure (username key, IP, reason — never the password),
-  logout, session timeout, request by deactivated user, 401/403 responses, CSRF/Origin refusals, user created / role
-  changed / deactivated / reactivated (actor ID, target ID), uploads refused.
-- **Redacted always:** `password`, `newPassword`, `cookie`, `set-cookie`, `x-csrf-token`, `MAP_ESRI_API_KEY`, session data.
+- One error handler (`ErrorHandlingMiddleware` + `InvalidModelStateResponseFactory`): known errors → envelope of 3.1;
+  body / DTO errors mapped to field codes (missing → MSG-01, too long → MSG-02 with `n`, unknown enum → MSG-01);
+  unknown errors → 500 MSG-28 with a request ID (`HttpContext.TraceIdentifier`); **no stack traces or SQL text** in
+  responses (developer exception page only in Development).
+- Unknown `/api/*` path → 404 JSON. Non-`/api` paths → SPA `index.html` (`MapFallbackToFile`, client-side routing).
+- **Logging:** `ILogger` with **Serilog** (`Serilog.AspNetCore`, Apache-2.0): console in development; **rolling daily
+  JSON files** in `DataDir/logs` (`Serilog.Sinks.File`, Apache-2.0, 30 files kept) under IIS, where console output is
+  not collected. Request logging: time, level, request ID, method, path, status, duration, user ID (if any) — never
+  bodies, cookies or headers with secrets.
+- **Security events (level `Information`/`Warning`):** login success/failure (username key, IP, reason — never the
+  password), logout, session timeout, request by deactivated user, 401/403 responses, CSRF/Origin refusals, user created /
+  role changed / deactivated / reactivated (actor ID, target ID), uploads refused.
+- **Never logged:** `password`, `newPassword`, cookies, `X-CSRF-TOKEN`, `Map:EsriApiKey`, session tickets.
+  EF Core sensitive-data logging stays off.
 - Logs are operational, not an audit trail (status history and audit are out of scope, Q-04). Retention: organization's
   decision (TQ-07).
 
 ### 7.2 Front end (design 4.0)
-- `api/client.js`: adds CSRF header; parses the envelope; **401** (not on login) → go to SCR-01 with MSG-05;
+- `api/client.js`: adds the `X-CSRF-TOKEN` header; parses the envelope; **401** (not on login) → go to SCR-01 with MSG-05;
   **403 forbidden** → SCR-09 MSG-17; **403 csrf** → re-read token once via `/auth/me` and retry, else MSG-28;
   **404 asset** → SCR-09 MSG-16; unknown front-end route → SCR-09 **MSG-40** (1.4); **409** → returned to the screen (DLG-01 or message box); network error / 5xx → MSG-28
   with "Try again"; form data is never cleared (5.6).
@@ -621,47 +655,56 @@ throttling, server setup), as NFR-06 requires.
 
 ## 8. Configuration and environments
 
-### 8.1 Settings (environment variables; `.env` locally — never committed; `.env.example` committed)
+### 8.1 Settings (.NET configuration: `appsettings.json` → `appsettings.{Environment}.json` → environment variables → user-secrets in Development)
+
+`appsettings.json` is committed with defaults and **no secrets**. Environment variables use the prefix-free .NET form
+with `__` (e.g. `Map__EsriApiKey`). On developer machines secrets go into **.NET user-secrets**; on the server into
+app-pool environment variables (ADR-09). Options are bound to typed classes and validated at start (`ValidateOnStart`).
 
 | Setting | Default | Notes |
 |---|---|---|
-| `NODE_ENV` | `development` | `production` for demo/release |
-| `PORT` / `HOST` | `8000` / `127.0.0.1` | `0.0.0.0` in a container |
-| `DATA_DIR` | `./data` | SQLite file, `images/`, `tmp/` |
-| `SESSION_SECRET` | — | **required** in production, ≥ 32 random characters; start fails otherwise |
-| `SESSION_IDLE_TIMEOUT_MINUTES` | `30` | DQ-07 / ADR-05 |
-| `HTTPS` | `false` | `true` → `Secure` cookie + HSTS |
-| `TRUST_PROXY` | `false` | `true` behind the organization's proxy (real client IP for logs / TQ-05) |
-| `MAP_PROVIDER` | `osm` | `osm` \| `esri` (ADR-02, TQ-08) |
-| `MAP_TILE_URL` | `https://tile.openstreetmap.org/{z}/{x}/{y}.png` | for `osm` (or any XYZ provider) |
-| `MAP_ATTRIBUTION` | `© OpenStreetMap contributors` | always visible |
-| `MAP_ESRI_STYLE` / `MAP_ESRI_API_KEY` | — / — | for `esri`; key is a secret in `.env` only, restricted by the organization |
-| `LOG_LEVEL` | `info` | |
-| `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_FULL_NAME` | — | only for non-interactive `npm run setup` (CI); otherwise setup asks |
+| `ASPNETCORE_ENVIRONMENT` | `Production` (`Development` via launch profile) | Development enables the developer exception page and `appsettings.Development.json` |
+| `Urls` (Kestrel) | `http://127.0.0.1:8000` | Local only; under IIS the binding comes from IIS |
+| `DataDir` | `./data` | SQLite file, `images/`, `tmp/`, `keys/`, `logs/`; on IIS outside the site folder (ADR-09) |
+| `ConnectionStrings:GeoAssets` | `Data Source={DataDir}/geoassets.db` | Oracle connection string later (ADR-01) |
+| `Database:Provider` | `Sqlite` | `Oracle` only after Oracle migrations exist (ADR-01) |
+| `Session:IdleTimeoutMinutes` | `30` | DQ-07 / ADR-05 |
+| `Https:Enabled` | `false` | `true` → `Secure` cookie + HSTS |
+| `ForwardedHeaders:KnownProxies` | — | only if a reverse proxy sits in front of IIS (real client IP for logs / TQ-05) |
+| `Map:Provider` | `osm` | `osm` \| `esri` (ADR-02, TQ-08) |
+| `Map:TileUrl` | `https://tile.openstreetmap.org/{z}/{x}/{y}.png` | for `osm` (or any XYZ provider) |
+| `Map:Attribution` | `© OpenStreetMap contributors` | always visible |
+| `Map:EsriStyle` / `Map:EsriApiKey` | — / — | for `esri`; **key is a secret**: user-secrets or environment variable only |
+| `Serilog:MinimumLevel` | `Information` | |
+| `Admin:Username`, `Admin:Password`, `Admin:FullName` | — | only for non-interactive `setup` (CI, environment variables); otherwise setup asks |
 
-Business values are **not** settings: 5 MB, JPG/PNG, 10 m, 20 per page, field lengths live in `rules/limits.js`
+**No session secret setting:** cookies are protected by ASP.NET Core Data Protection with keys generated and stored in
+`DataDir/keys` (DPAPI-encrypted on Windows). The keys folder is in backups and never committed.
+
+Business values are **not** settings: 5 MB, JPG/PNG, 10 m, 20 per page, field lengths live in `Rules/Limits.cs`
 (changing them means changing an approved rule). Technical values (40 MP, thumbnail 320 px, upload expiry 1 h,
-JPEG quality 85) are constants in code.
+JPEG quality 85, 210,000 iterations) are constants in code.
 
-Start-up checks: settings valid; data folder writable; boundary file loads; migrations applied (`npm start` runs pending
-Knex migrations); every route declares roles.
+Start-up checks: options valid; data folder writable; boundary file loads; Riyadh time zone resolves; pending EF Core
+migrations applied (SQLite); every endpoint declares roles.
 
 ### 8.2 Environments
 
 | Environment | How | Data |
 |---|---|---|
-| Development | `npm run dev` (Fastify + Vite proxy) | `./data` with demo seed |
-| Automated tests | Vitest builds the app with `buildApp()` and a fresh temporary data folder per test file; Playwright starts the production build on a random port with a temporary folder | small fixed seed per test |
-| Demo / review | `npm ci` → `npm run setup` → `npm run build` → `npm start` (ADR-09) | first Admin from setup; optional demo seed |
-| Production (organization) | Same commands or container; behind HTTPS proxy; `NODE_ENV=production`, `HTTPS=true`, `TRUST_PROXY=true` | backups of `DATA_DIR` (`npm run backup` uses SQLite online backup + copies `images/`) |
+| Development | `dotnet watch --project src/GeoAssets.Api` + `npm run dev` (Vite proxies `/api`) | `./data` with demo seed |
+| Automated tests | xUnit + `WebApplicationFactory` with a fresh temporary data folder and SQLite file per test class; Playwright starts the **published** app on a free port with a temporary folder; Vitest runs in jsdom | small fixed seed per test |
+| Demo / review | `npm ci` → `npm run build` → `dotnet run --project src/GeoAssets.Api -- setup` → `dotnet run --project src/GeoAssets.Api` (ADR-09) | first Admin from setup; optional demo seed |
+| Production (organization) | `dotnet publish` → IIS (Hosting Bundle, in-process, HTTPS binding); `Https:Enabled = true` | backups of `DataDir` (`backup` command uses the SQLite online backup API + copies `images/` and `keys/`) |
 
 ### 8.3 Seed and demo data
-- `npm run seed:demo` — like the prototype: categories Street lights, Trees, Signs, Public benches (benches linked only to
+Commands of the API executable (`dotnet run --project src/GeoAssets.Api -- <command>`):
+- `seed-demo` — like the prototype: categories Street lights, Trees, Signs, Public benches (benches linked only to
   an archived asset, to show MSG-19); about 46 assets in Saudi cities, all statuses, two within 10 m of each other;
-  users `admin` (Admin), `viewer` (Viewer), `khalid` (inactive). **Demo passwords are printed by the script and only for
-  demo databases**; the script refuses to run when `NODE_ENV=production`.
-- `npm run seed:10k` — 10,000 active assets + 200 archived + 50 users (NFR-05/06 checks).
-- `npm run setup` — never creates demo users; asks for (or reads) the first Admin's credentials.
+  users `admin` (Admin), `viewer` (Viewer), `khalid` (inactive). **Demo passwords are printed by the command and only
+  for demo databases**; the command refuses to run when the environment is `Production`.
+- `seed-10k` — 10,000 active assets + 200 archived + 50 users (NFR-05/06 checks).
+- `setup` — never creates demo users; asks for (or reads) the first Admin's credentials.
 
 ---
 
@@ -669,7 +712,7 @@ Knex migrations); every route declares roles.
 
 | ID | Risk | Impact | Mitigation |
 |---|---|---|---|
-| R-01 | Native modules (`better-sqlite3`, `sharp`) fail to install on the Windows machine or the organization's server | Cannot build/run | Pin Node LTS (TQ-01); both ship prebuilt binaries; T-01 proves `npm ci` + one test on Windows and in CI (Linux) |
+| R-01 | Native parts (SQLite engine via SQLitePCLRaw, SkiaSharp native assets) missing on the dev machine, CI or IIS server | Cannot build/run | Both ship as NuGet native assets for Windows x64 (and Linux for CI via `SkiaSharp.NativeAssets.Linux.NoDependencies`); T-01 proves build + one test on Windows and in CI (Linux); publish output checked on the dev machine |
 | R-02 | OSM public tiles blocked or slow (no SLA) | Map unusable | Configurable provider (ADR-02); MSG-29 + List fallback; production provider via TQ-04 / TQ-08 |
 | R-03 | Esri key copied from the browser | Cost / misuse | Key restricted by privilege, referrer and usage limit (ADR-02); only sent to logged-in users |
 | R-04 | Boundary polygon refuses valid coastal / island points | Admin cannot save a real asset | Full-detail polygon; test points incl. Farasan, Jeddah corniche (ADR-03); TQ-02 |
@@ -677,12 +720,15 @@ Knex migrations); every route declares roles.
 | R-06 | 10,000 markers slow on low-end phones | NFR-06 target missed on mobile | markercluster `chunkedLoading`, compact payload + gzip, lazy map module; measured in Phase 05; List view always available |
 | R-07 | Two Admins edit the same asset at the same time | Earlier change silently overwritten | Accepted for 50 users (no rule requires locking); can add an `updatedAt` check later (new ADR) |
 | R-08 | CSP blocks map tiles or styles after a provider change | Blank map | CSP built from the same map settings; E2E smoke fails on CSP violations |
-| R-09 | SQLite file damaged or lost | Data loss | WAL mode; `npm run backup` (online backup); data folder in the organization's backups (Phase 06 notes) |
-| R-10 | Organization's stack differs (Express / NestJS / TypeScript / other DB) | Rework | TQ-09; change at T-01 only; API, data model and rules here do not depend on Fastify-only features |
-| R-11 | No login lockout until TQ-05 is answered | Password guessing | scrypt slows guessing; failures logged; lockout per username + IP ready to add after confirmation |
+| R-09 | SQLite file damaged or lost | Data loss | WAL mode; `backup` command (SQLite online backup API); data folder in the organization's backups (Phase 06 notes) |
+| R-10 | Organization's stack differs from the plan | Rework | **Happened once:** TQ-09 answer (ASP.NET Core, not Node.js) handled in Phase 03 by ADR-01 rev 3, before any code; API, data model, rules and tests were framework-neutral and kept |
+| R-11 | No login lockout until TQ-05 is answered | Password guessing | PBKDF2 with 210,000 iterations slows guessing; failures logged; lockout per username + IP ready to add after confirmation |
 | R-12 | Disk use by images (up to 10,000 × ~5 MB) | Disk full | Re-encoding usually reduces size; disk use and backup size noted in release notes |
 | R-13 | Personal data hosted outside the organization's control | PDPL | Default: organization's own server in Saudi Arabia (TQ-07); no external services receive user data (fonts and scripts self-hosted; tile requests carry no user data) |
 | R-14 | Phone photos too large for mobile upload networks | Slow saves | Upload starts when the image is picked (pre-upload), so Save itself is fast; 5 MB limit (BR-03) |
+| R-15 | **.NET 8 is out of support since 2026-11-10** (no security fixes) | NFR-07 at risk if GeoAssets is built on .NET 8 | TQ-12: recommended .NET 10 LTS (to 2028-11-14); code identical for both; if the organization requires .NET 8, it accepts the risk in writing |
+| R-16 | IIS refuses large uploads before ASP.NET Core sees them, or SQLite file rights missing for the app-pool identity | Upload or save errors only in production | `web.config` `maxAllowedContentLength` set; `DataDir` rights in the release notes; smoke check after deployment (Phase 06) |
+| R-17 | Later move to Oracle takes longer than planned | Delay at go-live | Provider-neutral entities and queries; known differences listed in ADR-01; Oracle migrations generated and reviewed by the DBA as a separate step |
 
 ---
 
@@ -703,7 +749,7 @@ confirm them in the joint review.
 | P-08 | Concurrent edits: last save wins | — | R-07 |
 | P-09 | Role change effective at next request | — | TQ-03 default (sent to BO) |
 | P-10 | **New message MSG-40** "Page not found." / «الصفحة غير موجودة.» for unknown front-end routes (SCR-09) | Add to **design.md 4.10** and to **both catalogs** (`ar.json`, `en.json`) in Phase 04 (task in `tasks.md`) | User review of Step 2: an unknown route must not say "Asset not found" (MSG-16) |
-| P-11 | **sharp's prebuilt binaries include libvips under LGPL-3.0-or-later** | Used unmodified and dynamically linked; listed in the licence table and release notes | The organization's licence policy may need to review LGPL components (see technical-decisions.md section 2a) |
+| P-11 | ~~sharp's prebuilt binaries include libvips under LGPL-3.0-or-later~~ | **Withdrawn in v0.4:** sharp is no longer used; SkiaSharp (MIT) + Skia (BSD-3-Clause) have no copyleft (ADR-06 rev 4) | — |
 | P-12 | "5 MB" image limit (BR-03) as an exact number | **5 × 1024 × 1024 = 5,242,880 bytes** accepted; 5,242,881 refused (boundary test TC-87) | BR-03 gives no byte count; the binary reading is the usual meaning of "MB" in file dialogs and is the more lenient one |
 
 ---
@@ -718,6 +764,6 @@ confirm them in the joint review.
 | Every role restriction enforced in the API | ✅ 5.3 matrix, start-up route check, matrix test |
 | Data model includes BR-22 key, BR-15 per-language unique, BR-04 flag, BR-01 generation, location type and index | ✅ 2.1, 2.3, 2.4, 2.5 |
 | NFR-05/06 approach and measurement | ✅ 6.1 |
-| Licences of new libraries stated | ✅ `@fastify/compress` (MIT) added to technical-decisions.md section 2; pino is part of Fastify (MIT) |
+| Licences of new libraries stated | ✅ v0.4: every .NET package named with its licence in technical-decisions.md section 2 (ASP.NET Core / EF Core MIT, NetTopologySuite BSD-3, SkiaSharp MIT, Serilog Apache-2.0, xUnit Apache-2.0); no LGPL or commercial licence |
 | No business rule changed or invented | ✅ technical choices listed in section 10 for confirmation |
 | Nothing over-engineered for ~2 days | ✅ one process, one DB file, plain CSS, no state library, no spatial DB |

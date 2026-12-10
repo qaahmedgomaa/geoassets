@@ -2,15 +2,16 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.2 |
+| Version | 0.3 |
 | Date | 2026-12-10 |
-| Inputs | `requirements.md` v1.3 · `design.md` v1.4 · `technical-spec.md` v0.2 · ADR-08 (testing tools) · `tasks.md` |
+| Inputs | `requirements.md` v1.3 · `design.md` v1.4 · `technical-spec.md` v0.4 · ADR-08 rev 4 (testing tools) · `tasks.md` |
 | Status | **Complete — pending joint review** |
 
 | Version | Change |
 |---|---|
 | 0.1 | First version (Step 3). |
 | 0.2 | User review: XSS (TC-19, TC-65), boundary pairs for every limit (TC-87), security negatives (TC-88), Arabic search normalization (TC-89, TQ-11), load test with autocannon in TC-74; defects tracked as GitHub Issues (7.2). |
+| 0.3 | Stack corrected to ASP.NET Core (ADR-01 rev 3, ADR-08 rev 4): server unit + API tests with **xUnit + `WebApplicationFactory` on SQLite + coverlet**; front-end unit tests with Vitest; Playwright and autocannon unchanged. Tools, environments, CI and a few TC wordings updated (TC-03, TC-04, TC-13, TC-21, TC-26, TC-74). **All TC IDs, scope and gates unchanged.** |
 
 ---
 
@@ -24,14 +25,15 @@
 
 | Level | What | Tool (licence) | Where it runs | Gate |
 |---|---|---|---|---|
-| **Unit** | Rules and services: text keys, lengths, passwords, session store, boundary, nearby, dates, filters, images, catalog parity, basemap config | Vitest (MIT) + `@vitest/coverage-v8` (MIT) | Local + CI, every push | **Phase 04 gate** |
-| **API** | Every endpoint through Fastify `inject()` on a fresh SQLite test database: status codes, envelopes, MSG IDs, business rules, security headers, CSRF, sessions, and the **full permission matrix** | Vitest + Fastify `inject()` | Local + CI, every push | **Phase 04 gate** |
-| **E2E smoke** | 5 flows on the production build, **4 projects: 360 / 1366 px × AR / EN**; fail on console errors or CSP violations | Playwright Test (Apache-2.0), Chromium | Local + CI, every push | Phase 04 gate (smoke) |
-| **Manual** | Browsers, all widths, RTL review, keyboard, map behaviour, screen flows, performance with 10,000 assets, usability, data protection review | Checklists below; browsers; optional Postman CLI collection for exploratory API checks (not a gate) | Phase 05 | Phase 05 exit |
+| **Unit — server** | Rules and services: text keys, lengths, passwords, ticket store, boundary, nearby, dates, filters, images | xUnit (Apache-2.0) + coverlet (MIT) + `FakeTimeProvider` (MIT) | Local + CI, every push | **Phase 04 gate** |
+| **Unit — front end** | Catalog parity, DD/MM/YYYY parsing, basemap config, i18n renders no HTML | Vitest (MIT) + jsdom + Testing Library (MIT) | Local + CI, every push | **Phase 04 gate** |
+| **API** | Every endpoint in-process through **`WebApplicationFactory`** on a fresh **SQLite** file per test class (not EF Core InMemory, which ignores constraints and transactions): status codes, envelopes, MSG IDs, business rules, security headers, CSRF, sessions, and the **full permission matrix** | xUnit + Microsoft.AspNetCore.Mvc.Testing (MIT) | Local + CI, every push | **Phase 04 gate** |
+| **E2E smoke** | Smoke flows on the published app, **4 projects: 360 / 1366 px × AR / EN**; fail on console errors or CSP violations | Playwright Test (Apache-2.0), Chromium | Local + CI, every push | Phase 04 gate (smoke) |
+| **Manual** | Browsers, all widths, RTL review, keyboard, map behaviour, screen flows, performance with 10,000 assets, usability, data protection review | Checklists below; browsers; optional Postman collection (`tests/postman/`, the organization's usual format) for exploratory API checks (not a gate) | Phase 05 | Phase 05 exit |
 | **Load** | 50 concurrent users on the list, map and dashboard APIs with 10,000 assets (TC-74) | autocannon (MIT), `npm run load` | Phase 04 T-28 (first run), Phase 05 (measured) | Phase 05 exit (NFR-05 / NFR-06) |
-| **Static** | Lint, dependency audit | ESLint (MIT); `npm audit --omit=dev --audit-level=high` | CI | Phase 04 gate |
+| **Static** | Lint, format, vulnerable dependencies | `dotnet format --verify-no-changes` + .NET analyzers (warnings as errors); ESLint (MIT); `dotnet list package --vulnerable --include-transitive`; `npm audit --omit=dev --audit-level=high` | CI | Phase 04 gate |
 
-**Coverage target** (reported, not a hard gate): ≥ 85 % lines for `src/server/rules` and `src/server/services`;
+**Coverage target** (reported by coverlet, not a hard gate): ≥ 85 % lines for `GeoAssets.Api/Rules` and `GeoAssets.Api/Services`;
 100 % of routes in the permission matrix (hard gate via TC-20).
 
 ## 3. Automated vs manual
@@ -52,24 +54,25 @@
 
 | Data set | Content | Used by |
 |---|---|---|
-| **Per-test fixtures** | Each API test file builds the app with `buildApp()` on a fresh temporary data folder; helpers create users (Admin, second Admin, Viewer, inactive), categories and assets at known coordinates | Unit + API |
+| **Per-test fixtures** | Each API test class starts the app with `WebApplicationFactory` on a fresh temporary data folder and SQLite file; helpers create users (Admin, second Admin, Viewer, inactive), categories and assets at known coordinates | Unit + API |
 | **Nearby geometry** | Points at 9.9, 10.0, 10.1 and 11 m from a base point (computed with the same haversine, checked against an independent calculation), plus other-category and archived neighbours | TC-07, TC-08, TC-42, TC-43 |
 | **Boundary points** | Accepted: Riyadh, Jeddah corniche, Dammam, Abha, Tabuk, Farasan Islands. Refused: Amman, Kuwait City, Manama, Doha, Sanaa, Red Sea mid-channel | TC-05, TC-06, TC-41 |
-| **Image files** | Valid JPG with GPS EXIF, valid PNG, GIF, PDF renamed `.jpg`, 6 MB JPG, 5 MB JPG (limit), pixel-bomb PNG | TC-13, TC-47 |
+| **Image files** | Valid JPG with GPS EXIF, JPG with EXIF orientation 6 (rotated), valid PNG, GIF, PDF renamed `.jpg`, 6 MB JPG, 5 MB JPG (limit), pixel-bomb PNG | TC-13, TC-47 |
 | **Long text** | 100-character name without spaces, 1,000-character note without spaces, 101 / 1,001 characters, Arabic + emoji (code-point counting) | TC-02, TC-39, TC-71 |
 | **Boundary pairs** | Exactly at and one above every limit (table in TC-87) | TC-87 |
 | **Hostile input** | XSS payload `<img src=x onerror=alert(1)>` (and `<b>bold</b>`, `{{n}}`) as asset name, notes, category names, user full name; SQL-like search `' OR 1=1 --`; path-traversal upload IDs `../../etc/passwd`, `..%2F..%2Fdata%2Fgeoassets.db` | TC-19, TC-65, TC-88 |
 | **Arabic variants** | "أشجار", "إنارة", "آبار", "حديقة", "مبنى", "شَجَرَة", "شـــجرة" with searches written without hamza, with ه / ي, without diacritics or tatweel | TC-89 |
 | **E2E seed** | Small fixed seed (like the prototype): Admin, Viewer, inactive user, 4 categories, ~20 assets incl. a pair 6 m apart | TC-60 … TC-64 |
-| **Demo seed** | `npm run seed:demo` (prototype-like, never in production) | Manual tests, demos |
-| **Performance seed** | `npm run seed:10k`: **10,000 active assets** spread over Saudi cities, all categories and statuses, + 200 archived, + 50 users | TC-74 (NFR-05, NFR-06) |
+| **Demo seed** | `dotnet run --project src/GeoAssets.Api -- seed-demo` (prototype-like, never in Production) | Manual tests, demos |
+| **Performance seed** | `dotnet run --project src/GeoAssets.Api -- seed-10k`: **10,000 active assets** spread over Saudi cities, all categories and statuses, + 200 archived, + 50 users | TC-74 (NFR-05, NFR-06) |
 
-Demo and test passwords are never used in production (`seed:demo` refuses `NODE_ENV=production`).
+Demo and test passwords are never used in production (`seed-demo` refuses the `Production` environment).
 
 ## 5. Environments
-- **Automated:** Node LTS (pinned), Windows dev machine and GitHub Actions (Ubuntu). E2E against the production build
-  started on a random port with a temporary data folder.
-- **Manual (Phase 05):** production build (`npm run build` + `npm start`) on the dev machine; phone on the same network
+- **Automated:** .NET SDK (pinned in `global.json`, TQ-12) and Node LTS (pinned in `.nvmrc`), Windows dev machine and
+  GitHub Actions (Ubuntu; SkiaSharp Linux native assets). E2E against the **published** app started on a free port with a
+  temporary data folder. The organization's Jenkins runs the same commands (ADR-09).
+- **Manual (Phase 05):** published build (`npm run build` + `dotnet publish`, run with Kestrel; IIS if available) on the dev machine; phone on the same network
   for mobile checks; latest stable Chrome, Edge, Firefox (Windows) and Safari (iPhone / macOS, if available — otherwise
   recorded as a gap).
 - **Performance:** documented with the results: data volume, device and CPU, browser version, network (e.g. local and
@@ -79,8 +82,8 @@ Demo and test passwords are never used in production (`seed:demo` refuses `NODE_
 
 **Entry**
 1. Phase 04 tasks T-01 … T-28 done (or cut with agreement, `tasks.md`).
-2. CI green on `main`: lint, unit, API (incl. full permission matrix), build, E2E smoke, `npm audit` gate.
-3. App runs from a clean clone with `npm ci` → `npm run setup` → `npm run build` → `npm start`.
+2. CI green on `main`: format/lint, server and front-end unit, API (incl. full permission matrix), build, E2E smoke, vulnerability gates.
+3. App runs from a clean clone with `npm ci` → `npm run build` → `dotnet run --project src/GeoAssets.Api -- setup` → `dotnet run --project src/GeoAssets.Api`.
 4. Demo and 10k seeds work.
 5. No known open Critical defect.
 
@@ -159,8 +162,8 @@ Type: **U** unit · **A** API · **E** E2E smoke · **M** manual (Phase 05). Tas
 |---|---|---|---|
 | TC-01 | Username key: "Admin" / "admin" / "ADMIN" / "␣admin␣" → same key; Arabic unchanged | BR-22, TQ-06 | T-04 |
 | TC-02 | Text rules: trim, blank = missing, length counted in code points (Arabic, emoji), limits 50 / 100 / 1,000 | BR-13 | T-04 |
-| TC-03 | scrypt: hash + verify with **production parameters does not throw** (`maxmem`); string carries parameters; older parameters still verify; password case-sensitive | NFR-07, BR-22 | T-04 |
-| TC-04 | Session store: get / set / destroy, expired row not returned and deleted, `destroyByUser`, `deleteExpired` | NFR-07, DQ-06, DQ-07 | T-05 |
+| TC-03 | Passwords: hash + verify with the **production settings** (PBKDF2-HMAC-SHA512, **stored iteration count = 210,000**); wrong-case password refused; a hash with fewer iterations still verifies and reports "rehash needed" | NFR-07, BR-22 | T-04 |
+| TC-04 | Ticket store (`DbTicketStore`): store / retrieve / renew / remove, expired row not returned and deleted, `RemoveByUserAsync`, `DeleteExpiredAsync`; ticket holds no password or personal data | NFR-07, DQ-06, DQ-07 | T-05 |
 | TC-05 | Boundary accepts Riyadh, Jeddah corniche, Dammam, Abha, Tabuk, Farasan | BR-16 | T-13 |
 | TC-06 | Boundary refuses Amman, Kuwait City, Manama, Doha, Sanaa, Red Sea mid-channel | BR-16, DR-13 | T-13 |
 | TC-07 | Haversine: 9.9 m and 10.0 m → nearby; 10.1 m and 11 m → not nearby | BR-07 | T-14 |
@@ -169,7 +172,7 @@ Type: **U** unit · **A** API · **E** E2E smoke · **M** manual (Phase 05). Tas
 | TC-10 | Registration date in Asia/Riyadh: 21:30 UTC → next calendar day | BR-14, NFR-04 | T-15 |
 | TC-11 | Dates: DD/MM/YYYY strict (31/02/2026, 1/1/26 refused), ISO conversion both ways, from ≤ to | REQ-AST-09, DR-12 | T-15 |
 | TC-12 | Search builder: partial case-insensitive name, number contains, `%` and `_` escaped, active only | REQ-AST-08, BR-04 | T-15 |
-| TC-13 | Image pipeline: JPG / PNG accepted; GIF, PDF-as-JPG, corrupt, pixel bomb refused; **EXIF / GPS removed**; orientation applied; thumbnail ≤ 320 px | BR-03, NFR-08 | T-17 |
+| TC-13 | Image pipeline (SkiaSharp): JPG / PNG accepted; GIF, PDF-as-JPG, corrupt, pixel bomb (refused **before** decoding) refused; **EXIF / GPS removed**; EXIF orientation applied (rotated fixture comes out upright); thumbnail ≤ 320 px | BR-03, NFR-08 | T-17 |
 | TC-14 | Catalog parity: same keys in `ar.json` / `en.json`, same placeholders, MSG-01 … MSG-40 present | NFR-02, P-10 | T-08 |
 | TC-15 | Last-active-Admin rule: counts **other** active Admins; demote / deactivate allowed only if ≥ 1 remains | BR-18 | T-07 |
 | TC-16 | Asset number: counter increments atomically, format `GA-000001`, never reused | BR-01 | T-02 |
@@ -183,12 +186,12 @@ Type: **U** unit · **A** API · **E** E2E smoke · **M** manual (Phase 05). Tas
 | TC | Title | Covers | Task |
 |---|---|---|---|
 | TC-20 | **Permission matrix:** every registered route × anonymous / Viewer / Admin / deactivated → expected 2xx / 401 / 403 / 404 (spec 5.3); fails if a route is missing from the table | NFR-07, NFR-08, BR-12, BR-05, DR-17 | T-05 → T-26 |
-| TC-21 | A route without declared roles makes `buildApp()` fail | NFR-07 | T-05 |
+| TC-21 | An endpoint without `[Authorize(Roles)]` or `[AllowAnonymous]` makes application start-up fail (start-up check over all endpoints) | NFR-07 | T-05 |
 | TC-22 | Login succeeds with "ADMIN", "Admin", "␣admin␣" for user "admin"; returns user + CSRF token | REQ-USR-01 AC1, AC6, BR-22 | T-06 |
 | TC-23 | Wrong password and unknown username → same 401 MSG-03; "riyadh2026" for "Riyadh2026" refused | REQ-USR-01 AC3, AC7, BR-22 | T-06 |
 | TC-24 | Inactive user with correct password → 401 MSG-04 | REQ-USR-01 AC4, BR-19 | T-06 |
 | TC-25 | Session ID changes at login; after logout every protected call → 401; `/api` JSON has `Cache-Control: no-store` | REQ-USR-02 AC1–AC2, NFR-07 | T-06 |
-| TC-26 | Idle timeout: request after 30 min of no activity (clock mocked) → 401; activity at 29 min renews | DQ-07, NFR-07 | T-05 |
+| TC-26 | Idle timeout with `FakeTimeProvider`: request after 31 min of no activity → 401; activity at 29 min renews; 401 is JSON, not a redirect | DQ-07, NFR-07 | T-05 |
 | TC-27 | User deactivated while logged in → next request 401, no data, all their session rows deleted | DQ-06, BR-19, REQ-USR-05 AC1 | T-07 |
 | TC-28 | Unsafe request without / with wrong CSRF token → 403; foreign `Origin` → 403 (also on login); non-JSON body → refused | NFR-07 | T-03, T-05 |
 | TC-29 | Security headers present; CSP has `style-src 'unsafe-inline'` and the tile host for `osm` and for `esri` | NFR-07, NFR-10, ADR-05 | T-03 |
@@ -239,7 +242,7 @@ Type: **U** unit · **A** API · **E** E2E smoke · **M** manual (Phase 05). Tas
 | TC-71 | Widths 360 / 400 / 768 / 1366 / 1920: no horizontal scroll; long text wraps (100-char name, 1,000-char note); touch targets | NFR-03, DR-01, DR-02 | T-25 |
 | TC-72 | Every screen in AR and EN: direction, no untranslated text, statuses and categories in the language, dates DD/MM/YYYY, Western digits, user text shown as entered | NFR-02, NFR-04, Q-17 | T-25 |
 | TC-73 | Keyboard: location picker (arrows, +/−, "Set location here"), dialogs (focus, `Esc`), password toggle | DR-18, NFR-09, DR-19 | T-20 |
-| TC-74 | Performance with 10,000 assets (`seed:10k`): browser timings for list first page, map, dashboard ≤ 3 s and search / filter ≤ 2 s; **load test with autocannon (MIT): 50 concurrent connections, each with its own logged-in session cookie, for 60 s on `GET /api/assets`, `GET /api/map/assets` and `GET /api/dashboard`** — record requests/s, p50 / p95 / p99 latency and errors (must be 0) — conditions documented (NFR-06) | NFR-05, NFR-06, REQ-AST-03 AC2, REQ-MAP-02 AC2 | T-28 |
+| TC-74 | Performance with 10,000 assets (`seed:10k`): browser timings for list first page, map, dashboard ≤ 3 s and search / filter ≤ 2 s; **load test with autocannon (MIT, `npm run load`): 50 concurrent connections, each with its own logged-in session cookie, for 60 s on `GET /api/assets`, `GET /api/map/assets` and `GET /api/dashboard`** — record requests/s, p50 / p95 / p99 latency and errors (must be 0) — conditions documented (NFR-06) | NFR-05, NFR-06, REQ-AST-03 AC2, REQ-MAP-02 AC2 | T-28 |
 | TC-75 | Map: initial view Saudi Arabia; marker colour **and** shape per status; legend above the map; clusters when zoomed out; popup content and thumbnail | REQ-MAP-02, REQ-MAP-03, REQ-MAP-04, NFR-04 | T-23 |
 | TC-76 | Users screen: create / edit / deactivate (confirm) / reactivate (no confirm); own row limits; messages MSG-21 … MSG-25, toasts | REQ-USR-03 … 05, BR-17, DQ-08 | T-10 |
 | TC-77 | Categories screen: add / rename / delete, MSG-18 / MSG-19, Viewer read-only | REQ-CAT-01 … 04 | T-12 |
@@ -249,13 +252,15 @@ Type: **U** unit · **A** API · **E** E2E smoke · **M** manual (Phase 05). Tas
 | TC-81 | Data protection: no page or API data without login; DB holds only full name, username, role, active flag and a password **hash**; logs contain no passwords, cookies or keys; HTTPS settings documented | NFR-07, NFR-08 | T-26 |
 | TC-82 | Map licence: attribution always visible; provider switch by configuration (OSM ↔ Esri if a key exists) | NFR-10, ADR-02 | T-30 |
 | TC-83 | Unknown front-end route → "Page not found" (MSG-40), not "Asset not found" | P-10 | T-08 |
-| TC-84 | Exploratory API checks with the Postman CLI collection (optional) | NFR-07 | Phase 05 |
+| TC-84 | Exploratory API checks with the Postman collection `tests/postman/` and the Postman CLI (optional; the organization's usual tool) | NFR-07 | Phase 05 |
 | TC-85 | "My location" (Could): marker placed at device position; refused permission → MSG-32 | REQ-MAP-01 AC3 | T-29 |
 | TC-86 | **API test, only if TQ-05 is confirmed** — login lockout per username + IP: 5 failures → locked from that IP only; other IP not affected; same MSG-03 | NFR-07, TQ-05 | T-31 |
 
 ## 9. Continuous integration
-GitHub Actions on every push and pull request to `main`: `npm ci` → ESLint → Vitest (unit + API, coverage report) →
-`npm run build` → Playwright smoke (4 projects, Chromium) → `npm audit --omit=dev --audit-level=high`.
+GitHub Actions on every push and pull request to `main`: `dotnet restore` → `dotnet format --verify-no-changes` →
+`dotnet build` → `dotnet test` (unit + API, coverlet report) → `npm ci` → ESLint → Vitest → `npm run build` →
+`dotnet publish` → Playwright smoke (4 projects, Chromium) → `dotnet list package --vulnerable --include-transitive` +
+`npm audit --omit=dev --audit-level=high`. The organization's Jenkins pipeline uses the same steps (ADR-09).
 A red pipeline blocks merging. Playwright traces and screenshots are kept as artefacts on failure.
 
 ## 10. Regression

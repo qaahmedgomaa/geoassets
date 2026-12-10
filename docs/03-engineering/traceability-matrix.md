@@ -2,9 +2,10 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.2 |
+| Version | 0.3 |
 | Date | 2026-12-10 |
-| Inputs | `requirements.md` v1.3 · `design.md` v1.4 · `technical-spec.md` v0.2 · `tasks.md` v0.1 · `test-strategy.md` v0.1 |
+| Inputs | `requirements.md` v1.3 · `design.md` v1.4 · `technical-spec.md` v0.4 · `tasks.md` v0.3 · `test-strategy.md` v0.3 |
+| Change (v0.3) | Stack corrected to ASP.NET Core (ADR-01 rev 3): implementation wording in BR-03 (SkiaSharp) and BR-16 (NetTopologySuite). **No row, task or test ID changed**; traceability check re-run on 2026-12-10. |
 | Status | **Complete — pending joint review** |
 
 Columns: requirement → screen(s) / dialog(s) (design.md) → API endpoint(s) (technical-spec.md 3, all under `/api`) →
@@ -49,7 +50,7 @@ smoke · **M** manual).
 |---|---|---|---|---|---|
 | BR-01 | Asset number system-generated, unique, not editable | SCR-06, SCR-05 | `counters` in `POST /assets`; schemas refuse `assetNumber`; unique index | T-02, T-16 | TC-16 U, TC-17 U, TC-38 A, TC-40 A |
 | BR-02 | Status is one of three | SCR-06 | Schema enum + check constraint | T-02, T-16 | TC-17 U, TC-39 A |
-| BR-03 | ≤ 1 image, JPG/PNG, ≤ 5 MB | SCR-06 | `POST /uploads/images` (multipart limit, sharp), replace / remove | T-17, T-21 | TC-13 U, TC-47 A, TC-78 M, TC-87 A |
+| BR-03 | ≤ 1 image, JPG/PNG, ≤ 5 MB | SCR-06 | `POST /uploads/images` (multipart limit, SkiaSharp), replace / remove | T-17, T-21 | TC-13 U, TC-47 A, TC-78 M, TC-87 A |
 | BR-04 | Delete = archive; archived hidden everywhere | SCR-03/04/05, SCR-02 | `DELETE /assets/:id`; `is_archived = false` in every query; 404 for archived | T-14, T-16, T-18, T-22, T-24 | TC-08 U, TC-12 U, TC-45 A, TC-48 A, TC-49 A, TC-51 A, TC-52 A, TC-63 E |
 | BR-05 | No view / restore of archived assets | — | No route exists | T-16, T-26 | TC-20 A, TC-45 A |
 | BR-06 | Only current status | SCR-06 | Update in place; no history table | T-16 | TC-44 A |
@@ -62,7 +63,7 @@ smoke · **M** manual).
 | BR-13 | Required fields and lengths | SCR-06 | Schemas + service checks; NOT NULL | T-04, T-16 | TC-02 U, TC-39 A, TC-87 A |
 | BR-14 | Registration date by system, not editable | SCR-06, SCR-05 | Set at create (Riyadh); schemas refuse it | T-15, T-16 | TC-10 U, TC-38 A, TC-40 A |
 | BR-15 | Category names unique per language | DLG-03 | Per-language keys, unique indexes | T-02, T-11 | TC-17 U, TC-35 A, TC-36 A, TC-87 A |
-| BR-16 | Location inside Saudi Arabia | SCR-06 (MSG-06 from API) | Turf point-in-polygon, server only | T-13, T-16 | TC-05 U, TC-06 U, TC-41 A |
+| BR-16 | Location inside Saudi Arabia | SCR-06 (MSG-06 from API) | NetTopologySuite `Covers`, server only | T-13, T-16 | TC-05 U, TC-06 U, TC-41 A |
 | BR-17 | No own role change / self-deactivation | SCR-08, DLG-05 | 409 MSG-23 | T-07, T-10 | TC-31 A, TC-33 A, TC-76 M |
 | BR-18 | At least one active Admin | DLG-05, DLG-06 | Count in transaction → 409 MSG-24 | T-07 | TC-15 U, TC-32 A |
 | BR-19 | Deactivate, never delete; inactive cannot log in | SCR-01, SCR-08 | MSG-04 at login; `is_active` re-checked every request; no delete route | T-05, T-06, T-07 | TC-24 A, TC-27 A, TC-33 A |

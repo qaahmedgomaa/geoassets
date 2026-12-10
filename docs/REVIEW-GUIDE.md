@@ -26,7 +26,7 @@
 | 02 | Design review findings DR-01 … DR-19 | [`docs/02-product-design/review-findings.md`](02-product-design/review-findings.md) | All fixed or handed to Phase 03, except DR-11 (BO observation) |
 | 02 | Automated prototype test report | [`docs/02-product-design/prototype-test-report.md`](02-product-design/prototype-test-report.md) | Retest passed |
 | 03 | Technical decisions summary, licences, TQs | [`docs/03-engineering/technical-decisions.md`](03-engineering/technical-decisions.md) | Complete — pending joint review |
-| 03 | Architecture decision records ADR-01 … ADR-09 | [`docs/decisions/`](decisions/) | Accepted (pending joint BO review) |
+| 03 | Architecture decision records ADR-01 … ADR-09 | [`docs/decisions/`](decisions/) | Accepted (pending joint BO review); **ADR-01 rev 3** (ASP.NET Core) to be reviewed by the user |
 | 03 | Technical specification | [`docs/03-engineering/technical-spec.md`](03-engineering/technical-spec.md) | Complete — pending joint review |
 | 03 | Traceability matrix | [`docs/03-engineering/traceability-matrix.md`](03-engineering/traceability-matrix.md) | Complete — pending joint review |
 | 03 | Test strategy (80 planned test cases) | [`docs/03-engineering/test-strategy.md`](03-engineering/test-strategy.md) | Complete — pending joint review |
@@ -76,21 +76,26 @@
 
 **Goal:** decide the technology and produce a plan a developer (with AI) can build and a tester can verify.
 
-- **Stack (ADR-01):** React (Vite) + **Node.js LTS** + Fastify REST API + SQLite (portable to PostgreSQL) — chosen to
-  match the organization's existing React / Node.js / Esri stack. One process, no cloud services required.
+- **Stack (ADR-01 rev 3):** React (Vite) + **ASP.NET Core Web API (C#)** + **EF Core with SQLite** for the assignment
+  (Oracle-ready by provider change) — the organization's own stack (React, ASP.NET Core, EF Core, xUnit, Jenkins → IIS).
+  An earlier input said the back end was Node.js; it was corrected before any code was written. **.NET 8 is out of
+  support since 2026-11-10 → .NET 10 LTS recommended (TQ-12).** One process, no cloud services required.
 - **Map (ADR-02):** Leaflet with a configurable base map: OpenStreetMap for development and demo; **Esri basemaps can be
   switched on by configuration** if an ArcGIS key is available (TQ-08).
 - **Business rules on the server:** real Saudi boundary polygon (ADR-03), nearby check ≤ 10 m with "Save anyway"
   (ADR-04), every role check and BR-17/18 enforced by the API and tested with a full permission matrix (ADR-05, DR-17).
-- **Security:** server-side sessions with a 30-minute idle timeout, CSRF protection, hashed passwords, security headers,
-  uploads checked by content with photo location data (GPS) removed (ADR-05, ADR-06).
+- **Security:** server-side cookie sessions with a 30-minute idle timeout (not the organization's 7-day JWT, which cannot
+  end access at once on deactivation or after 30 idle minutes), CSRF protection, hashed passwords (PBKDF2, 210,000
+  iterations), security headers, uploads checked by content with photo location data (GPS) removed (ADR-05, ADR-06).
 - **Languages:** the prototype's Arabic/English texts reused; Arabic default; DD/MM/YYYY (ADR-07).
-- **Testing (ADR-08, test strategy):** unit + API tests are the main gate; a small browser smoke suite at phone and
+- **Testing (ADR-08, test strategy):** unit + API tests (xUnit, real SQLite) are the main gate; a small browser smoke suite at phone and
   desktop width in both languages; manual checks for browsers, layout, map and performance (incl. a load test with 50
   concurrent users on 10,000 assets); bugs tracked as GitHub Issues.
-- **Delivery (ADR-09):** runs from a clean setup with a few `npm` commands; optional container (no paid Docker Desktop).
-- **Plan:** 28 Must tasks (≤ 2 h each) in 8 milestones, ≈ 23 h — **above the 2-day budget** (TQ-10).
-- **Licences:** all free / open source; one LGPL component to note (L-01); map and boundary data need attribution.
+- **Delivery (ADR-09):** runs from a clean setup with a few `npm` / `dotnet` commands; for the organization: IIS on
+  Windows, built by Jenkins with the documented steps; no Docker.
+- **Plan:** 28 Must tasks (≤ 2 h each) in 8 milestones, **≈ 24.5 h** — **above the 2-day budget** (TQ-10).
+- **Licences:** all free / open source; no LGPL or commercial component (ImageSharp avoided); map and boundary data need
+  attribution; Oracle provider terms only matter later (L-05).
 
 ## 5. Decisions needed
 
@@ -116,13 +121,14 @@ or until you answer.
 | TQ-04 | Which **production** base-map provider? (OSM public tiles have no SLA.) | OSM for dev/demo/pilot; organization chooses before go-live (configuration only) | BO |
 | TQ-05 | Add login **brute-force protection**? Risk: locking per username lets anyone lock out a real Admin. | Not implemented until confirmed; if yes: lock per **username + IP** (5 failures / 15 min) | BO |
 | TQ-06 | Remove spaces before/after usernames (create, edit, login)? | Yes | BO |
-| TQ-07 | Production **hosting** and who provides **HTTPS**? (Personal data, PDPL) | Organization's own server in Saudi Arabia, behind its HTTPS proxy | BO |
-| TQ-08 | Is an **ArcGIS account / API key** available for this project? | Leaflet + OSM until a key exists; Esri basemap by configuration | BO |
-| TQ-09 | Which Node **framework, language and database** do the organization's apps use? | Fastify, JavaScript, SQLite via Knex; a different answer is applied at task T-01 | U (dev team) |
-| TQ-10 | **Plan length:** Must scope ≈ 23 h ≈ 2.9 days for implementation alone, but the 2 days must cover implementation **and** testing | **No default — manager decides.** Recommendation: start the full plan, measure velocity after M0 + M1, then re-plan with the cut list | **M** |
+| TQ-07 | Production **hosting** and who provides **HTTPS**? (Personal data, PDPL) | Organization's own IIS server in Saudi Arabia with its HTTPS certificate | BO |
+| TQ-08 | Is an **ArcGIS account / API key** (or the organization's per-user `esriToken` approach) available for this project? | Leaflet + OSM until a key or token exists; Esri basemap by configuration | BO |
+| TQ-09 | ~~Which framework, language and database?~~ | **Answered** 2026-12-10: ASP.NET Core Web API, C#, Oracle / EF Core → ADR-01 rev 3 | — |
+| TQ-10 | **Plan length:** Must scope ≈ 24.5 h ≈ 3.1 days for implementation alone, but the 2 days must cover implementation **and** testing | **No default — manager decides.** Recommendation: start the full plan, measure velocity after M0 + M1, then re-plan with the cut list | **M** |
 | TQ-11 | Should **Arabic search** ignore letter variants (أ/إ/آ/ا, ة/ه, ى/ي) and diacritics? ("أشجار" not found by "اشجار".) | Yes, for search only; stored names unchanged | BO |
+| **TQ-12** | **.NET 10 LTS instead of .NET 8?** .NET 8 has had no security fixes since 2026-11-10; .NET 10 is supported to 2028-11-14 and works with the Oracle EF Core provider | **.NET 10 LTS**; if the organization must stay on .NET 8, it accepts the risk in writing | **U (dev team) / M** |
 
-(TQ-01 — install Node.js current LTS on the development machine — is an environment task for the team.)
+(TQ-01 — install the .NET SDK (8, or 10 per TQ-12) and Node.js LTS on the development machine — is an environment task for the team.)
 
 ### 5.3 Technical choices to confirm (P) and licence points (L)
 
@@ -138,15 +144,16 @@ or until you answer.
 | P-08 | Two Admins editing the same asset at the same time | Last save wins (no locking) | BO |
 | P-09 | Role change effective at next request | Same as TQ-03 | BO |
 | P-10 | New message MSG-40 "Page not found" / «الصفحة غير موجودة.» for unknown pages | Add to design.md 4.10 and both catalogs in Phase 04 | BO |
-| P-11 | sharp image library includes **libvips (LGPL-3.0)** | Same as L-01 | M |
+| P-11 | ~~sharp / libvips (LGPL-3.0)~~ | **Withdrawn**: SkiaSharp (MIT) is used now | — |
 | P-12 | "5 MB" as an exact number | 5 × 1024 × 1024 = 5,242,880 bytes accepted; one byte more refused | BO |
-| **L-01** | **LGPL-3.0 libvips in sharp's prebuilt binaries** — may need the organization's licence review | Keep sharp (used unmodified, dynamically linked); fallback Jimp (MIT) if LGPL is not accepted | **M** (licence policy) |
+| L-01 | ~~LGPL-3.0 libvips in sharp~~ | **Withdrawn** (no LGPL component left) | — |
 | L-02 | OpenStreetMap tiles: no SLA, attribution required | Dev/demo only; production provider per TQ-04 / TQ-08 | BO |
 | L-03 | Esri basemaps: Esri terms, pay-as-you-go after the free allowance | Only if TQ-08 = yes; organization owns the key | BO |
 | L-04 | Boundary data (geoBoundaries, ODbL 1.0): attribution | Attribution shown in the app and in the data README | BO |
+| L-05 | Oracle EF Core provider (only when moving to Oracle later): Oracle free-use terms, not an OSI licence | Confirm under the organization's existing Oracle agreement at that time | M |
 
 ## 6. After the review
 - The team records each answer in its document (TQ table, P table, approval sections) and in `WORKLOG.md`.
-- If all three phases are **Approved**, Phase 04 starts with task T-01 (project setup), applying TQ-01 and TQ-09.
+- If all three phases are **Approved**, Phase 04 starts with task T-01 (project setup), applying TQ-01 and TQ-12.
 - If anything changes a requirement or rule, the team updates the requirements with a version note and re-runs the
   traceability check before Phase 04.

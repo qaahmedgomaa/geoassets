@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Status | **Accepted (pending joint Business Owner review)** |
-| Date | 2026-12-10 (revision 2 — Node.js stack) |
+| Date | 2026-12-10 (revision 4 — ASP.NET Core stack, ADR-01 rev 3) |
 | Serves | REQ-AST-07, REQ-AST-04, REQ-MAP-04; BR-03; NFR-06, NFR-07, NFR-08; MSG-08, MSG-31 |
 | Related | ADR-01, ADR-05, ADR-09 |
 
@@ -11,73 +11,80 @@
 | Rev | Date | Change |
 |---|---|---|
 | 1 | 2026-12-10 | Files on disk; Pillow (Python) validation, re-save, thumbnail. |
-| 2 | 2026-12-10 | Same storage and rules on Node.js: `@fastify/multipart` for upload limits, **sharp** for content validation, metadata removal and thumbnails. |
-| 3 | 2026-12-10 | User review: LGPL-3.0 libvips in sharp's prebuilt binaries flagged for the organization's licence review (joint review); fallback named. |
+| 2 | 2026-12-10 | Node.js: `@fastify/multipart` limits, **sharp** validation, metadata removal, thumbnails. |
+| 3 | 2026-12-10 | LGPL-3.0 libvips in sharp's binaries flagged for licence review; fallback named. |
+| 4 | 2026-12-10 | **ASP.NET Core stack (ADR-01 rev 3).** Built-in multipart / request-size limits; **SkiaSharp (MIT; Skia BSD-3-Clause)** for validation, re-encoding and thumbnails. Licences of .NET image libraries compared; **ImageSharp not chosen** (Six Labors Split License). The libvips LGPL point (L-01) no longer applies. Storage and rules unchanged. |
 
 ## Context
-- One optional image per asset; JPG or PNG; max 5 MB; a new image replaces the old one; "Remove" deletes it (BR-03).
-- Images are shown on the details screen and as a thumbnail in the map popup (REQ-MAP-04).
-- No data is public (NFR-08): images must only be visible to logged-in users.
+- One optional image per asset; JPG or PNG; max 5 MB (= 5,242,880 bytes, P-12); a new image replaces the old one;
+  "Remove" deletes it (BR-03).
+- Shown on the details screen and as a thumbnail in the map popup (REQ-MAP-04). Images only for logged-in users (NFR-08).
 - Phone photos can contain the GPS position and device data in their metadata (EXIF).
 
-## Options — storage
+## Options — storage (unchanged since rev 1)
 
-| Criterion | **A. Files on the server disk (data folder), served through an authenticated route** | B. Inside the database (BLOB column) | C. Cloud object storage (S3-compatible) |
+| Criterion | **A. Files on the server disk (data folder), served through an authenticated route** | B. Database BLOB | C. Cloud object storage |
 |---|---|---|---|
-| Fit | Good; simple backups (copy folder) | Works; database grows quickly (10,000 × up to 5 MB) | Good at scale |
-| Simplicity | Simple | Simple code, heavy DB | Account, keys, network |
-| Licence / cost | Free | Free | Paid service; data location question (TQ-07) |
-| Effort (2 days) | Low | Low | Medium |
+| Fit / simplicity | Good; backups = copy folder | Database grows quickly (10,000 × up to 5 MB); on Oracle a BLOB tablespace | Account, keys, network |
+| Licence / cost | Free | Free | Paid; data location question (TQ-07) |
 | Risk | Low (disk space) | DB size and backup time | External dependency |
 
-## Options — image validation and processing (Node.js)
+## Options — image validation and processing (.NET) — licences checked carefully
 
-| Criterion | **A. sharp (libvips)** | B. Jimp (pure JavaScript) | C. `file-type` (magic bytes only) |
-|---|---|---|---|
-| Detects real format by content | Yes (decodes the image) | Yes (decodes) | Yes (header only — a file can have a valid header and broken/hostile content) |
-| Removes metadata (EXIF / GPS) | Yes: re-encoding drops metadata by default | Yes on re-encode | No |
-| Thumbnails, auto-rotation | Yes, fast | Yes, slow and memory-heavy for 12-MP phone photos | No |
-| Pixel-bomb guard | `limitInputPixels` option | Manual | No |
-| Licence | sharp **Apache-2.0**; bundled prebuilt libvips **LGPL-3.0-or-later** (dynamically linked, unmodified — allowed for use in an internal app) | MIT | MIT |
-| Install | Prebuilt binaries for Windows / Linux / macOS on current Node LTS | Pure JS | Pure JS |
+| Criterion | **A. SkiaSharp** | B. Magick.NET (ImageMagick) | C. SixLabors.ImageSharp | D. System.Drawing.Common |
+|---|---|---|---|---|
+| Licence | **MIT** (SkiaSharp); native **Skia BSD-3-Clause** | Apache-2.0 (Magick.NET); ImageMagick licence (Apache-2.0 style); the native build bundles many delegate libraries with **their own licences**, to be listed if chosen | **Six Labors Split License 1.0**: Apache-2.0 only for open-source use, transitive dependencies, or for-profit users under **USD 1 million** annual gross revenue; **otherwise a paid commercial licence**. How it applies to a government organization is unclear → would need legal review or a licence | MIT, but **Windows-only since .NET 6** and Microsoft advises against it for server-side use |
+| Detects real format by content | Yes: `SKCodec` reads the encoded format (`EncodedFormat`) | Yes | Yes | Partly |
+| Pixel-bomb guard **before** decoding | Yes: image size known from `SKCodec.Info` before pixels are decoded | Yes (resource limits) | Yes | No |
+| Removes metadata (EXIF / GPS) | Yes: re-encoding from decoded pixels writes no metadata | Yes (`Strip()`) | Yes | Mostly |
+| EXIF orientation | `SKCodec.EncodedOrigin` → rotate before re-encoding (own ~15 lines) | `AutoOrient()` | `AutoOrient()` | Manual |
+| Native binaries | Win x64 included (`SkiaSharp.NativeAssets.Win32`); Linux CI needs `SkiaSharp.NativeAssets.Linux.NoDependencies` (MIT) | Large native package (tens of MB) | None (managed) | Windows GDI+ |
+| Alignment / maintenance | Microsoft-maintained (.NET Foundation), widely used | Community, active | Active | Deprecated for servers |
 
 ## Decision
-**Storage: option A** — files in the data folder (outside the static web folder), served only through authenticated
-routes `GET /api/assets/:id/image` and `/thumbnail` (any logged-in role; 401 otherwise; 404 for archived assets as for
-the asset itself). Response headers: correct `Content-Type`, `X-Content-Type-Options: nosniff`, `Cache-Control: private`.
+**Storage: option A** — files in the data folder (outside `wwwroot`), served only through authenticated routes
+`GET /api/assets/:id/image` and `/thumbnail` (any logged-in role; 401 otherwise; 404 for archived assets). Response
+headers: stored `Content-Type`, `X-Content-Type-Options: nosniff`, `Cache-Control: private, max-age=3600`.
 
-**Upload: `@fastify/multipart`** with limits `fileSize = 5 MB`, `files = 1`, `fields` small. A larger file is stopped
-while streaming (not read fully into memory) → HTTP 400 `MSG-08`.
+**Upload:** `POST /api/uploads/images` (multipart, one field `file`) with built-in limits:
+`[RequestSizeLimit]` on the action (5,242,880 bytes + small multipart overhead) and
+`FormOptions.MultipartBodyLengthLimit = 5,242,880`; a larger file is stopped while reading → **413** `MSG-08`
+(technical-spec 3.1). Under IIS, `web.config` `maxAllowedContentLength` is set a little above the limit so IIS does not
+answer with its own error page first (ADR-09).
 
-**Validation and processing on the server with sharp** (the front end only pre-checks type and size for quick feedback):
-1. Read metadata with sharp; the detected format must be **`jpeg` or `png`** (by content, not by file name or the
-   browser-sent type). Anything else, or a file sharp cannot decode → `MSG-08`.
-2. Pixel limit: `limitInputPixels = 40,000,000` (40 MP) against "image bombs" → `MSG-08`.
-3. **Re-encode** in the same format with `.rotate()` (applies EXIF orientation first). sharp drops all metadata unless
-   asked to keep it, so **EXIF, GPS position and device data are removed**, and files that are "an image and something
-   else" are neutralized. A unit test checks that a test photo with GPS EXIF has no EXIF after upload.
-4. Create a **thumbnail** (max 320 px, same format) for the popup and lists.
-5. Store with a random name (`crypto.randomUUID()`); the original file name is not used on disk.
+**Validation and processing on the server with SkiaSharp** (the front end only pre-checks type and size):
+1. Open the stream with `SKCodec.Create`; the encoded format must be **`Jpeg` or `Png`** (by content, not by file name
+   or browser-sent type). Anything else, or a file Skia cannot read → `MSG-08`.
+2. **Pixel limit before decoding:** width × height from `SKCodec.Info` must be ≤ **40,000,000** (40 MP) → else `MSG-08`.
+3. Decode; apply the **EXIF orientation** (`EncodedOrigin`); **re-encode** in the same format (JPEG quality 85, PNG
+   lossless). Encoding from decoded pixels writes **no EXIF, GPS or device data**, and files that are "an image and
+   something else" are neutralized. A unit test checks that a photo with GPS EXIF has no EXIF after upload.
+4. Create a **thumbnail** (longest side 320 px, same format, high-quality sampling).
+5. Store with a random name (`Guid.NewGuid()`); the original file name is not used on disk.
+6. The pre-upload is kept in `data/tmp` for 1 hour (P-07); upload IDs are validated as GUIDs (no path traversal).
 
 Replace = store the new files, update the record, then delete the old files. Remove = delete files and clear the field.
-Archiving an asset keeps its image (the record is kept, BR-04).
+Archiving an asset keeps its image (BR-04).
 
 ## Reasons
-- Simplest storage that keeps images private; sharp is the standard, fast Node image library and covers validation,
-  metadata removal and thumbnails in one dependency.
+- Simplest storage that keeps images private; SkiaSharp is MIT / BSD-3 (OSI-approved, no revenue clause, no copyleft),
+  maintained by Microsoft, and covers validation, metadata removal and thumbnails in one dependency.
+- ImageSharp would be the most convenient API, but its Split License may require a paid licence for this organization;
+  Magick.NET is possible (Apache-2.0) but heavier and with many bundled native licences to review.
 
 ## Consequences
-- The data folder (SQLite file + images) must be included in backups and in the delivery setup (ADR-09).
+- The data folder (SQLite file, images, Data Protection keys) must be in backups and in the delivery setup (ADR-09).
 - Re-encoding can change the file size slightly; the 5 MB limit applies to the uploaded file.
-- **Licence note for the joint review:** sharp itself is Apache-2.0, but its **prebuilt binaries include libvips under
-  LGPL-3.0-or-later** (plus small libraries under permissive licences, listed by sharp). We use them unmodified and
-  dynamically linked, which LGPL allows, but **the organization may need to review LGPL components under its licence
-  policy** (technical-decisions.md section 2a). If LGPL is not acceptable, the fallback is option B (Jimp, MIT) for
-  re-encoding — slower and more memory per upload, with the same rules. Listed again in the Phase 06 release notes.
+- The orientation step is our own code → covered by a unit test with an EXIF-rotated fixture (TC-13).
+- CI on Linux adds the `SkiaSharp.NativeAssets.Linux.NoDependencies` package; the IIS server (Windows x64) uses the
+  Windows native assets included by default.
+- **L-01 (libvips LGPL) is withdrawn**: no LGPL component remains in the chosen stack.
 
 ## Libraries (this ADR) and licences
 | Library | Use | Licence |
 |---|---|---|
-| @fastify/multipart | Upload parsing with size limits | MIT |
-| sharp | Validate, re-encode (strip metadata), thumbnail | Apache-2.0 |
-| libvips (bundled with sharp) | Image engine | LGPL-3.0-or-later |
+| ASP.NET Core multipart / `IFormFile`, request size limits | Upload parsing with limits | MIT |
+| SkiaSharp (+ SkiaSharp.NativeAssets.Win32, + SkiaSharp.NativeAssets.Linux.NoDependencies for CI) | Validate, re-encode (strip metadata), thumbnail | MIT |
+| Skia (native, inside the SkiaSharp native assets) | Image engine | BSD-3-Clause |
+| *Not chosen:* SixLabors.ImageSharp | — | Six Labors Split License 1.0 (commercial above the revenue threshold) |
+| *Not chosen:* Magick.NET | — | Apache-2.0 (+ bundled native licences) |

@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Status | **Accepted (pending joint Business Owner review)** |
-| Date | 2026-12-10 (revision 2 — Node.js stack, ADR-01 rev 2) |
+| Date | 2026-12-10 (revision 3 — ASP.NET Core stack, ADR-01 rev 3) |
 | Serves | REQ-MAP-06, REQ-AST-01, REQ-AST-05; BR-07, BR-08, BR-09, BR-21, BR-04; DLG-01, MSG-09 |
 | Related | ADR-01 |
 
@@ -17,7 +17,7 @@ Rules (approved, unchanged):
 
 ## Options
 
-| Criterion | A. Server: bounding-box query on indexed lat/lng + exact haversine in JavaScript (Node) | B. Spatial database (SpatiaLite / PostGIS `ST_DWithin`) | C. Front end only (all assets in the browser) |
+| Criterion | A. Server: bounding-box query on indexed lat/lng + exact haversine in C# (service layer) | B. Spatial database (SpatiaLite / PostGIS `ST_DWithin`) | C. Front end only (all assets in the browser) |
 |---|---|---|---|
 | Correctness | Exact (haversine, metres); authoritative | Exact; authoritative | Not authoritative; API calls bypass it |
 | Performance (10,000 assets) | Index range scan returns a handful of rows; < 5 ms | Fast | Must download all assets |
@@ -26,16 +26,16 @@ Rules (approved, unchanged):
 | Risk | Low | Medium (install on Windows / CI) | High (rule bypass) |
 
 ## Decision
-**Option A — computed on the server (Fastify service layer) inside the create/edit request.** No library is needed: the haversine function is a few lines of our own code, covered by unit tests.
+**Option A — computed on the server (`NearbyService` in the ASP.NET Core service layer) inside the create/edit request.** No library is needed: the haversine function is a few lines of our own code, covered by unit tests.
 
 1. If the request is an edit and neither location nor category changed → no check (BR-21).
 2. Query active assets of the same category with latitude within ±0.0001° (≈ 11 m) and longitude within
    ±0.0001° / cos(latitude), excluding the asset's own ID — uses a composite index on (category, latitude, longitude)
    restricted to active assets.
 3. For each candidate, compute the exact haversine distance (Earth radius 6,371,000 m); keep distance ≤ 10.0 m.
-4. If any remain and the request does **not** carry `confirm_nearby=true` → respond **HTTP 409** with
+4. If any remain and the request does **not** carry `confirmNearby: true` → respond **HTTP 409** with
    `MSG-09` and the list (asset number, name, distance rounded to 0.1 m). Nothing is saved.
-5. The front end shows DLG-01. "Save anyway" re-sends the same request with `confirm_nearby=true` → saved.
+5. The front end shows DLG-01. "Save anyway" re-sends the same request with `confirmNearby: true` → saved.
    "Cancel" keeps the form data.
 
 ## Revision history
@@ -43,6 +43,7 @@ Rules (approved, unchanged):
 |---|---|---|
 | 1 | 2026-12-10 | First version (Python). |
 | 2 | 2026-12-10 | Same rule and algorithm; implemented in Node.js (ADR-01 rev 2). Query written with Knex (portable SQL). The front end only shows DLG-01 from the API response; it does not compute distances. |
+| 3 | 2026-12-10 | Same rule and algorithm in C# (ADR-01 rev 3): the bounding-box query is an EF Core LINQ query (translated to portable SQL on SQLite and Oracle); haversine is a small static method. Request field name aligned with the API spec (`confirmNearby`). |
 
 ## Reasons
 - Exact, fast and authoritative with the simplest technology (no spatial extension).

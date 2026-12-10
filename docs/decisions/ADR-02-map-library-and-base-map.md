@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Status | **Accepted (pending joint Business Owner review)** — default until TQ-08 is answered |
-| Date | 2026-12-10 (revision 2 — organization uses Esri / ArcGIS) |
+| Date | 2026-12-10 (revision 3 — settings names for the ASP.NET Core back end; decision unchanged) |
 | Serves | REQ-MAP-01 … REQ-MAP-06, REQ-AST-04; NFR-04, NFR-05, NFR-06, NFR-10; Q-11; DQ-04; DR-18 (E-03); E-05 |
 | Related | ADR-01 (stack), ADR-03 (boundary), ADR-05 (CSP), TQ-04, TQ-08 |
 
@@ -12,6 +12,7 @@
 |---|---|---|
 | 1 | 2026-12-10 | Leaflet + markercluster, OSM tiles with configurable URL. |
 | 2 | 2026-12-10 | New input: the organization uses **Esri / ArcGIS**. Compared the **ArcGIS Maps SDK for JavaScript** with **Leaflet (+ esri-leaflet for Esri basemaps, or OSM tiles)**. Added TQ-08 (ArcGIS account / API key). Decision: Leaflet with a **configurable tile provider**; ArcGIS basemaps can be switched on by configuration. |
+| 3 | 2026-12-10 | Back end changed to ASP.NET Core (ADR-01 rev 3). **Decision unchanged.** Settings renamed to .NET configuration keys (`Map:Provider`, … ; environment variables `Map__…`). The organization's existing ArcGIS pattern (an `esriToken` per user, TQ-09 answer) is noted as a possible answer to TQ-08: the server could hand a per-user token to the map instead of a shared API key — decided with TQ-08, no change now. |
 
 ## Context
 - The map must cover Saudi Arabia, show up to 10,000 markers with grouping when zoomed out (SCR-04), let the Admin
@@ -73,14 +74,14 @@ Default **until TQ-08 is answered** (and the final choice if the answer is "no")
 
   | Setting | Example (OSM, default) | Example (Esri, if TQ-08 = yes) |
   |---|---|---|
-  | `MAP_PROVIDER` | `osm` | `esri` |
-  | `MAP_TILE_URL` | `https://tile.openstreetmap.org/{z}/{x}/{y}.png` | *(not used: the plugin builds the URL)* |
-  | `MAP_ATTRIBUTION` | `© OpenStreetMap contributors` | *(added by the Esri plugin: "Powered by Esri" + data sources)* |
-  | `MAP_ESRI_STYLE` | — | e.g. `arcgis/navigation` |
-  | `MAP_ESRI_API_KEY` | — | key from the organization (never committed; `.env` only) |
+  | `Map:Provider` | `osm` | `esri` |
+  | `Map:TileUrl` | `https://tile.openstreetmap.org/{z}/{x}/{y}.png` | *(not used: the plugin builds the URL)* |
+  | `Map:Attribution` | `© OpenStreetMap contributors` | *(added by the Esri plugin: "Powered by Esri" + data sources)* |
+  | `Map:EsriStyle` | — | e.g. `arcgis/navigation` |
+  | `Map:EsriApiKey` | — | key from the organization (never committed: environment variable `Map__EsriApiKey` or .NET user-secrets) |
 
-  - `osm` → `L.tileLayer(MAP_TILE_URL, { attribution })`. Used for **development, demo and pilot**.
-  - `esri` → `L.esri.Static.staticBasemapTileLayer(MAP_ESRI_STYLE, { token })` from `esri-leaflet` +
+  - `osm` → `L.tileLayer(tileUrl, { attribution })`. Used for **development, demo and pilot**.
+  - `esri` → `L.esri.Static.staticBasemapTileLayer(esriStyle, { token })` from `esri-leaflet` +
     `esri-leaflet-static-basemap-tile` (both Apache-2.0). These two packages are installed in Phase 04 so the switch is a
     real configuration change, tested once with a key if one is provided.
   - The server passes the public map settings to the front end (`GET /api/config`); the Content Security Policy is built
@@ -120,7 +121,7 @@ fit bounds), only that module changes; API, data model and rules do not.
 |---|---|---|
 | Leaflet 1.x | Map | BSD-2-Clause |
 | Leaflet.markercluster | Marker grouping | MIT |
-| esri-leaflet | Esri services in Leaflet (only when `MAP_PROVIDER=esri`) | Apache-2.0 |
+| esri-leaflet | Esri services in Leaflet (only when `Map:Provider = esri`) | Apache-2.0 |
 | esri-leaflet-static-basemap-tile | Esri raster basemap tiles | Apache-2.0 |
 | OpenStreetMap tiles | Base map (dev / demo / pilot) | Data ODbL; tile usage policy, no SLA, attribution |
 | ArcGIS Location Platform basemaps | Base map (if TQ-08 = yes) | Esri terms of use; API key; free allowance then pay-as-you-go |
