@@ -2,10 +2,10 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.2 |
+| Version | 0.3 |
 | Date | 2026-12-10 |
 | Inputs | `requirements.md` v1.3 (Approved) · `design.md` v1.4 (Complete — pending joint review) · `review-findings.md` · `prototype-test-report.md` · prototype · **new input: organization's existing stack (React, Node.js, Esri / ArcGIS)** · user review notes on v0.1 |
-| Status | **Complete — pending joint review** (Business Owner reviews Phases 01–03 together). Step 2 follows after the user reviews ADR-01 and ADR-02. |
+| Status | **Complete — pending joint review** (Business Owner reviews Phases 01–03 together). ADR-01 and ADR-02 reviewed by the user on 2026-12-10: accepted as written. |
 
 **Why Phase 03 started before design.md is Approved:** Business Owner decision (voice message, 2026-12-10, 19:30),
 recorded in `design.md` section 9 and in `CLAUDE.md`: Phases 01–03 are reviewed together before Phase 04.
@@ -15,6 +15,7 @@ recorded in `design.md` section 9 and in `CLAUDE.md`: Phases 01–03 are reviewe
 |---|---|---|
 | 0.1 | 2026-12-10 | First proposal: Django + DRF + plain JS + SQLite; Leaflet + OSM; pytest + Playwright (Python). TQ-01 … TQ-07. |
 | 0.2 | 2026-12-10 | **New input:** the organization's existing apps use React, Node.js and Esri / ArcGIS. Added decision criterion **"alignment with the organization's stack, skills and maintenance"**. ADR-01 re-evaluated → React (Vite) + Node.js LTS + Fastify + SQLite (Knex); Django kept in the comparison with the reason it is no longer chosen. ADR-02 compares ArcGIS Maps SDK vs Leaflet (+ esri-leaflet); default Leaflet with configurable tile provider; new **TQ-08**. ADR-05 … ADR-09 revised for Node.js with every library and licence named. Review notes applied: (a) boundary checked on the server only (ADR-03); (b) unit + API tests with full permission matrix are the gate, E2E is a smoke set (ADR-08); (c) lockout-DoS risk in TQ-05; (d) CSP allows what the map needs (ADR-02, ADR-05). TQ-01 replaced; TQ-02 … TQ-07 sent to the Business Owner. All ADRs: "Accepted (pending joint Business Owner review)". |
+| 0.3 | 2026-12-10 | User reviewed ADR-01 and ADR-02: **accepted as written**. Added **TQ-09** (organization's Node framework, language and database — to confirm with the development team). |
 
 ---
 
@@ -106,7 +107,7 @@ licences of these projects; they are re-checked when versions are pinned in Step
 ## 4. Technical questions (TQ)
 
 No business rule was changed. Where a technical choice touches a rule or needs a decision outside engineering,
-it is a question with a proposed default. TQ-02 … TQ-07 were sent to the Business Owner on 2026-12-10; work continues
+it is a question with a proposed default. TQ-01 and TQ-09 are for the user; TQ-02 … TQ-07 were sent to the Business Owner on 2026-12-10; work continues
 with the proposed default until an answer arrives.
 
 | ID | Topic | Question | Why it matters | Proposed default | Answer | Status |
@@ -119,6 +120,7 @@ with the proposed default until an answer arrives.
 | TQ-06 | Usernames | Remove **spaces before/after** a username on create, edit and login? (The prototype already does; test R8 logged in with "␣␣admin␣␣".) | Same identity question as BR-22; not written in any rule | Yes, trim on create, edit and login | | Sent — default applied until answered |
 | TQ-07 | Hosting / data | Where will the production system be **hosted**, and who provides **HTTPS**? User names are personal data (Saudi PDPL). | Data location, HTTPS, cost | Delivered to run on the organization's own server in Saudi Arabia, behind its HTTPS proxy (same as its other Node apps); no cloud service chosen by the project | | Sent — default applied until answered |
 | TQ-08 | Base map (Q-11, ADR-02) | **Is an ArcGIS account / API key available for this project?** (ArcGIS Location Platform key with the "Static basemap tiles" privilege, restricted to the app's domain — or the organization's own ArcGIS basemap service URL.) | The organization uses Esri; Esri basemaps would match its other apps, but need an account, key and acceptance of Esri terms (possible pay-as-you-go cost after the free allowance) | **Until answered:** Leaflet with a configurable tile provider, **OSM for dev/demo**; the Esri basemap is switched on by configuration (`MAP_PROVIDER=esri` + key) with no code change | | **Open — Business Owner (new)** |
+| TQ-09 | Stack details (ADR-01) | **Which Node framework (Express / Fastify / NestJS), language (JavaScript / TypeScript) and database do the organization's existing apps use?** | ADR-01 aligns with the organization's stack; these details were not given. Matching them makes maintenance easier | **Until answered:** Fastify, JavaScript, SQLite via Knex, as in ADR-01. If the answer differs, the change is made at task **T-01** (project setup) and recorded as an **ADR-01 revision**; API, data model and rules in the technical spec do not change. | | Open — **user** (confirm with the development team) |
 
 ---
 
@@ -142,5 +144,6 @@ with the proposed default until an answer arrives.
 1. **ADR-01** (stack) and **ADR-02** (map + tiles) — the user reviews these before Step 2.
 2. **TQ-01** — install Node.js current LTS (and confirm which Node the machine uses).
 3. **TQ-08** — send to the Business Owner with TQ-02 … TQ-07.
+4. **TQ-09** — confirm framework, language and database with the development team.
 
 After review: Step 2 (`technical-spec.md`).
