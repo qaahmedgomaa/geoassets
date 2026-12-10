@@ -2,10 +2,16 @@
 
 | Item | Value |
 |---|---|
-| Status | **Proposed** (Phase 03 Step 1, for review) |
-| Date | 2026-12-10 |
+| Status | **Accepted (pending joint Business Owner review)** |
+| Date | 2026-12-10 (revision 2 — React front end) |
 | Serves | NFR-02, NFR-03, NFR-04; Q-17, Q-19, Q-21; DQ-01; DR-12 (E-07); E-06; design.md 4.10, 5.3, 5.6b, 5.7 |
 | Related | ADR-01, ADR-02 |
+
+## Revision history
+| Rev | Date | Change |
+|---|---|---|
+| 1 | 2026-12-10 | Front-end JSON catalogs from the prototype, plain JS `t()`. |
+| 2 | 2026-12-10 | React front end (ADR-01 rev 2): **react-i18next** with the prototype catalog reused unchanged (same keys, same `{n}` placeholders). |
 
 ## Context
 - Arabic (RTL) is the default; English (LTR) can be chosen at any time; the choice is remembered on the device
@@ -13,41 +19,52 @@
 - All labels, messages (MSG-01 … MSG-39), statuses and category names appear in the selected language; asset names
   and notes are shown as entered (Q-17).
 - Dates are Gregorian, **DD/MM/YYYY**, time zone Asia/Riyadh, **shown and entered** in that format (NFR-04, DR-12).
-- The prototype already contains the full AR/EN catalog and RTL/LTR layout rules (design.md 5.7).
+- The prototype already contains the full AR/EN catalog (152 keys each, placeholders like `{n}`, `{max}`, `{p}`) and the
+  RTL/LTR layout rules (design.md 5.7).
 
 ## Options
 
-| Criterion | A. Front-end catalog (JSON per language, from the prototype); API returns message IDs | B. Server-side translation (Django gettext; API returns translated text by `Accept-Language`) | C. i18n library in the front end (e.g. i18next) |
-|---|---|---|---|
-| Fit | Matches the prototype exactly; one source of texts | Works, but text lives in two places (server + front-end labels) | Works; more features than needed |
-| Simplicity | Simple: `t('MSG-21')` | More tooling (message files, compile) | Extra dependency |
-| Licence / cost | Free | Free | MIT, free |
-| Effort | Lowest (reuse) | Medium | Low-medium |
-| Risk | Low | Two catalogs can drift | Low |
+| Criterion | **A. react-i18next + i18next, catalogs from the prototype** | B. Own small React context + `t()` hook | C. FormatJS / react-intl (ICU messages) | D. Server-side translation (API returns text by `Accept-Language`) |
+|---|---|---|---|---|
+| Alignment with org skills / maintenance | **High**: the most widely used React i18n library | Medium: our own code to maintain | Medium-high | Low: text in two places |
+| Reuse of prototype catalog | Yes: keys unchanged; placeholder syntax set to `{` `}` | Yes | Needs catalog conversion to ICU syntax | No |
+| Simplicity | Simple: `useTranslation()` → `t('MSG-21', { n })` | Simplest code, fewer features | More concepts | More tooling |
+| Licence / cost | MIT (both) | — | BSD-3-Clause | — |
+| Risk | Low | Low (grows over time) | Low | Two catalogs drift |
 
 ## Decision
 **Option A.**
-- **Catalog:** `ar.json` and `en.json` with the same keys, taken from the prototype; an automated test fails if a key
-  is missing in one language (already done for the prototype: 152 keys each).
+- **Catalogs:** `ar.json` and `en.json` extracted from the prototype with the **same keys and texts**; i18next is
+  configured with `interpolation: { prefix: '{', suffix: '}', escapeValue: false }` (React already escapes) so the
+  prototype placeholders work unchanged. Loaded with the bundle (no HTTP backend plugin). A unit test fails if a key
+  is missing in one language or if placeholders differ between AR and EN.
 - **API errors and results** carry **message IDs and parameters** (e.g. `{"code": "MSG-02", "field": "name",
   "params": {"n": 100}}`), never translated text. The front end translates.
-- **Language choice:** stored in the browser (`localStorage`), default Arabic on first use (DQ-01); `<html lang dir>`
-  is set accordingly. No server state is needed.
-- **Layout:** CSS logical properties (start/end), as in the prototype; mirrored icons only where they show direction
-  (design.md 5.7).
+- **Language choice:** stored in `localStorage`, default Arabic on first use (DQ-01). On change, the app sets
+  `<html lang="ar|en" dir="rtl|ltr">`. No server state is needed.
+- **Layout:** CSS logical properties (`margin-inline-start`, etc.), as in the prototype; mirrored icons only where they
+  show direction (design.md 5.7). Leaflet controls stay in fixed map corners (not mirrored), as in the prototype.
 - **Category names:** stored in two columns (Arabic, English) and shown by language (Q-17, BR-15).
-- **Dates:** the server stores the registration **date** computed in Asia/Riyadh at creation (BR-14) and returns
-  ISO `YYYY-MM-DD`. The front end shows DD/MM/YYYY. Date filter fields are **text fields with DD/MM/YYYY**
-  (no browser date picker, whose format depends on the device), validated as in the prototype (`MSG-39`);
-  the server also validates the ISO dates it receives (E-07).
+- **Dates:** the server stores the registration **date** computed in Asia/Riyadh at creation (BR-14) — using the
+  built-in `Intl.DateTimeFormat` with `timeZone: 'Asia/Riyadh'` (no date library) — and returns ISO `YYYY-MM-DD`.
+  The front end shows DD/MM/YYYY. Date filter fields are **text fields with DD/MM/YYYY** (no browser date picker), validated
+  as in the prototype (`MSG-39`); the server validates the ISO dates it receives (E-07).
 - **Digits:** Western digits (0–9) in both languages (design.md 5.3).
-- **Font (E-06):** **Noto Sans Arabic** + **Noto Sans** (SIL Open Font License 1.1, free), self-hosted with the app
-  (no external font service: works on a closed network and sends no user data to third parties).
+- **Font (E-06):** **Noto Sans Arabic** + **Noto Sans** (SIL Open Font License 1.1), font files self-hosted with the
+  app (no external font service: works on a closed network and sends no user data to third parties).
 
 ## Reasons
-- Reuses the reviewed prototype texts unchanged, keeps one source of truth for wording, and keeps the server
-  language-neutral (simpler API tests: assert message IDs, not sentences).
+- Reuses the reviewed prototype texts unchanged; uses the library a React team is most likely to know; keeps the
+  server language-neutral (API tests assert message IDs, not sentences).
 
 ## Consequences
 - New messages added during implementation must be added to both JSON files and to design.md 4.10.
 - Map tile labels are not controlled by this catalog (ADR-02 consequence).
+
+## Libraries (this ADR) and licences
+| Library / asset | Use | Licence |
+|---|---|---|
+| i18next | Translation core | MIT |
+| react-i18next | React binding | MIT |
+| Intl (built into browsers and Node.js) | Dates, time zone | — (platform) |
+| Noto Sans Arabic, Noto Sans | Fonts | SIL OFL 1.1 |

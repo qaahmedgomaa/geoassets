@@ -2,10 +2,16 @@
 
 | Item | Value |
 |---|---|
-| Status | **Proposed** (Phase 03 Step 1, for review) |
-| Date | 2026-12-10 |
+| Status | **Accepted (pending joint Business Owner review)** |
+| Date | 2026-12-10 (revision 2 — Node.js stack) |
 | Serves | REQ-AST-07, REQ-AST-04, REQ-MAP-04; BR-03; NFR-06, NFR-07, NFR-08; MSG-08, MSG-31 |
 | Related | ADR-01, ADR-05, ADR-09 |
+
+## Revision history
+| Rev | Date | Change |
+|---|---|---|
+| 1 | 2026-12-10 | Files on disk; Pillow (Python) validation, re-save, thumbnail. |
+| 2 | 2026-12-10 | Same storage and rules on Node.js: `@fastify/multipart` for upload limits, **sharp** for content validation, metadata removal and thumbnails. |
 
 ## Context
 - One optional image per asset; JPG or PNG; max 5 MB; a new image replaces the old one; "Remove" deletes it (BR-03).
@@ -13,9 +19,9 @@
 - No data is public (NFR-08): images must only be visible to logged-in users.
 - Phone photos can contain the GPS position and device data in their metadata (EXIF).
 
-## Options
+## Options — storage
 
-| Criterion | A. Files on the server disk (media folder), served through an authenticated view | B. Inside the database (BLOB column) | C. Cloud object storage (e.g. S3-compatible) |
+| Criterion | **A. Files on the server disk (data folder), served through an authenticated route** | B. Inside the database (BLOB column) | C. Cloud object storage (S3-compatible) |
 |---|---|---|---|
 | Fit | Good; simple backups (copy folder) | Works; database grows quickly (10,000 × up to 5 MB) | Good at scale |
 | Simplicity | Simple | Simple code, heavy DB | Account, keys, network |
@@ -23,28 +29,50 @@
 | Effort (2 days) | Low | Low | Medium |
 | Risk | Low (disk space) | DB size and backup time | External dependency |
 
+## Options — image validation and processing (Node.js)
+
+| Criterion | **A. sharp (libvips)** | B. Jimp (pure JavaScript) | C. `file-type` (magic bytes only) |
+|---|---|---|---|
+| Detects real format by content | Yes (decodes the image) | Yes (decodes) | Yes (header only — a file can have a valid header and broken/hostile content) |
+| Removes metadata (EXIF / GPS) | Yes: re-encoding drops metadata by default | Yes on re-encode | No |
+| Thumbnails, auto-rotation | Yes, fast | Yes, slow and memory-heavy for 12-MP phone photos | No |
+| Pixel-bomb guard | `limitInputPixels` option | Manual | No |
+| Licence | sharp **Apache-2.0**; bundled prebuilt libvips **LGPL-3.0-or-later** (dynamically linked, unmodified — allowed for use in an internal app) | MIT | MIT |
+| Install | Prebuilt binaries for Windows / Linux / macOS on current Node LTS | Pure JS | Pure JS |
+
 ## Decision
-**Option A — files on disk in a media folder outside the public static folder, served only through an authenticated
-API endpoint** (`GET /api/assets/{id}/image` and `/thumbnail`, any logged-in role; 401 otherwise).
+**Storage: option A** — files in the data folder (outside the static web folder), served only through authenticated
+routes `GET /api/assets/:id/image` and `/thumbnail` (any logged-in role; 401 otherwise; 404 for archived assets as for
+the asset itself). Response headers: correct `Content-Type`, `X-Content-Type-Options: nosniff`, `Cache-Control: private`.
 
-Validation on the **server** (the front end does the same checks only for early feedback):
-1. Request size: refuse above 5 MB before reading the body further (`MSG-08`, HTTP 400).
-2. Open with **Pillow** and verify it is a real image; the detected format must be **JPEG or PNG**
-   (by content, not by file name or browser-sent type). Otherwise `MSG-08`.
-3. Guard against "image bombs": refuse images above a pixel limit (e.g. 40 megapixels).
-4. **Re-save** the image with Pillow (same format, orientation applied): this removes EXIF/metadata, including the
-   phone's GPS position, and neutralizes files that are images and something else at the same time.
-5. Create a **thumbnail** (max 320 px) for the popup and lists.
-6. Store with a random name (UUID); the original file name is not used on disk.
+**Upload: `@fastify/multipart`** with limits `fileSize = 5 MB`, `files = 1`, `fields` small. A larger file is stopped
+while streaming (not read fully into memory) → HTTP 400 `MSG-08`.
 
-Replace = store the new files, then delete the old ones. Remove = delete files and clear the field.
+**Validation and processing on the server with sharp** (the front end only pre-checks type and size for quick feedback):
+1. Read metadata with sharp; the detected format must be **`jpeg` or `png`** (by content, not by file name or the
+   browser-sent type). Anything else, or a file sharp cannot decode → `MSG-08`.
+2. Pixel limit: `limitInputPixels = 40,000,000` (40 MP) against "image bombs" → `MSG-08`.
+3. **Re-encode** in the same format with `.rotate()` (applies EXIF orientation first). sharp drops all metadata unless
+   asked to keep it, so **EXIF, GPS position and device data are removed**, and files that are "an image and something
+   else" are neutralized. A unit test checks that a test photo with GPS EXIF has no EXIF after upload.
+4. Create a **thumbnail** (max 320 px, same format) for the popup and lists.
+5. Store with a random name (`crypto.randomUUID()`); the original file name is not used on disk.
+
+Replace = store the new files, update the record, then delete the old files. Remove = delete files and clear the field.
 Archiving an asset keeps its image (the record is kept, BR-04).
 
 ## Reasons
-- Simplest storage that keeps images private, light pages (thumbnails for 10,000 markers' popups), and server-side
-  validation that cannot be bypassed.
+- Simplest storage that keeps images private; sharp is the standard, fast Node image library and covers validation,
+  metadata removal and thumbnails in one dependency.
 
 ## Consequences
-- Libraries: **Pillow** (licence MIT-CMU / HPND, free).
-- The media folder must be included in backups and in the delivery setup (ADR-09).
-- Re-saving can change the file size slightly; the 5 MB limit applies to the uploaded file.
+- The data folder (SQLite file + images) must be included in backups and in the delivery setup (ADR-09).
+- Re-encoding can change the file size slightly; the 5 MB limit applies to the uploaded file.
+- sharp's LGPL libvips component is listed in the licence table and in the release notes (Phase 06).
+
+## Libraries (this ADR) and licences
+| Library | Use | Licence |
+|---|---|---|
+| @fastify/multipart | Upload parsing with size limits | MIT |
+| sharp | Validate, re-encode (strip metadata), thumbnail | Apache-2.0 |
+| libvips (bundled with sharp) | Image engine | LGPL-3.0-or-later |

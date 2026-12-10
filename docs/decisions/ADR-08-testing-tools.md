@@ -2,48 +2,86 @@
 
 | Item | Value |
 |---|---|
-| Status | **Proposed** (Phase 03 Step 1, for review) |
-| Date | 2026-12-10 |
+| Status | **Accepted (pending joint Business Owner review)** |
+| Date | 2026-12-10 (revision 2 — Node.js stack and review note b) |
 | Serves | Phase 04 gate "all tests pass", Phase 05; DR-17 (API tests), NFR-01, NFR-02, NFR-03, NFR-06; all REQ/BR (traceability in Step 3) |
-| Related | ADR-01, ADR-05, ADR-09 |
+| Related | ADR-01, ADR-03, ADR-05, ADR-09 |
+
+## Revision history
+| Rev | Date | Change |
+|---|---|---|
+| 1 | 2026-12-10 | pytest + pytest-django + Playwright for Python; E2E for all main flows at 4 widths. |
+| 2 | 2026-12-10 | Node tools: **Vitest** (unit + API via Fastify `inject()`) and **Playwright Test** (E2E). **Review note (b):** unit + API tests with the **full permission matrix** are the main gate; E2E is a **smoke set** at **360 and 1366 px in AR and EN**; everything else is manual in Phase 05. |
 
 ## Context
 - Phase 04 is done when all tests pass; Phase 05 needs repeatable tests and evidence.
 - DR-17: API tests must call Admin actions as Viewer and without login.
-- End-to-end tests must cover both languages/directions and mobile widths (NFR-02, NFR-03); the Phase 02 review
-  already used Playwright successfully.
+- E2E tests are slow and fragile compared with API tests; in 2 days they must be few and valuable.
 - The Postman CLI is installed on the development machine.
 
 ## Options
 
-| Criterion | A. pytest + pytest-django (unit + API with Django test client) + Playwright for Python (E2E) | B. Postman collections (API) + Playwright (Node) (E2E) + Django tests (unit) | C. Selenium or Cypress for E2E |
-|---|---|---|---|
-| Fit | One runner (pytest) for all levels; fixtures shared (users, seeded assets) | Strong API tooling; three runners and two languages | Work, but Cypress has limited multi-tab/mobile options; Selenium is slower and more setup |
-| Simplicity | One command: `pytest` | More moving parts in CI | Medium |
-| Licence / cost | pytest MIT; pytest-django BSD-3; Playwright Apache-2.0; pytest-playwright Apache-2.0; pytest-cov MIT; all free | Postman CLI is free to use but needs a Postman account for some features; Newman Apache-2.0 | Selenium Apache-2.0; Cypress MIT (app), paid cloud optional |
-| Effort | Low | Medium | Medium |
-| Risk | Low | Duplication between API test suites | Medium |
+| Criterion | **A. Vitest (unit + API with Fastify `inject()`) + Playwright Test (E2E)** | B. `node:test` (built in) + supertest (API) + Playwright Test | C. Jest + supertest + Cypress | D. Postman collections (API) + Playwright (E2E) |
+|---|---|---|---|---|
+| Alignment with org stack | High: same tools as a React/Vite project | High | High (common in older React projects) | Medium |
+| Fit | One runner for server and React code; native ESM; works with Vite config | Fine for server; React tests need extra setup | Jest needs ESM/transform setup with Vite; Cypress limited multi-viewport/RTL matrix in one run | Good API tooling, but a second suite next to unit tests |
+| Simplicity | `npm test` (Vitest) + `npm run e2e` (Playwright) | Similar, more glue | More config | More moving parts |
+| Licence / cost | Vitest MIT; Playwright Apache-2.0; all free | MIT / Apache-2.0 | MIT; Cypress cloud paid (optional) | Postman CLI free with account; Newman Apache-2.0 |
+| Risk | Low | Low | Medium | Duplication |
 
 ## Decision
-**Option A** as the automated suite, run by **one command (`pytest`)** locally and in CI:
-- **Unit tests** — business rules in the service layer: nearby distance and filters (BR-07/08/21), boundary
-  (BR-16, ADR-03 test points), username key (BR-22), last active Admin (BR-18), date parsing (DR-12), image checks (BR-03).
-- **API tests** — Django REST Framework test client against every endpoint: status codes, message IDs, and a
-  **permission matrix test** that calls every Admin endpoint as Viewer (403) and anonymous (401) (DR-17).
-- **E2E tests** — Playwright for Python (Chromium in CI; Firefox/WebKit on demand) at widths 360, 400, 768 and
-  1366 px, in AR (RTL) and EN (LTR), for the main flows (FLOW-01 … FLOW-08).
-- **Coverage report:** pytest-cov (target set in the test strategy, Step 3).
-- **Lint:** ruff (MIT) for Python; the front-end catalog parity check runs as a test.
-- **CI:** GitHub Actions runs lint + unit + API + E2E on every push (free minutes for this repository's plan;
-  the suite is small).
-- **Postman (optional, manual):** a small Postman collection for exploratory API testing in Phase 05, run with the
-  installed Postman CLI. It is **not** part of the pass/fail gate, to avoid two API suites.
+**Option A.**
+
+### Main gate (Phase 04 "all tests pass") — unit + API, Vitest
+- **Unit tests** — business rules in the service layer: nearby distance and filters (BR-07/08/21; 9.9 / 10.0 / 10.1 m),
+  boundary (BR-16, ADR-03 test points), username key (BR-22), last active Admin (BR-18), self-change block (BR-17),
+  date parsing and Riyadh date (DR-12, BR-14), image checks incl. EXIF removal (BR-03), catalog key/placeholder parity (ADR-07).
+- **API tests** — every endpoint through Fastify `app.inject()` (no network, real SQLite test database per run):
+  status codes, message IDs, validation errors, nearby 409 + confirm, `MSG-06` for Amman, and the
+  **full permission matrix**: a table-driven test that calls **every endpoint × {anonymous, Viewer, Admin,
+  deactivated user}** and checks the expected status (401 / 403 / 2xx). A start-up check makes sure every route declares
+  its roles (ADR-05), and a test fails if a route exists that is not in the matrix table.
+- **Security tests** — CSRF token required, session ID changes at login, idle timeout, session ends after deactivation,
+  security headers and CSP present.
+- **Coverage:** `@vitest/coverage-v8`; target set in the test strategy (Step 3).
+
+### E2E smoke set — Playwright Test
+Runs against the production build with a small seed. **4 projects: 360 px and 1366 px × AR (RTL) and EN (LTR).**
+| Smoke test | Covers |
+|---|---|
+| Login (Admin, Viewer) and logout | REQ-USR-01, BR-22 (other letter case) |
+| Add asset with the nearby warning → "Save anyway" | REQ-AST-01, REQ-MAP-06, BR-07/09, DLG-01 |
+| Search and filter in the **list and the map** | REQ-AST-03, REQ-AST-08, REQ-AST-09, REQ-MAP-02, REQ-MAP-05 |
+| Delete (archive) an asset | REQ-AST-06, BR-04 |
+| Viewer restrictions (no Admin actions visible; direct URL to an Admin screen refused) | BR-12, NFR-07 |
+Each smoke test also fails on a browser console error or a CSP violation (ADR-05, map CSP).
+Chromium only in CI; Firefox / WebKit on demand.
+
+### Manual in Phase 05
+Everything else: the other flows and widths (400, 768 px), keyboard location picking (DR-18), visual RTL checks, other
+browsers, the 10,000-asset performance check (NFR-06, measured under documented conditions), exploratory testing.
+A small **Postman** collection (installed Postman CLI) may be used for exploratory API checks; it is **not** part of the gate.
+
+### Lint and CI
+- **ESLint** (+ `eslint-plugin-react-hooks`) for server and front end.
+- **GitHub Actions:** `npm ci` → lint → Vitest (unit + API) → build → Playwright smoke, on every push.
 
 ## Reasons
-- One language and one runner for all automated tests; fixtures reused across levels; Playwright already proved
-  useful on the prototype.
+- The rules and permissions are enforced on the server, so server-level tests are the most reliable and fastest proof
+  (DR-17). E2E is kept to the few flows where the browser adds risk (map, dialogs, RTL, mobile width).
+- One JavaScript toolchain for the whole project, matching the organization's stack.
 
 ## Consequences
-- Playwright browsers must be installed once (`playwright install chromium`).
-- E2E tests run against a test server with a seeded database (small seed for E2E; 10,000-asset seed for the
-  performance checks of NFR-06, measured under documented conditions).
+- Playwright Chromium must be installed once (`npx playwright install chromium`).
+- E2E tests start the app with a temporary data folder and a small seed; the 10,000-asset seed is a separate script for
+  Phase 05 performance checks.
+
+## Libraries (this ADR) and licences
+| Library | Use | Licence |
+|---|---|---|
+| Vitest | Unit + API test runner | MIT |
+| @vitest/coverage-v8 | Coverage | MIT |
+| @playwright/test | E2E smoke | Apache-2.0 |
+| ESLint, eslint-plugin-react-hooks | Lint | MIT |
+| Postman CLI (optional, manual) | Exploratory API checks | Postman terms (free tier) |
+| GitHub Actions | CI | Service terms; free minutes on the repository's plan |

@@ -2,10 +2,16 @@
 
 | Item | Value |
 |---|---|
-| Status | **Proposed** (Phase 03 Step 1, for review) |
-| Date | 2026-12-10 |
-| Serves | BR-16, REQ-MAP-01 AC4, MSG-06; DR-13 (E-01) |
-| Related | ADR-01, ADR-02, TQ-02 |
+| Status | **Accepted (pending joint Business Owner review)** |
+| Date | 2026-12-10 (revision 2) |
+| Serves | BR-16, REQ-MAP-01 AC4, MSG-06; DR-13 (E-01); NFR-07 |
+| Related | ADR-01, ADR-02, ADR-08, TQ-02 |
+
+## Revision history
+| Rev | Date | Change |
+|---|---|---|
+| 1 | 2026-12-10 | geoBoundaries SAU ADM0, checked on the server with Shapely (Python); front end repeated the check for early feedback. |
+| 2 | 2026-12-10 | Node.js stack (ADR-01 rev 2): point-in-polygon with Turf. **Review note (a):** the boundary is checked on the **server only**; the front end does **not** load the polygon or repeat the check — it shows `MSG-06` returned by the API. |
 
 ## Context
 - BR-16: an asset location must be inside the borders of Saudi Arabia.
@@ -25,29 +31,40 @@
 
 ## Options — where and how to check
 
-| Criterion | A. Server, Shapely `contains` on a prepared polygon loaded once at start | B. Database spatial extension (SpatiaLite / PostGIS) | C. Front end only |
-|---|---|---|---|
-| Correctness | Authoritative (server) | Authoritative | Can be bypassed (fails DR-17 / NFR-07) |
-| Simplicity | One library call, in memory, < 1 ms per check | Extra extension and setup | Simple but insufficient |
-| Licence | Shapely BSD-3-Clause | Free, but setup cost | — |
+| Criterion | **A. Server only, Turf `booleanPointInPolygon` on the polygon loaded once at start** | B. Database spatial extension (SpatiaLite / PostGIS) | C. Server + same check repeated in the front end | D. Front end only |
+|---|---|---|---|---|
+| Correctness | Authoritative (server) | Authoritative | Authoritative, but two implementations that can disagree | Can be bypassed (fails DR-17 / NFR-07) |
+| Simplicity | One library call, in memory; bounding-box pre-check makes most calls trivial | Extra extension and setup | Polygon (several hundred KB) must be sent to every browser | Simple but insufficient |
+| Licence | `@turf/boolean-point-in-polygon` MIT | Free, but setup cost | MIT | — |
+| User experience | Message appears after "Save" (one request) | Same | Message a little earlier | — |
 
 ## Decision
-- **Data:** geoBoundaries gbOpen **SAU ADM0** GeoJSON (full-detail file), stored in the repo under
-  `src/.../data/` with a `README` that states source, version date and licence (ODbL 1.0, © OpenStreetMap
-  contributors). The attribution is also shown on the app's "About / data sources" text.
-- **Check:** on the **server**, with Shapely: the polygon is loaded and "prepared" once at start-up; every create or
-  edit request with a location runs `covers(point)` (a point exactly on the line counts as inside). Fails → `MSG-06`,
-  HTTP 400, nothing saved. The front end runs the same rule on the same file only to give earlier feedback.
-- **Verification test points** (automated tests, ADR-08): Riyadh, Jeddah corniche, Dammam, Abha, Tabuk, a point on
-  Farasan Islands → accepted; Amman (Jordan), Kuwait City, Manama (Bahrain), Doha (Qatar), Sanaa (Yemen),
-  the Red Sea mid-channel → refused.
+- **Data:** geoBoundaries gbOpen **SAU ADM0** GeoJSON (full-detail file), stored in the repo under the server's
+  `data/` folder with a `README` that states source, version date and licence (ODbL 1.0, © OpenStreetMap contributors).
+  The attribution is also shown in the app's "About / data sources" text.
+- **Check — server only:** the polygon is loaded once at start-up (with its bounding box). Every create or edit request
+  that carries a location runs `booleanPointInPolygon(point, polygon)` from `@turf/boolean-point-in-polygon`
+  (boundary points count as inside: `ignoreBoundary: false`). Fails → HTTP 400 with `MSG-06`, nothing saved.
+- **Front end:** does **not** load the polygon and does **not** check the boundary. On HTTP 400 with `MSG-06` it shows
+  the message (AR/EN) next to the location picker and keeps all form data, so the Admin can move the marker and save again.
+- **Verification test points** (unit tests, ADR-08): Riyadh, Jeddah corniche, Dammam, Abha, Tabuk, a point on the
+  Farasan Islands → accepted; Amman (Jordan), Kuwait City, Manama (Bahrain), Doha (Qatar), Sanaa (Yemen), the Red Sea
+  mid-channel → refused. An API test sends the Amman point directly to the API (DR-13 regression).
 
 ## Reasons
-- Correct border (fixes DR-13), free licence that allows use by the organization, and the simplest authoritative
-  check (no spatial database needed for 10,000 assets).
+- Correct border (fixes DR-13), free licence that allows use by the organization, and one authoritative check
+  (no spatial database, no second implementation to keep in step).
 
 ## Consequences
 - ODbL attribution must be kept with the file and shown in the app.
+- The Admin sees `MSG-06` only after pressing Save; acceptable, because a location outside Saudi Arabia is rare
+  and the form keeps its data.
 - Points very close to the coastline or border depend on the polygon detail. If the boundary excludes territorial
   waters, assets on piers or offshore structures would be refused (TQ-02).
 - Updating the boundary later = replacing one file (new data version noted in its README).
+
+## Libraries (this ADR) and licences
+| Library / data | Use | Licence |
+|---|---|---|
+| @turf/boolean-point-in-polygon | Point-in-polygon check (server) | MIT |
+| geoBoundaries gbOpen SAU ADM0 | Boundary polygon | ODbL 1.0 (© OpenStreetMap contributors) |
