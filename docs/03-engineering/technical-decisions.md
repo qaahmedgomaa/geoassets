@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.3 |
+| Version | 0.4 |
 | Date | 2026-12-10 |
 | Inputs | `requirements.md` v1.3 (Approved) · `design.md` v1.4 (Complete — pending joint review) · `review-findings.md` · `prototype-test-report.md` · prototype · **new input: organization's existing stack (React, Node.js, Esri / ArcGIS)** · user review notes on v0.1 |
 | Status | **Complete — pending joint review** (Business Owner reviews Phases 01–03 together). ADR-01 and ADR-02 reviewed by the user on 2026-12-10: accepted as written. |
@@ -16,6 +16,7 @@ recorded in `design.md` section 9 and in `CLAUDE.md`: Phases 01–03 are reviewe
 | 0.1 | 2026-12-10 | First proposal: Django + DRF + plain JS + SQLite; Leaflet + OSM; pytest + Playwright (Python). TQ-01 … TQ-07. |
 | 0.2 | 2026-12-10 | **New input:** the organization's existing apps use React, Node.js and Esri / ArcGIS. Added decision criterion **"alignment with the organization's stack, skills and maintenance"**. ADR-01 re-evaluated → React (Vite) + Node.js LTS + Fastify + SQLite (Knex); Django kept in the comparison with the reason it is no longer chosen. ADR-02 compares ArcGIS Maps SDK vs Leaflet (+ esri-leaflet); default Leaflet with configurable tile provider; new **TQ-08**. ADR-05 … ADR-09 revised for Node.js with every library and licence named. Review notes applied: (a) boundary checked on the server only (ADR-03); (b) unit + API tests with full permission matrix are the gate, E2E is a smoke set (ADR-08); (c) lockout-DoS risk in TQ-05; (d) CSP allows what the map needs (ADR-02, ADR-05). TQ-01 replaced; TQ-02 … TQ-07 sent to the Business Owner. All ADRs: "Accepted (pending joint Business Owner review)". |
 | 0.3 | 2026-12-10 | User reviewed ADR-01 and ADR-02: **accepted as written**. Added **TQ-09** (organization's Node framework, language and database — to confirm with the development team). |
+| 0.4 | 2026-12-10 | Step 2 (technical-spec.md): added  (MIT) for gzip of the map data (NFR-06) and listed Fastify's built-in logger pino (MIT) in the licence table. No decision changed. |
 
 ---
 
@@ -53,6 +54,8 @@ library/licence table.
 | @fastify/csrf-protection | CSRF tokens | MIT | Free |
 | @fastify/helmet (helmet) | Security headers, CSP | MIT | Free |
 | @fastify/multipart | Image upload with limits | MIT | Free |
+| @fastify/compress | gzip of API responses (map data, NFR-06) | MIT | Free |
+| pino (built into Fastify) | Logging | MIT | Free |
 | node:crypto `scrypt` | Password hashing | MIT (part of Node.js) | Free |
 | Knex | Query builder, migrations | MIT | Free |
 | better-sqlite3 | SQLite driver | MIT | Free |
