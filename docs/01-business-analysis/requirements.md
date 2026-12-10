@@ -5,13 +5,14 @@
 | Version | 1.0 |
 | Date | 2026-12-10 |
 | Sources | `docs/00-input/business-requirements.md`, `docs/01-business-analysis/clarifications.md` (Q-01 … Q-22, A-09, A-10) |
-| Status | **Ready for Business Owner review** — see section 11 |
+| Status | **Approved** — Business Owner, 2026-12-10 (see section 11) |
 
 ### Version history
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-10 | First draft, based on Q-01 … Q-12. Ten `ASSUMPTION`s (A-01 … A-10) from Round 2 questions. |
 | 1.0 | 2026-12-10 | Business Owner answered Round 2 (Q-13 … Q-22, A-09, A-10). All assumptions confirmed and turned into rules. New rules: asset names may repeat, category names unique per language, Admin cannot change own role, at least one active Admin, nearby check excludes the asset being edited, Arabic default language, performance numbers are targets. |
+| 1.0 | 2026-12-10 | Status changed to **Approved**: the Business Owner reviewed the final version and replied «كمل» ("continue"). No content change. |
 
 ---
 
@@ -412,16 +413,16 @@ All business questions (Q-01 … Q-22) are answered.
 
 | Item | Value |
 |---|---|
-| Status | **Ready for Business Owner review** (not yet Approved) |
+| Status | **Approved** |
 | Version | 1.0 |
 | Date | 2026-12-10 |
-| Approver (Business Owner) | |
-| Approval date | |
-| Comments | |
+| Approver (Business Owner) | Business Owner |
+| Approval date | 2026-12-10 |
+| Comments | After reviewing the final Phase 01 outputs (version 1.0), the Business Owner replied «كمل» ("continue"). |
 
-Note: on 2026-12-10 the Business Owner approved all business decisions and assumptions (clarifications Q-01 … Q-22, A-09, A-10).
-Approval of Phase 01 as a whole will be given only after the Business Owner reviews this final version and confirms
-that it is complete and consistent with all approved requirements and decisions. Phase 02 does not start before that approval.
+Note: on 2026-12-10 the Business Owner first approved all business decisions and assumptions (clarifications Q-01 … Q-22, A-09, A-10).
+On the same day, after reviewing this final version 1.0, the Business Owner approved Phase 01 as a whole by replying «كمل» ("continue").
+Phase 02 (Product Design) may start.
 
 ---
 
