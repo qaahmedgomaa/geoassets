@@ -23,17 +23,27 @@
 - Q-07 means the system needs **user management** (Admin creates and manages users). This was not in the original business input.
 - Q-11 is a technical decision → record it as an ADR in Phase 03.
 
-## Round 2 — remaining minor gaps (found 2026-12-10 while writing the specification)
-These gaps do not block the specification. Each one is written into `requirements.md` as an `ASSUMPTION`
-using the proposed default. The Business Owner confirms or corrects them when approving Phase 01.
+## Round 2 — remaining minor gaps
+- Questions sent: 2026-12-10 (proposed defaults were written as `ASSUMPTION` A-01 … A-10 in `requirements.md` v0.1)
+- Answers received: 2026-12-10
+- Answers are recorded exactly as received (Arabic). The numbers (1)–(12) are the item numbers in the Business Owner's reply.
+- Business Owner statement: «جميع قرارات الأعمال والافتراضات المذكورة أعلاه معتمدة». The phase itself is approved only after the Business Owner reviews the final version of the Phase 01 outputs.
 
-| ID | Area | Question | Why it matters | Proposed default | Answer | Status |
+| ID | Area | Question | Why it matters | Proposed default | Answer (Business Owner) | Status |
 |---|---|---|---|---|---|---|
-| Q-13 | Assets | Which asset fields are mandatory, and what are the length limits? | Form validation and test cases | Name, category, status and location are mandatory. Image and notes are optional. Name max 100 characters, notes max 1,000 characters. | | Open |
-| Q-14 | Assets | Is the registration date set automatically by the system, or entered by the user? Can it be edited? | Data integrity and the date-range filter | The system sets it automatically to the creation date. It cannot be edited. | | Open |
-| Q-15 | Assets / Map | Must the asset location be inside Saudi Arabia? | Validation of an invalid location | A location outside Saudi Arabia is rejected with an error message. | | Open |
-| Q-16 | Assets | Which image formats and what maximum file size are allowed? | Storage, upload on mobile networks | JPG or PNG, max 5 MB. | | Open |
-| Q-17 | Categories / Language | Are category names entered in both Arabic and English? Are asset name and notes entered in one language? | Bilingual display and data entry | Category has an Arabic name and an English name, both required and unique. Asset name and notes are free text in a single field (any language). | | Open |
-| Q-18 | Users | What can the Admin do with user accounts (edit, change role, reset password, deactivate, delete)? Can there be more than one Admin? | User management was added by Q-07 and has no details | Admin can create, edit, change role, reset password and deactivate/reactivate users. No hard delete. Several Admins are allowed. An Admin cannot deactivate their own account. A deactivated user cannot log in. | | Open |
-| Q-19 | General | Which calendar and date format are used: Gregorian or Hijri? | Saudi context, display of registration date | Gregorian calendar, format DD/MM/YYYY, time zone Asia/Riyadh. | | Open |
-| Q-20 | Nearby assets | Is the nearby check also done when an asset is edited (location or category changed)? Does it include archived assets? | Completeness of duplicate prevention | Yes, the same warning is shown on edit when location or category changes. Only active assets are checked. | | Open |
+| Q-13 | Assets | Which asset fields are mandatory, and what are the length limits? | Form validation and test cases | Name, category, status and location are mandatory. Image and notes are optional. Name max 100 characters, notes max 1,000 characters. | (1) الحقول الإجبارية: معتمد كما هو، بما في ذلك الحد الأقصى لعدد الحروف. | Answered |
+| Q-14 | Assets | Is the registration date set automatically by the system, or entered by the user? Can it be edited? | Data integrity and the date-range filter | The system sets it automatically to the creation date. It cannot be edited. | (2) تاريخ التسجيل: معتمد. | Answered |
+| Q-15 | Assets / Map | Must the asset location be inside Saudi Arabia? | Validation of an invalid location | A location outside Saudi Arabia is rejected with an error message. | (3) الموقع الجغرافي: معتمد، يجب أن يكون الموقع داخل حدود المملكة العربية السعودية. | Answered |
+| Q-16 | Assets | Which image formats and what maximum file size are allowed? | Storage, upload on mobile networks | JPG or PNG, max 5 MB. | (4) الصورة: معتمد. | Answered |
+| Q-17 | Categories / Language | Are category names entered in both Arabic and English? Are asset name and notes entered in one language? | Bilingual display and data entry | Category has an Arabic name and an English name, both required and unique. Asset name and notes are free text in a single field (any language). | (5) اللغة: معتمد، مع السماح بتكرار اسم الأصل، بينما لا يسمح بتكرار أسماء التصنيفات باللغة نفسها. | Answered |
+| Q-18 | Users | What can the Admin do with user accounts (edit, change role, reset password, deactivate, delete)? Can there be more than one Admin? | User management was added by Q-07 and has no details | Admin can create, edit, change role, reset password and deactivate/reactivate users. No hard delete. Several Admins are allowed. An Admin cannot deactivate their own account. A deactivated user cannot log in. | (6) إدارة المستخدمين: معتمد، مع عدم السماح للمدير بتغيير دوره بنفسه أو إيقاف حسابه. | Answered |
+| Q-19 | General | Which calendar and date format are used: Gregorian or Hijri? | Saudi context, display of registration date | Gregorian calendar, format DD/MM/YYYY, time zone Asia/Riyadh. | (7) التاريخ والتوقيت: معتمد. | Answered |
+| Q-20 | Nearby assets | Is the nearby check also done when an asset is edited (location or category changed)? Does it include archived assets? | Completeness of duplicate prevention | Yes, the same warning is shown on edit when location or category changes. Only active assets are checked. | (8) الأصول المتقاربة: معتمد، مع استبعاد الأصل الجاري تعديله من عملية المقارنة. | Answered |
+| Q-21 | General / Language | What is the default user interface language? | What the user sees before choosing a language | Arabic is the default. The user can switch to English. | (11) لغة النظام الافتراضية: معتمد. | Answered |
+| Q-22 | Users | Can any operation leave the system without an active Admin? | Nobody could manage the system any more | No. Every operation must keep at least one active Admin. | (12) آخر مدير: معتمد، ويجب ألا تؤدي أي عملية إلى عدم وجود مدير نظام نشط واحد على الأقل. | Answered |
+
+### Confirmed technical defaults (no question ID)
+| Item | Proposed default | Answer (Business Owner) | Status |
+|---|---|---|---|
+| A-10 Performance | Page load ≤ 3 s, search/filter ≤ 2 s with 10,000 assets | (9) الأداء: الأرقام المذكورة معتمدة كمستهدفات للأداء، على أن يتم التحقق منها في ظروف اختبار مناسبة وموثقة، وليس باعتبارها ضمانًا مطلقًا بغض النظر عن بيئة التشغيل أو سرعة الاتصال بالإنترنت. | Answered |
+| A-09 Browsers | Latest Chrome, Edge, Safari, Firefox | (10) المتصفحات: معتمد، والمقصود آخر الإصدارات المستقرة. | Answered |
