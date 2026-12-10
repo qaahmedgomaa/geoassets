@@ -2,11 +2,11 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.1 |
+| Version | 1.2 |
 | Date | 2026-12-10 |
 | Input | `docs/01-business-analysis/requirements.md` v1.2 (**Approved**; v1.2 change from DR-10 to be confirmed in this review), `clarifications.md`, Business Owner answers to DQ-01 … DQ-09 (2026-12-10) |
 | Outputs | This document (sections 1–7) and the clickable prototype `docs/02-product-design/prototype/index.html` |
-| Status | **Ready for Business Owner review** — see section 8 |
+| Status | **Ready for Business Owner review** — see section 9 (one design question open: DQ-10) |
 
 ### Version history
 | Version | Date | Change |
@@ -14,6 +14,7 @@
 | 0.1 | 2026-12-10 | Step 1: sitemap, navigation, user flows, design questions DQ-01 … DQ-09. |
 | 1.0 | 2026-12-10 | Business Owner answered DQ-01 … DQ-09. Decisions applied to flows. Step 2 added: screen specifications, message catalog, UI guidelines, requirements coverage, prototype. |
 | 1.1 | 2026-12-10 | Design review in a real browser (desktop + 400 px mobile, AR + EN): findings DR-01 … DR-11 in `review-findings.md`. Fixed in this document and in the prototype: text wrapping rule, toast position, drawer closing, button alignment, legend above the map, map error state on every map, specific success messages (MSG-10 changed, MSG-33 … MSG-38 added), asset number and date hidden on the Add form (requirements.md v1.2). |
+| 1.2 | 2026-12-10 | Automated test run (`prototype-test-report.md`): findings DR-12 … DR-18 added to `review-findings.md`. Fixed: DR-12 (dates entered and shown as DD/MM/YYYY, rule 5.6b, MSG-39), DR-15 (map error state on all three maps), DR-16 (demo quick login restores demo users). DR-13, DR-17, DR-18 recorded as inputs for Phase 03 (new section 8). DR-14 raised as design question DQ-10 (open). Approval moved to section 9. |
 
 Design principles (from the requirements):
 - Simple internal tool for 50 users. Few screens, one main menu. (NFR-09)
@@ -315,7 +316,7 @@ flowchart TD
 
 ## 3. Design Questions
 
-All design questions were answered by the Business Owner on 2026-12-10. Answers are recorded exactly as received (Arabic).
+DQ-01 … DQ-09 were answered by the Business Owner on 2026-12-10. Answers are recorded exactly as received (Arabic). **DQ-10 is open** (from design review DR-14); until it is answered, the prototype keeps usernames case-sensitive.
 The decisions are applied in the flows (section 2), screens (section 4) and prototype.
 
 | ID | Screen / Flow | Question | Why it matters | Proposed default | Answer (Business Owner) | Status |
@@ -329,6 +330,7 @@ The decisions are applied in the flows (section 2), screens (section 4) and prot
 | DQ-07 | FLOW-01 | Should a session end automatically after a period of no activity? | Security on shared/mobile devices; not in requirements. | No business rule now; the technical value is decided in Phase 03 (ADR). | (7) انتهاء الجلسة تلقائيًا: معتمد، وتُترك المدة وآلية التنفيذ للمرحلة الهندسية. | Answered — value and mechanism in Phase 03 |
 | DQ-08 | DLG-06 | Should deactivation and reactivation ask for confirmation? | Confirmation is required for delete (REQ-AST-06) but not stated for users. | Confirm on deactivate (DLG-06); no confirmation on reactivate. | (8) تأكيد إيقاف المستخدم: معتمد، ولا يشترط التأكيد عند إعادة التفعيل. | Answered |
 | DQ-09 | SCR-06, FLOW-02 | What happens if the Admin opens Add Asset and no categories exist? | The category is required (BR-13), so the asset cannot be saved and the form would be a dead end. | Show the message "Add a category first" with a link to the Categories screen. | (9) عدم وجود تصنيفات: معتمد. | Answered |
+| DQ-10 | SCR-01, SCR-08, DLG-05 | Are usernames compared ignoring letter case? (Can "Admin" and "admin" both exist? Can "ADMIN" log in as "admin"?) | Raised by design review DR-14 (test T05, T17): the prototype treats them as different users. No business rule covers it. | Usernames are unique ignoring letter case; login ignores letter case. | | **Open** (raised 2026-12-10, not yet sent to the Business Owner) |
 
 ### 3.1 Decisions applied
 
@@ -398,7 +400,7 @@ The decisions are applied in the flows (section 2), screens (section 4) and prot
 | Search box | Matches asset **name (partial, case-insensitive)** or **asset number** | — (REQ-AST-08) |
 | Category filter | Single choice, "All" by default; names in current language | — |
 | Status filter | Single choice, "All" by default | — |
-| Date from / to | Date pickers, DD/MM/YYYY, inclusive | MSG-15 if from > to; filter not applied (REQ-AST-09 AC4) |
+| Date from / to | Date fields that show and accept **DD/MM/YYYY** in both languages (placeholder "DD/MM/YYYY", left-to-right), inclusive. A calendar picker may be added in Phase 03 only if it also shows DD/MM/YYYY (DR-12) | MSG-39 if the date is not a real DD/MM/YYYY date; MSG-15 if from > to; filter not applied (REQ-AST-09 AC4) |
 | Apply / Clear filters | Apply runs search + filters together; Clear resets search and filters | — |
 | Result count | "N assets" | — |
 | Sort | Newest registration first; **no sort control** | DQ-02 |
@@ -426,7 +428,7 @@ The decisions are applied in the flows (section 2), screens (section 4) and prot
 | Search / filters | Same as SCR-03 and shared with it (REQ-MAP-05). |
 
 - **Actions:** tap marker → popup; "View details" → SCR-05; switch to List view; Admin: "Add asset".
-- **States:** loading · map could not load: MSG-29 with "Try again" and a link to the List view · empty: map of Saudi Arabia with MSG-13 overlay · no results: no markers + MSG-14 overlay with "Clear filters".
+- **States:** loading · map could not load: MSG-29 with "Try again" and a link to the List view (DR-15) · empty: map of Saudi Arabia with MSG-13 overlay · no results: no markers + MSG-14 overlay with "Clear filters".
 - **Covers:** REQ-MAP-02, REQ-MAP-03, REQ-MAP-04, REQ-MAP-05, NFR-04, NFR-06.
 
 ### SCR-05 — Asset details
@@ -436,7 +438,7 @@ The decisions are applied in the flows (section 2), screens (section 4) and prot
   **Desktop:** two columns: data on one side, image and small map on the other. Admin buttons in the title row. A "Back to assets" link (keeps the previous search/filters).
 - **Data shown:** asset number · name · category · status · location (small map; coordinates shown as read-only text) · image · notes (or "—") · registration date.
 - **Actions:** Admin: Edit → SCR-06; Delete → DLG-02. Viewer: none (buttons not shown).
-- **States:** loading · error (MSG-28) · not found / archived → SCR-09 MSG-16 (REQ-AST-04 AC3) · no image → placeholder (REQ-AST-04 AC2) · small map could not load → MSG-29 with "Try again" in place of the small map; all other data is still shown (DR-07) · after delete → SCR-03 with MSG-12.
+- **States:** loading · error (MSG-28) · not found / archived → SCR-09 MSG-16 (REQ-AST-04 AC3) · no image → placeholder (REQ-AST-04 AC2) · small map could not load → MSG-29 with "Try again" in place of the small map; all other data is still shown (DR-07, DR-15) · after delete → SCR-03 with MSG-12.
 - **Covers:** REQ-AST-04, REQ-AST-05 (entry), REQ-AST-06 (entry).
 
 ### SCR-06 — Asset form (Add / Edit)
@@ -460,7 +462,7 @@ The decisions are applied in the flows (section 2), screens (section 4) and prot
 
 - **Actions:** Save; Cancel (back to SCR-05 on edit, or to SCR-03 on add).
 - **Save sequence:** (1) field validation → (2) location inside Saudi Arabia → (3) nearby check when adding, or when editing with a changed location or category (BR-21) → DLG-01 if needed → (4) save, go to SCR-05 with **MSG-10 "Asset added" (add)** or **MSG-30 "Changes saved" (edit)** (DR-09).
-- **States:** loading (edit) · field errors (all shown at once, focus on the first) · image error · busy while saving · server error (MSG-28, data kept) · **no categories** (add): instead of the form, MSG-27 with a link to SCR-07 (DQ-09) · unsaved changes on leave or language switch → DLG-07 (DQ-05) · location map could not load → MSG-29 with "Try again" in place of the map; the asset cannot be saved without a location (DR-07).
+- **States:** loading (edit) · field errors (all shown at once, focus on the first) · image error · busy while saving · server error (MSG-28, data kept) · **no categories** (add): instead of the form, MSG-27 with a link to SCR-07 (DQ-09) · unsaved changes on leave or language switch → DLG-07 (DQ-05) · location map could not load → MSG-29 with "Try again" in place of the map; the asset cannot be saved without a location (DR-07, DR-15).
 - **Covers:** REQ-AST-01, REQ-AST-02, REQ-AST-05, REQ-AST-07, REQ-MAP-01, REQ-MAP-06.
 
 ### SCR-07 — Categories
@@ -545,6 +547,7 @@ Dialogs on mobile open full-width from the bottom; on desktop centered, max widt
 | MSG-36 | User created. | تم إنشاء المستخدم. |
 | MSG-37 | User deactivated. | تم إيقاف المستخدم. |
 | MSG-38 | User reactivated. | تمت إعادة تفعيل المستخدم. |
+| MSG-39 | Enter a valid date as DD/MM/YYYY. | أدخل تاريخًا صحيحًا بصيغة يوم/شهر/سنة (DD/MM/YYYY). |
 
 Rule (DR-09): every success message says what happened. MSG-30 "Changes saved" is used only for edits (asset edit, user edit).
 
@@ -605,6 +608,11 @@ Button content (text and icon) is always centered vertically and horizontally, f
 - User text never makes the page wider than the screen and never pushes other elements off-screen. Columns in grids and flex rows are allowed to shrink (`minmax(0, 1fr)`, `min-width: 0`).
 - Labels next to numbers (dashboard rows, badges) wrap onto a second line and never overlap the number.
 - Check with: a 100-character name without spaces, a 1,000-character note without spaces, and the longest English labels at 360 px width.
+
+### 5.6b Dates (DR-12, NFR-04)
+- Every date is shown **and entered** as DD/MM/YYYY (Gregorian, Asia/Riyadh), in Arabic and in English. This includes date filter fields, not only displayed values.
+- Do not rely on the browser's own date field, because it shows the format of the device (often MM/DD/YYYY). Use a field that always shows DD/MM/YYYY; a calendar picker is allowed only if it also shows DD/MM/YYYY.
+- Date fields are left-to-right in both languages, with the placeholder "DD/MM/YYYY". A date that is not real (e.g. 31/02/2026) or not in this format shows MSG-39.
 
 ### 5.7 RTL / LTR rules
 - Arabic: `dir="rtl"`, text aligned right, menu on the right, drawer from the right. English: the mirror.
@@ -692,6 +700,7 @@ BR-01, BR-14 (read-only fields, SCR-06) · BR-02, BR-06 (status select) · BR-03
   - **Empty data:** remove all assets and categories to see empty states and DQ-09.
   - **Simulate map error:** shows the map error state (MSG-29) on every map: Map view, details map and location picker. Turning it on opens the Map view (DR-07).
   - **Simulate deactivation:** your account is deactivated by another Admin; the next action ends the session (DQ-06). Logging in again as that same user is refused; any other demo login (Admin / Viewer buttons, or the login form as another user) resets the simulation and clears its banner (DR-08).
+  - **Admin / Viewer quick login** always restores that demo user (active, original role), even after it was deactivated or changed (DR-16).
   - **Reset demo data.**
 - **Demo logins:** `admin` / `admin1234` (Admin), `viewer` / `viewer1234` (Viewer), `khalid` / `khalid1234` (inactive — login refused).
 - **Map:** a grey box stands for the map. The dashed rectangle is a rough stand-in for the borders of Saudi Arabia; clicking outside it gives MSG-06. A demo button places the marker 6 m from an existing asset to show the nearby warning (DLG-01).
@@ -699,23 +708,41 @@ BR-01, BR-14 (read-only fields, SCR-06) · BR-02, BR-06 (status select) · BR-03
 
 Not shown in the prototype: MSG-24 (last active Admin) only happens when two Admins act at the same time, which a one-person prototype cannot show; the rule is specified in FLOW-07 and DLG-05/06. Marker grouping (clustering) is described in SCR-04 but not drawn.
 
-Open items for Phase 03 (not design decisions): session timeout value and mechanism (DQ-07); map service and technology (Q-11, NFR-10); final font.
+Inputs for Phase 03 are collected in section 8.
 
 ---
 
-## 8. Approval
+## 8. Notes for engineering (inputs for Phase 03)
+
+These are not design decisions. They are limits of the prototype or technical choices that Phase 03 (Engineering Planning & Solution Design) must handle, each with its source.
+
+| # | Source | Topic | What Phase 03 must do |
+|---|---|---|---|
+| E-01 | DR-13 (test T13), BR-16 | Saudi Arabia boundary | The prototype uses a rectangle (a point in Amman, Jordan is accepted). Validate the location against the **real boundary** of Saudi Arabia, on the server as well as in the form. Record the boundary data source and its licence in an ADR. |
+| E-02 | DR-17 (test T03), NFR-07, BR-12, BR-17, BR-18 | Server-side permissions | The prototype checks roles in the user interface only. Every Admin action must be refused by the server for a Viewer or a user who is not logged in, and BR-17 / BR-18 must be checked on the server (including two Admins acting at the same time). Phase 05 must include API tests that call Admin actions as Viewer and without login. |
+| E-03 | DR-18 (test T29), NFR-09 | Keyboard use of the location picker | The location can be picked with mouse or touch only. The map choice must allow keyboard use (e.g. move the marker with arrow keys, confirm with Enter), without allowing typed coordinates (DQ-04). |
+| E-04 | DQ-07 | Session timeout | Decide the inactivity timeout value and mechanism (ADR). |
+| E-05 | Q-11, NFR-10 | Map service and technology | Choose a map that covers Saudi Arabia, supports marker grouping (SCR-04) and fits licensing and cost (ADR). |
+| E-06 | 5.3 | Font | Choose the final Arabic + Latin font. |
+| E-07 | DR-12, 5.6b | Date fields | Use a date field or picker that always shows DD/MM/YYYY, whatever the device settings. |
+| E-08 | DQ-10 (DR-14) | Username letter case | Apply the Business Owner's answer to DQ-10 (proposed: unique ignoring case; login ignores case). |
+
+---
+
+## 9. Approval
 
 | Item | Value |
 |---|---|
 | Status | **Ready for Business Owner review** (not yet Approved) |
-| Version | 1.1 |
+| Version | 1.2 |
 | Date | 2026-12-10 |
 | Approver (Business Owner) | |
 | Approval date | |
 | Comments | |
 
 Note: on 2026-12-10 the Business Owner answered and approved design questions DQ-01 … DQ-09.
-Design review on 2026-12-10: findings DR-01 … DR-10 are fixed (see `review-findings.md`).
+Design review on 2026-12-10: findings DR-01 … DR-10, DR-12, DR-15, DR-16 are fixed; DR-13, DR-17, DR-18 are inputs for Phase 03 (section 8) (see `review-findings.md`).
+**Open design question (DQ-10, from DR-14):** usernames and letter case. Proposed default: unique ignoring letter case; login ignores letter case. Please answer it with this review.
 **Observation for the Business Owner (DR-11):** the asset name has no minimum length; one character is accepted (approved rule Q-13 / BR-13: required, max 100). Please confirm this is acceptable.
 
 Phase 02 is approved only after the Business Owner reviews these final outputs (this document, `review-findings.md` and the prototype). The approval also confirms the small requirements change in `requirements.md` v1.2 (DR-10).

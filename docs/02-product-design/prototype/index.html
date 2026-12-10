@@ -189,7 +189,7 @@ const I18N = {
     MSG01:'هذا الحقل مطلوب.', MSG02:'الحد الأقصى {n} حرفًا.', MSG03:'اسم المستخدم أو كلمة المرور غير صحيحة.', MSG04:'هذا الحساب موقوف. يرجى التواصل مع مدير النظام.',
     MSG05:'انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.', MSG06:'يجب أن يكون الموقع داخل حدود المملكة العربية السعودية.', MSG07:'حدد الموقع على الخريطة.',
     MSG08:'استخدم صورة بصيغة JPG أو PNG بحجم 5 ميجابايت أو أقل.', MSG09t:'يوجد أصل مشابه قريب', MSG09:'توجد أصول من نفس التصنيف على بعد 10 أمتار أو أقل. هل هذا أصل مختلف؟',
-    MSG10:'تمت إضافة الأصل.', MSG33:'تمت إضافة التصنيف.', MSG34:'تمت إعادة تسمية التصنيف.', MSG35:'تم حذف التصنيف.', MSG36:'تم إنشاء المستخدم.', MSG37:'تم إيقاف المستخدم.', MSG38:'تمت إعادة تفعيل المستخدم.', MSG11:'حذف الأصل {number} – {name}؟ لن يظهر بعد ذلك في القائمة أو الخريطة أو لوحة المؤشرات.', MSG12:'تم حذف الأصل.',
+    MSG10:'تمت إضافة الأصل.', MSG33:'تمت إضافة التصنيف.', MSG34:'تمت إعادة تسمية التصنيف.', MSG35:'تم حذف التصنيف.', MSG36:'تم إنشاء المستخدم.', MSG37:'تم إيقاف المستخدم.', MSG38:'تمت إعادة تفعيل المستخدم.', MSG39:'أدخل تاريخًا صحيحًا بصيغة يوم/شهر/سنة (DD/MM/YYYY).', dateFmt:'DD/MM/YYYY', MSG11:'حذف الأصل {number} – {name}؟ لن يظهر بعد ذلك في القائمة أو الخريطة أو لوحة المؤشرات.', MSG12:'تم حذف الأصل.',
     MSG13:'لا توجد أصول بعد.', MSG14:'لا توجد نتائج. غيّر البحث أو امسح عوامل التصفية.', MSG15:'يجب أن يكون تاريخ «من» قبل تاريخ «إلى» أو مساويًا له.',
     MSG16:'الأصل غير موجود.', MSG17:'ليس لديك صلاحية لفتح هذه الصفحة.', MSG18:'هذا الاسم مستخدم لتصنيف آخر.', MSG19:'لا يمكن حذف هذا التصنيف لأنه مرتبط بأصول.',
     MSG20:'حذف التصنيف {name}؟', MSG21:'اسم المستخدم مستخدم مسبقًا.', MSG22:'يجب ألا تقل كلمة المرور عن 8 أحرف.', MSG23:'لا يمكنك تغيير دورك أو إيقاف حسابك.',
@@ -220,7 +220,7 @@ const I18N = {
     MSG01:'This field is required.', MSG02:'Maximum {n} characters.', MSG03:'Invalid username or password.', MSG04:'This account is inactive. Contact the system administrator.',
     MSG05:'Your session has ended. Please log in again.', MSG06:'The location must be inside Saudi Arabia.', MSG07:'Pick the location on the map.',
     MSG08:'Use a JPG or PNG image of 5 MB or less.', MSG09t:'Similar asset nearby', MSG09:'There are assets of the same category within 10 m. Is this a different asset?',
-    MSG10:'Asset added.', MSG33:'Category added.', MSG34:'Category renamed.', MSG35:'Category deleted.', MSG36:'User created.', MSG37:'User deactivated.', MSG38:'User reactivated.', MSG11:'Delete asset {number} – {name}? It will no longer appear in the list, map or dashboard.', MSG12:'Asset deleted.',
+    MSG10:'Asset added.', MSG33:'Category added.', MSG34:'Category renamed.', MSG35:'Category deleted.', MSG36:'User created.', MSG37:'User deactivated.', MSG38:'User reactivated.', MSG39:'Enter a valid date as DD/MM/YYYY.', dateFmt:'DD/MM/YYYY', MSG11:'Delete asset {number} – {name}? It will no longer appear in the list, map or dashboard.', MSG12:'Asset deleted.',
     MSG13:'No assets yet.', MSG14:'No results. Change the search or clear the filters.', MSG15:'The "From" date must be on or before the "To" date.',
     MSG16:'Asset not found.', MSG17:'You do not have permission to open this page.', MSG18:'This name is already used by another category.', MSG19:'This category cannot be deleted because it is linked to assets.',
     MSG20:'Delete category {name}?', MSG21:'This username is already used.', MSG22:'Password must be at least 8 characters.', MSG23:'You cannot change your own role or deactivate your own account.',
@@ -280,6 +280,11 @@ seed();
 function t(k, p){ let s = (I18N[LANG][k] ?? k); if (p) for (const x in p) s = s.split('{'+x+'}').join(p[x]); return s; }
 function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function fmtDate(iso){ if(!iso) return ''; const [y,m,d] = iso.split('-'); return d+'/'+m+'/'+y; }   // DD/MM/YYYY (NFR-04)
+// DR-12: "DD/MM/YYYY" → "YYYY-MM-DD", or null if it is not a real date
+function parseDMY(s){ const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(s).trim()); if (!m) return null;
+  const d=+m[1], mo=+m[2], y=+m[3], dt=new Date(Date.UTC(y,mo-1,d));
+  if (dt.getUTCFullYear()!==y || dt.getUTCMonth()!==mo-1 || dt.getUTCDate()!==d) return null;
+  return y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0'); }
 function todayRiyadh(){ return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh'}).format(new Date()); }
 function catName(id){ const c = DB.cats.find(c=>c.id===id); return c ? (LANG==='ar'?c.ar:c.en) : '—'; }
 function badge(st){ return `<span class="badge s-${st}"><span class="shape"></span><span>${t(st)}</span></span>`; }
@@ -352,17 +357,21 @@ const A = {
     if (!usr.active){ S.loginMsg='MSG04'; render(); return; }         // BR-19
     S.user = usr; S.loginErr={}; S.loginUser=''; go('#/dashboard');
   },
-  quickLogin(role){ resetSimDeact(); const usr = DB.users.find(x=>x.username===(role==='admin'?'admin':'viewer'));   // DR-08
-    if (!usr.active){ S.user=null; S.route='login'; S.loginMsg='MSG04'; go('#/login'); return; }
-    S.dirty=false; S.user=usr; go('#/dashboard'); },
+  quickLogin(role){ resetSimDeact();                                                          // DR-08
+    const usr = DB.users.find(x=>x.username===(role==='admin'?'admin':'viewer'));
+    usr.active = true; usr.role = role;          // DR-16: the demo user is always restored (active, original role) on a quick login
+    S.dirty=false; S.loginMsg=null; S.user=usr; go('#/dashboard'); },
   logout(){ S.dirty=false; S.user=null; S.loginMsg=null; go('#/login'); },
   toggleDrawer(){ S.drawer=!S.drawer; render(); },
   closeDrawer(){ S.drawer=false; document.querySelectorAll('.side,.backdrop').forEach(e=>e.classList.remove('open')); },   // DR-04 (no re-render: a menu link can still navigate)
   // filters (shared by list and map, REQ-MAP-05)
   fd(k,v){ S.fd[k]=v; },
   applyF(){ if (guard()) return;
-    if (S.fd.from && S.fd.to && S.fd.from > S.fd.to){ S.fErr='MSG15'; render(); return; }   // REQ-AST-09 AC4
-    S.fErr=null; S.f={...S.fd}; S.page=1; S.popup=null; render(); },
+    // DR-12: dates are typed and shown as DD/MM/YYYY; stored internally as YYYY-MM-DD
+    const from = S.fd.from.trim() ? parseDMY(S.fd.from) : '', to = S.fd.to.trim() ? parseDMY(S.fd.to) : '';
+    if (from===null || to===null){ S.fErr='MSG39'; render(); return; }
+    if (from && to && from > to){ S.fErr='MSG15'; render(); return; }                          // REQ-AST-09 AC4
+    S.fErr=null; S.f={...S.fd, from, to}; S.page=1; S.popup=null; render(); },
   clearF(){ S.f={q:'',cat:'',status:'',from:'',to:''}; S.fd={...S.f}; S.fErr=null; S.page=1; render(); },
   toggleFilters(){ S.showFilters=!S.showFilters; render(); },
   pageTo(p){ if (guard()) return; S.page=p; render(); },
@@ -578,8 +587,8 @@ function vAssets(){
       <div class="f-q"><label for="fq">${t('searchPh')}</label><input type="text" id="fq" value="${esc(fd.q)}" oninput="A.fd('q',this.value)" placeholder="${t('searchPh')}"></div>
       <div><label for="fc">${t('category')}</label><select id="fc" onchange="A.fd('cat',this.value)"><option value="">${t('all')}</option>${catOpts}</select></div>
       <div><label for="fs">${t('status')}</label><select id="fs" onchange="A.fd('status',this.value)"><option value="">${t('all')}</option>${stOpts}</select></div>
-      <div><label for="ff">${t('from')}</label><input type="date" id="ff" value="${fd.from}" onchange="A.fd('from',this.value)" class="${S.fErr?'invalid':''}"></div>
-      <div><label for="ft">${t('to')}</label><input type="date" id="ft" value="${fd.to}" onchange="A.fd('to',this.value)" class="${S.fErr?'invalid':''}"></div>
+      <div><label for="ff">${t('from')}</label><input type="text" id="ff" dir="ltr" inputmode="numeric" maxlength="10" placeholder="${t('dateFmt')}" value="${esc(fd.from)}" oninput="A.fd('from',this.value)" class="${S.fErr?'invalid':''}"></div>
+      <div><label for="ft">${t('to')}</label><input type="text" id="ft" dir="ltr" inputmode="numeric" maxlength="10" placeholder="${t('dateFmt')}" value="${esc(fd.to)}" oninput="A.fd('to',this.value)" class="${S.fErr?'invalid':''}"></div>
       <div class="row" style="grid-column:1/-1"><button class="btn primary" type="submit">${t('apply')}</button><button class="btn" type="button" onclick="A.clearF()">${t('clear')}</button></div>
     </form>${S.fErr?`<div class="banner error" role="alert">${t(S.fErr)}</div>`:''}`;
   const all = active(), res = filtered();

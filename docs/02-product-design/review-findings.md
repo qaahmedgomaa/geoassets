@@ -2,10 +2,10 @@
 
 | Item | Value |
 |---|---|
-| Reviewed | `prototype/index.html` and `design.md` v1.0 |
+| Reviewed | `prototype/index.html` and `design.md` v1.0 (manual review); prototype before fixes (automated run, `prototype-test-report.md`) |
 | Review date | 2026-12-10 |
-| How | Real browser, desktop and 400 px mobile width, Arabic (RTL) and English (LTR) |
-| Result | 10 findings fixed in the prototype and in `design.md` v1.1; 1 observation for the Business Owner |
+| How | DR-01 … DR-11: manual review in a real browser, desktop and 400 px mobile, Arabic (RTL) and English (LTR). DR-12 … DR-18: automated Playwright run, 31 checks, 360 / 400 / 768 / 1366 px, AR + EN, Admin + Viewer |
+| Result | DR-01 … DR-10, DR-12, DR-15, DR-16 fixed (prototype + `design.md` v1.2) · DR-11 observation for the Business Owner · DR-13, DR-17, DR-18 recorded as inputs for Phase 03 · DR-14 open as design question DQ-10 |
 
 Severity: **High** = blocks a task or hides information · **Medium** = clearly wrong but there is a workaround · **Low** = cosmetic or wording.
 
@@ -22,9 +22,17 @@ Severity: **High** = blocks a task or hides information · **Medium** = clearly 
 | DR-09 | SCR-05, SCR-06, SCR-07, SCR-08 | Success messages do not say what happened (one generic "saved" message). | Medium | A specific message for each action: asset added / changes saved / asset deleted; category added / renamed / deleted. The same rule is applied to user actions (created / changes saved / deactivated / reactivated). Message catalog 4.10 updated (MSG-10 changed, MSG-33 … MSG-38 added). | Fixed |
 | DR-10 | SCR-06 Add asset | The asset number and registration date are shown on the Add form as "Set automatically", which means nothing before saving. | Low | Hidden on the Add form; shown read-only on the Edit form only. REQ-AST-02 AC2 wording updated in `requirements.md` v1.2 (design change, no business rule changed). | Fixed |
 | DR-11 | SCR-06 Asset name | There is no minimum length for the asset name; a single character is accepted. | — (observation) | No change. The approved rule (Q-13, BR-13) sets only "required" and "max 100". Listed for the Business Owner to confirm during the Phase 02 review. | Observation — for Business Owner |
+| DR-12 | SCR-03 / SCR-04 date filter | Date inputs do not show DD/MM/YYYY (NFR-04): the native browser date field shows its own format, often MM/DD/YYYY. (T09) | Medium | Date fields are typed and shown as DD/MM/YYYY in both languages (placeholder "DD/MM/YYYY", left-to-right). An impossible or wrongly formatted date (e.g. 31/02/2026, 2026-11-01) shows the new message MSG-39 and the filter is not applied. Rule added to UI guidelines 5.6b; SCR-03 updated. | Fixed |
+| DR-13 | SCR-06 location | The Saudi Arabia check uses a rectangle, so a point in Amman, Jordan (31.9, 35.9) is accepted. (T13) | Medium (product) / prototype limit | Not fixed in the prototype (rough stand-in by design). Phase 03 must validate against the real boundary of Saudi Arabia (BR-16) and record the boundary source in an ADR. Recorded in design.md section 8. | Input for Phase 03 |
+| DR-14 | SCR-01, SCR-08 usernames | Usernames are case-sensitive: "Admin" can be created although "admin" exists, and "ADMIN" cannot log in. (T05, T17) | Medium | No business rule exists. Raised as design question DQ-10. Proposed default: usernames are unique ignoring letter case; login ignores letter case. | Open — DQ-10 (Business Owner) |
+| DR-15 | SCR-04, SCR-05, SCR-06 maps | The map error is simulated on the Map view only, not on the details map or the location picker. (T24) | Low | Same fix as DR-07: the map error state (MSG-29, "Try again") is defined in design.md for all three maps and shown on all three in the prototype. | Fixed |
+| DR-16 | Prototype demo control | After "Simulate: my account deactivated", the demo user stays inactive until "Reset demo data". (T23) | Low | Each quick login (Admin / Viewer buttons) restores that demo user: active, with its original role. This also covers a demo user deactivated or changed on the Users screen. | Fixed |
+| DR-17 | All Admin actions | Roles are enforced only in the user interface in the prototype; Admin actions can be called from the browser console. (T03) | High (product) / prototype limit | Not fixed (the prototype has no server). Phase 03 must enforce every role check and BR-17/BR-18 on the server (NFR-07); Phase 05 must include API tests that call Admin actions as Viewer and without login. Recorded in design.md section 8. | Input for Phase 03 / 05 |
+| DR-18 | SCR-06 location picker | There is no keyboard way to pick a location; mouse or touch only. (T29) | Medium (accessibility) | Not fixed now. The Phase 03 map choice must support keyboard use (move the marker with arrow keys, confirm with Enter) or offer another accessible way that still does not allow typing coordinates (DQ-04). Recorded in design.md section 8. | Input for Phase 03 |
 
 ## Re-check after the fixes
 - Prototype script: syntax check passed.
-- Automated smoke checks of the prototype logic: see `WORKLOG.md` for the result of this round.
+- Automated smoke checks of the prototype logic (Node, no browser): 73 of 73 pass after the DR-12 / DR-15 / DR-16 fixes.
+- The Playwright run in `prototype-test-report.md` was made on the version **before** the fixes; it should be re-run on the current prototype.
 - Cross-reference check of `design.md`: every REQ is in the coverage table, and every MSG, SCR, DLG and FLOW reference is defined.
 - Visual layout (wrapping, legend, toast position, drawer) must be checked again in a real browser by the reviewer. Automated checks cannot see the layout.
