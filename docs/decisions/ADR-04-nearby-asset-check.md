@@ -1,0 +1,49 @@
+# ADR-04 — Nearby-asset check (≤ 10 m)
+
+| Item | Value |
+|---|---|
+| Status | **Proposed** (Phase 03 Step 1, for review) |
+| Date | 2026-12-10 |
+| Serves | REQ-MAP-06, REQ-AST-01, REQ-AST-05; BR-07, BR-08, BR-09, BR-21, BR-04; DLG-01, MSG-09 |
+| Related | ADR-01 |
+
+## Context
+Rules (approved, unchanged):
+- Nearby = distance **≤ 10 m** (BR-07), **same category** only (BR-08), **active** assets only, and the **asset being
+  edited is excluded** (BR-21, BR-04).
+- Runs on **add**, and on **edit only when location or category changed** (BR-21).
+- It is a **warning**, not a block: the Admin can "Save anyway" (BR-09, DLG-01).
+- 10,000 assets; the check must be fast and must not be skippable by calling the API directly.
+
+## Options
+
+| Criterion | A. Server: bounding-box query on indexed lat/lng + exact haversine in Python | B. Spatial database (SpatiaLite / PostGIS `ST_DWithin`) | C. Front end only (all assets in the browser) |
+|---|---|---|---|
+| Correctness | Exact (haversine, metres); authoritative | Exact; authoritative | Not authoritative; API calls bypass it |
+| Performance (10,000 assets) | Index range scan returns a handful of rows; < 5 ms | Fast | Must download all assets |
+| Simplicity | Plain SQL + one function | Extra extension, setup, platform-specific | Simple |
+| Licence / cost | Free | Free, more setup | Free |
+| Risk | Low | Medium (install on Windows / CI) | High (rule bypass) |
+
+## Decision
+**Option A — computed on the server inside the create/edit request.**
+
+1. If the request is an edit and neither location nor category changed → no check (BR-21).
+2. Query active assets of the same category with latitude within ±0.0001° (≈ 11 m) and longitude within
+   ±0.0001° / cos(latitude), excluding the asset's own ID — uses a composite index on (category, latitude, longitude)
+   restricted to active assets.
+3. For each candidate, compute the exact haversine distance (Earth radius 6,371,000 m); keep distance ≤ 10.0 m.
+4. If any remain and the request does **not** carry `confirm_nearby=true` → respond **HTTP 409** with
+   `MSG-09` and the list (asset number, name, distance rounded to 0.1 m). Nothing is saved.
+5. The front end shows DLG-01. "Save anyway" re-sends the same request with `confirm_nearby=true` → saved.
+   "Cancel" keeps the form data.
+
+## Reasons
+- Exact, fast and authoritative with the simplest technology (no spatial extension).
+- The 409 + confirm pattern keeps the rule on the server while still allowing "Save anyway" (BR-09).
+
+## Consequences
+- Boundary values are tested exactly: 9.9 m and 10.0 m → warning; 10.1 m → no warning; other category → no
+  warning; archived → no warning; edited asset itself → no warning; edit of name/status only → no check.
+- Two Admins saving the same place at the same second can both succeed without a warning. This is acceptable because
+  the rule is a warning, not a uniqueness constraint (BR-09).
