@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.3 |
+| Version | 1.4 |
 | Date | 2026-12-10 |
 | Input | `docs/01-business-analysis/requirements.md` v1.3 (**Approved**; the v1.2 change from DR-10 is confirmed in this review; v1.3 = Business Owner decision DQ-10), `clarifications.md`, Business Owner answers to DQ-01 … DQ-09 (2026-12-10) |
 | Outputs | This document (sections 1–7) and the clickable prototype `docs/02-product-design/prototype/index.html` |
@@ -16,6 +16,7 @@
 | 1.1 | 2026-12-10 | Design review in a real browser (desktop + 400 px mobile, AR + EN): findings DR-01 … DR-11 in `review-findings.md`. Fixed in this document and in the prototype: text wrapping rule, toast position, drawer closing, button alignment, legend above the map, map error state on every map, specific success messages (MSG-10 changed, MSG-33 … MSG-38 added), asset number and date hidden on the Add form (requirements.md v1.2). |
 | 1.2 | 2026-12-10 | Automated test run (`prototype-test-report.md`): findings DR-12 … DR-18 added to `review-findings.md`. Fixed: DR-12 (dates entered and shown as DD/MM/YYYY, rule 5.6b, MSG-39), DR-15 (map error state on all three maps), DR-16 (demo quick login restores demo users). DR-13, DR-17, DR-18 recorded as inputs for Phase 03 (new section 8). DR-14 raised as design question DQ-10 (open). Approval moved to section 9. |
 | 1.3 | 2026-12-10 | Business Owner answered DQ-10: usernames are case-insensitive, passwords case-sensitive (new BR-22 in requirements.md v1.3). Applied to FLOW-01, FLOW-07, SCR-01, SCR-08, DLG-05, the prototype and E-08. DR-14 resolved. |
+| 1.4 | 2026-12-10 | Enhancement DR-19 (design decision, no business rule change): show/hide toggle on every password field (SCR-01, DLG-05). New UI guideline 5.6c; SCR-01 and DLG-05 updated; NFR-09 coverage updated. |
 
 Design principles (from the requirements):
 - Simple internal tool for 50 users. Few screens, one main menu. (NFR-09)
@@ -372,7 +373,7 @@ The decisions are applied in the flows (section 2), screens (section 4) and prot
 | Field | Type | Validation |
 |---|---|---|
 | Username | text | Required (MSG-01). Any letter case is accepted: "ADMIN" logs in as "admin" (BR-22) |
-| Password | password (masked) | Required (MSG-01). Case-sensitive (BR-22) |
+| Password | password (masked) + show/hide toggle (5.6c, DR-19) | Required (MSG-01). Case-sensitive (BR-22). Masked again after "Log in" is pressed |
 
 - **Actions:** Log in; switch language. No "Sign up" and no "Forgot password" (BR-10, out of scope).
 - **States:** default · field errors · wrong credentials (MSG-03, fields not cleared except password) · inactive account (MSG-04) · session ended (MSG-05 shown on arrival) · busy while checking.
@@ -501,7 +502,7 @@ The decisions are applied in the flows (section 2), screens (section 4) and prot
 | DLG-02 | "Delete asset" | MSG-11 | "Delete" (danger) · "Cancel" (default focus) | REQ-AST-06 |
 | DLG-03 | "Add category" / "Rename category" | Arabic name (required, ≤ 50, unique among Arabic names); English name (required, ≤ 50, unique among English names) | "Save" · "Cancel" | MSG-01, MSG-02, MSG-18 (BR-15) |
 | DLG-04 | "Delete category" | MSG-20 | "Delete" (danger) · "Cancel" | In use → MSG-19 (BR-11) |
-| DLG-05 | "Create user" / "Edit user" | Full name (req, ≤ 100) · Username (req, unique ignoring letter case — "Admin" is refused when "admin" exists, MSG-21; changing only the case of the same user's username is allowed, BR-22) · Password (create: req, ≥ 8; edit: "New password", optional, ≥ 8) · Role (Admin/Viewer; read-only on own account) | "Save" · "Cancel" | MSG-01, MSG-21, MSG-22, MSG-23, MSG-24 |
+| DLG-05 | "Create user" / "Edit user" | Full name (req, ≤ 100) · Username (req, unique ignoring letter case — "Admin" is refused when "admin" exists, MSG-21; changing only the case of the same user's username is allowed, BR-22) · Password (create: req, ≥ 8; edit: "New password", optional, ≥ 8; masked, with show/hide toggle, masked again on Save and when the dialog closes — 5.6c, DR-19) · Role (Admin/Viewer; read-only on own account) | "Save" · "Cancel" | MSG-01, MSG-21, MSG-22, MSG-23, MSG-24 |
 | DLG-06 | "Deactivate user" | MSG-25 | "Deactivate" (danger) · "Cancel" | MSG-24 if it would leave no active Admin (BR-18) |
 | DLG-07 | "Unsaved changes" | MSG-26 | "Discard" · "Stay" (default focus) | DQ-05 |
 
@@ -616,6 +617,13 @@ Button content (text and icon) is always centered vertically and horizontally, f
 - Do not rely on the browser's own date field, because it shows the format of the device (often MM/DD/YYYY). Use a field that always shows DD/MM/YYYY; a calendar picker is allowed only if it also shows DD/MM/YYYY.
 - Date fields are left-to-right in both languages, with the placeholder "DD/MM/YYYY". A date that is not real (e.g. 31/02/2026) or not in this format shows MSG-39.
 
+### 5.6c Password fields (DR-19)
+- Every password field (SCR-01 login, DLG-05 user form) has a **show/hide toggle**: an eye icon button inside the field, at its end (right in English, left in Arabic).
+- The password is **masked by default**. Pressing the button shows it; pressing again masks it. The icon changes (eye / crossed-out eye).
+- The button has an accessible label that matches its action and changes with the state: "إظهار كلمة المرور" / "إخفاء كلمة المرور" in Arabic, "Show password" / "Hide password" in English (also `aria-pressed`). It can be reached and used with the keyboard.
+- The field is **masked again after submit** (Log in, Save) and **when the dialog closes**; a reopened form always starts masked.
+- This is a design decision for usability on mobile (NFR-09). It does not change any business rule (passwords stay case-sensitive, BR-22).
+
 ### 5.7 RTL / LTR rules
 - Arabic: `dir="rtl"`, text aligned right, menu on the right, drawer from the right. English: the mirror.
 - Use start/end, not left/right, in all layouts.
@@ -684,7 +692,7 @@ All 27 REQs are covered.
 | NFR-06 Performance targets | Paging, clustering, loading states |
 | NFR-07 Security | Login required, Access denied page, session end (FLOW-01), role visibility 1.4 |
 | NFR-08 Data protection | No public screens; user data limited to name, username, role, status |
-| NFR-09 Usability | One-click menu 1.2, messages say how to fix (4.10), 5.6 |
+| NFR-09 Usability | One-click menu 1.2, messages say how to fix (4.10), 5.6, show/hide password (5.6c, DR-19) |
 | NFR-10 Map service | No technology chosen; map placeholder in prototype; Phase 03 ADR |
 
 ### 6.3 Business rules with a visible design element
@@ -736,7 +744,7 @@ These are not design decisions. They are limits of the prototype or technical ch
 | Item | Value |
 |---|---|
 | Status | **Ready for Business Owner review** (not yet Approved) |
-| Version | 1.3 |
+| Version | 1.4 |
 | Date | 2026-12-10 |
 | Approver (Business Owner) | |
 | Approval date | |

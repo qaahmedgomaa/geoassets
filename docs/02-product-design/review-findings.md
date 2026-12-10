@@ -5,9 +5,9 @@
 | Reviewed | `prototype/index.html` and `design.md` v1.0 (manual review); prototype before fixes (automated run, `prototype-test-report.md`) |
 | Review date | 2026-12-10 |
 | How | DR-01 … DR-11: manual review in a real browser, desktop and 400 px mobile, Arabic (RTL) and English (LTR). DR-12 … DR-18: automated Playwright run, 31 checks, 360 / 400 / 768 / 1366 px, AR + EN, Admin + Viewer |
-| Result | DR-01 … DR-10, DR-12, DR-15, DR-16 fixed (prototype + `design.md` v1.2) · DR-11 observation for the Business Owner · DR-13, DR-17, DR-18 recorded as inputs for Phase 03 · DR-14 resolved by design question DQ-10 (Business Owner decision, BR-22) |
+| Result | DR-01 … DR-10, DR-12, DR-15, DR-16 fixed (prototype + `design.md` v1.2) · DR-11 observation for the Business Owner · DR-13, DR-17, DR-18 recorded as inputs for Phase 03 · DR-14 resolved by design question DQ-10 (Business Owner decision, BR-22) · DR-19 enhancement added (design decision) |
 
-Severity: **High** = blocks a task or hides information · **Medium** = clearly wrong but there is a workaround · **Low** = cosmetic or wording.
+Severity: **High** = blocks a task or hides information · **Medium** = clearly wrong but there is a workaround · **Low** = cosmetic or wording. · **Enhancement** = not a defect; an improvement not required by any REQ.
 
 | ID | Screen | Finding | Severity | Fix | Status |
 |---|---|---|---|---|---|
@@ -29,10 +29,11 @@ Severity: **High** = blocks a task or hides information · **Medium** = clearly 
 | DR-16 | Prototype demo control | After "Simulate: my account deactivated", the demo user stays inactive until "Reset demo data". (T23) | Low | Each quick login (Admin / Viewer buttons) restores that demo user: active, with its original role. This also covers a demo user deactivated or changed on the Users screen. | Fixed |
 | DR-17 | All Admin actions | Roles are enforced only in the user interface in the prototype; Admin actions can be called from the browser console. (T03) | High (product) / prototype limit | Not fixed (the prototype has no server). Phase 03 must enforce every role check and BR-17/BR-18 on the server (NFR-07); Phase 05 must include API tests that call Admin actions as Viewer and without login. Recorded in design.md section 8. | Input for Phase 03 / 05 |
 | DR-18 | SCR-06 location picker | There is no keyboard way to pick a location; mouse or touch only. (T29) | Medium (accessibility) | Not fixed now. The Phase 03 map choice must support keyboard use (move the marker with arrow keys, confirm with Enter) or offer another accessible way that still does not allow typing coordinates (DQ-04). Recorded in design.md section 8. | Input for Phase 03 |
+| DR-19 | SCR-01 Login, DLG-05 User form | **Enhancement, not a defect.** There is no way to show the password while typing, which makes typing errors likely on mobile. Not required by any REQ; added for usability on mobile (NFR-09). **Design decision, no business rule change** (passwords stay case-sensitive, BR-22; min 8 characters). | Enhancement | Show/hide toggle (eye icon button) on every password field: login (SCR-01) and user form (DLG-05). Masked by default; accessible label in both languages ("إظهار كلمة المرور" / "إخفاء كلمة المرور", "Show password" / "Hide password") that changes with the state; the field is masked again after submit and when the dialog closes; the button sits at the end of the field and mirrors in RTL / LTR. Rule added to UI guidelines 5.6c and to SCR-01 / DLG-05. | Done |
 
 ## Re-check after the fixes
 - Prototype script: syntax check passed.
-- Automated smoke checks of the prototype logic (Node, no browser): 73 of 73 pass after the DR-12 / DR-15 / DR-16 fixes.
+- Automated smoke checks of the prototype logic (Node, no browser): 88 of 88 pass after the DR-12 / DR-15 / DR-16 fixes, BR-22 (DQ-10) and DR-19.
 - The Playwright run in `prototype-test-report.md` was made on the version **before** the fixes; it should be re-run on the current prototype.
 - Cross-reference check of `design.md`: every REQ is in the coverage table, and every MSG, SCR, DLG and FLOW reference is defined.
 - Visual layout (wrapping, legend, toast position, drawer) must be checked again in a real browser by the reviewer. Automated checks cannot see the layout.

@@ -57,6 +57,11 @@
   .req{color:var(--danger)}
   input[type=text],input[type=password],input[type=date],select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:#fff}
   textarea{min-height:100px}
+  /* DR-19: show/hide password toggle at the inline end of the field (mirrors in RTL) */
+  .pw{position:relative}
+  .pw input{padding-inline-end:52px}
+  .pw-toggle{position:absolute;top:0;inset-inline-end:0;width:48px;height:44px;display:flex;align-items:center;justify-content:center;border:none;background:none;color:var(--text2);cursor:pointer;border-radius:6px}
+  .pw-toggle:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
   .invalid{border-color:var(--danger)!important}
   .err{color:var(--danger);font-size:14px;margin-top:4px}
   .err::before{content:"⚠ "}
@@ -195,7 +200,7 @@ const I18N = {
     MSG20:'حذف التصنيف {name}؟', MSG21:'اسم المستخدم مستخدم مسبقًا.', MSG22:'يجب ألا تقل كلمة المرور عن 8 أحرف.', MSG23:'لا يمكنك تغيير دورك أو إيقاف حسابك.',
     MSG24:'غير مسموح: يجب أن يبقى مدير نظام نشط واحد على الأقل.', MSG25:'إيقاف {name}؟ لن يتمكن من تسجيل الدخول.', MSG26:'تجاهل التغييرات غير المحفوظة؟',
     MSG27:'أضف تصنيفًا أولًا.', MSG28:'حدث خطأ. حاول مرة أخرى.', MSG29:'تعذر تحميل الخريطة. حاول مرة أخرى أو استخدم القائمة.', MSG30:'تم حفظ التغييرات.', MSG31:'لا توجد صورة', MSG32:'تعذر تحديد موقعك. حدد الموقع على الخريطة.',
-    samplePhoto:'صورة تجريبية'
+    samplePhoto:'صورة تجريبية', showPw:'إظهار كلمة المرور', hidePw:'إخفاء كلمة المرور'
   },
   en: {
     proto:'Prototype — demo controls:', asAdmin:'Log in as Admin', asViewer:'Log in as Viewer', emptyData:'Empty data',
@@ -226,7 +231,7 @@ const I18N = {
     MSG20:'Delete category {name}?', MSG21:'This username is already used.', MSG22:'Password must be at least 8 characters.', MSG23:'You cannot change your own role or deactivate your own account.',
     MSG24:'Not allowed: the system must keep at least one active Admin.', MSG25:'Deactivate {name}? They will not be able to log in.', MSG26:'Discard unsaved changes?',
     MSG27:'Add a category first.', MSG28:'Something went wrong. Try again.', MSG29:'The map could not be loaded. Try again, or use the list.', MSG30:'Changes saved.', MSG31:'No image', MSG32:'Your location is not available. Pick the location on the map.',
-    samplePhoto:'Sample photo'
+    samplePhoto:'Sample photo', showPw:'Show password', hidePw:'Hide password'
   }
 };
 
@@ -346,6 +351,7 @@ function applyLang(l){ LANG=l; try{ localStorage.setItem('geoassets-lang', l); }
    ========================================================================= */
 const A = {
   login(){
+    maskPw('lp');                                                                                // DR-19: masked again on submit
     const u = document.getElementById('lu').value.trim(), p = document.getElementById('lp').value;
     S.loginErr = {}; S.loginMsg=null; S.loginUser=u;
     if (!u) S.loginErr.u = 'MSG01'; if (!p) S.loginErr.p = 'MSG01';
@@ -361,6 +367,7 @@ const A = {
     const usr = DB.users.find(x=>x.username===(role==='admin'?'admin':'viewer'));
     usr.active = true; usr.role = role;          // DR-16: the demo user is always restored (active, original role) on a quick login
     S.dirty=false; S.loginMsg=null; S.user=usr; go('#/dashboard'); },
+  togglePw(id){ const i=document.getElementById(id); setPw(id, i.type==='password'); i.focus(); },   // DR-19
   logout(){ S.dirty=false; S.user=null; S.loginMsg=null; go('#/login'); },
   toggleDrawer(){ S.drawer=!S.drawer; render(); },
   closeDrawer(){ S.drawer=false; document.querySelectorAll('.side,.backdrop').forEach(e=>e.classList.remove('open')); },   // DR-04 (no re-render: a menu link can still navigate)
@@ -437,7 +444,7 @@ const A = {
     DB.cats = DB.cats.filter(c=>c.id!==id); toast('MSG35'); },
   // users
   userForm(id){ if (guard()) return; const u = DB.users.find(u=>u.id===id); S.dialog={type:'user', id:id||null, fullName:u?u.fullName:'', username:u?u.username:'', role:u?u.role:'viewer', err:{}, top:null}; render(); },
-  saveUser(){ if (guard()) return; const d=S.dialog, self = d.id===S.user.id;
+  saveUser(){ if (guard()) return; maskPw('upw'); const d=S.dialog, self = d.id===S.user.id;   // DR-19: masked again on submit
     d.fullName=document.getElementById('ufn').value.trim(); d.username=document.getElementById('uun').value.trim();
     const pw=document.getElementById('upw').value; if (!self) d.role=document.getElementById('uro').value; d.err={}; d.top=null;
     if (!d.fullName) d.err.fullName='MSG01'; else if (d.fullName.length>100) d.err.fullName='MSG02:100';
@@ -533,6 +540,19 @@ function view(){
     default: return vDash();
   }
 }
+/* DR-19: password field with show/hide toggle. Masked by default; every re-render and every submit masks it again,
+   so it is masked after submit and when the dialog closes. The button sits at the inline end (right in EN, left in AR). */
+const EYE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>';
+function pwField(id, cls, ac){
+  return `<div class="pw"><input type="password" id="${id}" class="${cls}" autocomplete="${ac}">
+    <button type="button" class="pw-toggle" id="${id}-t" onclick="A.togglePw('${id}')" aria-controls="${id}" aria-pressed="false" aria-label="${t('showPw')}" title="${t('showPw')}">${EYE}</button></div>`;
+}
+function setPw(id, show){ const i=document.getElementById(id), b=document.getElementById(id+'-t'); if (!i) return;
+  i.type = show ? 'text' : 'password';
+  if (b){ const l=t(show?'hidePw':'showPw'); b.setAttribute('aria-pressed', String(show)); b.setAttribute('aria-label', l); b.title=l; b.innerHTML = show ? EYE_OFF : EYE; } }
+function maskPw(id){ setPw(id, false); }
+
 function msgPage(m,h,k){ return `<div class="card"><h1>${t(m)}</h1><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="${h}">${t(k)}</a></div>`; }
 function errTxt(code){ if(!code) return ''; const [k,n]=code.split(':'); return `<div class="err">${t(k,{n})}</div>`; }
 
@@ -548,7 +568,7 @@ function vLogin(){
       <label for="lu">${t('username')} <span class="req">*</span></label>
       <input type="text" id="lu" value="${esc(S.loginUser||'')}" class="${e.u?'invalid':''}" autocomplete="username">${errTxt(e.u)}
       <label for="lp">${t('password')} <span class="req">*</span></label>
-      <input type="password" id="lp" class="${e.p?'invalid':''}" autocomplete="current-password">${errTxt(e.p)}
+      ${pwField('lp', e.p?'invalid':'', 'current-password')}${errTxt(e.p)}
       <div style="margin-top:16px"><button class="btn primary" style="width:100%" type="submit">${t('loginBtn')}</button></div>
     </form>
     <p class="hint" style="margin-top:16px">${t('demoLogins')}</p>
@@ -739,7 +759,7 @@ function dialog(){
       return box(t(d.id?'editUser':'createUser'), `${d.top?`<div class="banner error" role="alert">${t(d.top)}</div>`:''}
         <label for="ufn">${t('fullName')} <span class="req">*</span></label><input type="text" id="ufn" value="${esc(d.fullName)}" class="${d.err.fullName?'invalid':''}">${errTxt(d.err.fullName)}
         <label for="uun">${t('username')} <span class="req">*</span></label><input type="text" id="uun" dir="ltr" value="${esc(d.username)}" class="${d.err.username?'invalid':''}">${errTxt(d.err.username)}
-        <label for="upw">${d.id?t('newPw'):t('password')} ${d.id?'':'<span class="req">*</span>'}</label><input type="password" id="upw" class="${d.err.pw?'invalid':''}">${errTxt(d.err.pw)}
+        <label for="upw">${d.id?t('newPw'):t('password')} ${d.id?'':'<span class="req">*</span>'}</label>${pwField('upw', d.err.pw?'invalid':'', 'new-password')}${errTxt(d.err.pw)}
         <label for="uro">${t('role')} <span class="req">*</span></label>
         ${self ? `<div class="ro">${t(d.role==='admin'?'rAdmin':'rViewer')}</div><div class="hint">${t('MSG23')}</div>`
                : `<select id="uro"><option value="viewer" ${d.role==='viewer'?'selected':''}>${t('rViewer')}</option><option value="admin" ${d.role==='admin'?'selected':''}>${t('rAdmin')}</option></select>`}`,
