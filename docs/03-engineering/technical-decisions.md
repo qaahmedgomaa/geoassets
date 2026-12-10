@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.5 |
+| Version | 0.6 |
 | Date | 2026-12-10 |
 | Inputs | `requirements.md` v1.3 (Approved) · `design.md` v1.4 (Complete — pending joint review) · `review-findings.md` · `prototype-test-report.md` · prototype · **new input: organization's existing stack (React, Node.js, Esri / ArcGIS)** · user review notes on v0.1 |
 | Status | **Complete — pending joint review** (Business Owner reviews Phases 01–03 together). ADR-01 and ADR-02 reviewed by the user on 2026-12-10: accepted as written. |
@@ -18,6 +18,7 @@ recorded in `design.md` section 9 and in `CLAUDE.md`: Phases 01–03 are reviewe
 | 0.3 | 2026-12-10 | User reviewed ADR-01 and ADR-02: **accepted as written**. Added **TQ-09** (organization's Node framework, language and database — to confirm with the development team). |
 | 0.4 | 2026-12-10 | Step 2 (technical-spec.md): added `@fastify/compress` (MIT) for gzip of the map data (NFR-06) and listed Fastify's built-in logger pino (MIT) in the licence table. No decision changed. |
 | 0.5 | 2026-12-10 | User review of technical-spec.md: ADR-05 rev 3 (custom Knex session store named; scrypt N=2^16, r=8, p=2 with explicit `maxmem` 128 MiB); ADR-06 rev 3 (libvips LGPL note); licence table completed (session store, libvips review flag); new section 2a "Licence points for the joint review". |
+| 0.6 | 2026-12-10 | Step 3: added **TQ-10** (plan length: Must scope ≈ 22.5 h ≈ 2.8 working days vs. the ~2-day target). |
 
 ---
 
@@ -137,6 +138,7 @@ with the proposed default until an answer arrives.
 | TQ-07 | Hosting / data | Where will the production system be **hosted**, and who provides **HTTPS**? User names are personal data (Saudi PDPL). | Data location, HTTPS, cost | Delivered to run on the organization's own server in Saudi Arabia, behind its HTTPS proxy (same as its other Node apps); no cloud service chosen by the project | | Sent — default applied until answered |
 | TQ-08 | Base map (Q-11, ADR-02) | **Is an ArcGIS account / API key available for this project?** (ArcGIS Location Platform key with the "Static basemap tiles" privilege, restricted to the app's domain — or the organization's own ArcGIS basemap service URL.) | The organization uses Esri; Esri basemaps would match its other apps, but need an account, key and acceptance of Esri terms (possible pay-as-you-go cost after the free allowance) | **Until answered:** Leaflet with a configurable tile provider, **OSM for dev/demo**; the Esri basemap is switched on by configuration (`MAP_PROVIDER=esri` + key) with no code change | | **Open — Business Owner (new)** |
 | TQ-09 | Stack details (ADR-01) | **Which Node framework (Express / Fastify / NestJS), language (JavaScript / TypeScript) and database do the organization's existing apps use?** | ADR-01 aligns with the organization's stack; these details were not given. Matching them makes maintenance easier | **Until answered:** Fastify, JavaScript, SQLite via Knex, as in ADR-01. If the answer differs, the change is made at task **T-01** (project setup) and recorded as an **ADR-01 revision**; API, data model and rules in the technical spec do not change. | | Open — **user** (confirm with the development team) |
+| TQ-10 | Plan length (`tasks.md`) | The Must scope is estimated at **≈ 22.5 h ≈ 2.8 working days** (AI-assisted), about 0.8 day above the ~2-day target. Plan **3 working days**, or keep 2 days and apply the cut list in `tasks.md` (E2E on 2 projects, 10k timing and some widths moved to Phase 05, simpler Admin screens)? | All REQs except one AC are Must (approved), so only non-functional extras can be cut without the Business Owner | Plan 3 working days; keep the cut list as fallback | | Open — **user / manager** |
 
 ---
 
