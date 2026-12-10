@@ -6,7 +6,7 @@
 | Date | 2026-12-10 |
 | Input | `docs/01-business-analysis/requirements.md` v1.3 (**Approved**; the v1.2 change from DR-10 is confirmed in this review; v1.3 = Business Owner decision DQ-10), `clarifications.md`, Business Owner answers to DQ-01 … DQ-09 (2026-12-10) |
 | Outputs | This document (sections 1–7) and the clickable prototype `docs/02-product-design/prototype/index.html` |
-| Status | **Ready for Business Owner review** — see section 9 |
+| Status | **Complete — pending joint review with Phases 01 and 03** (not Approved; see section 9) |
 
 ### Version history
 | Version | Date | Change |
@@ -17,6 +17,7 @@
 | 1.2 | 2026-12-10 | Automated test run (`prototype-test-report.md`): findings DR-12 … DR-18 added to `review-findings.md`. Fixed: DR-12 (dates entered and shown as DD/MM/YYYY, rule 5.6b, MSG-39), DR-15 (map error state on all three maps), DR-16 (demo quick login restores demo users). DR-13, DR-17, DR-18 recorded as inputs for Phase 03 (new section 8). DR-14 raised as design question DQ-10 (open). Approval moved to section 9. |
 | 1.3 | 2026-12-10 | Business Owner answered DQ-10: usernames are case-insensitive, passwords case-sensitive (new BR-22 in requirements.md v1.3). Applied to FLOW-01, FLOW-07, SCR-01, SCR-08, DLG-05, the prototype and E-08. DR-14 resolved. |
 | 1.4 | 2026-12-10 | Enhancement DR-19 (design decision, no business rule change): show/hide toggle on every password field (SCR-01, DLG-05). New UI guideline 5.6c; SCR-01 and DLG-05 updated; NFR-09 coverage updated. |
+| 1.4 | 2026-12-10 | Status changed to "Complete — pending joint review with Phases 01 and 03" after the Business Owner's voice message of 2026-12-10, 19:30 (see section 9). No content change. |
 
 Design principles (from the requirements):
 - Simple internal tool for 50 users. Few screens, one main menu. (NFR-09)
@@ -743,7 +744,7 @@ These are not design decisions. They are limits of the prototype or technical ch
 
 | Item | Value |
 |---|---|
-| Status | **Ready for Business Owner review** (not yet Approved) |
+| Status | **Complete — pending joint review with Phases 01 and 03** (not yet Approved) |
 | Version | 1.4 |
 | Date | 2026-12-10 |
 | Approver (Business Owner) | |
@@ -755,5 +756,5 @@ Design review on 2026-12-10: findings DR-01 … DR-10, DR-12, DR-15, DR-16 are f
 DQ-10 (from DR-14) was answered by the Business Owner on 2026-12-10: usernames are case-insensitive, passwords case-sensitive (BR-22, requirements.md v1.3). No design question is open.
 **Observation for the Business Owner (DR-11):** the asset name has no minimum length; one character is accepted (approved rule Q-13 / BR-13: required, max 100). Please confirm this is acceptable.
 
-Phase 02 is approved only after the Business Owner reviews these final outputs (this document, `review-findings.md` and the prototype). The approval also confirms the small requirements change in `requirements.md` v1.2 (DR-10).
-Phase 03 does not start before that approval.
+Originally, Phase 02 was to be approved on its own after the Business Owner reviewed these final outputs (this document, `review-findings.md` and the prototype). The approval also confirms the small requirements change in `requirements.md` v1.2 (DR-10).
+**Business Owner decision (voice message, 2026-12-10, 19:30):** continue to Phase 03 now. The Business Owner will not approve phase by phase. After Phase 03 he will review Business Analysis, Product Design and the Plan together in the repository, before Implementation (Phase 04) starts. This document is therefore complete but **not Approved**; its approval is part of that joint review.

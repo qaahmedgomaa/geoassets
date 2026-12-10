@@ -21,6 +21,11 @@ not only the final app. Every phase must leave clear, reviewable outputs in the 
 Rules:
 - Do not start a phase until the previous phase's output is marked **Approved** in its document.
 - If you are asked to work on a later phase while an earlier one is not approved, stop and say so.
+- **Joint review of Phases 01–03 (Business Owner decision, voice message 2026-12-10, 19:30):** the Business Owner
+  does not approve phase by phase. Phase 02 may start or continue, and Phase 03 may start, without separate approval
+  of Phase 02. After Phase 03, the Business Owner reviews Business Analysis, Product Design and the Plan together in
+  the repo. **Phase 04 (Implementation) does not start until Phases 01, 02 and 03 are all marked Approved** after
+  that joint review. Phase 02 and 03 documents use the status "Complete — pending joint review" until then.
 - Out of scope for now: governance, hooks, automation of the process itself.
 
 ## Working rules for the AI
