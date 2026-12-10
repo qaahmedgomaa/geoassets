@@ -350,7 +350,7 @@ const A = {
     S.loginErr = {}; S.loginMsg=null; S.loginUser=u;
     if (!u) S.loginErr.u = 'MSG01'; if (!p) S.loginErr.p = 'MSG01';
     if (Object.keys(S.loginErr).length){ render(); return; }
-    const usr = DB.users.find(x=>x.username===u && x.pw===p);
+    const usr = DB.users.find(x=>x.username.toLowerCase()===u.toLowerCase() && x.pw===p);   // BR-22: username any letter case, password exact
     if (!usr){ S.loginMsg='MSG03'; render(); return; }                // does not say which field is wrong
     // DR-08: logging in as another user resets the simulated deactivation; the deactivated user stays refused (demo of BR-19)
     if (S.simDeactId && usr.id!==S.simDeactId) resetSimDeact();
@@ -441,7 +441,7 @@ const A = {
     d.fullName=document.getElementById('ufn').value.trim(); d.username=document.getElementById('uun').value.trim();
     const pw=document.getElementById('upw').value; if (!self) d.role=document.getElementById('uro').value; d.err={}; d.top=null;
     if (!d.fullName) d.err.fullName='MSG01'; else if (d.fullName.length>100) d.err.fullName='MSG02:100';
-    if (!d.username) d.err.username='MSG01'; else if (DB.users.some(u=>u.username===d.username && u.id!==d.id)) d.err.username='MSG21';
+    if (!d.username) d.err.username='MSG01'; else if (DB.users.some(u=>u.username.toLowerCase()===d.username.toLowerCase() && u.id!==d.id)) d.err.username='MSG21';   // BR-22: unique ignoring letter case
     if (!d.id && !pw) d.err.pw='MSG01'; else if (pw && pw.length<8) d.err.pw='MSG22';
     if (Object.keys(d.err).length){ render(); return; }
     const u = d.id ? DB.users.find(u=>u.id===d.id) : null;

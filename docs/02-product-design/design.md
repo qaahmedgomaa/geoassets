@@ -2,11 +2,11 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.2 |
+| Version | 1.3 |
 | Date | 2026-12-10 |
-| Input | `docs/01-business-analysis/requirements.md` v1.2 (**Approved**; v1.2 change from DR-10 to be confirmed in this review), `clarifications.md`, Business Owner answers to DQ-01 … DQ-09 (2026-12-10) |
+| Input | `docs/01-business-analysis/requirements.md` v1.3 (**Approved**; the v1.2 change from DR-10 is confirmed in this review; v1.3 = Business Owner decision DQ-10), `clarifications.md`, Business Owner answers to DQ-01 … DQ-09 (2026-12-10) |
 | Outputs | This document (sections 1–7) and the clickable prototype `docs/02-product-design/prototype/index.html` |
-| Status | **Ready for Business Owner review** — see section 9 (one design question open: DQ-10) |
+| Status | **Ready for Business Owner review** — see section 9 |
 
 ### Version history
 | Version | Date | Change |
@@ -15,6 +15,7 @@
 | 1.0 | 2026-12-10 | Business Owner answered DQ-01 … DQ-09. Decisions applied to flows. Step 2 added: screen specifications, message catalog, UI guidelines, requirements coverage, prototype. |
 | 1.1 | 2026-12-10 | Design review in a real browser (desktop + 400 px mobile, AR + EN): findings DR-01 … DR-11 in `review-findings.md`. Fixed in this document and in the prototype: text wrapping rule, toast position, drawer closing, button alignment, legend above the map, map error state on every map, specific success messages (MSG-10 changed, MSG-33 … MSG-38 added), asset number and date hidden on the Add form (requirements.md v1.2). |
 | 1.2 | 2026-12-10 | Automated test run (`prototype-test-report.md`): findings DR-12 … DR-18 added to `review-findings.md`. Fixed: DR-12 (dates entered and shown as DD/MM/YYYY, rule 5.6b, MSG-39), DR-15 (map error state on all three maps), DR-16 (demo quick login restores demo users). DR-13, DR-17, DR-18 recorded as inputs for Phase 03 (new section 8). DR-14 raised as design question DQ-10 (open). Approval moved to section 9. |
+| 1.3 | 2026-12-10 | Business Owner answered DQ-10: usernames are case-insensitive, passwords case-sensitive (new BR-22 in requirements.md v1.3). Applied to FLOW-01, FLOW-07, SCR-01, SCR-08, DLG-05, the prototype and E-08. DR-14 resolved. |
 
 Design principles (from the requirements):
 - Simple internal tool for 50 users. Few screens, one main menu. (NFR-09)
@@ -122,7 +123,7 @@ Dashed lines = Admin only.
 Legend: rectangles = screens or steps, diamonds = decisions, edges marked `❌` = error / negative paths from the acceptance criteria.
 
 ### FLOW-01 — Log in / log out / session end
-Covers: REQ-USR-01, REQ-USR-02, BR-19, NFR-02, NFR-07, Q-21, DQ-01, DQ-06, DQ-07
+Covers: REQ-USR-01, REQ-USR-02, BR-19, BR-22, NFR-02, NFR-07, Q-21, DQ-01, DQ-06, DQ-07, DQ-10
 
 ```mermaid
 flowchart TD
@@ -135,7 +136,7 @@ flowchart TD
     LG -->|"No"| F["Enter username + password → Log in"]
     F --> V{"Fields filled?"}
     V -->|"❌ No"| E1["Field error: required"] --> F
-    V -->|"Yes"| C{"Credentials valid?"}
+    V -->|"Yes"| C{"Credentials valid? (username any letter case; password exact case)"}
     C -->|"❌ No"| E2["'Invalid username or password' (does not say which)"] --> F
     C -->|"Yes"| AC{"Account active?"}
     AC -->|"❌ No"| E3["Login refused: account inactive"] --> F
@@ -267,7 +268,7 @@ flowchart TD
 ```
 
 ### FLOW-07 — Manage users
-Covers: REQ-USR-03, REQ-USR-04, REQ-USR-05, BR-10, BR-17, BR-18, BR-19, DQ-06, DQ-08
+Covers: REQ-USR-03, REQ-USR-04, REQ-USR-05, BR-10, BR-17, BR-18, BR-19, BR-22, DQ-06, DQ-08, DQ-10
 
 ```mermaid
 flowchart TD
@@ -275,7 +276,7 @@ flowchart TD
     S0(["Viewer opens Users URL"]) -->|"❌"| AD["SCR-09 Access denied"]
     L --> C["Create → DLG-05 empty"]
     C --> CS["Save"]
-    CS --> CV{"All fields filled, password ≥ 8, username unique?"}
+    CS --> CV{"All fields filled, password ≥ 8, username unique ignoring letter case?"}
     CV -->|"❌ No"| CE["Field error; user not created"] --> C
     CV -->|"Yes"| COK["User created as Active"] --> L
     L --> E["Edit → DLG-05 filled"]
@@ -284,7 +285,7 @@ flowchart TD
     SELF -->|"No"| ED["Name, username, role, new password editable"]
     RO --> ES["Save"]
     ED --> ES
-    ES --> EV{"Username unique? Would any active Admin remain?"}
+    ES --> EV{"Username unique ignoring letter case (other users only)? Would any active Admin remain?"}
     EV -->|"❌ No"| EE["Error message; nothing changes"] --> E
     EV -->|"Yes"| EOK["Saved; role change applies at next login"] --> L
     L --> D["Deactivate (other user) → DLG-06 confirm"]
@@ -316,7 +317,7 @@ flowchart TD
 
 ## 3. Design Questions
 
-DQ-01 … DQ-09 were answered by the Business Owner on 2026-12-10. Answers are recorded exactly as received (Arabic). **DQ-10 is open** (from design review DR-14); until it is answered, the prototype keeps usernames case-sensitive.
+All design questions (DQ-01 … DQ-10) were answered by the Business Owner on 2026-12-10. Answers are recorded exactly as received (Arabic). DQ-10 came from design review finding DR-14.
 The decisions are applied in the flows (section 2), screens (section 4) and prototype.
 
 | ID | Screen / Flow | Question | Why it matters | Proposed default | Answer (Business Owner) | Status |
@@ -330,7 +331,7 @@ The decisions are applied in the flows (section 2), screens (section 4) and prot
 | DQ-07 | FLOW-01 | Should a session end automatically after a period of no activity? | Security on shared/mobile devices; not in requirements. | No business rule now; the technical value is decided in Phase 03 (ADR). | (7) انتهاء الجلسة تلقائيًا: معتمد، وتُترك المدة وآلية التنفيذ للمرحلة الهندسية. | Answered — value and mechanism in Phase 03 |
 | DQ-08 | DLG-06 | Should deactivation and reactivation ask for confirmation? | Confirmation is required for delete (REQ-AST-06) but not stated for users. | Confirm on deactivate (DLG-06); no confirmation on reactivate. | (8) تأكيد إيقاف المستخدم: معتمد، ولا يشترط التأكيد عند إعادة التفعيل. | Answered |
 | DQ-09 | SCR-06, FLOW-02 | What happens if the Admin opens Add Asset and no categories exist? | The category is required (BR-13), so the asset cannot be saved and the form would be a dead end. | Show the message "Add a category first" with a link to the Categories screen. | (9) عدم وجود تصنيفات: معتمد. | Answered |
-| DQ-10 | SCR-01, SCR-08, DLG-05 | Are usernames compared ignoring letter case? (Can "Admin" and "admin" both exist? Can "ADMIN" log in as "admin"?) | Raised by design review DR-14 (test T05, T17): the prototype treats them as different users. No business rule covers it. | Usernames are unique ignoring letter case; login ignores letter case. | | **Open** (raised 2026-12-10, not yet sent to the Business Owner) |
+| DQ-10 | SCR-01, SCR-08, DLG-05 | Are usernames compared ignoring letter case? (Can "Admin" and "admin" both exist? Can "ADMIN" log in as "admin"?) | Raised by design review DR-14 (test T05, T17): the prototype treats them as different users. No business rule covers it. | Usernames are unique ignoring letter case; login ignores letter case. | نعم، معتمد. أسماء المستخدمين غير حساسة لحالة الأحرف (Case-insensitive)، سواء عند إنشاء الحساب أو تعديله أو تسجيل الدخول. بالتالي، Admin وadmin وADMIN تعتبر نفس اسم المستخدم، ولا يسمح بتكرارها، ويمكن تسجيل الدخول باستخدام أي حالة للأحرف. أما كلمة المرور فتظل حساسة لحالة الأحرف (Case-sensitive). | Answered — new business rule BR-22 (requirements.md v1.3) |
 
 ### 3.1 Decisions applied
 
@@ -345,6 +346,7 @@ The decisions are applied in the flows (section 2), screens (section 4) and prot
 | DQ-07 | Automatic session timeout exists; duration and mechanism are decided in Phase 03. | FLOW-01; open item for Phase 03 (section 7) |
 | DQ-08 | Deactivate asks for confirmation; reactivate does not. | FLOW-07, DLG-06, SCR-08 |
 | DQ-09 | No categories → "Add a category first" with a link to Categories. | FLOW-02, SCR-06 |
+| DQ-10 | Usernames are case-insensitive (Admin = admin = ADMIN): unique ignoring case on create and edit; login accepts any case. Passwords stay case-sensitive. | BR-22 (requirements.md v1.3), FLOW-01, FLOW-07, SCR-01, SCR-08, DLG-05, prototype |
 
 ---
 
@@ -369,13 +371,13 @@ The decisions are applied in the flows (section 2), screens (section 4) and prot
 
 | Field | Type | Validation |
 |---|---|---|
-| Username | text | Required (MSG-01) |
-| Password | password (masked) | Required (MSG-01) |
+| Username | text | Required (MSG-01). Any letter case is accepted: "ADMIN" logs in as "admin" (BR-22) |
+| Password | password (masked) | Required (MSG-01). Case-sensitive (BR-22) |
 
 - **Actions:** Log in; switch language. No "Sign up" and no "Forgot password" (BR-10, out of scope).
 - **States:** default · field errors · wrong credentials (MSG-03, fields not cleared except password) · inactive account (MSG-04) · session ended (MSG-05 shown on arrival) · busy while checking.
 - **Language:** last choice on this device; Arabic on first use. (DQ-01, Q-21)
-- **Covers:** REQ-USR-01, REQ-USR-02 AC1–AC2, BR-10, BR-19, NFR-02.
+- **Covers:** REQ-USR-01, REQ-USR-02 AC1–AC2, BR-10, BR-19, BR-22, NFR-02.
 
 ### SCR-02 — Dashboard (home)
 - **Purpose:** show simple indicators of active assets. (REQ-DSH-01 … 03)
@@ -480,7 +482,7 @@ The decisions are applied in the flows (section 2), screens (section 4) and prot
 - **Roles:** Admin only. Viewer → SCR-09 "Access denied".
 - **Layout — mobile:** "Create user" button; list of cards: full name, username, role, Active/Inactive badge, actions "Edit" and "Deactivate"/"Reactivate".
   **Desktop:** table: Full name · Username · Role · Status · actions.
-- **Actions:** Create → DLG-05; Edit → DLG-05; Deactivate (other users, active) → DLG-06; Reactivate (inactive) → immediate, no confirmation (DQ-08). **No delete** (BR-19). On the Admin's own row: no Deactivate action; in DLG-05 the role is read-only (BR-17).
+- **Actions:** Create → DLG-05; Edit → DLG-05; Deactivate (other users, active) → DLG-06; Reactivate (inactive) → immediate, no confirmation (DQ-08). **No delete** (BR-19). On the Admin's own row: no Deactivate action; in DLG-05 the role is read-only (BR-17). Usernames are shown as entered; duplicates are checked ignoring letter case (BR-22).
 - **Success messages (DR-09):** create → MSG-36 "User created" · edit → MSG-30 "Changes saved" · deactivate → MSG-37 "User deactivated" · reactivate → MSG-38 "User reactivated".
 - **States:** loading · error (MSG-28) · refused change (MSG-23, MSG-24).
 - **Covers:** REQ-USR-03, REQ-USR-04, REQ-USR-05.
@@ -499,7 +501,7 @@ The decisions are applied in the flows (section 2), screens (section 4) and prot
 | DLG-02 | "Delete asset" | MSG-11 | "Delete" (danger) · "Cancel" (default focus) | REQ-AST-06 |
 | DLG-03 | "Add category" / "Rename category" | Arabic name (required, ≤ 50, unique among Arabic names); English name (required, ≤ 50, unique among English names) | "Save" · "Cancel" | MSG-01, MSG-02, MSG-18 (BR-15) |
 | DLG-04 | "Delete category" | MSG-20 | "Delete" (danger) · "Cancel" | In use → MSG-19 (BR-11) |
-| DLG-05 | "Create user" / "Edit user" | Full name (req, ≤ 100) · Username (req, unique) · Password (create: req, ≥ 8; edit: "New password", optional, ≥ 8) · Role (Admin/Viewer; read-only on own account) | "Save" · "Cancel" | MSG-01, MSG-21, MSG-22, MSG-23, MSG-24 |
+| DLG-05 | "Create user" / "Edit user" | Full name (req, ≤ 100) · Username (req, unique ignoring letter case — "Admin" is refused when "admin" exists, MSG-21; changing only the case of the same user's username is allowed, BR-22) · Password (create: req, ≥ 8; edit: "New password", optional, ≥ 8) · Role (Admin/Viewer; read-only on own account) | "Save" · "Cancel" | MSG-01, MSG-21, MSG-22, MSG-23, MSG-24 |
 | DLG-06 | "Deactivate user" | MSG-25 | "Deactivate" (danger) · "Cancel" | MSG-24 if it would leave no active Admin (BR-18) |
 | DLG-07 | "Unsaved changes" | MSG-26 | "Discard" · "Stay" (default focus) | DQ-05 |
 
@@ -686,7 +688,7 @@ All 27 REQs are covered.
 | NFR-10 Map service | No technology chosen; map placeholder in prototype; Phase 03 ADR |
 
 ### 6.3 Business rules with a visible design element
-BR-01, BR-14 (read-only fields, SCR-06) · BR-02, BR-06 (status select) · BR-03 (image control) · BR-04, BR-05 (no archive screen; archived hidden) · BR-07 … 09, BR-21 (DLG-01) · BR-10 (no sign-up) · BR-11 (MSG-19) · BR-12 (role visibility 1.4) · BR-13 (required category) · BR-15 (MSG-18) · BR-16 (MSG-06) · BR-17 (MSG-23, read-only own role) · BR-18 (MSG-24) · BR-19 (no delete user, MSG-04) · BR-20 (no duplicate-name error).
+BR-01, BR-14 (read-only fields, SCR-06) · BR-02, BR-06 (status select) · BR-03 (image control) · BR-04, BR-05 (no archive screen; archived hidden) · BR-07 … 09, BR-21 (DLG-01) · BR-10 (no sign-up) · BR-11 (MSG-19) · BR-12 (role visibility 1.4) · BR-13 (required category) · BR-15 (MSG-18) · BR-16 (MSG-06) · BR-17 (MSG-23, read-only own role) · BR-18 (MSG-24) · BR-19 (no delete user, MSG-04) · BR-20 (no duplicate-name error) · BR-22 (username letter case: SCR-01, DLG-05, MSG-21).
 
 ---
 
@@ -725,7 +727,7 @@ These are not design decisions. They are limits of the prototype or technical ch
 | E-05 | Q-11, NFR-10 | Map service and technology | Choose a map that covers Saudi Arabia, supports marker grouping (SCR-04) and fits licensing and cost (ADR). |
 | E-06 | 5.3 | Font | Choose the final Arabic + Latin font. |
 | E-07 | DR-12, 5.6b | Date fields | Use a date field or picker that always shows DD/MM/YYYY, whatever the device settings. |
-| E-08 | DQ-10 (DR-14) | Username letter case | Apply the Business Owner's answer to DQ-10 (proposed: unique ignoring case; login ignores case). |
+| E-08 | DQ-10 (DR-14), BR-22 | Username letter case | Compare usernames ignoring letter case on the server (uniqueness on create/edit, and login), e.g. with a case-insensitive unique index. Passwords stay case-sensitive. |
 
 ---
 
@@ -734,7 +736,7 @@ These are not design decisions. They are limits of the prototype or technical ch
 | Item | Value |
 |---|---|
 | Status | **Ready for Business Owner review** (not yet Approved) |
-| Version | 1.2 |
+| Version | 1.3 |
 | Date | 2026-12-10 |
 | Approver (Business Owner) | |
 | Approval date | |
@@ -742,7 +744,7 @@ These are not design decisions. They are limits of the prototype or technical ch
 
 Note: on 2026-12-10 the Business Owner answered and approved design questions DQ-01 … DQ-09.
 Design review on 2026-12-10: findings DR-01 … DR-10, DR-12, DR-15, DR-16 are fixed; DR-13, DR-17, DR-18 are inputs for Phase 03 (section 8) (see `review-findings.md`).
-**Open design question (DQ-10, from DR-14):** usernames and letter case. Proposed default: unique ignoring letter case; login ignores letter case. Please answer it with this review.
+DQ-10 (from DR-14) was answered by the Business Owner on 2026-12-10: usernames are case-insensitive, passwords case-sensitive (BR-22, requirements.md v1.3). No design question is open.
 **Observation for the Business Owner (DR-11):** the asset name has no minimum length; one character is accepted (approved rule Q-13 / BR-13: required, max 100). Please confirm this is acceptable.
 
 Phase 02 is approved only after the Business Owner reviews these final outputs (this document, `review-findings.md` and the prototype). The approval also confirms the small requirements change in `requirements.md` v1.2 (DR-10).

@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.2 |
+| Version | 1.3 |
 | Date | 2026-12-10 |
 | Sources | `docs/00-input/business-requirements.md`, `docs/01-business-analysis/clarifications.md` (Q-01 … Q-22, A-09, A-10); `docs/02-product-design/design.md` DQ-04 (v1.1) |
 | Status | **Approved** — Business Owner, 2026-12-10 (see section 11) |
@@ -15,6 +15,7 @@
 | 1.0 | 2026-12-10 | Status changed to **Approved**: the Business Owner reviewed the final version and replied «كمل» ("continue"). No content change. |
 | 1.1 | 2026-12-10 | REQ-MAP-01 AC3 changed: "My location" (GPS) is an optional enhancement (priority **Could**), and the location is picked on the map only, with no manual coordinate entry. Source: Phase 02 design question DQ-04, Business Owner decision of 2026-12-10. The rest of REQ-MAP-01 stays **Must**. |
 | 1.2 | 2026-12-10 | REQ-AST-02 AC2 reworded: the asset number is not shown on the Add form (assigned on save) and is shown read-only on the Edit form. Source: Phase 02 design review finding DR-10. This is a design change only; no business rule changed (BR-01 still applies: system-generated, unique, not editable). To be confirmed by the Business Owner in the Phase 02 review. |
+| 1.3 | 2026-12-10 | New business rule BR-22: usernames are case-insensitive (Admin, admin and ADMIN are the same username); uniqueness ignores letter case on create and edit; login accepts any letter case; passwords stay case-sensitive. Acceptance criteria updated: REQ-USR-01 (AC6, AC7), REQ-USR-03 (AC2), REQ-USR-04 (AC5, AC7). Data model 4.3 updated. Source: Phase 02 design question DQ-10 (from design review DR-14), **Business Owner decision** of 2026-12-10. |
 
 ---
 
@@ -92,8 +93,8 @@ Notes:
 | Field | Description | Type | Required | Rules |
 |---|---|---|---|---|
 | Full name | Display name | Text | Yes | Max 100 characters. |
-| Username | Login name | Text | Yes | Unique. |
-| Password | Login secret | Text | Yes | Min 8 characters. Stored hashed, never shown. (NFR-07) |
+| Username | Login name | Text | Yes | Unique, ignoring letter case ("Admin" = "admin" = "ADMIN"). Stored as entered. (BR-22) |
+| Password | Login secret | Text | Yes | Min 8 characters. Case-sensitive. Stored hashed, never shown. (NFR-07, BR-22) |
 | Role | Access level | List | Yes | Admin or Viewer. An Admin cannot change their own role. (Q-18, BR-17) |
 | Active | Can the user log in | Yes/No | Yes | Default Yes. A user is deactivated, never deleted. (Q-18, BR-19) |
 
@@ -112,6 +113,8 @@ Notes:
 - **AC3 (negative)** Given a wrong username or password, When the user logs in, Then the system shows "Invalid username or password" and does not say which one is wrong.
 - **AC4 (negative)** Given a deactivated user, When they log in with correct credentials, Then login is refused. (BR-19)
 - **AC5 (negative)** Given a user who is not logged in, When they open any page URL directly, Then they are sent to the login page.
+- **AC6** Given an active user with username "admin", When they log in as "ADMIN" or "Admin" with the correct password, Then login succeeds as the same user. (BR-22)
+- **AC7 (negative)** Given a user whose password is "Riyadh2026", When they log in with "riyadh2026" (different letter case), Then login is refused with "Invalid username or password". (BR-22)
 - Priority: **Must**
 
 #### REQ-USR-02 — Log out
@@ -123,7 +126,7 @@ Notes:
 #### REQ-USR-03 — Create user account
 *As an Admin, I want to create user accounts with a role, so that staff can use the system without self-registration.* (Q-07, Q-18)
 - **AC1** Given an Admin on the Users page, When they enter full name, unique username, password (≥ 8 characters) and role (Admin or Viewer), and save, Then the user is created as Active and appears in the user list.
-- **AC2 (negative)** Given a username that already exists, When the Admin saves, Then the system shows an error and does not create the user.
+- **AC2 (negative)** Given a username that already exists, including in a different letter case (e.g. "Admin" when "admin" exists), When the Admin saves, Then the system shows an error and does not create the user. (BR-22)
 - **AC3 (negative)** Given a missing required field or a password shorter than 8 characters, When the Admin saves, Then the system shows a field error and does not save.
 - **AC4 (negative)** Given a Viewer, When they try to open the Users page or call its action directly, Then access is denied.
 - **AC5 (negative)** Given the login page, When any visitor looks for a "Sign up" option, Then none exists. (BR-10)
@@ -135,8 +138,9 @@ Notes:
 - **AC2** Given two active Admins A and B, When A changes B's role to Viewer, Then the change is saved (A is still an active Admin).
 - **AC3** Given an existing user, When the Admin sets a new password, Then the user can log in only with the new password.
 - **AC4 (negative)** Given an Admin edits their own account, Then the role field is read-only, and a direct request to change their own role is refused. (BR-17)
-- **AC5 (negative)** Given the Admin edits a username to one that already exists, When they save, Then an error is shown and nothing changes.
+- **AC5 (negative)** Given the Admin edits a username to one that already exists for another user, including in a different letter case (e.g. "VIEWER" when "viewer" exists), When they save, Then an error is shown and nothing changes. (BR-22)
 - **AC6 (negative)** Given any role change that would leave no active Admin, When it is saved, Then it is refused with a message. (BR-18)
+- **AC7** Given user "fahad", When the Admin changes only the letter case of that user's own username to "Fahad", Then it is saved (it is the same username, not a duplicate). (BR-22)
 - Priority: **Must**
 
 #### REQ-USR-05 — Deactivate / reactivate user
@@ -348,6 +352,7 @@ Notes:
 | BR-19 | User accounts are deactivated, never deleted. A deactivated user cannot log in. | Q-18 |
 | BR-20 | Asset names may be duplicated. | Q-17 |
 | BR-21 | The nearby check runs when an asset is added, and when an asset's location or category is changed. It compares only active assets and excludes the asset being edited. | Q-20 |
+| BR-22 | Usernames are case-insensitive: Admin, admin and ADMIN are the same username. Uniqueness is checked ignoring letter case on create and edit, and login accepts any letter case. Passwords stay case-sensitive. | DQ-10 |
 
 ---
 
@@ -416,7 +421,7 @@ All business questions (Q-01 … Q-22) are answered.
 | Item | Value |
 |---|---|
 | Status | **Approved** |
-| Version | 1.2 |
+| Version | 1.3 |
 | Date | 2026-12-10 |
 | Approver (Business Owner) | Business Owner |
 | Approval date | 2026-12-10 |
@@ -429,6 +434,8 @@ Phase 02 (Product Design) may start.
 Version 1.1 (2026-12-10): REQ-MAP-01 AC3 was changed by a Business Owner decision during Phase 02 (DQ-04). The Business Owner made this decision, so the Approved status stays; the change is listed in the version history.
 
 Version 1.2 (2026-12-10): REQ-AST-02 AC2 was reworded after the Phase 02 design review (DR-10). It changes only where the number is shown, not any business rule. The Business Owner confirms it during the Phase 02 review.
+
+Version 1.3 (2026-12-10): new business rule BR-22 (usernames case-insensitive, passwords case-sensitive), decided by the Business Owner in answer to Phase 02 design question DQ-10. The Business Owner made this decision, so the Approved status stays; the change is listed in the version history.
 
 ---
 
@@ -457,7 +464,7 @@ Version 1.2 (2026-12-10): REQ-AST-02 AC2 was reworded after the Phase 02 design 
 | Used in Saudi Arabia | NFR-04, NFR-10, BR-16 |
 | 50 users, 10,000 assets | NFR-05, NFR-06 |
 | Simple, easy experience | NFR-09 |
-| Data protection and user permissions | NFR-07, NFR-08, Permissions matrix, REQ-USR-01 … -05, BR-17, BR-18 |
+| Data protection and user permissions | NFR-07, NFR-08, Permissions matrix, REQ-USR-01 … -05, BR-17, BR-18, BR-22 |
 
 ## Appendix B — Coverage of Business Owner decisions
 
@@ -475,6 +482,7 @@ Version 1.2 (2026-12-10): REQ-AST-02 AC2 was reworded after the Phase 02 design 
 | Q-10 Search by name/number; filter by category, status, date range; list and map | REQ-AST-08, REQ-AST-09, REQ-MAP-05 |
 | Q-11 Map technology chosen by the team | NFR-10 (ADR in Phase 03) |
 | DQ-04 (Phase 02) Location picked on the map only; "My location" optional | REQ-MAP-01 AC1, AC3 (Could) |
+| DQ-10 (Phase 02) Usernames case-insensitive; passwords case-sensitive | BR-22, REQ-USR-01 AC6–AC7, REQ-USR-03 AC2, REQ-USR-04 AC5, AC7, data model 4.3 |
 | Q-12 No export/import/extra reports | Out of Scope |
 | Q-13 Mandatory fields and limits | BR-13, REQ-AST-01 |
 | Q-14 Registration date by system | BR-14 |
