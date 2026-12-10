@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.3 |
+| Version | 0.4 |
 | Date | 2026-12-10 |
 | Inputs | `requirements.md` v1.3 · `design.md` v1.4 · `technical-spec.md` v0.4 · ADR-08 rev 4 (testing tools) · `tasks.md` |
 | Status | **Complete — pending joint review** |
@@ -12,6 +12,7 @@
 | 0.1 | First version (Step 3). |
 | 0.2 | User review: XSS (TC-19, TC-65), boundary pairs for every limit (TC-87), security negatives (TC-88), Arabic search normalization (TC-89, TQ-11), load test with autocannon in TC-74; defects tracked as GitHub Issues (7.2). |
 | 0.3 | Stack corrected to ASP.NET Core (ADR-01 rev 3, ADR-08 rev 4): server unit + API tests with **xUnit + `WebApplicationFactory` on SQLite + coverlet**; front-end unit tests with Vitest; Playwright and autocannon unchanged. Tools, environments, CI and a few TC wordings updated (TC-03, TC-04, TC-13, TC-21, TC-26, TC-74). **All TC IDs, scope and gates unchanged.** |
+| 0.4 | Simple, reliable delivery (ADR-09 rev 4): **TC-90** clean-machine check of the reviewer package (Phase 06 gate), **TC-91** demo-mode guard; release level added to section 2; CI section 9 extended. |
 
 ---
 
@@ -32,6 +33,7 @@
 | **Manual** | Browsers, all widths, RTL review, keyboard, map behaviour, screen flows, performance with 10,000 assets, usability, data protection review | Checklists below; browsers; optional Postman collection (`tests/postman/`, the organization's usual format) for exploratory API checks (not a gate) | Phase 05 | Phase 05 exit |
 | **Load** | 50 concurrent users on the list, map and dashboard APIs with 10,000 assets (TC-74) | autocannon (MIT), `npm run load` | Phase 04 T-28 (first run), Phase 05 (measured) | Phase 05 exit (NFR-05 / NFR-06) |
 | **Static** | Lint, format, vulnerable dependencies | `dotnet format --verify-no-changes` + .NET analyzers (warnings as errors); ESLint (MIT); `dotnet list package --vulnerable --include-transitive`; `npm audit --omit=dev --audit-level=high` | CI | Phase 04 gate |
+| **Release** | Reviewer package on a fresh `windows-latest` runner: download from the GitHub Release, unzip, start, smoke check (TC-90) | PowerShell in `release.yml` | On every version tag | **Phase 06 gate** "runs from a clean setup" |
 
 **Coverage target** (reported by coverlet, not a hard gate): ≥ 85 % lines for `GeoAssets.Api/Rules` and `GeoAssets.Api/Services`;
 100 % of routes in the permission matrix (hard gate via TC-20).
@@ -83,7 +85,7 @@ Demo and test passwords are never used in production (`seed-demo` refuses the `P
 **Entry**
 1. Phase 04 tasks T-01 … T-28 done (or cut with agreement, `tasks.md`).
 2. CI green on `main`: format/lint, server and front-end unit, API (incl. full permission matrix), build, E2E smoke, vulnerability gates.
-3. App runs from a clean clone with `npm ci` → `npm run build` → `dotnet run --project src/GeoAssets.Api -- setup` → `dotnet run --project src/GeoAssets.Api`.
+3. App runs from a clean clone with one command: `scripts/build.ps1 -Run -Demo` (step-by-step commands also work).
 4. Demo and 10k seeds work.
 5. No known open Critical defect.
 
@@ -221,6 +223,7 @@ Type: **U** unit · **A** API · **E** E2E smoke · **M** manual (Phase 05). Tas
 | TC-53 | `GET /config` requires login; returns map settings without secrets for `osm`; key only for `esri` | ADR-02, NFR-08 | T-06 |
 | TC-54 | Unknown `/api` path → 404 envelope; forced error → 500 MSG-28 without stack trace; health public | NFR-07 | T-03 |
 | TC-87 | **Boundary pairs for every limit** — at the limit accepted, one above refused with the right message: asset name 100 ✅ / 101 MSG-02; notes 1,000 ✅ / 1,001 MSG-02; category Arabic and English names 50 ✅ / 51 MSG-02; username 50 ✅ / 51 MSG-02; full name 100 ✅ / 101 MSG-02; password 8 ✅ / 7 MSG-22; image **5,242,880 bytes ✅ / 5,242,881 bytes MSG-08** (P-12). Lengths counted in code points (Arabic and emoji at the limit) | BR-03, BR-13, BR-15, REQ-AST-01 AC4, REQ-AST-07 AC4, REQ-USR-03 AC3, REQ-CAT-02, P-05, P-12 | T-16, T-17 |
+| TC-91 | **Demo-mode guard:** `Demo:Enabled = true` with `Urls` on `0.0.0.0` or a host name → start-up fails with a clear message; with `localhost` → starts; first start on an empty database loads the demo set; second start does **not** re-seed or change data; `seed-demo` refused when demo mode is off | NFR-07, NFR-08, ADR-09 | T-28 |
 | TC-88 | **Security negatives:** search `' OR 1=1 --`, `%`, `_` and `"` → 200 with only literal matches (no extra rows, no 500); `imageUploadId` `../../etc/passwd`, `..%2F..%2Fdata%2Fgeoassets.db`, a non-UUID or unknown UUID → 400 MSG-08, no file read outside `data/tmp`; unknown asset ID → 404 MSG-16; unknown user / category ID → 404; non-numeric or negative IDs → 400 / 404 without stack trace | NFR-07, REQ-AST-08 | T-16, T-17 |
 
 ### 8.3 E2E smoke (each runs in 4 projects: 360 px AR, 360 px EN, 1366 px AR, 1366 px EN; each fails on console errors or CSP violations)
@@ -256,12 +259,21 @@ Type: **U** unit · **A** API · **E** E2E smoke · **M** manual (Phase 05). Tas
 | TC-85 | "My location" (Could): marker placed at device position; refused permission → MSG-32 | REQ-MAP-01 AC3 | T-29 |
 | TC-86 | **API test, only if TQ-05 is confirmed** — login lockout per username + IP: 5 failures → locked from that IP only; other IP not affected; same MSG-03 | NFR-07, TQ-05 | T-31 |
 
+### 8.5 Release (Phase 06 gate)
+
+| TC | Title | Covers | Task |
+|---|---|---|---|
+| TC-90 | **Clean-machine check** (job in `release.yml`, fresh `windows-latest` runner, no checkout): download `GeoAssets-<version>-win-x64.zip` from the GitHub Release, verify SHA-256, unzip, start `GeoAssets.exe` with no `dotnet` / `node` on PATH and an empty `DOTNET_ROOT`; `/api/health` 200 `{"status":"ok"}` within 60 s; `/login` 200 with the app root and its script file 200; demo `admin` and `viewer` log in (200, correct role) and `/api/auth/me` with the cookie 200; console log kept as artefact | Phase 06 gate "runs from a clean setup", NFR-01, ADR-09 | T-32 |
+
 ## 9. Continuous integration
-GitHub Actions on every push and pull request to `main`: `dotnet restore` → `dotnet format --verify-no-changes` →
+GitHub Actions `ci.yml` on every push and pull request to `main` (build steps through `scripts/build.sh`): `dotnet restore` → `dotnet format --verify-no-changes` →
 `dotnet build` → `dotnet test` (unit + API, coverlet report) → `npm ci` → ESLint → Vitest → `npm run build` →
 `dotnet publish` → Playwright smoke (4 projects, Chromium) → `dotnet list package --vulnerable --include-transitive` +
 `npm audit --omit=dev --audit-level=high`. The organization's Jenkins pipeline uses the same steps (ADR-09).
 A red pipeline blocks merging. Playwright traces and screenshots are kept as artefacts on failure.
+
+`release.yml` on a version tag `v*`: full suite → reviewer package (self-contained `win-x64` zip + START-HERE.txt +
+SHA-256) → GitHub Release asset → clean-machine check TC-90 on a fresh `windows-latest` runner.
 
 ## 10. Regression
 Every fixed defect gets a test at the lowest level that can show it (unit → API → E2E), referenced in the bug report.

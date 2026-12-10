@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.4 |
+| Version | 0.5 |
 | Date | 2026-12-10 |
 | Inputs | `requirements.md` v1.3 (Approved) · `design.md` v1.4 (Complete — pending joint review) · `technical-decisions.md` v0.8 and ADR-01 … ADR-09 (ADR-01 rev 3) · prototype |
 | Status | **Complete — pending joint review.** Reviewed by the user on 2026-12-10 and accepted with fixes (v0.2). The Business Owner reviews Phases 01–03 together. |
@@ -15,6 +15,7 @@
 | 0.2 | 2026-12-10 | User review fixes: session store named (custom Knex store, 2.2, 5.1); scrypt parameters N=2^16, r=8, p=2 with explicit `maxmem` 128 MiB and memory per concurrent login (5.2, ADR-05); unknown routes show new **MSG-40** "Page not found" instead of MSG-16 (1.4, 7.2, P-10); libvips LGPL note for the joint review (P-11). |
 | 0.3 | 2026-12-10 | Step 3 review: Arabic search normalization for `name_key` and `q` (TQ-11 default, 2.4, 3.5); 5 MB defined as 5,242,880 bytes (P-12); XSS, boundary-pair, security-negative and load tests added in `test-strategy.md`. |
 | 0.4 | 2026-12-10 | **Stack corrected to ASP.NET Core (TQ-09 answer, ADR-01 rev 3).** Rewritten for .NET: architecture and folder structure (1.1, 1.3), data model as EF Core entities (2), sessions with a ticket store (2.2, 5.1), passwords (5.2), security implementation (5.3–5.7), logging (7.1), configuration and environments (8), risks (9: R-01, R-10 updated; R-15 … R-17 new), review points (P-11 withdrawn). **Unchanged:** business rules, API paths and payloads, error envelope, MSG IDs, check order, screens, NFR approach and test cases. |
+| 0.5 | 2026-12-10 | Simple, reliable delivery (ADR-09 rev 4): `scripts/build.ps1` / `build.sh`, one URL `http://localhost:5000`; `Demo:Enabled` with first-run seed and loopback guard (8.1, 8.3); reviewer package and clean-machine check (8.2); risks R-18, R-19. |
 
 Conventions: IDs as in the requirements (REQ, BR, NFR), design (SCR, DLG, MSG, FLOW, DQ, DR, E) and decisions (ADR, TQ).
 "Server" means the ASP.NET Core API; it is always the source of truth. No code is written in this phase; snippets show
@@ -102,6 +103,8 @@ the JavaScript test tools.
 ```
 GeoAssets.sln, global.json (.NET SDK pin, TQ-12), Directory.Build.props (nullable, warnings as errors, analyzers),
 Directory.Packages.props (central package versions), .config/dotnet-tools.json (dotnet-ef)
+scripts/                   build.ps1 · build.sh (one-command build / run / package, ADR-09) · START-HERE.txt (template for the reviewer zip)
+.github/workflows/         ci.yml (every push) · release.yml (reviewer package, GitHub Release, clean-machine check)
 package.json, package-lock.json, .nvmrc, eslint.config.js, vite.config.js, vitest.config.js, playwright.config.js
 .gitignore (data/, publish/, wwwroot build output, appsettings.*.local.json), .editorconfig
 src/
@@ -664,7 +667,8 @@ app-pool environment variables (ADR-09). Options are bound to typed classes and 
 | Setting | Default | Notes |
 |---|---|---|
 | `ASPNETCORE_ENVIRONMENT` | `Production` (`Development` via launch profile) | Development enables the developer exception page and `appsettings.Development.json` |
-| `Urls` (Kestrel) | `http://127.0.0.1:8000` | Local only; under IIS the binding comes from IIS |
+| `Urls` (Kestrel) | `http://localhost:5000` | Local only; under IIS the binding comes from IIS |
+| `Demo:Enabled` | `false` (`true` in the reviewer package) | First run on an empty database loads the demo data set; start fails if the app listens on a non-loopback address or runs in IIS (8.3, ADR-09) |
 | `DataDir` | `./data` | SQLite file, `images/`, `tmp/`, `keys/`, `logs/`; on IIS outside the site folder (ADR-09) |
 | `ConnectionStrings:GeoAssets` | `Data Source={DataDir}/geoassets.db` | Oracle connection string later (ADR-01) |
 | `Database:Provider` | `Sqlite` | `Oracle` only after Oracle migrations exist (ADR-01) |
@@ -692,17 +696,20 @@ migrations applied (SQLite); every endpoint declares roles.
 
 | Environment | How | Data |
 |---|---|---|
-| Development | `dotnet watch --project src/GeoAssets.Api` + `npm run dev` (Vite proxies `/api`) | `./data` with demo seed |
+| Development — one command | `scripts/build.ps1 -Run -Demo` (or `build.sh --run --demo`): React built into `wwwroot`, one process on `http://localhost:5000` | `./data`, demo data on first run |
+| Development — live reload | `dotnet watch --project src/GeoAssets.Api` + `npm run dev` (Vite proxies `/api`) | `./data` with demo seed |
 | Automated tests | xUnit + `WebApplicationFactory` with a fresh temporary data folder and SQLite file per test class; Playwright starts the **published** app on a free port with a temporary folder; Vitest runs in jsdom | small fixed seed per test |
-| Demo / review | `npm ci` → `npm run build` → `dotnet run --project src/GeoAssets.Api -- setup` → `dotnet run --project src/GeoAssets.Api` (ADR-09) | first Admin from setup; optional demo seed |
+| **Reviewer package** | Release zip (self-contained `win-x64`): unzip → `GeoAssets.exe` → `http://localhost:5000` (ADR-09); verified by the clean-machine check (TC-90) | demo data on first run (demo mode) |
+| Demo / review from source | `scripts/build.ps1 -Run -Demo`, or step by step: `npm ci` → `npm run build` → `dotnet run --project src/GeoAssets.Api -- setup` → `dotnet run --project src/GeoAssets.Api` | first Admin from setup, or demo data in demo mode |
 | Production (organization) | `dotnet publish` → IIS (Hosting Bundle, in-process, HTTPS binding); `Https:Enabled = true` | backups of `DataDir` (`backup` command uses the SQLite online backup API + copies `images/` and `keys/`) |
 
 ### 8.3 Seed and demo data
 Commands of the API executable (`dotnet run --project src/GeoAssets.Api -- <command>`):
 - `seed-demo` — like the prototype: categories Street lights, Trees, Signs, Public benches (benches linked only to
   an archived asset, to show MSG-19); about 46 assets in Saudi cities, all statuses, two within 10 m of each other;
-  users `admin` (Admin), `viewer` (Viewer), `khalid` (inactive). **Demo passwords are printed by the command and only
-  for demo databases**; the command refuses to run when the environment is `Production`.
+  users `admin` / `admin1234` (Admin), `viewer` / `viewer1234` (Viewer), `khalid` (inactive) — the prototype's demo
+  accounts, listed in `START-HERE.txt`. **Demo data only exists in demo mode:** the command (and the automatic first-run
+  seed) runs only when `Demo:Enabled = true`, which itself requires a loopback-only address and no IIS (TC-91).
 - `seed-10k` — 10,000 active assets + 200 archived + 50 users (NFR-05/06 checks).
 - `setup` — never creates demo users; asks for (or reads) the first Admin's credentials.
 
@@ -729,6 +736,8 @@ Commands of the API executable (`dotnet run --project src/GeoAssets.Api -- <comm
 | R-15 | **.NET 8 is out of support since 2026-11-10** (no security fixes) | NFR-07 at risk if GeoAssets is built on .NET 8 | TQ-12: recommended .NET 10 LTS (to 2028-11-14); code identical for both; if the organization requires .NET 8, it accepts the risk in writing |
 | R-16 | IIS refuses large uploads before ASP.NET Core sees them, or SQLite file rights missing for the app-pool identity | Upload or save errors only in production | `web.config` `maxAllowedContentLength` set; `DataDir` rights in the release notes; smoke check after deployment (Phase 06) |
 | R-17 | Later move to Oracle takes longer than planned | Delay at go-live | Provider-neutral entities and queries; known differences listed in ADR-01; Oracle migrations generated and reviewed by the DBA as a separate step |
+| R-18 | Reviewer cannot start the package (SmartScreen warning for an unsigned exe, zip extracted to a read-only folder, port 5000 in use) | Reviewer cannot try the app | START-HERE.txt covers SmartScreen and folder choice; a clear console message if the port is busy (with how to set `Urls`); clean-machine check on every release (TC-90) |
+| R-19 | Demo passwords published in START-HERE.txt | Unauthorized access if a demo build is exposed | Demo mode refuses non-loopback addresses and IIS (TC-91); demo data only on an empty database; never in production settings |
 
 ---
 

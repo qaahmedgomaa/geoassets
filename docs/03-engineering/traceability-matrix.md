@@ -2,15 +2,16 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.3 |
+| Version | 0.4 |
 | Date | 2026-12-10 |
-| Inputs | `requirements.md` v1.3 · `design.md` v1.4 · `technical-spec.md` v0.4 · `tasks.md` v0.3 · `test-strategy.md` v0.3 |
+| Inputs | `requirements.md` v1.3 · `design.md` v1.4 · `technical-spec.md` v0.4 · `tasks.md` v0.4 · `test-strategy.md` v0.4 |
+| Change (v0.4) | Delivery rows added in section 4 (build script, demo mode, reviewer package / clean-machine gate): T-01, T-28, T-32; TC-90, TC-91. |
 | Change (v0.3) | Stack corrected to ASP.NET Core (ADR-01 rev 3): implementation wording in BR-03 (SkiaSharp) and BR-16 (NetTopologySuite). **No row, task or test ID changed**; traceability check re-run on 2026-12-10. |
 | Status | **Complete — pending joint review** |
 
 Columns: requirement → screen(s) / dialog(s) (design.md) → API endpoint(s) (technical-spec.md 3, all under `/api`) →
 implementation task(s) (`tasks.md`) → planned test cases (`test-strategy.md` 8; type **U** unit · **A** API · **E** E2E
-smoke · **M** manual).
+smoke · **M** manual · **R** release check).
 
 ## 1. Functional requirements (27)
 
@@ -106,6 +107,9 @@ smoke · **M** manual).
 | TQ-11 | Arabic search normalization (default: yes, search only) | spec 2.4, 3.5 | T-15 | TC-89 U |
 | P-12 | 5 MB = 5,242,880 bytes | spec 3.1 | T-17 | TC-87 A |
 | Spec 5.7 | Stored XSS protection (React escaping, `textContent` popups, i18n without HTML) | spec 5.7 | T-08, T-23, T-27 | TC-19 U, TC-65 E |
+| ADR-09 | One-command build / run (`scripts/build.ps1`, `build.sh`), one URL | ADR-09 rev 4, spec 8.2 | T-01 | CI builds through `build.sh`; T-01 "done when"; TC-90 R |
+| ADR-09 | Demo mode: first-run seed, loopback / IIS guard | ADR-09, spec 8.1, 8.3 | T-28 | TC-91 A |
+| Phase 06 gate | Runs from a clean setup: reviewer package (self-contained `win-x64` zip, GitHub Release) and clean-machine check | ADR-09, spec 8.2 | T-32 | TC-90 R |
 
 ## 5. Completeness check
 

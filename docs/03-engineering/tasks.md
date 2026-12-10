@@ -2,9 +2,10 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.3 |
+| Version | 0.4 |
 | Date | 2026-12-10 |
 | Inputs | `technical-spec.md` v0.4 · ADR-01 … ADR-09 (ADR-01 rev 3: ASP.NET Core) · `test-strategy.md` (TC IDs) · `traceability-matrix.md` |
+| Change (v0.4) | Simple, reliable delivery (ADR-09 rev 4): build scripts in T-01, demo mode in T-28, new **Phase 06 task T-32** (reviewer package, GitHub Release, clean-machine check). Phase 04 Must ≈ **25.0 h**; with T-32 ≈ **26.25 h**. |
 | Change (v0.3) | Stack corrected to **React + ASP.NET Core Web API + EF Core / SQLite** (TQ-09 answer). Back-end tasks rewritten for .NET; front-end tasks unchanged; task IDs, covered IDs and tests kept. Estimate **≈ 24.5 h** (+1.5 h). |
 | Status | **Complete — pending joint review.** Phase 04 starts only after Phases 01, 02 and 03 are all **Approved** (CLAUDE.md). |
 
@@ -22,7 +23,7 @@
 
 | ID | Task | Covers | Depends | Tests first | Done when | Est. |
 |---|---|---|---|---|---|---|
-| T-01 | **Project setup and CI.** Apply TQ-01 / TQ-12 (.NET SDK pinned in `global.json`; Node LTS in `.nvmrc`). Create the solution of spec 1.3: `GeoAssets.Api` (Web API, controllers), `GeoAssets.UnitTests`, `GeoAssets.ApiTests` (xUnit); `Directory.Build.props` (nullable, warnings as errors, analyzers), `Directory.Packages.props`, NuGet lock files; `GET /api/health`; root `package.json` with Vite + React skeleton building into `wwwroot`, ESLint, Vitest, Playwright config (4 projects: 360/1366 × ar/en, `webServer` = published app); `.gitignore` (`data/`, `publish/`, `wwwroot` build output); `appsettings.json` without secrets. **GitHub Actions:** restore → `dotnet format --verify-no-changes` → build → `dotnet test` → `npm ci` → lint → Vitest → Vite build → publish → Playwright smoke → `dotnet list package --vulnerable` + `npm audit`. Jenkins steps noted for Phase 06. | NFR-07 (supply chain), R-01, R-15 | — | API: health returns 200 `{status:"ok"}`; E2E: built app loads the login page | `dotnet test`, `npm run build`, `dotnet run` work on the Windows dev machine; CI is green on GitHub | 1.25 h |
+| T-01 | **Project setup and CI.** Apply TQ-01 / TQ-12 (.NET SDK pinned in `global.json`; Node LTS in `.nvmrc`). Create the solution of spec 1.3: `GeoAssets.Api` (Web API, controllers), `GeoAssets.UnitTests`, `GeoAssets.ApiTests` (xUnit); `Directory.Build.props` (nullable, warnings as errors, analyzers), `Directory.Packages.props`, NuGet lock files; `GET /api/health`; root `package.json` with Vite + React skeleton building into `wwwroot`, ESLint, Vitest, Playwright config (4 projects: 360/1366 × ar/en, `webServer` = published app); `.gitignore` (`data/`, `publish/`, `wwwroot` build output); `appsettings.json` without secrets (`Urls` = `http://localhost:5000`). **`scripts/build.ps1` and `scripts/build.sh`**: `npm ci` if needed → `npm run build` into `wwwroot` → `dotnet build`; switches `-Run`, `-Demo`, `-Package` (ADR-09). CI builds through `build.sh`. **GitHub Actions:** restore → `dotnet format --verify-no-changes` → build → `dotnet test` → `npm ci` → lint → Vitest → Vite build → publish → Playwright smoke → `dotnet list package --vulnerable` + `npm audit`. Jenkins steps noted for Phase 06. | NFR-07 (supply chain), R-01, R-15 | — | API: health returns 200 `{status:"ok"}`; E2E: built app loads the login page | `dotnet test` passes; **on a fresh clone, `scripts/build.ps1 -Run` (Windows) and `scripts/build.sh --run` (CI, Linux) build the React app into `wwwroot` and one process serves the SPA and `/api/health` on `http://localhost:5000`**; CI is green on GitHub | 1.5 h |
 | T-02 | **Options and database.** Typed options with `ValidateOnStart` (spec 8.1); `GeoAssetsDbContext` (SQLite, WAL, foreign keys ON); entities `User`, `Session`, `Category`, `Asset`, `Counter` with Fluent configurations (unique keys, check constraints, FK RESTRICT, indexes incl. filtered nearby index); first EF Core migration; pending migrations applied at start; counter seed row. | BR-01, BR-02, BR-11, BR-15, BR-22, BR-04 (schema) | T-01 | TC-16, TC-17 | Fresh DB has all tables, keys, checks and indexes; constraint tests pass on real SQLite | 1.0 h |
 | T-03 | **Errors and security baseline.** `ErrorHandlingMiddleware` + `InvalidModelStateResponseFactory` (envelope, DTO error → MSG mapping, 404 JSON for `/api/*`, `MapFallbackToFile` for the SPA, no stack traces); `SecurityHeadersMiddleware` (CSP built from map settings, `Permissions-Policy`, `nosniff`, `X-Frame-Options`, `Cache-Control: no-store` on `/api` JSON, no `Server` header); `OriginCheckMiddleware` (Origin + JSON content type); `UseHsts` when HTTPS; response compression for map and list JSON; Serilog (console + rolling file). | NFR-07, REQ-USR-02 AC2, ADR-05 | T-02 | TC-29, TC-54, TC-28 (Origin part) | Headers and CSP match spec 5.6 for `osm` and `esri`; error envelope matches spec 3.1 | 1.0 h |
 
@@ -84,7 +85,13 @@
 |---|---|---|---|---|---|---|
 | T-26 | **Security completion.** Complete the permission-matrix test for **every** registered endpoint × anonymous / Viewer / Admin / deactivated (fails if an endpoint is missing from the table); check that secrets are never logged; vulnerability gates (`dotnet list package --vulnerable`, `npm audit`) in CI. | NFR-07, NFR-08, BR-12, DR-17 | T-07, T-11, T-16, T-17, T-22, T-24 | TC-20 | Matrix test covers 100 % of endpoints and passes | 0.75 h |
 | T-27 | **E2E smoke suite.** Finish TC-60 … TC-65 (incl. stored XSS) on the **published** app, 4 projects (360 / 1366 × AR / EN), each failing on browser console errors or CSP violations; run in CI. | ADR-08, NFR-02, NFR-03, NFR-07 | T-25 | TC-60 … TC-65 | Smoke suite green locally and in CI | 1.25 h |
-| T-28 | **Seeds, backup, publish and run notes.** Commands `seed-demo` (prototype-like data; refuses in Production), `seed-10k` (10,000 active + 200 archived + 50 users), `backup` (SQLite online backup + images + keys); **`npm run load` with autocannon (MIT): 50 concurrent logged-in sessions on `/api/assets`, `/api/map/assets`, `/api/dashboard`** (spec 6.1, TC-74); `dotnet publish` output started and checked once; `README.md` run steps (clean setup), IIS and Jenkins notes for Phase 06; first timing and load run with 10k (results noted for Phase 05). | NFR-05, NFR-06, Phase 06 gate | T-24, T-22 | TC-74 preparation | Clean clone → setup → run works; published folder runs; 10k seed loads; load run has 0 errors; numbers noted | 1.25 h |
+| T-28 | **Seeds, backup, publish and run notes.** **Demo mode** (`Demo:Enabled`: demo data on first run with an empty database only; start refused on a non-loopback address or under IIS; console banner); commands `seed-demo` (prototype-like data, demo mode only), `seed-10k` (10,000 active + 200 archived + 50 users), `backup` (SQLite online backup + images + keys); **`npm run load` with autocannon (MIT): 50 concurrent logged-in sessions on `/api/assets`, `/api/map/assets`, `/api/dashboard`** (spec 6.1, TC-74); `dotnet publish` output started and checked once; `README.md` run steps (clean setup), IIS and Jenkins notes for Phase 06; first timing and load run with 10k (results noted for Phase 05). | NFR-05, NFR-06, Phase 06 gate | T-24, T-22 | TC-74 preparation, TC-91 | Clean clone → `build.ps1 -Run -Demo` works with demo data; demo guard test passes; published folder runs; 10k seed loads; load run has 0 errors; numbers noted | 1.5 h |
+
+## Phase 06 — Release (planned now, done in Phase 06)
+
+| ID | Task | Covers | Depends | Tests first | Done when | Est. |
+|---|---|---|---|---|---|---|
+| T-32 | **Reviewer package and clean-machine check.** `scripts/START-HERE.txt`; `build.ps1 -Package` = self-contained single-folder `win-x64` publish with `Demo:Enabled = true` and `Urls = http://localhost:5000`, zipped with START-HERE.txt + SHA-256; `.github/workflows/release.yml` on tag `v*`: tests → package → GitHub Release asset (`gh release`) → job **clean-machine-check** on a fresh `windows-latest` runner (download from the Release, checksum, unzip, start the exe with no `dotnet` / `node` on PATH, smoke check, log artefact). README "Run in 2 minutes" checked against the real release. | Phase 06 gate "runs from a clean setup", NFR-01 (Windows reviewer PC), ADR-09 | T-28 | TC-90 | Tag `v1.0.0` produces a Release with the zip, and the clean-machine job is green | 1.25 h |
 
 ## Optional and conditional tasks
 
@@ -100,15 +107,17 @@
 
 | Milestone | Tasks | Estimate |
 |---|---|---|
-| M0 Setup | T-01 … T-03 | 3.25 h |
+| M0 Setup | T-01 … T-03 | 3.5 h |
 | M1 Auth & users | T-04 … T-10 | 6.25 h |
 | M2 Categories | T-11, T-12 | 1.0 h |
 | M3 Assets | T-13 … T-21 | 7.75 h |
 | M4 Map | T-22, T-23 | 1.5 h |
 | M5 Dashboard | T-24 | 0.75 h |
 | M6 i18n / RTL | T-25 | 0.75 h |
-| M7 Hardening | T-26 … T-28 | 3.25 h |
-| **Must total** | **28 tasks** | **≈ 24.5 h ≈ 3.1 working days** (8 h/day), implementation only |
+| M7 Hardening | T-26 … T-28 | 3.5 h |
+| **Must total (Phase 04)** | **28 tasks** | **≈ 25.0 h ≈ 3.1 working days** (8 h/day), implementation only |
+| Phase 06 release task | T-32 | 1.25 h |
+| **Planned total incl. release** | **29 tasks** | **≈ 26.25 h ≈ 3.3 working days** |
 | Optional / conditional | T-29 … T-31 | up to 2 h |
 
 **Change against v0.2 (Node.js plan, ≈ 23 h): +1.5 h**
@@ -121,18 +130,20 @@
 | T-05 Sessions and auth | 1.25 h | 1.5 h | Ticket store, cookie events (JSON 401/403, idle check), antiforgery bound to the new user, Data Protection keys |
 | T-17 Images | 1.0 h | 1.25 h | SkiaSharp needs own code for EXIF orientation (sharp did it with `.rotate()`) |
 | T-28 Seeds and delivery | 1.0 h | 1.25 h | Publish output and IIS / Jenkins notes |
+
+**Change in v0.4 (simple, reliable delivery): +0.5 h in Phase 04, +1.25 h in Phase 06** — T-01 1.25 → 1.5 h (build scripts), T-28 1.25 → 1.5 h (demo mode and guard), new T-32 1.25 h (reviewer package, release workflow, clean-machine check).
 | Other 22 tasks | 17.25 h | 17.25 h | Front end unchanged; back-end tasks of similar size in C# |
 
 *Not included:* learning time if the developer is new to ASP.NET Core; Oracle (option C would add about 3–5 h, ADR-01).
 
 **Honest view — TQ-10 (open, for the manager; not decided here):**
-- The Must scope is about **1.1 days above** a 2-day target **for implementation alone** (≈ 24.5 h vs 16 h).
+- The Must scope is about **1.1 days above** a 2-day target **for implementation alone** (≈ 25.0 h vs 16 h; ≈ 26.25 h with the Phase 06 release task T-32).
 - In his **first voice message** the manager said the **2 days cover implementation and testing**. Phase 05 (testing,
   defect fixing, test report) must fit in the same 2 days, so the **real gap is larger than 1.1 days**.
 - All 27 REQs except one acceptance criterion are **Must** (approved), so functional scope cannot be cut without the
   Business Owner.
 - **Recommendation:** start with the **full plan**, **measure actual velocity after M0 + M1** (T-01 … T-10, planned
-  9.5 h: compare planned vs. actual hours in `WORKLOG.md`), then **re-plan with the cut list below** and agree the scope
+  9.75 h: compare planned vs. actual hours in `WORKLOG.md`), then **re-plan with the cut list below** and agree the scope
   and dates with the manager.
 
 ### What to cut first if time runs out (in this order)
@@ -140,6 +151,7 @@
 |---|---|---|---|
 | 1 | T-29 "My location" | Could item, not delivered | — (Could) |
 | 2 | T-30, T-31 | Only needed if TQ-08 / TQ-05 say so | — |
+| 2a | T-32 clean-machine job only (keep the release zip) | The "clean setup" gate falls back to a manual run on another PC | User / manager |
 | 3 | E2E smoke on 2 projects instead of 4 (360 AR + 1366 EN) | Less automated RTL/width coverage; the other two become manual in Phase 05 | User / manager |
 | 4 | T-28: 10k timing check moves fully to Phase 05 | Earlier warning about NFR-06 is lost | User / manager |
 | 5 | T-25 shortened to 360 and 1366 px; 768 / 1920 checked in Phase 05 | More findings later | User / manager |

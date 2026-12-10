@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.8 |
+| Version | 0.9 |
 | Date | 2026-12-10 |
 | Inputs | `requirements.md` v1.3 (Approved) · `design.md` v1.4 (Complete — pending joint review) · `review-findings.md` · `prototype-test-report.md` · prototype · organization's stack (**corrected in v0.8**: React + ASP.NET Core Web API + Oracle / EF Core + ArcGIS + xUnit + Jenkins → IIS) · user review notes |
 | Status | **Complete — pending joint review** (Business Owner reviews Phases 01–03 together). ADR-01 rev 3 proposed after the corrected TQ-09 answer — to be reviewed by the user. |
@@ -21,6 +21,7 @@ recorded in `design.md` section 9 and in `CLAUDE.md`: Phases 01–03 are reviewe
 | 0.6 | 2026-12-10 | Step 3: **TQ-10** (plan length). |
 | 0.7 | 2026-12-10 | TQ-10 kept open for the manager; **TQ-11** (Arabic search normalization); autocannon (MIT); GitHub Issues for defects. |
 | 0.8 | 2026-12-10 | **TQ-09 answered** by a back-end developer of the organization (from its "Emana" repository): back end is **ASP.NET Core 8 Web API (C#)**, **Oracle with EF Core 8 migrations**, JWT (7-day tokens), ArcGIS (`esriToken` per user), xUnit + EF Core InMemory / SQLite + coverlet, Postman, Jenkins → IIS, no Docker; front ends React. **The v0.2 input "back end is Node.js" was wrong.** ADR-01 **rev 3**: React + ASP.NET Core Web API + EF Core with **SQLite for the assignment (Oracle-ready)**. ADR-02 rev 3 (settings names), ADR-03 rev 3 (NetTopologySuite), ADR-04 rev 3, ADR-05 rev 4 (cookie authentication + ticket store + antiforgery + PasswordHasher; why not 7-day JWT), ADR-06 rev 4 (SkiaSharp; ImageSharp not chosen — Split License), ADR-07 rev 3 (unchanged decision), ADR-08 rev 4 (xUnit + WebApplicationFactory + SQLite + coverlet; Vitest; Playwright; Postman optional), ADR-09 rev 3 (Kestrel, IIS, Jenkins steps, GitHub Actions, no Docker). Licence table rewritten; **L-01 withdrawn** (no LGPL left), **L-05** (Oracle provider terms, later). **TQ-01** changed; new **TQ-12** (.NET 8 is out of support since 2026-11-10 → recommend .NET 10 LTS). |
+| 0.9 | 2026-12-10 | **Simple, reliable delivery** (user request): ADR-09 rev 4 — `scripts/build.ps1` / `build.sh` (one command, one URL `http://localhost:5000`); reviewer package = self-contained single-folder `win-x64` zip with START-HERE.txt, built by GitHub Actions and attached to a GitHub Release; demo mode with loopback guard; clean-machine check on a fresh `windows-latest` runner = Phase 06 gate. Estimate: Phase 04 ≈ 25.0 h, + Phase 06 T-32 1.25 h. |
 
 ---
 
@@ -39,7 +40,7 @@ Decision criteria used in every ADR: fit to requirements, simplicity, licence/co
 | [ADR-06](../decisions/ADR-06-image-storage-and-validation.md) | Image storage and validation | **Files on disk**, authenticated routes; built-in request size limits (5,242,880 bytes); **SkiaSharp** (MIT): format by content, 40 MP limit before decoding, re-encode (**metadata removed**), EXIF orientation, thumbnail. ImageSharp not chosen (Split License). | Accepted (pending joint BO review) | BR-03, NFR-08 |
 | [ADR-07](../decisions/ADR-07-i18n-and-rtl.md) | i18n and RTL | **react-i18next** with the **prototype catalog reused unchanged**; API returns message IDs; DD/MM/YYYY text date fields; Noto fonts self-hosted; Riyadh date on the server with `TimeZoneInfo` | Accepted (pending joint BO review) | NFR-02, NFR-04, DQ-01, DR-12 |
 | [ADR-08](../decisions/ADR-08-testing-tools.md) | Testing tools | **xUnit + `WebApplicationFactory` on SQLite + coverlet** for server unit + API tests with the **full permission matrix** = main gate; **Vitest** for front-end units; **Playwright Test** E2E **smoke set** (360/1366 px × AR/EN); autocannon load test; Postman optional; GitHub Actions | Accepted (pending joint BO review) | DR-17, Phase 04/05 gates |
-| [ADR-09](../decisions/ADR-09-run-and-delivery.md) | Run and delivery | **Kestrel locally** (`npm ci` → `npm run build` → `dotnet run -- setup` → `dotnet run`); **IIS on Windows** with the Hosting Bundle for the organization; **Jenkins steps documented**; GitHub Actions for this repo; **no Docker** | Accepted (pending joint BO review) | Phase 06, NFR-07 |
+| [ADR-09](../decisions/ADR-09-run-and-delivery.md) | Run and delivery | **Developers: one command** `scripts/build.ps1 -Run` (React built into `wwwroot`, one process, `http://localhost:5000`). **Reviewers: self-contained `win-x64` zip** from a GitHub Release (no .NET / Node install), demo mode, START-HERE.txt; **clean-machine check** on a fresh Windows runner = Phase 06 gate. **Organization: IIS** with the Hosting Bundle, Jenkins steps documented; **no Docker** | Accepted (pending joint BO review) | Phase 06, NFR-07 |
 
 Each ADR contains the option comparison table, decision, reasons, consequences, revision history and its own
 library/licence table.
@@ -83,7 +84,7 @@ library/licence table.
 | concurrently (dev only, optional) | Run `dotnet watch` + Vite together | MIT | Free |
 | autocannon (dev only) | Load test (TC-74) | MIT | Free |
 | Postman CLI (optional) | Exploratory API checks (TC-84) | Postman terms | Free tier |
-| GitHub Issues, GitHub Actions | Defect tracking, CI | Service terms | Free on the repository's plan |
+| GitHub Issues, GitHub Actions, GitHub Releases | Defect tracking, CI, reviewer package download | Service terms | Free on the repository's plan |
 | IIS, Jenkins (organization) | Hosting, organization's build server | Part of Windows Server / MIT | Organization's existing infrastructure |
 
 **Considered and not used:** SixLabors.ImageSharp (Six Labors Split License: commercial licence above a revenue
@@ -152,7 +153,7 @@ answer arrives.
 | TQ-07 | Hosting / data | Where will the production system be **hosted**, and who provides **HTTPS**? User names are personal data (Saudi PDPL). | Data location, HTTPS, cost | The organization's own **IIS server** in Saudi Arabia with its HTTPS certificate, as for its other ASP.NET Core apps (ADR-09) | | Sent — default applied until answered |
 | TQ-08 | Base map (Q-11, ADR-02) | **Is an ArcGIS account / API key available for this project?** (Location Platform key with the "Static basemap tiles" privilege restricted to the app's domain — **or the organization's usual per-user `esriToken` approach**, or its own ArcGIS basemap service URL.) | Esri basemaps would match the organization's other apps, but need an account, key or token and Esri terms | **Until answered:** Leaflet with a configurable tile provider, OSM for dev/demo; Esri switched on by configuration | | **Open — Business Owner** |
 | TQ-09 | Stack details (ADR-01) | Which framework, language and database do the organization's apps use? | ADR-01 aligns with the organization's stack | — | **Answered 2026-12-10** by a back-end developer (organization's "Emana" repository): ASP.NET Core 8 Web API (C#); Oracle with EF Core 8 migrations; JWT (7-day tokens); ArcGIS (`esriToken` per user); xUnit + EF Core InMemory / SQLite + coverlet; Postman; Jenkins → IIS on Windows; no Docker; React front ends. The earlier input "Node.js" was wrong. → **ADR-01 rev 3**. | **Answered** |
-| TQ-10 | Plan length (`tasks.md`) | The Must scope is now estimated at **≈ 24.5 h ≈ 3.1 working days** (AI-assisted) **for implementation alone** (was ≈ 23 h with Node.js). In his **first voice message** the manager said the **2 days cover implementation and testing**, so the real gap is **larger than 1.1 days**. How should scope or time be adjusted? | All REQs except one AC are Must (approved), so only non-functional extras can be cut without the Business Owner | **No default — manager decides.** Recommendation: **start with the full plan, measure actual velocity after M0 + M1** (T-01 … T-10, planned **9.5 h**), then **re-plan with the cut list** in `tasks.md`. | | Open — **manager** |
+| TQ-10 | Plan length (`tasks.md`) | The Must scope is now estimated at **≈ 25.0 h ≈ 3.1 working days** (AI-assisted) **for implementation alone** (was ≈ 23 h with Node.js, ≈ 24.5 h before the delivery additions), plus **1.25 h** for the Phase 06 release task T-32. In his **first voice message** the manager said the **2 days cover implementation and testing**, so the real gap is **larger than 1.1 days**. How should scope or time be adjusted? | All REQs except one AC are Must (approved), so only non-functional extras can be cut without the Business Owner | **No default — manager decides.** Recommendation: **start with the full plan, measure actual velocity after M0 + M1** (T-01 … T-10, planned **9.75 h**), then **re-plan with the cut list** in `tasks.md`. | | Open — **manager** |
 | TQ-11 | Arabic search (REQ-AST-08) | Should search **ignore Arabic letter variants** (أ / إ / آ / ا, ة / ه, ى / ي) **and diacritics**? | Field staff type without hamza or diacritics | **Yes** — normalize for **search only**; stored names unchanged (technical-spec 2.4, 3.5; TC-89) | | Sent — default applied until answered |
 | TQ-12 | .NET version (ADR-01) | **Build GeoAssets on .NET 10 LTS instead of .NET 8?** The organization's apps use .NET 8, but **.NET 8 reached end of support on 2026-11-10** (no more security fixes). .NET 10 is the current LTS (supported to 2028-11-14); EF Core 10 is supported by the Oracle provider (10.23.26xxx, Oracle 19c+). | A new app on an unsupported runtime conflicts with NFR-07; the organization's IIS servers need the matching Hosting Bundle | **.NET 10 LTS** (recommended). Code and design are the same for both; only `global.json`, target framework and package versions differ. If the organization must stay on .NET 8, it accepts the support risk in writing (R-15). | | Open — **development team / manager** (new) |
 
@@ -168,7 +169,7 @@ answer arrives.
 | CSP allows what the map needs (review note d) | ✅ ADR-05 CSP table (unchanged) |
 | Licences and costs stated and acceptable | ✅ Section 2 — all free; no LGPL and no commercial licence in the chosen stack; Oracle provider terms noted for later (L-05) |
 | Alignment with the organization's stack | ✅ React + ASP.NET Core + EF Core + xUnit + IIS/Jenkins; deviations explained: SQLite (assignment), cookie sessions (DQ-06/07), SQLite instead of InMemory in tests |
-| Fits about 2 working days; nothing over-engineered | ⚠️ ≈ 24.5 h — TQ-10 open for the manager; one process, SQLite, no SSR, no spatial database |
+| Fits about 2 working days; nothing over-engineered | ⚠️ ≈ 25.0 h (+ 1.25 h release) — TQ-10 open for the manager; one process, SQLite, no SSR, no spatial database |
 | No business rule changed or invented | ✅ API, rules, MSG IDs and test cases unchanged; open points raised as TQs |
 | Each decision has at least 2 options compared | ✅ 3–5 options per ADR |
 
@@ -178,6 +179,6 @@ answer arrives.
 1. **ADR-01 rev 3** (stack after the corrected TQ-09 answer) — the user reviews it.
 2. **TQ-12** (.NET 10 instead of .NET 8) — development team / manager.
 3. **TQ-01** — install the .NET SDK (version per TQ-12) and keep Node.js LTS.
-4. **TQ-10** — manager decides plan length / scope (new estimate ≈ 24.5 h).
+4. **TQ-10** — manager decides plan length / scope (new estimate ≈ 25.0 h + 1.25 h release).
 5. TQ-02 … TQ-08, TQ-11 — Business Owner (TQ-08 now also allows the organization's `esriToken` approach).
 6. Joint review: start with [`docs/REVIEW-GUIDE.md`](../REVIEW-GUIDE.md).
