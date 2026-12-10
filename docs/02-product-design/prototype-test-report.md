@@ -58,3 +58,67 @@ This run complements the manual review in `review-findings.md` (DR-01 … DR-11)
 | DR-16 | Simulated deactivation keeps the demo user inactive (T23) | Demo only: restore demo users on each quick login |
 | DR-17 | Roles are enforced only in the UI in the prototype (T03) | Note for Phase 03/05: server-side role checks + API tests |
 | DR-18 | No keyboard way to pick a location (T29) | Note for Phase 03 map choice (accessibility) |
+
+---
+
+## Retest after fixes (2026-12-10, 18:40)
+
+Same 31 checks on the fixed prototype. T07 and T09 were updated for the new DD/MM/YYYY text date inputs.
+T19 was also corrected: the first run tapped inside the drawer in Arabic (RTL) layout; the retest taps outside it in both languages.
+
+| ID | First run | Retest | Notes |
+|---|---|---|---|
+| T02 Long text | FAIL | **PASS** | 0 px overflow on desktop and mobile |
+| T09 Date format | FAIL | **PASS** | DD/MM/YYYY placeholder; 01/11–30/11 range works; 31/02/2026 refused |
+| T19 Drawer – tap outside | FAIL | **PASS** | Closes in AR and EN |
+| T20 Drawer – Esc / ✕ | FAIL | **PASS** | |
+| T22 Demo banner | FAIL | **PASS** | |
+| T23 Demo user restored | FAIL | **PASS** | |
+| T24 Map error on all maps | FAIL | **PASS** | Map view, details map and form map |
+| T25 Toast position | FAIL | **PASS** | Below the app header (127 px), not over the demo bar |
+| T03 Server-side roles | NOTE | Open → Phase 03/05 | DR-17 |
+| T13 Real KSA boundary | FAIL | Open → Phase 03 | DR-13 |
+| T17 Username letter case | FAIL | Open → waiting for BO (DQ-10) | DR-14 |
+| T29 Keyboard location pick | NOTE | Open → Phase 03 | DR-18 |
+
+Visual check (screenshots at 400 px, English): the dashboard labels wrap and no longer overlap the counts; the map legend is fully visible above the map; the toast appears under the header.
+
+**Result: all design defects are fixed.** The 4 open items are inputs for Phase 03/05 or a pending Business Owner decision. None of them blocks Phase 02 approval.
+
+---
+
+## Retest of DQ-10 / DR-14 — usernames ignore letter case (2026-12-10, 19:10)
+
+| ID | Check | Result |
+|---|---|---|
+| R1 | Create user "Admin" when "admin" exists → refused | PASS |
+| R2 | Edit a username to "VIEWER" when "viewer" exists → refused | PASS |
+| R3 | Change the letter case of a user's own username ("fahad" → "FAHAD") → allowed | PASS |
+| R4 | Log in as "ADMIN" / admin1234 → success | PASS |
+| R5 | Log in as "admin" / ADMIN1234 → fails with the generic message (password is case-sensitive) | PASS |
+| R6 | Log in as "Viewer" / viewer1234 → success | PASS |
+| R7 | Log in as "KHALID" (inactive) → refused as inactive | PASS |
+| R8 | Log in as "  admin  " (spaces around) → success | PASS |
+| R9 | No JavaScript errors | PASS |
+
+**T17 is now PASS. Open items left: T03, T13, T29.** All three are inputs for Phase 03/05 and do not block Phase 02.
+
+---
+
+## Retest of DR-19 — show/hide password (2026-12-10, 19:15)
+
+26 checks at 400 px, Arabic and English. **All passed.**
+
+| Area | Result |
+|---|---|
+| Login and user form: password masked by default | PASS |
+| Eye button shows and hides the password; the typed value is kept | PASS |
+| Accessible label switches "Show/Hide password" in both languages; `aria-pressed` updates | PASS |
+| Button sits at the inline end inside the field: left in Arabic, right in English | PASS |
+| Field is masked again after a failed login, after a failed save, and when the dialog is reopened | PASS |
+| Keyboard: Tab reaches the button and Enter toggles it; Enter in the field still submits the form | PASS |
+| No JavaScript errors | PASS |
+
+Observation (no change needed): after a failed save in the user form, the typed password is cleared and must be typed again. This is the usual safe behavior for password fields.
+
+**Full regression run (31 checks):** no new failures. T17 now passes. The open items are still T03, T13 and T29 (inputs for Phase 03/05). T19 shows FAIL only in the old script because it taps inside the drawer in RTL; it was rechecked by hand in AR and EN and passes.
