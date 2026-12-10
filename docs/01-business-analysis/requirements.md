@@ -2,9 +2,9 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.0 |
+| Version | 1.1 |
 | Date | 2026-12-10 |
-| Sources | `docs/00-input/business-requirements.md`, `docs/01-business-analysis/clarifications.md` (Q-01 … Q-22, A-09, A-10) |
+| Sources | `docs/00-input/business-requirements.md`, `docs/01-business-analysis/clarifications.md` (Q-01 … Q-22, A-09, A-10); `docs/02-product-design/design.md` DQ-04 (v1.1) |
 | Status | **Approved** — Business Owner, 2026-12-10 (see section 11) |
 
 ### Version history
@@ -13,6 +13,7 @@
 | 0.1 | 2026-12-10 | First draft, based on Q-01 … Q-12. Ten `ASSUMPTION`s (A-01 … A-10) from Round 2 questions. |
 | 1.0 | 2026-12-10 | Business Owner answered Round 2 (Q-13 … Q-22, A-09, A-10). All assumptions confirmed and turned into rules. New rules: asset names may repeat, category names unique per language, Admin cannot change own role, at least one active Admin, nearby check excludes the asset being edited, Arabic default language, performance numbers are targets. |
 | 1.0 | 2026-12-10 | Status changed to **Approved**: the Business Owner reviewed the final version and replied «كمل» ("continue"). No content change. |
+| 1.1 | 2026-12-10 | REQ-MAP-01 AC3 changed: "My location" (GPS) is an optional enhancement (priority **Could**), and the location is picked on the map only, with no manual coordinate entry. Source: Phase 02 design question DQ-04, Business Owner decision of 2026-12-10. The rest of REQ-MAP-01 stays **Must**. |
 
 ---
 
@@ -257,9 +258,9 @@ Notes:
 *As an Admin, I want to pick the asset location on a map, so that the position is accurate.*
 - **AC1** Given the Add or Edit Asset form, When the Admin clicks/taps a point on the map, Then a marker is placed and its latitude/longitude are filled in.
 - **AC2** Given the Admin moves the marker, Then the coordinates update.
-- **AC3** On a mobile browser, the Admin can use "My location" to place the marker at the device's GPS position (if the user allows location access).
+- **AC3 (optional — priority Could)** On a mobile browser, the form may offer a "My location" button that places the marker at the device's GPS position (if the user allows location access). This is an optional enhancement, not mandatory. The location is always picked on the map; coordinates cannot be typed by hand. (DQ-04)
 - **AC4 (negative)** Given a point outside the borders of Saudi Arabia, When the Admin saves, Then an error is shown and the asset is not saved. (Q-15, BR-16)
-- Priority: **Must**
+- Priority: **Must** (AC3 "My location": **Could**, DQ-04)
 
 #### REQ-MAP-02 — Show all assets on map
 *As a user, I want to see all active assets on a map, so that I understand where they are.*
@@ -414,7 +415,7 @@ All business questions (Q-01 … Q-22) are answered.
 | Item | Value |
 |---|---|
 | Status | **Approved** |
-| Version | 1.0 |
+| Version | 1.1 |
 | Date | 2026-12-10 |
 | Approver (Business Owner) | Business Owner |
 | Approval date | 2026-12-10 |
@@ -423,6 +424,8 @@ All business questions (Q-01 … Q-22) are answered.
 Note: on 2026-12-10 the Business Owner first approved all business decisions and assumptions (clarifications Q-01 … Q-22, A-09, A-10).
 On the same day, after reviewing this final version 1.0, the Business Owner approved Phase 01 as a whole by replying «كمل» ("continue").
 Phase 02 (Product Design) may start.
+
+Version 1.1 (2026-12-10): REQ-MAP-01 AC3 was changed by a Business Owner decision during Phase 02 (DQ-04). The Business Owner made this decision, so the Approved status stays; the change is listed in the version history.
 
 ---
 
@@ -468,6 +471,7 @@ Phase 02 (Product Design) may start.
 | Q-09 Category with any asset cannot be deleted | BR-11, REQ-CAT-04 |
 | Q-10 Search by name/number; filter by category, status, date range; list and map | REQ-AST-08, REQ-AST-09, REQ-MAP-05 |
 | Q-11 Map technology chosen by the team | NFR-10 (ADR in Phase 03) |
+| DQ-04 (Phase 02) Location picked on the map only; "My location" optional | REQ-MAP-01 AC1, AC3 (Could) |
 | Q-12 No export/import/extra reports | Out of Scope |
 | Q-13 Mandatory fields and limits | BR-13, REQ-AST-01 |
 | Q-14 Registration date by system | BR-14 |

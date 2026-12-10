@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoAssets — Prototype (Phase 02)</title>
+<!--
+  GeoAssets low-fidelity clickable prototype (Phase 02, design.md v1.0).
+  Plain HTML + CSS + JavaScript. Opens from disk, no server, no internet.
+  Fake sample data only; data resets on reload (only the language choice is kept, DQ-01).
+  The grey box is a placeholder for the map; the map technology is chosen in Phase 03.
+-->
+<style>
+  :root{
+    --primary:#1F5F8B; --danger:#B3261E; --text:#1C1C1C; --text2:#5F6368;
+    --bg:#F5F6F8; --surface:#FFFFFF; --border:#D0D4DA; --success:#1E7B34;
+    --good:#2E7D32; --maint:#B26A00; --out:#C62828;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Noto Sans Arabic","IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.5;color:var(--text);background:var(--bg)}
+  button,input,select,textarea{font:inherit}
+  a{color:var(--primary)}
+  /* prototype control bar (not part of the product) */
+  #proto{background:#3C4043;color:#fff;font-size:13px;padding:6px 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  #proto b{margin-inline-end:4px}
+  #proto button{background:#5F6368;color:#fff;border:1px solid #80868B;border-radius:4px;padding:3px 8px;cursor:pointer;min-height:30px}
+  #proto button.on{background:#F9AB00;color:#000}
+  /* app frame */
+  .topbar{display:flex;align-items:center;gap:8px;background:var(--surface);border-bottom:1px solid var(--border);padding:8px 16px;min-height:56px}
+  .topbar .brand{font-weight:700;color:var(--primary);flex:1}
+  .topbar .who{color:var(--text2);font-size:14px}
+  .menu-btn{display:none}
+  .layout{display:flex;min-height:calc(100vh - 100px)}
+  .side{width:220px;background:var(--surface);border-inline-end:1px solid var(--border);padding:16px 8px;flex-shrink:0}
+  .side a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:6px;text-decoration:none;color:var(--text)}
+  .side a.active{background:#E3EEF6;color:var(--primary);font-weight:700}
+  .side .drawer-extra{display:none}
+  .content{flex:1;padding:24px;min-width:0}
+  h1{font-size:22px;margin:0 0 16px}
+  h2{font-size:18px;margin:0 0 12px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .spacer{flex:1}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:16px}
+  /* buttons */
+  .btn{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--primary);background:var(--surface);color:var(--primary);cursor:pointer}
+  .btn.primary{background:var(--primary);color:#fff}
+  .btn.danger{background:var(--danger);border-color:var(--danger);color:#fff}
+  .btn.link{border:none;background:none;text-decoration:underline;padding:0 4px}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  /* forms */
+  label{display:block;font-weight:600;margin:12px 0 4px}
+  .req{color:var(--danger)}
+  input[type=text],input[type=password],input[type=date],select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:#fff}
+  textarea{min-height:100px}
+  .invalid{border-color:var(--danger)!important}
+  .err{color:var(--danger);font-size:14px;margin-top:4px}
+  .err::before{content:"⚠ "}
+  .hint{color:var(--text2);font-size:14px}
+  .ro{background:#EEF0F3;border:1px solid var(--border);border-radius:6px;padding:8px 10px;min-height:44px}
+  .banner{border-radius:6px;padding:12px;margin-bottom:12px}
+  .banner.error{background:#FCE8E6;color:var(--danger);border:1px solid #F4B4AE}
+  .banner.info{background:#E8F0FE;color:#174EA6;border:1px solid #AECBFA}
+  .toast{position:fixed;top:56px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--success);color:#fff;padding:10px 16px;border-radius:6px;z-index:50}
+  /* status badge: color + shape + label (REQ-MAP-03) */
+  .badge{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .shape{display:inline-block;width:12px;height:12px}
+  .s-good .shape{background:var(--good);border-radius:50%}
+  .s-maint .shape{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid var(--maint)}
+  .s-out .shape{background:var(--out)}
+  .s-good{color:var(--good)} .s-maint{color:var(--maint)} .s-out{color:var(--out)}
+  /* tables & cards */
+  table{width:100%;border-collapse:collapse;background:var(--surface)}
+  th,td{text-align:start;padding:10px;border-bottom:1px solid var(--border)}
+  th{background:#EEF0F3;font-size:14px}
+  tr.click{cursor:pointer} tr.click:hover{background:#F0F6FB}
+  .only-mobile{display:none}
+  .item{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:8px;cursor:pointer}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  bdi{unicode-bidi:isolate}
+  /* filters */
+  .filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:8px;align-items:end;margin-bottom:12px}
+  .filters label{margin:0 0 4px;font-size:14px}
+  .filters-toggle{display:none}
+  .seg{display:inline-flex;border:1px solid var(--primary);border-radius:6px;overflow:hidden}
+  .seg a{padding:10px 16px;text-decoration:none;color:var(--primary);min-height:44px}
+  .seg a.on{background:var(--primary);color:#fff}
+  /* map placeholder */
+  .map{position:relative;direction:ltr;background:repeating-linear-gradient(45deg,#E6E9ED,#E6E9ED 10px,#EDEFF2 10px,#EDEFF2 20px);border:1px solid var(--border);border-radius:8px;height:460px;overflow:hidden}
+  .map.small{height:220px}
+  .map.pick{height:300px;cursor:crosshair}
+  .ksa{position:absolute;border:2px dashed #80868B;background:rgba(255,255,255,.35);pointer-events:none}
+  .ksa span{position:absolute;top:4px;left:6px;font-size:12px;color:#5F6368}
+  .mk{position:absolute;transform:translate(-50%,-50%);cursor:pointer;background:none;border:none;padding:4px;line-height:0}
+  .mk .shape{width:14px;height:14px;outline:2px solid #fff}
+  .mk.s-maint .shape{outline:none;border-left-width:8px;border-right-width:8px;border-bottom-width:14px}
+  .pin{position:absolute;transform:translate(-50%,-100%);font-size:28px;line-height:1;pointer-events:none}
+  .legend{position:absolute;bottom:8px;right:8px;background:#fff;border:1px solid var(--border);border-radius:6px;padding:8px;font-size:13px;direction:inherit}
+  .legend div{margin:2px 0}
+  .overlay-msg{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);background:#fff;padding:12px 16px;border-radius:6px;border:1px solid var(--border);text-align:center;max-width:80%}
+  .popup{position:absolute;background:#fff;border:1px solid var(--border);border-radius:8px;padding:12px;width:240px;box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:5;font-size:14px}
+  .thumb{width:100%;height:90px;background:#DADCE0;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#5F6368;font-size:13px;margin-bottom:6px;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .map-note{font-size:12px;color:var(--text2);margin-top:4px}
+  /* dashboard */
+  .big{font-size:32px;font-weight:700}
+  .bar-row{display:grid;grid-template-columns:minmax(120px,1fr) 48px 2fr;gap:8px;align-items:center;margin:8px 0}
+  .bar{height:12px;background:#E3EEF6;border-radius:6px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--primary)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  /* details */
+  .dl{display:grid;grid-template-columns:160px 1fr;gap:8px 16px}
+  .dl dt{color:var(--text2)} .dl dd{margin:0}
+  .photo{width:100%;height:220px;background:#DADCE0;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#5F6368;overflow:hidden;margin-bottom:12px}
+  .photo img{width:100%;height:100%;object-fit:cover}
+  /* dialog */
+  .dim{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:40}
+  .dialog{background:#fff;border-radius:10px;padding:20px;width:480px;max-width:94vw;max-height:90vh;overflow:auto}
+  .dialog .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+  .login-wrap{max-width:400px;margin:48px auto;padding:0 16px}
+  /* responsive */
+  @media (max-width:1023px){
+    .menu-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px}
+    .topbar .who,.topbar .lang-top,.topbar .logout-top{display:none}
+    .side{position:fixed;top:0;bottom:0;inset-inline-start:0;z-index:30;width:260px;transform:translateX(var(--off));transition:transform .2s}
+    html[dir=rtl] .side{--off:100%} html[dir=ltr] .side{--off:-100%}
+    .side.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.4)}
+    .side .drawer-extra{display:block;border-top:1px solid var(--border);margin-top:12px;padding-top:12px}
+    .content{padding:16px}
+    .filters{grid-template-columns:1fr 1fr;display:none}
+    .filters.open{display:grid}
+    .filters .f-q{grid-column:1/-1}
+    .filters-toggle{display:inline-flex}
+    .search-mobile{display:block!important}
+    .grid2{grid-template-columns:1fr}
+  }
+  .search-mobile{display:none;margin-bottom:8px}
+  @media (max-width:599px){
+    .only-desktop{display:none}
+    .only-mobile{display:block}
+    .dl{grid-template-columns:1fr}
+    .dl dt{margin-top:8px}
+    .dim{align-items:flex-end}
+    .dialog{width:100%;max-width:100%;border-radius:12px 12px 0 0}
+    .popup{left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto;border-radius:12px 12px 0 0}
+    .map{height:380px}
+  }
+</style>
+</head>
+<body>
+<div id="proto"></div>
+<div id="app"></div>
+<div id="dialog-root"></div>
+
+<script>
+/* =========================================================================
+   1. Language catalog — every visible text comes from here (NFR-02, design 4.10)
+   ========================================================================= */
+const I18N = {
+  ar: {
+    proto:'نموذج أولي — أدوات العرض:', asAdmin:'الدخول كمدير', asViewer:'الدخول كمستخدم استعراض', emptyData:'بيانات فارغة',
+    mapErr:'محاكاة خطأ الخريطة', simDeact:'محاكاة إيقاف حسابي', reset:'إعادة البيانات', simDeactDone:'تم إيقاف حسابك من مدير آخر. الإجراء التالي سينهي الجلسة.',
+    app:'GeoAssets — إدارة الأصول الجغرافية', otherLang:'English', menu:'القائمة',
+    mDash:'لوحة المؤشرات', mList:'قائمة الأصول', mMap:'الخريطة', mAdd:'إضافة أصل', mCats:'التصنيفات', mUsers:'المستخدمون', logout:'تسجيل الخروج',
+    loginTitle:'تسجيل الدخول', username:'اسم المستخدم', password:'كلمة المرور', loginBtn:'دخول', demoLogins:'حسابات تجريبية: admin / admin1234 · viewer / viewer1234 · khalid / khalid1234 (موقوف)',
+    total:'إجمالي الأصول', byStatus:'الأصول حسب الحالة', byCat:'الأصول حسب التصنيف',
+    good:'بحالة جيدة', maint:'يحتاج إلى صيانة', out:'خارج الخدمة',
+    assets:'الأصول', vList:'قائمة', vMap:'خريطة', searchPh:'ابحث باسم الأصل أو رقمه', filters:'التصفية', category:'التصنيف', status:'الحالة', all:'الكل',
+    from:'من تاريخ', to:'إلى تاريخ', apply:'تطبيق', clear:'مسح عوامل التصفية', count:'{n} أصل', number:'رقم الأصل', name:'اسم الأصل', regDate:'تاريخ التسجيل',
+    page:'صفحة {p} من {n}', prev:'السابق', next:'التالي', legend:'دليل الحالات', details:'عرض التفاصيل', cluster:'عند التصغير تُجمَّع العلامات المتقاربة (لا يظهر في النموذج الأولي).', mapPh:'مكان الخريطة — يتم اختيار تقنية الخريطة في المرحلة 03',
+    back:'العودة إلى الأصول', edit:'تعديل', del:'حذف', location:'الموقع', notes:'الملاحظات', image:'الصورة',
+    addTitle:'إضافة أصل', editTitle:'تعديل الأصل', auto:'يُحدَّد تلقائيًا', choose:'اختر…', mapHint:'انقر على الخريطة لتحديد الموقع، وانقر مرة أخرى لتغييره. لا يمكن إدخال الإحداثيات يدويًا.',
+    myLoc:'موقعي (اختياري)', demoNear:'تجربة: ضع الموقع على بعد 6 م من GA-000001', photo:'التقاط أو اختيار صورة', removeImg:'إزالة الصورة', save:'حفظ', cancel:'إلغاء', coords:'الإحداثيات', ksa:'السعودية (تقريبي)', chars:'{n} / {max}',
+    saveAnyway:'حفظ على أي حال', distance:'المسافة', meters:'{n} م', delAssetTitle:'حذف الأصل',
+    catsTitle:'التصنيفات', addCat:'إضافة تصنيف', rename:'إعادة تسمية', nameAr:'الاسم بالعربية', nameEn:'الاسم بالإنجليزية', noCatsYet:'لا توجد تصنيفات بعد.', delCatTitle:'حذف التصنيف', renameCat:'إعادة تسمية التصنيف',
+    usersTitle:'المستخدمون', createUser:'إنشاء مستخدم', editUser:'تعديل المستخدم', fullName:'الاسم الكامل', role:'الدور', rAdmin:'مدير النظام', rViewer:'مستخدم استعراض',
+    active:'نشط', inactive:'موقوف', deactivate:'إيقاف', reactivate:'إعادة تفعيل', newPw:'كلمة مرور جديدة (اختياري)', deactTitle:'إيقاف المستخدم', you:'(أنت)', actions:'الإجراءات',
+    unsavedTitle:'تغييرات غير محفوظة', discard:'تجاهل', stay:'البقاء',
+    backDash:'العودة إلى لوحة المؤشرات', loading:'جارٍ التحميل…', tryAgain:'حاول مرة أخرى', goCats:'الانتقال إلى التصنيفات', useList:'استخدام القائمة', none:'—',
+    MSG01:'هذا الحقل مطلوب.', MSG02:'الحد الأقصى {n} حرفًا.', MSG03:'اسم المستخدم أو كلمة المرور غير صحيحة.', MSG04:'هذا الحساب موقوف. يرجى التواصل مع مدير النظام.',
+    MSG05:'انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.', MSG06:'يجب أن يكون الموقع داخل حدود المملكة العربية السعودية.', MSG07:'حدد الموقع على الخريطة.',
+    MSG08:'استخدم صورة بصيغة JPG أو PNG بحجم 5 ميجابايت أو أقل.', MSG09t:'يوجد أصل مشابه قريب', MSG09:'توجد أصول من نفس التصنيف على بعد 10 أمتار أو أقل. هل هذا أصل مختلف؟',
+    MSG10:'تم حفظ الأصل.', MSG11:'حذف الأصل {number} – {name}؟ لن يظهر بعد ذلك في القائمة أو الخريطة أو لوحة المؤشرات.', MSG12:'تم حذف الأصل.',
+    MSG13:'لا توجد أصول بعد.', MSG14:'لا توجد نتائج. غيّر البحث أو امسح عوامل التصفية.', MSG15:'يجب أن يكون تاريخ «من» قبل تاريخ «إلى» أو مساويًا له.',
+    MSG16:'الأصل غير موجود.', MSG17:'ليس لديك صلاحية لفتح هذه الصفحة.', MSG18:'هذا الاسم مستخدم لتصنيف آخر.', MSG19:'لا يمكن حذف هذا التصنيف لأنه مرتبط بأصول.',
+    MSG20:'حذف التصنيف {name}؟', MSG21:'اسم المستخدم مستخدم مسبقًا.', MSG22:'يجب ألا تقل كلمة المرور عن 8 أحرف.', MSG23:'لا يمكنك تغيير دورك أو إيقاف حسابك.',
+    MSG24:'غير مسموح: يجب أن يبقى مدير نظام نشط واحد على الأقل.', MSG25:'إيقاف {name}؟ لن يتمكن من تسجيل الدخول.', MSG26:'تجاهل التغييرات غير المحفوظة؟',
+    MSG27:'أضف تصنيفًا أولًا.', MSG28:'حدث خطأ. حاول مرة أخرى.', MSG29:'تعذر تحميل الخريطة. حاول مرة أخرى أو استخدم القائمة.', MSG30:'تم حفظ التغييرات.', MSG31:'لا توجد صورة', MSG32:'تعذر تحديد موقعك. حدد الموقع على الخريطة.',
+    samplePhoto:'صورة تجريبية'
+  },
+  en: {
+    proto:'Prototype — demo controls:', asAdmin:'Log in as Admin', asViewer:'Log in as Viewer', emptyData:'Empty data',
+    mapErr:'Simulate map error', simDeact:'Simulate: my account deactivated', reset:'Reset demo data', simDeactDone:'Another Admin deactivated your account. Your next action ends the session.',
+    app:'GeoAssets', otherLang:'العربية', menu:'Menu',
+    mDash:'Dashboard', mList:'Asset list', mMap:'Map', mAdd:'Add asset', mCats:'Categories', mUsers:'Users', logout:'Log out',
+    loginTitle:'Log in', username:'Username', password:'Password', loginBtn:'Log in', demoLogins:'Demo accounts: admin / admin1234 · viewer / viewer1234 · khalid / khalid1234 (inactive)',
+    total:'Total assets', byStatus:'Assets by status', byCat:'Assets by category',
+    good:'Good', maint:'Needs maintenance', out:'Out of service',
+    assets:'Assets', vList:'List', vMap:'Map', searchPh:'Search by asset name or number', filters:'Filters', category:'Category', status:'Status', all:'All',
+    from:'From date', to:'To date', apply:'Apply', clear:'Clear filters', count:'{n} assets', number:'Asset number', name:'Asset name', regDate:'Registration date',
+    page:'Page {p} of {n}', prev:'Previous', next:'Next', legend:'Status legend', details:'View details', cluster:'When zoomed out, close markers are grouped (not shown in the prototype).', mapPh:'Map placeholder — map technology is chosen in Phase 03',
+    back:'Back to assets', edit:'Edit', del:'Delete', location:'Location', notes:'Notes', image:'Image',
+    addTitle:'Add asset', editTitle:'Edit asset', auto:'Set automatically', choose:'Choose…', mapHint:'Click the map to place the location; click again to move it. Coordinates cannot be typed.',
+    myLoc:'My location (optional)', demoNear:'Demo: place 6 m from GA-000001', photo:'Take or choose photo', removeImg:'Remove image', save:'Save', cancel:'Cancel', coords:'Coordinates', ksa:'Saudi Arabia (approx.)', chars:'{n} / {max}',
+    saveAnyway:'Save anyway', distance:'Distance', meters:'{n} m', delAssetTitle:'Delete asset',
+    catsTitle:'Categories', addCat:'Add category', rename:'Rename', nameAr:'Arabic name', nameEn:'English name', noCatsYet:'No categories yet.', delCatTitle:'Delete category', renameCat:'Rename category',
+    usersTitle:'Users', createUser:'Create user', editUser:'Edit user', fullName:'Full name', role:'Role', rAdmin:'Admin', rViewer:'Viewer',
+    active:'Active', inactive:'Inactive', deactivate:'Deactivate', reactivate:'Reactivate', newPw:'New password (optional)', deactTitle:'Deactivate user', you:'(you)', actions:'Actions',
+    unsavedTitle:'Unsaved changes', discard:'Discard', stay:'Stay',
+    backDash:'Back to dashboard', loading:'Loading…', tryAgain:'Try again', goCats:'Go to Categories', useList:'Use the list', none:'—',
+    MSG01:'This field is required.', MSG02:'Maximum {n} characters.', MSG03:'Invalid username or password.', MSG04:'This account is inactive. Contact the system administrator.',
+    MSG05:'Your session has ended. Please log in again.', MSG06:'The location must be inside Saudi Arabia.', MSG07:'Pick the location on the map.',
+    MSG08:'Use a JPG or PNG image of 5 MB or less.', MSG09t:'Similar asset nearby', MSG09:'There are assets of the same category within 10 m. Is this a different asset?',
+    MSG10:'Asset saved.', MSG11:'Delete asset {number} – {name}? It will no longer appear in the list, map or dashboard.', MSG12:'Asset deleted.',
+    MSG13:'No assets yet.', MSG14:'No results. Change the search or clear the filters.', MSG15:'The "From" date must be on or before the "To" date.',
+    MSG16:'Asset not found.', MSG17:'You do not have permission to open this page.', MSG18:'This name is already used by another category.', MSG19:'This category cannot be deleted because it is linked to assets.',
+    MSG20:'Delete category {name}?', MSG21:'This username is already used.', MSG22:'Password must be at least 8 characters.', MSG23:'You cannot change your own role or deactivate your own account.',
+    MSG24:'Not allowed: the system must keep at least one active Admin.', MSG25:'Deactivate {name}? They will not be able to log in.', MSG26:'Discard unsaved changes?',
+    MSG27:'Add a category first.', MSG28:'Something went wrong. Try again.', MSG29:'The map could not be loaded. Try again, or use the list.', MSG30:'Changes saved.', MSG31:'No image', MSG32:'Your location is not available. Pick the location on the map.',
+    samplePhoto:'Sample photo'
+  }
+};
+
+/* =========================================================================
+   2. State and sample data
+   ========================================================================= */
+let LANG = 'ar';
+try { LANG = localStorage.getItem('geoassets-lang') || 'ar'; } catch(e) {}   // DQ-01: remembered on this device; Arabic on first use
+const S = { user:null, route:'login', param:null, curHash:'', loading:false, dialog:null, toast:null, loginMsg:null,
+            f:{q:'',cat:'',status:'',from:'',to:''}, fd:{q:'',cat:'',status:'',from:'',to:''}, fErr:null, page:1, showFilters:false,
+            popup:null, drawer:false, mapError:false, emptyMode:false, form:null, errors:{}, dirty:false, pageMsg:null, protoNote:null };
+let DB;
+const KSA = {latMin:16.3, latMax:32.2, lngMin:34.5, lngMax:55.7};   // rough box, prototype only
+const VIEW = {latMin:14, latMax:34, lngMin:32, lngMax:58};          // area shown in the placeholder map
+
+function seed(){
+  const cats = [
+    {id:1, ar:'أعمدة الإنارة', en:'Street lights'}, {id:2, ar:'الأشجار', en:'Trees'},
+    {id:3, ar:'اللوحات الإرشادية', en:'Signs'}, {id:4, ar:'المقاعد العامة', en:'Public benches'}, {id:5, ar:'حاويات النفايات', en:'Waste bins'}
+  ];
+  const cities = [[24.7136,46.6753],[21.5433,39.1728],[26.4207,50.0888],[24.4672,39.6112],[18.2164,42.5053],[28.3838,36.5550],[21.4225,39.8262]];
+  const names = {1:['عمود إنارة – طريق الملك فهد','عمود إنارة – شارع التحلية','Light Pole 12','عمود إنارة – حي النخيل'],
+                 2:['شجرة نخيل – الحديقة العامة','شجرة سدر','Palm tree – Corniche','شجرة غاف'],
+                 3:['لوحة إرشادية – مخرج 5','لوحة اسم شارع','Speed sign 80','لوحة توجيه المستشفى']};
+  const statuses = ['good','good','maint','good','out','good','maint'];
+  let r = 7; const rnd = () => (r = (r*9301+49297)%233280)/233280;
+  const assets = [];
+  for (let i=1;i<=45;i++){
+    const cat = (i%3)+1, c = cities[i%cities.length];
+    const d = new Date(Date.UTC(2026,11,10)); d.setUTCDate(d.getUTCDate() - (i-1)*2);
+    assets.push({ id:i, number:'GA-'+String(i).padStart(6,'0'), name:names[cat][i%4], cat, status:statuses[i%7],
+      lat: i===1 ? 24.7136 : +(c[0]+(rnd()-.5)*0.8).toFixed(6), lng: i===1 ? 46.6753 : +(c[1]+(rnd()-.5)*0.8).toFixed(6),
+      notes: i%4===0 ? 'يحتاج إلى فحص دوري.' : '', img: i%3===0 ? 'sample' : null, date: d.toISOString().slice(0,10), archived:false });
+  }
+  assets[0].name = 'عمود إنارة – طريق الملك فهد'; assets[0].cat = 1; assets[0].status = 'good';
+  // archived asset linked to "Public benches": category cannot be deleted (BR-11), not counted anywhere (BR-04)
+  assets.push({id:46, number:'GA-000046', name:'مقعد خشبي – الكورنيش', cat:4, status:'out', lat:21.6, lng:39.1, notes:'', img:null, date:'2026-09-01', archived:true});
+  const users = [
+    {id:1, fullName:'عبدالله الحربي', username:'admin', pw:'admin1234', role:'admin', active:true},
+    {id:2, fullName:'Fahad Al-Qahtani', username:'fahad', pw:'fahad1234', role:'admin', active:true},
+    {id:3, fullName:'سارة العتيبي', username:'viewer', pw:'viewer1234', role:'viewer', active:true},
+    {id:4, fullName:'خالد الدوسري', username:'khalid', pw:'khalid1234', role:'viewer', active:false}
+  ];
+  DB = {cats, assets, users};
+}
+seed();
+
+/* =========================================================================
+   3. Helpers
+   ========================================================================= */
+function t(k, p){ let s = (I18N[LANG][k] ?? k); if (p) for (const x in p) s = s.split('{'+x+'}').join(p[x]); return s; }
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmtDate(iso){ if(!iso) return ''; const [y,m,d] = iso.split('-'); return d+'/'+m+'/'+y; }   // DD/MM/YYYY (NFR-04)
+function todayRiyadh(){ return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh'}).format(new Date()); }
+function catName(id){ const c = DB.cats.find(c=>c.id===id); return c ? (LANG==='ar'?c.ar:c.en) : '—'; }
+function badge(st){ return `<span class="badge s-${st}"><span class="shape"></span><span>${t(st)}</span></span>`; }
+function isAdmin(){ return S.user && S.user.role==='admin'; }
+function active(){ return DB.assets.filter(a=>!a.archived); }
+function dist(a,b){ const R=6371000, rad=x=>x*Math.PI/180; const dLa=rad(b.lat-a.lat), dLo=rad(b.lng-a.lng);
+  const h=Math.sin(dLa/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
+function inKSA(lat,lng){ return lat>=KSA.latMin && lat<=KSA.latMax && lng>=KSA.lngMin && lng<=KSA.lngMax; }
+function pos(lat,lng){ return {x:(lng-VIEW.lngMin)/(VIEW.lngMax-VIEW.lngMin)*100, y:(VIEW.latMax-lat)/(VIEW.latMax-VIEW.latMin)*100}; }
+function ksaBox(){ const a=pos(KSA.latMax,KSA.lngMin), b=pos(KSA.latMin,KSA.lngMax);
+  return `<div class="ksa" style="left:${a.x}%;top:${a.y}%;width:${b.x-a.x}%;height:${b.y-a.y}%"><span>${t('ksa')}</span></div>`; }
+function toast(k){ S.toast = t(k); render(); clearTimeout(toast.h); toast.h = setTimeout(()=>{S.toast=null; render();}, 4000); }
+
+/* =========================================================================
+   4. Routing, session, unsaved-changes guard
+   ========================================================================= */
+const ADMIN_ONLY = ['new','edit','users'];
+let suppressHash = false;
+function go(h){ if (location.hash===h) onRoute(); else location.hash = h; }
+window.addEventListener('hashchange', onRoute);
+
+function onRoute(){
+  if (suppressHash){ suppressHash=false; return; }
+  const h = location.hash || '#/dashboard';
+  if (S.dirty && h !== S.curHash){                       // DQ-05: leaving the form with unsaved changes
+    suppressHash = true; location.hash = S.curHash;
+    S.dialog = {type:'unsaved', onDiscard:()=>{ S.dirty=false; go(h); }}; render(); return;
+  }
+  S.curHash = h; S.popup=null; S.drawer=false; S.dialog=null; S.pageMsg=null;
+  const parts = h.replace(/^#\//,'').split('/');
+  let route = parts[0] || 'dashboard', param = parts[1];
+  if (route==='assets') { route = param==='map' ? 'map' : 'list'; param=null; }
+  if (!S.user){ S.route='login'; render(); return; }
+  if (!sessionOk()) return;
+  if (route==='login'){ go('#/dashboard'); return; }
+  if (ADMIN_ONLY.includes(route) && !isAdmin()){ S.route='denied'; render(); return; }   // BR-12, NFR-07
+  S.route = route; S.param = param ? +param : null;
+  if (route==='new' || route==='edit') initForm();
+  if (['dashboard','list','map','categories','users'].includes(route)){   // short loading state
+    S.loading = true; render(); setTimeout(()=>{ S.loading=false; render(); }, 300); return;
+  }
+  render();
+}
+// DQ-06: a deactivated user gets no more data; the session ends at the next server request
+function sessionOk(){ if (S.user && !S.user.active){ endSession('MSG05'); return false; } return true; }
+function guard(){ return !sessionOk(); }
+function endSession(msg){ S.user=null; S.dirty=false; S.loginMsg=msg||null; S.route='login'; S.curHash='#/login';
+  if (location.hash!=='#/login'){ suppressHash=true; location.hash='#/login'; } render(); }
+
+function setLang(l){
+  if (S.dirty){ S.dialog = {type:'unsaved', onDiscard:()=>{ S.dirty=false; applyLang(l); initForm(); render(); }}; render(); return; }
+  applyLang(l); render();
+}
+function applyLang(l){ LANG=l; try{ localStorage.setItem('geoassets-lang', l); }catch(e){}
+  document.documentElement.lang=l; document.documentElement.dir = l==='ar'?'rtl':'ltr'; }
+
+/* =========================================================================
+   5. Actions
+   ========================================================================= */
+const A = {
+  login(){
+    const u = document.getElementById('lu').value.trim(), p = document.getElementById('lp').value;
+    S.loginErr = {}; S.loginMsg=null; S.loginUser=u;
+    if (!u) S.loginErr.u = 'MSG01'; if (!p) S.loginErr.p = 'MSG01';
+    if (Object.keys(S.loginErr).length){ render(); return; }
+    const usr = DB.users.find(x=>x.username===u && x.pw===p);
+    if (!usr){ S.loginMsg='MSG03'; render(); return; }                // does not say which field is wrong
+    if (!usr.active){ S.loginMsg='MSG04'; render(); return; }         // BR-19
+    S.user = usr; S.loginErr={}; S.loginUser=''; go('#/dashboard');
+  },
+  quickLogin(role){ const usr = DB.users.find(x=>x.username===(role==='admin'?'admin':'viewer'));
+    if (!usr.active){ S.user=null; S.route='login'; S.loginMsg='MSG04'; go('#/login'); return; }
+    S.dirty=false; S.user=usr; go('#/dashboard'); },
+  logout(){ S.dirty=false; S.user=null; S.loginMsg=null; go('#/login'); },
+  toggleDrawer(){ S.drawer=!S.drawer; render(); },
+  // filters (shared by list and map, REQ-MAP-05)
+  fd(k,v){ S.fd[k]=v; },
+  applyF(){ if (guard()) return;
+    if (S.fd.from && S.fd.to && S.fd.from > S.fd.to){ S.fErr='MSG15'; render(); return; }   // REQ-AST-09 AC4
+    S.fErr=null; S.f={...S.fd}; S.page=1; S.popup=null; render(); },
+  clearF(){ S.f={q:'',cat:'',status:'',from:'',to:''}; S.fd={...S.f}; S.fErr=null; S.page=1; render(); },
+  toggleFilters(){ S.showFilters=!S.showFilters; render(); },
+  pageTo(p){ if (guard()) return; S.page=p; render(); },
+  popup(id){ if (guard()) return; S.popup = S.popup===id?null:id; render(); },
+  // asset form
+  setF(k,v){ S.form[k]=v; S.dirty=true; if (k==='notes'){ const c=document.getElementById('ncount'); if(c) c.textContent=t('chars',{n:v.length,max:1000}); } },
+  pick(ev){ const r = ev.currentTarget.getBoundingClientRect();
+    const x=(ev.clientX-r.left)/r.width, y=(ev.clientY-r.top)/r.height;
+    S.form.lat = +(VIEW.latMax - y*(VIEW.latMax-VIEW.latMin)).toFixed(6);
+    S.form.lng = +(VIEW.lngMin + x*(VIEW.lngMax-VIEW.lngMin)).toFixed(6);
+    S.dirty=true; delete S.errors.loc; render(); },
+  myLocation(){ // optional enhancement (DQ-04, REQ-MAP-01 AC3 — Could)
+    if (!navigator.geolocation){ S.errors.loc='MSG32'; render(); return; }
+    navigator.geolocation.getCurrentPosition(p=>{ S.form.lat=+p.coords.latitude.toFixed(6); S.form.lng=+p.coords.longitude.toFixed(6); S.dirty=true; delete S.errors.loc; render(); },
+      ()=>{ S.errors.loc='MSG32'; render(); }, {timeout:8000}); },
+  demoNear(){ const a = DB.assets[0]; S.form.lat=+(a.lat+0.000054).toFixed(6); S.form.lng=a.lng; S.form.cat=String(a.cat); S.dirty=true; delete S.errors.loc; render(); },
+  image(input){ const f = input.files[0]; if (!f) return;
+    if (!['image/jpeg','image/png'].includes(f.type) || f.size > 5*1024*1024){ S.errors.img='MSG08'; input.value=''; render(); return; }   // BR-03
+    const rd = new FileReader(); rd.onload = () => { S.form.img = rd.result; S.dirty=true; delete S.errors.img; render(); }; rd.readAsDataURL(f); },
+  removeImg(){ S.form.img=null; S.dirty=true; render(); },
+  saveAsset(force){
+    if (guard()) return;
+    const f = S.form, e = {};
+    if (!f.name.trim()) e.name='MSG01'; else if (f.name.length>100) e.name='MSG02:100';
+    if (!f.cat) e.cat='MSG01';
+    if (!f.status) e.status='MSG01';
+    if (f.lat==null) e.loc='MSG07';
+    if (f.notes.length>1000) e.notes='MSG02:1000';
+    if (!e.loc && f.lat!=null && !inKSA(f.lat,f.lng)) e.loc='MSG06';   // BR-16
+    S.errors = e;
+    if (Object.keys(e).length){ render(); const first=document.querySelector('.invalid'); if(first) first.focus(); return; }
+    const orig = f.id ? DB.assets.find(a=>a.id===f.id) : null;
+    const needCheck = !orig || orig.lat!==f.lat || orig.lng!==f.lng || orig.cat!==+f.cat;   // BR-21
+    if (needCheck && !force){
+      const near = active().filter(a=>a.cat===+f.cat && a.id!==f.id)                    // same category, active, excludes edited asset
+        .map(a=>({a, d:dist(a,f)})).filter(x=>x.d<=10);                                  // BR-07: 10 m or less
+      if (near.length){ S.dialog={type:'nearby', near}; render(); return; }
+    }
+    let id;
+    if (orig){ Object.assign(orig, {name:f.name.trim(), cat:+f.cat, status:f.status, lat:f.lat, lng:f.lng, img:f.img, notes:f.notes}); id=orig.id; }
+    else { id = Math.max(0,...DB.assets.map(a=>a.id))+1;
+      DB.assets.push({id, number:'GA-'+String(id).padStart(6,'0'), name:f.name.trim(), cat:+f.cat, status:f.status, lat:f.lat, lng:f.lng, img:f.img, notes:f.notes, date:todayRiyadh(), archived:false}); }
+    S.dirty=false; S.dialog=null; go('#/asset/'+id); toast('MSG10');
+  },
+  cancelForm(){ go(S.form.id ? '#/asset/'+S.form.id : '#/assets/list'); },
+  askDelete(id){ if (guard()) return; S.dialog={type:'delAsset', id}; render(); },
+  doDelete(id){ if (guard()) return; DB.assets.find(a=>a.id===id).archived=true; S.dialog=null; go('#/assets/list'); toast('MSG12'); },   // BR-04 archive
+  // categories
+  catForm(id){ if (guard()) return; const c = DB.cats.find(c=>c.id===id); S.dialog={type:'cat', id:id||null, ar:c?c.ar:'', en:c?c.en:'', err:{}}; render(); },
+  saveCat(){ if (guard()) return; const d=S.dialog; d.ar=document.getElementById('car').value.trim(); d.en=document.getElementById('cen').value.trim(); d.err={};
+    if (!d.ar) d.err.ar='MSG01'; else if (d.ar.length>50) d.err.ar='MSG02:50';
+    if (!d.en) d.err.en='MSG01'; else if (d.en.length>50) d.err.en='MSG02:50';
+    const others = DB.cats.filter(c=>c.id!==d.id);
+    if (!d.err.ar && others.some(c=>c.ar===d.ar)) d.err.ar='MSG18';                                      // BR-15 per language
+    if (!d.err.en && others.some(c=>c.en.toLowerCase()===d.en.toLowerCase())) d.err.en='MSG18';
+    if (Object.keys(d.err).length){ render(); return; }
+    if (d.id) Object.assign(DB.cats.find(c=>c.id===d.id), {ar:d.ar, en:d.en});
+    else DB.cats.push({id:Math.max(0,...DB.cats.map(c=>c.id))+1, ar:d.ar, en:d.en});
+    S.dialog=null; toast('MSG30'); },
+  askDelCat(id){ if (guard()) return; S.dialog={type:'delCat', id}; render(); },
+  doDelCat(id){ if (guard()) return; S.dialog=null;
+    if (DB.assets.some(a=>a.cat===id)){ S.pageMsg='MSG19'; render(); return; }    // BR-11 incl. archived
+    DB.cats = DB.cats.filter(c=>c.id!==id); toast('MSG30'); },
+  // users
+  userForm(id){ if (guard()) return; const u = DB.users.find(u=>u.id===id); S.dialog={type:'user', id:id||null, fullName:u?u.fullName:'', username:u?u.username:'', role:u?u.role:'viewer', err:{}, top:null}; render(); },
+  saveUser(){ if (guard()) return; const d=S.dialog, self = d.id===S.user.id;
+    d.fullName=document.getElementById('ufn').value.trim(); d.username=document.getElementById('uun').value.trim();
+    const pw=document.getElementById('upw').value; if (!self) d.role=document.getElementById('uro').value; d.err={}; d.top=null;
+    if (!d.fullName) d.err.fullName='MSG01'; else if (d.fullName.length>100) d.err.fullName='MSG02:100';
+    if (!d.username) d.err.username='MSG01'; else if (DB.users.some(u=>u.username===d.username && u.id!==d.id)) d.err.username='MSG21';
+    if (!d.id && !pw) d.err.pw='MSG01'; else if (pw && pw.length<8) d.err.pw='MSG22';
+    if (Object.keys(d.err).length){ render(); return; }
+    const u = d.id ? DB.users.find(u=>u.id===d.id) : null;
+    if (u && self && d.role!==u.role){ d.top='MSG23'; render(); return; }                       // BR-17
+    const adminsLeft = DB.users.filter(x=>x.active && (x.id===d.id ? d.role==='admin' : x.role==='admin')).length;
+    if (adminsLeft<1){ d.top='MSG24'; render(); return; }                                        // BR-18
+    if (u) Object.assign(u, {fullName:d.fullName, username:d.username, role:d.role}, pw?{pw}:{});
+    else DB.users.push({id:Math.max(...DB.users.map(x=>x.id))+1, fullName:d.fullName, username:d.username, pw, role:d.role, active:true});
+    S.dialog=null; toast('MSG30'); },
+  askDeact(id){ if (guard()) return; S.dialog={type:'deact', id}; render(); },
+  doDeact(id){ if (guard()) return; const u=DB.users.find(u=>u.id===id);
+    if (id===S.user.id){ S.dialog=null; S.pageMsg='MSG23'; render(); return; }                          // BR-17
+    if (u.role==='admin' && DB.users.filter(x=>x.active && x.role==='admin' && x.id!==id).length<1){ S.dialog=null; S.pageMsg='MSG24'; render(); return; }  // BR-18
+    u.active=false; S.dialog=null; toast('MSG30'); },
+  reactivate(id){ if (guard()) return; DB.users.find(u=>u.id===id).active=true; toast('MSG30'); },       // DQ-08: no confirmation
+  closeDialog(){ S.dialog=null; render(); },
+  // prototype controls
+  toggleEmpty(){ S.emptyMode=!S.emptyMode; if (S.emptyMode){ DB.assets=[]; DB.cats=[]; } else seed(); S.dirty=false; onRoute(); },
+  toggleMapErr(){ S.mapError=!S.mapError; render(); },
+  simDeact(){ if (!S.user) return; S.user.active=false; S.protoNote='simDeactDone'; render(); },
+  reset(){ seed(); S.emptyMode=false; S.mapError=false; S.dirty=false; S.protoNote=null; S.f={q:'',cat:'',status:'',from:'',to:''}; S.fd={...S.f}; S.user=null; go('#/login'); }
+};
+
+function initForm(){
+  S.errors={}; S.dirty=false;
+  if (S.route==='edit'){ const a = DB.assets.find(a=>a.id===S.param && !a.archived);
+    S.form = a ? {id:a.id, number:a.number, date:a.date, name:a.name, cat:String(a.cat), status:a.status, lat:a.lat, lng:a.lng, img:a.img, notes:a.notes} : null; }
+  else S.form = {id:null, name:'', cat:'', status:'', lat:null, lng:null, img:null, notes:''};
+}
+
+/* =========================================================================
+   6. Views
+   ========================================================================= */
+function render(){
+  document.documentElement.lang = LANG; document.documentElement.dir = LANG==='ar'?'rtl':'ltr';
+  document.getElementById('proto').innerHTML = protoBar();
+  document.getElementById('app').innerHTML = S.route==='login' ? vLogin() : frame(view());
+  document.getElementById('dialog-root').innerHTML = dialog() + (S.toast?`<div class="toast" role="status">${esc(S.toast)}</div>`:'');
+}
+function protoBar(){
+  const on = b => b?'on':'';
+  return `<b>${t('proto')}</b>
+    <button onclick="A.quickLogin('admin')" class="${on(S.user&&S.user.role==='admin')}">${t('asAdmin')}</button>
+    <button onclick="A.quickLogin('viewer')" class="${on(S.user&&S.user.role==='viewer')}">${t('asViewer')}</button>
+    <button onclick="setLang('${LANG==='ar'?'en':'ar'}')">${t('otherLang')}</button>
+    <button onclick="A.toggleEmpty()" class="${on(S.emptyMode)}">${t('emptyData')}</button>
+    <button onclick="A.toggleMapErr()" class="${on(S.mapError)}">${t('mapErr')}</button>
+    <button onclick="A.simDeact()">${t('simDeact')}</button>
+    <button onclick="A.reset()">${t('reset')}</button>
+    ${S.protoNote && S.user ? `<span>⚑ ${t(S.protoNote)}</span>`:''}`;
+}
+function frame(inner){
+  const m = (r,h,k) => `<a href="${h}" class="${S.route===r?'active':''}">${t(k)}</a>`;
+  return `<div class="topbar">
+      <button class="btn menu-btn" onclick="A.toggleDrawer()" aria-label="${t('menu')}">☰</button>
+      <span class="brand">${t('app')}</span>
+      <span class="who"><bdi>${esc(S.user.fullName)}</bdi> · ${t(S.user.role==='admin'?'rAdmin':'rViewer')}</span>
+      <button class="btn lang-top" onclick="setLang('${LANG==='ar'?'en':'ar'}')">${t('otherLang')}</button>
+      <button class="btn logout-top" onclick="A.logout()">${t('logout')}</button>
+    </div>
+    <div class="layout">
+      <nav class="side ${S.drawer?'open':''}">
+        ${m('dashboard','#/dashboard','mDash')}${m('list','#/assets/list','mList')}${m('map','#/assets/map','mMap')}
+        ${isAdmin()?m('new','#/new','mAdd'):''}${m('categories','#/categories','mCats')}${isAdmin()?m('users','#/users','mUsers'):''}
+        <div class="drawer-extra">
+          <div class="hint" style="padding:0 12px"><bdi>${esc(S.user.fullName)}</bdi></div>
+          <a href="javascript:void 0" onclick="setLang('${LANG==='ar'?'en':'ar'}')">${t('otherLang')}</a>
+          <a href="javascript:void 0" onclick="A.logout()">${t('logout')}</a>
+        </div>
+      </nav>
+      <main class="content">${S.pageMsg?`<div class="banner error" role="alert">${t(S.pageMsg)}</div>`:''}${inner}</main>
+    </div>`;
+}
+function view(){
+  if (S.loading) return `<p class="hint">${t('loading')}</p>`;
+  switch(S.route){
+    case 'dashboard': return vDash();
+    case 'list': case 'map': return vAssets();
+    case 'asset': return vDetails();
+    case 'new': case 'edit': return vForm();
+    case 'categories': return vCats();
+    case 'users': return vUsers();
+    case 'denied': return msgPage('MSG17','#/dashboard','backDash');
+    default: return vDash();
+  }
+}
+function msgPage(m,h,k){ return `<div class="card"><h1>${t(m)}</h1><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="${h}">${t(k)}</a></div>`; }
+function errTxt(code){ if(!code) return ''; const [k,n]=code.split(':'); return `<div class="err">${t(k,{n})}</div>`; }
+
+/* SCR-01 Login */
+function vLogin(){
+  const e = S.loginErr||{};
+  return `<div class="login-wrap"><div class="card">
+    <div class="row"><h1 class="spacer" style="margin:0">${t('loginTitle')}</h1>
+      <button class="btn" onclick="setLang('${LANG==='ar'?'en':'ar'}')">${t('otherLang')}</button></div>
+    <p class="hint">${t('app')}</p>
+    ${S.loginMsg?`<div class="banner ${S.loginMsg==='MSG05'?'info':'error'}" role="alert">${t(S.loginMsg)}</div>`:''}
+    <form onsubmit="A.login();return false" novalidate>
+      <label for="lu">${t('username')} <span class="req">*</span></label>
+      <input type="text" id="lu" value="${esc(S.loginUser||'')}" class="${e.u?'invalid':''}" autocomplete="username">${errTxt(e.u)}
+      <label for="lp">${t('password')} <span class="req">*</span></label>
+      <input type="password" id="lp" class="${e.p?'invalid':''}" autocomplete="current-password">${errTxt(e.p)}
+      <div style="margin-top:16px"><button class="btn primary" style="width:100%" type="submit">${t('loginBtn')}</button></div>
+    </form>
+    <p class="hint" style="margin-top:16px">${t('demoLogins')}</p>
+  </div></div>`;
+}
+
+/* SCR-02 Dashboard */
+function vDash(){
+  const act = active(), total = act.length;
+  const bar = (label, n) => `<div class="bar-row"><span>${label}</span><b>${n}</b><div class="bar"><i style="width:${total?n/total*100:0}%"></i></div></div>`;
+  const st = ['good','maint','out'].map(s=>bar(badge(s), act.filter(a=>a.status===s).length)).join('');
+  const ct = DB.cats.length ? DB.cats.map(c=>bar(`<bdi>${esc(LANG==='ar'?c.ar:c.en)}</bdi>`, act.filter(a=>a.cat===c.id).length)).join('') : `<p>${t('none')}</p>`;
+  return `<h1>${t('mDash')}</h1>
+    <div class="card"><div class="hint">${t('total')}</div><div class="big">${total}</div></div>
+    <div class="grid2"><div class="card"><h2>${t('byStatus')}</h2>${st}</div><div class="card"><h2>${t('byCat')}</h2>${ct}</div></div>`;
+}
+
+/* SCR-03 / SCR-04 Assets */
+function filtered(){
+  const f = S.f, q = f.q.trim().toLowerCase();
+  return active().filter(a =>
+      (!q || a.name.toLowerCase().includes(q) || a.number.toLowerCase().includes(q)) &&
+      (!f.cat || a.cat===+f.cat) && (!f.status || a.status===f.status) &&
+      (!f.from || a.date>=f.from) && (!f.to || a.date<=f.to))
+    .sort((a,b)=> b.date.localeCompare(a.date) || b.id-a.id);          // DQ-02 newest first
+}
+function vAssets(){
+  const isMap = S.route==='map', fd = S.fd;
+  const catOpts = DB.cats.map(c=>`<option value="${c.id}" ${fd.cat==c.id?'selected':''}>${esc(LANG==='ar'?c.ar:c.en)}</option>`).join('');
+  const stOpts = ['good','maint','out'].map(s=>`<option value="${s}" ${fd.status===s?'selected':''}>${t(s)}</option>`).join('');
+  const head = `<div class="row" style="margin-bottom:12px"><h1 class="spacer" style="margin:0">${t('assets')}</h1>
+      <span class="seg"><a href="#/assets/list" class="${!isMap?'on':''}">${t('vList')}</a><a href="#/assets/map" class="${isMap?'on':''}">${t('vMap')}</a></span>
+      ${isAdmin()?`<a class="btn primary" style="display:inline-flex;align-items:center;text-decoration:none" href="#/new">${t('mAdd')}</a>`:''}</div>
+    <div class="row" style="margin-bottom:8px"><button class="btn filters-toggle" onclick="A.toggleFilters()">${t('filters')}</button></div>
+    <form class="filters ${S.showFilters?'open':''}" onsubmit="A.applyF();return false">
+      <div class="f-q"><label for="fq">${t('searchPh')}</label><input type="text" id="fq" value="${esc(fd.q)}" oninput="A.fd('q',this.value)" placeholder="${t('searchPh')}"></div>
+      <div><label for="fc">${t('category')}</label><select id="fc" onchange="A.fd('cat',this.value)"><option value="">${t('all')}</option>${catOpts}</select></div>
+      <div><label for="fs">${t('status')}</label><select id="fs" onchange="A.fd('status',this.value)"><option value="">${t('all')}</option>${stOpts}</select></div>
+      <div><label for="ff">${t('from')}</label><input type="date" id="ff" value="${fd.from}" onchange="A.fd('from',this.value)" class="${S.fErr?'invalid':''}"></div>
+      <div><label for="ft">${t('to')}</label><input type="date" id="ft" value="${fd.to}" onchange="A.fd('to',this.value)" class="${S.fErr?'invalid':''}"></div>
+      <div class="row" style="grid-column:1/-1"><button class="btn primary" type="submit">${t('apply')}</button><button class="btn" type="button" onclick="A.clearF()">${t('clear')}</button></div>
+    </form>${S.fErr?`<div class="banner error" role="alert">${t(S.fErr)}</div>`:''}`;
+  const all = active(), res = filtered();
+  const noneAtAll = all.length===0, noRes = !noneAtAll && res.length===0;
+  const emptyBox = `<div class="card"><p>${t('MSG13')}</p>${isAdmin()?`<a class="btn primary" style="display:inline-flex;align-items:center;text-decoration:none" href="#/new">${t('mAdd')}</a>`:''}</div>`;
+  const noResBox = `<div class="card"><p>${t('MSG14')}</p><button class="btn" onclick="A.clearF()">${t('clear')}</button></div>`;
+  if (!isMap){
+    if (noneAtAll) return head + emptyBox;
+    if (noRes) return head + noResBox;
+    const pages = Math.ceil(res.length/20), p = Math.min(S.page,pages), rows = res.slice((p-1)*20, p*20);   // 20 per page (DQ-02)
+    return head + `<p class="hint">${t('count',{n:res.length})}</p>
+      <table class="only-desktop"><thead><tr><th>${t('number')}</th><th>${t('name')}</th><th>${t('category')}</th><th>${t('status')}</th><th>${t('regDate')}</th></tr></thead><tbody>
+      ${rows.map(a=>`<tr class="click" onclick="go('#/asset/${a.id}')"><td><span class="ltr">${a.number}</span></td><td><bdi>${esc(a.name)}</bdi></td><td>${esc(catName(a.cat))}</td><td>${badge(a.status)}</td><td><span class="ltr">${fmtDate(a.date)}</span></td></tr>`).join('')}
+      </tbody></table>
+      <div class="only-mobile">${rows.map(a=>`<div class="item" onclick="go('#/asset/${a.id}')"><div class="row"><b class="spacer"><bdi>${esc(a.name)}</bdi></b>${badge(a.status)}</div>
+        <div class="hint"><span class="ltr">${a.number}</span> · ${esc(catName(a.cat))} · <span class="ltr">${fmtDate(a.date)}</span></div></div>`).join('')}</div>
+      <div class="row" style="margin-top:12px;justify-content:center">
+        <button class="btn" ${p<=1?'disabled':''} onclick="A.pageTo(${p-1})">${t('prev')}</button><span>${t('page',{p,n:pages})}</span>
+        <button class="btn" ${p>=pages?'disabled':''} onclick="A.pageTo(${p+1})">${t('next')}</button></div>`;
+  }
+  // map view
+  if (S.mapError) return head + `<div class="map"><div class="overlay-msg"><p>${t('MSG29')}</p><div class="row" style="justify-content:center">
+      <button class="btn" onclick="render()">${t('tryAgain')}</button><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#/assets/list">${t('useList')}</a></div></div></div>`;
+  const marks = res.map(a=>{ const q=pos(a.lat,a.lng); return `<button class="mk s-${a.status}" style="left:${q.x}%;top:${q.y}%" onclick="A.popup(${a.id})" title="${esc(a.number)}" aria-label="${esc(a.number)} ${t(a.status)}"><span class="shape"></span></button>`; }).join('');
+  let pop = '';
+  if (S.popup){ const a = DB.assets.find(x=>x.id===S.popup), q = pos(a.lat,a.lng);
+    pop = `<div class="popup" style="left:${Math.min(q.x,70)}%;top:${Math.min(q.y,55)}%" dir="${LANG==='ar'?'rtl':'ltr'}">
+      <div class="thumb">${thumb(a.img)}</div><div><span class="ltr">${a.number}</span></div><b><bdi>${esc(a.name)}</bdi></b>
+      <div>${esc(catName(a.cat))}</div><div>${badge(a.status)}</div><a href="#/asset/${a.id}">${t('details')}</a></div>`; }
+  const legend = `<div class="legend" dir="${LANG==='ar'?'rtl':'ltr'}"><b>${t('legend')}</b>${['good','maint','out'].map(s=>`<div>${badge(s)}</div>`).join('')}</div>`;
+  const over = noneAtAll ? `<div class="overlay-msg">${t('MSG13')}</div>` : noRes ? `<div class="overlay-msg"><p>${t('MSG14')}</p><button class="btn" onclick="A.clearF()">${t('clear')}</button></div>` : '';
+  return head + `${!noneAtAll&&!noRes?`<p class="hint">${t('count',{n:res.length})}</p>`:''}
+    <div class="map">${ksaBox()}${marks}${pop}${legend}${over}</div><div class="map-note">${t('mapPh')} · ${t('cluster')}</div>`;
+}
+function thumb(img){ return img==='sample' ? `📷 ${t('samplePhoto')}` : img ? `<img src="${img}" alt="">` : t('MSG31'); }
+
+/* SCR-05 Asset details */
+function vDetails(){
+  const a = DB.assets.find(x=>x.id===S.param);
+  if (!a || a.archived) return msgPage('MSG16','#/assets/list','back');     // REQ-AST-04 AC3
+  const q = pos(a.lat,a.lng);
+  return `<a href="#/assets/list">${LANG==='ar'?'→':'←'} ${t('back')}</a>
+    <div class="row" style="margin:12px 0"><h1 class="spacer" style="margin:0"><bdi>${esc(a.name)}</bdi></h1>${badge(a.status)}
+      ${isAdmin()?`<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#/edit/${a.id}">${t('edit')}</a><button class="btn danger" onclick="A.askDelete(${a.id})">${t('del')}</button>`:''}</div>
+    <div class="grid2"><div class="card"><dl class="dl">
+      <dt>${t('number')}</dt><dd><span class="ltr">${a.number}</span></dd>
+      <dt>${t('name')}</dt><dd><bdi>${esc(a.name)}</bdi></dd>
+      <dt>${t('category')}</dt><dd>${esc(catName(a.cat))}</dd>
+      <dt>${t('status')}</dt><dd>${badge(a.status)}</dd>
+      <dt>${t('coords')}</dt><dd><span class="ltr">${a.lat.toFixed(6)}, ${a.lng.toFixed(6)}</span></dd>
+      <dt>${t('notes')}</dt><dd><bdi>${a.notes?esc(a.notes):t('none')}</bdi></dd>
+      <dt>${t('regDate')}</dt><dd><span class="ltr">${fmtDate(a.date)}</span></dd></dl></div>
+    <div><div class="photo">${thumb(a.img)}</div>
+      <div class="map small">${ksaBox()}<span class="pin" style="left:${q.x}%;top:${q.y}%">📍</span></div></div></div>`;
+}
+
+/* SCR-06 Asset form */
+function vForm(){
+  if (S.route==='edit' && !S.form) return msgPage('MSG16','#/assets/list','back');
+  if (S.route==='new' && DB.cats.length===0)                                   // DQ-09
+    return `<h1>${t('addTitle')}</h1><div class="card"><p>${t('MSG27')}</p><a href="#/categories">${t('goCats')}</a></div>`;
+  const f = S.form, e = S.errors, isEdit = !!f.id;
+  const fld = (k) => e[k]?'invalid':'';
+  const catOpts = DB.cats.map(c=>`<option value="${c.id}" ${f.cat==c.id?'selected':''}>${esc(LANG==='ar'?c.ar:c.en)}</option>`).join('');
+  const stOpts = ['good','maint','out'].map(s=>`<option value="${s}" ${f.status===s?'selected':''}>${t(s)}</option>`).join('');
+  const q = f.lat!=null ? pos(f.lat,f.lng) : null;
+  return `<h1>${t(isEdit?'editTitle':'addTitle')}</h1>
+    <form onsubmit="A.saveAsset(false);return false" novalidate><div class="grid2">
+    <div class="card">
+      <label>${t('number')}</label><div class="ro"><span class="ltr">${isEdit?f.number:t('auto')}</span></div>
+      <label>${t('regDate')}</label><div class="ro"><span class="ltr">${isEdit?fmtDate(f.date):t('auto')}</span></div>
+      <label for="fn">${t('name')} <span class="req">*</span></label>
+      <input type="text" id="fn" maxlength="200" value="${esc(f.name)}" oninput="A.setF('name',this.value)" class="${fld('name')}">${errTxt(e.name)}
+      <label for="fcat">${t('category')} <span class="req">*</span></label>
+      <select id="fcat" onchange="A.setF('cat',this.value)" class="${fld('cat')}"><option value="">${t('choose')}</option>${catOpts}</select>${errTxt(e.cat)}
+      <label for="fst">${t('status')} <span class="req">*</span></label>
+      <select id="fst" onchange="A.setF('status',this.value)" class="${fld('status')}"><option value="">${t('choose')}</option>${stOpts}</select>${errTxt(e.status)}
+      <label for="fno">${t('notes')}</label>
+      <textarea id="fno" oninput="A.setF('notes',this.value)" class="${fld('notes')}">${esc(f.notes)}</textarea>
+      <div class="hint" id="ncount">${t('chars',{n:f.notes.length,max:1000})}</div>${errTxt(e.notes)}
+    </div>
+    <div class="card">
+      <label>${t('location')} <span class="req">*</span></label>
+      <div class="map pick ${fld('loc')}" onclick="A.pick(event)" tabindex="0" aria-label="${t('mapHint')}">${ksaBox()}${q?`<span class="pin" style="left:${q.x}%;top:${q.y}%">📍</span>`:''}</div>
+      <div class="hint">${t('mapHint')}</div>${errTxt(e.loc)}
+      <div class="row" style="margin-top:8px"><button type="button" class="btn" onclick="A.myLocation()">${t('myLoc')}</button>
+        <button type="button" class="btn link" onclick="A.demoNear()">${t('demoNear')}</button></div>
+      <label>${t('coords')}</label><div class="ro"><span class="ltr">${f.lat!=null?f.lat.toFixed(6)+', '+f.lng.toFixed(6):t('none')}</span></div>
+      <label for="fimg">${t('image')}</label>
+      ${f.img?`<div class="photo">${thumb(f.img)}</div><button type="button" class="btn" onclick="A.removeImg()">${t('removeImg')}</button>`:''}
+      <div style="margin-top:8px"><label class="btn" for="fimg" style="display:inline-flex;align-items:center;font-weight:400;margin:0">${t('photo')}</label>
+        <input type="file" id="fimg" accept="image/jpeg,image/png" capture="environment" style="display:none" onchange="A.image(this)"></div>
+      <div class="hint">JPG / PNG ≤ 5 MB</div>${errTxt(e.img)}
+    </div></div>
+    <div class="row"><button class="btn primary" type="submit">${t('save')}</button><button class="btn" type="button" onclick="A.cancelForm()">${t('cancel')}</button></div>
+    </form>`;
+}
+
+/* SCR-07 Categories */
+function vCats(){
+  const adm = isAdmin();
+  const head = `<div class="row" style="margin-bottom:12px"><h1 class="spacer" style="margin:0">${t('catsTitle')}</h1>${adm?`<button class="btn primary" onclick="A.catForm()">${t('addCat')}</button>`:''}</div>`;
+  if (!DB.cats.length) return head + `<div class="card">${t('noCatsYet')}</div>`;
+  const acts = c => adm ? `<button class="btn" onclick="A.catForm(${c.id})">${t('rename')}</button> <button class="btn danger" onclick="A.askDelCat(${c.id})">${t('del')}</button>` : '';
+  return head + `<table class="only-desktop"><thead><tr><th>${t('nameAr')}</th><th>${t('nameEn')}</th>${adm?`<th>${t('actions')}</th>`:''}</tr></thead><tbody>
+    ${DB.cats.map(c=>`<tr><td><bdi>${esc(c.ar)}</bdi></td><td><bdi>${esc(c.en)}</bdi></td>${adm?`<td>${acts(c)}</td>`:''}</tr>`).join('')}</tbody></table>
+    <div class="only-mobile">${DB.cats.map(c=>`<div class="item" style="cursor:default"><b><bdi>${esc(LANG==='ar'?c.ar:c.en)}</bdi></b>
+      <div class="hint"><bdi>${esc(LANG==='ar'?c.en:c.ar)}</bdi></div>${adm?`<div class="row" style="margin-top:8px">${acts(c)}</div>`:''}</div>`).join('')}</div>`;
+}
+
+/* SCR-08 Users */
+function vUsers(){
+  const acts = u => { if (u.id===S.user.id) return `<button class="btn" onclick="A.userForm(${u.id})">${t('edit')}</button>`;      // no Deactivate on own row (BR-17)
+    return `<button class="btn" onclick="A.userForm(${u.id})">${t('edit')}</button> ` +
+      (u.active ? `<button class="btn danger" onclick="A.askDeact(${u.id})">${t('deactivate')}</button>` : `<button class="btn" onclick="A.reactivate(${u.id})">${t('reactivate')}</button>`); };
+  const st = u => `<span style="color:${u.active?'var(--good)':'var(--text2)'}">${t(u.active?'active':'inactive')}</span>`;
+  const nm = u => `<bdi>${esc(u.fullName)}</bdi> ${u.id===S.user.id?t('you'):''}`;
+  return `<div class="row" style="margin-bottom:12px"><h1 class="spacer" style="margin:0">${t('usersTitle')}</h1><button class="btn primary" onclick="A.userForm()">${t('createUser')}</button></div>
+    <table class="only-desktop"><thead><tr><th>${t('fullName')}</th><th>${t('username')}</th><th>${t('role')}</th><th>${t('status')}</th><th>${t('actions')}</th></tr></thead><tbody>
+    ${DB.users.map(u=>`<tr><td>${nm(u)}</td><td><span class="ltr">${esc(u.username)}</span></td><td>${t(u.role==='admin'?'rAdmin':'rViewer')}</td><td>${st(u)}</td><td>${acts(u)}</td></tr>`).join('')}</tbody></table>
+    <div class="only-mobile">${DB.users.map(u=>`<div class="item" style="cursor:default"><div class="row"><b class="spacer">${nm(u)}</b>${st(u)}</div>
+      <div class="hint"><span class="ltr">${esc(u.username)}</span> · ${t(u.role==='admin'?'rAdmin':'rViewer')}</div><div class="row" style="margin-top:8px">${acts(u)}</div></div>`).join('')}</div>`;
+}
+
+/* Dialogs DLG-01 … DLG-07 */
+function dialog(){
+  const d = S.dialog; if (!d) return '';
+  const box = (title, body, actions) => `<div class="dim" onclick="if(event.target===this)A.closeDialog()"><div class="dialog" role="dialog" aria-modal="true" dir="${LANG==='ar'?'rtl':'ltr'}">
+    <h2>${title}</h2>${body}<div class="actions">${actions}</div></div></div>`;
+  const cancel = (k='cancel') => `<button class="btn" onclick="A.closeDialog()" autofocus>${t(k)}</button>`;
+  switch (d.type){
+    case 'nearby': return box(t('MSG09t'), `<p>${t('MSG09')}</p><table><thead><tr><th>${t('number')}</th><th>${t('name')}</th><th>${t('distance')}</th></tr></thead><tbody>
+        ${d.near.map(x=>`<tr><td><span class="ltr">${x.a.number}</span></td><td><bdi>${esc(x.a.name)}</bdi></td><td>${t('meters',{n:x.d.toFixed(1)})}</td></tr>`).join('')}</tbody></table>`,
+        `<button class="btn" onclick="A.saveAsset(true)">${t('saveAnyway')}</button>${cancel()}`);
+    case 'delAsset': { const a = DB.assets.find(x=>x.id===d.id);
+      return box(t('delAssetTitle'), `<p>${esc(t('MSG11',{number:a.number, name:a.name}))}</p>`, `<button class="btn danger" onclick="A.doDelete(${a.id})">${t('del')}</button>${cancel()}`); }
+    case 'cat': return box(t(d.id?'renameCat':'addCat'), `
+        <label for="car">${t('nameAr')} <span class="req">*</span></label><input type="text" id="car" dir="rtl" value="${esc(d.ar)}" class="${d.err.ar?'invalid':''}">${errTxt(d.err.ar)}
+        <label for="cen">${t('nameEn')} <span class="req">*</span></label><input type="text" id="cen" dir="ltr" value="${esc(d.en)}" class="${d.err.en?'invalid':''}">${errTxt(d.err.en)}`,
+        `<button class="btn primary" onclick="A.saveCat()">${t('save')}</button>${cancel()}`);
+    case 'delCat': { const c = DB.cats.find(x=>x.id===d.id);
+      return box(t('delCatTitle'), `<p>${esc(t('MSG20',{name:LANG==='ar'?c.ar:c.en}))}</p>`, `<button class="btn danger" onclick="A.doDelCat(${c.id})">${t('del')}</button>${cancel()}`); }
+    case 'user': { const self = d.id===S.user.id;
+      return box(t(d.id?'editUser':'createUser'), `${d.top?`<div class="banner error" role="alert">${t(d.top)}</div>`:''}
+        <label for="ufn">${t('fullName')} <span class="req">*</span></label><input type="text" id="ufn" value="${esc(d.fullName)}" class="${d.err.fullName?'invalid':''}">${errTxt(d.err.fullName)}
+        <label for="uun">${t('username')} <span class="req">*</span></label><input type="text" id="uun" dir="ltr" value="${esc(d.username)}" class="${d.err.username?'invalid':''}">${errTxt(d.err.username)}
+        <label for="upw">${d.id?t('newPw'):t('password')} ${d.id?'':'<span class="req">*</span>'}</label><input type="password" id="upw" class="${d.err.pw?'invalid':''}">${errTxt(d.err.pw)}
+        <label for="uro">${t('role')} <span class="req">*</span></label>
+        ${self ? `<div class="ro">${t(d.role==='admin'?'rAdmin':'rViewer')}</div><div class="hint">${t('MSG23')}</div>`
+               : `<select id="uro"><option value="viewer" ${d.role==='viewer'?'selected':''}>${t('rViewer')}</option><option value="admin" ${d.role==='admin'?'selected':''}>${t('rAdmin')}</option></select>`}`,
+        `<button class="btn primary" onclick="A.saveUser()">${t('save')}</button>${cancel()}`); }
+    case 'deact': { const u = DB.users.find(x=>x.id===d.id);
+      return box(t('deactTitle'), `<p>${esc(t('MSG25',{name:u.fullName}))}</p>`, `<button class="btn danger" onclick="A.doDeact(${u.id})">${t('deactivate')}</button>${cancel()}`); }
+    case 'unsaved': return `<div class="dim"><div class="dialog" role="dialog" aria-modal="true" dir="${LANG==='ar'?'rtl':'ltr'}"><h2>${t('unsavedTitle')}</h2><p>${t('MSG26')}</p>
+        <div class="actions"><button class="btn danger" onclick="S.dialog.onDiscard()">${t('discard')}</button>${cancel('stay')}</div></div></div>`;
+  }
+  return '';
+}
+document.addEventListener('keydown', e => { if (e.key==='Escape' && S.dialog){ A.closeDialog(); } });
+
+applyLang(LANG);
+if (!location.hash) location.hash = '#/login'; else onRoute();
+</script>
+</body>
+</html>

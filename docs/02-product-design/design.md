@@ -2,11 +2,17 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.1 |
+| Version | 1.0 |
 | Date | 2026-12-10 |
-| Input | `docs/01-business-analysis/requirements.md` v1.0 (**Approved** 2026-12-10), `clarifications.md` |
-| Scope of this version | Step 1 — Sections 1–3 (structure). Sections 4–6 and the prototype follow in Step 2. |
-| Status | **Draft** — structure for review |
+| Input | `docs/01-business-analysis/requirements.md` v1.1 (**Approved**), `clarifications.md`, Business Owner answers to DQ-01 … DQ-09 (2026-12-10) |
+| Outputs | This document (sections 1–7) and the clickable prototype `docs/02-product-design/prototype/index.html` |
+| Status | **Ready for Business Owner review** — see section 8 |
+
+### Version history
+| Version | Date | Change |
+|---|---|---|
+| 0.1 | 2026-12-10 | Step 1: sitemap, navigation, user flows, design questions DQ-01 … DQ-09. |
+| 1.0 | 2026-12-10 | Business Owner answered DQ-01 … DQ-09. Decisions applied to flows. Step 2 added: screen specifications, message catalog, UI guidelines, requirements coverage, prototype. |
 
 Design principles (from the requirements):
 - Simple internal tool for 50 users. Few screens, one main menu. (NFR-09)
@@ -42,11 +48,12 @@ Dialogs (open on top of a screen, no own URL):
 | DLG-03 | Category form (add / rename) | SCR-07 | REQ-CAT-02, -03, BR-15 |
 | DLG-04 | Delete category — confirm | SCR-07 | REQ-CAT-04, BR-11 |
 | DLG-05 | User form (create / edit / reset password) | SCR-08 | REQ-USR-03, -04, BR-17 |
-| DLG-06 | Deactivate user — confirm | SCR-08 | REQ-USR-05, BR-17, BR-18 |
+| DLG-06 | Deactivate user — confirm | SCR-08 | REQ-USR-05, BR-17, BR-18, DQ-08 |
+| DLG-07 | Discard unsaved changes — confirm | SCR-06 (leave or switch language) | DQ-05 |
 
 Design notes:
 - SCR-03 and SCR-04 are **one Assets screen with two views** (List | Map). Search and filters are shared, so the list and the map always show the same set of assets. (REQ-MAP-05 AC1, Q-10)
-- "Add asset" is a button on SCR-03/04 and an item in the main menu (one click, NFR-09). Edit and Delete are on SCR-05 and in the map popup link to SCR-05.
+- "Add asset" is a button on SCR-03/04 and an item in the main menu (one click, NFR-09). Edit and Delete are on SCR-05; the map popup links to SCR-05.
 - Archived assets have no screen. (BR-05)
 
 ### 1.2 Main menu
@@ -83,6 +90,7 @@ flowchart TD
     AD -.->|"Admin: Edit"| AF
     AD -.->|"Admin: Delete"| DLG2["DLG-02 Confirm archive"]
     AF -.-> DLG1["DLG-01 Nearby warning"]
+    AF -.-> DLG7["DLG-07 Discard changes"]
     M --> C["SCR-07 Categories"]
     C -.->|"Admin"| DLG3["DLG-03 Category form"]
     C -.->|"Admin"| DLG4["DLG-04 Confirm delete"]
@@ -110,17 +118,17 @@ Dashed lines = Admin only.
 
 Legend: rectangles = screens or steps, diamonds = decisions, edges marked `❌` = error / negative paths from the acceptance criteria.
 
-### FLOW-01 — Log in / log out
-Covers: REQ-USR-01, REQ-USR-02, BR-19, NFR-02, Q-21
+### FLOW-01 — Log in / log out / session end
+Covers: REQ-USR-01, REQ-USR-02, BR-19, NFR-02, NFR-07, Q-21, DQ-01, DQ-06, DQ-07
 
 ```mermaid
 flowchart TD
     S(["User opens any URL"]) --> A{"Logged in?"}
     A -->|"Yes"| P["Requested page (if role allows)"]
-    A -->|"No"| L["SCR-01 Login — Arabic (RTL) by default"]
+    A -->|"No"| L["SCR-01 Login — last language used on this device; Arabic (RTL) on first use"]
     L -.->|"❌ Browser Back after log out: no data, stays on Login"| L
     L --> LG{"Switch language?"}
-    LG -->|"Yes"| L2["Login shown in English (LTR)"] --> F
+    LG -->|"Yes"| L2["Login shown in English (LTR); choice remembered on this device"] --> F
     LG -->|"No"| F["Enter username + password → Log in"]
     F --> V{"Fields filled?"}
     V -->|"❌ No"| E1["Field error: required"] --> F
@@ -130,16 +138,24 @@ flowchart TD
     AC -->|"❌ No"| E3["Login refused: account inactive"] --> F
     AC -->|"Yes"| D["SCR-02 Dashboard"]
     D --> O["Log out: session ends"] --> L
+    D --> R["Any later request to the server"]
+    R --> RA{"Account still active?"}
+    RA -->|"❌ No (deactivated meanwhile)"| X["Request refused, no data returned; session ends → SCR-01 with 'Your session has ended'"]
+    RA -->|"Yes"| RT{"Session timed out? (value decided in Phase 03)"}
+    RT -->|"❌ Yes"| X
+    RT -->|"No"| P
 ```
 
 ### FLOW-02 — Add asset (with nearby warning)
-Covers: REQ-AST-01, REQ-AST-02, REQ-AST-07, REQ-MAP-01, REQ-MAP-06, BR-03, BR-07 … 09, BR-13, BR-14, BR-16, BR-20, BR-21
+Covers: REQ-AST-01, REQ-AST-02, REQ-AST-07, REQ-MAP-01, REQ-MAP-06, BR-03, BR-07 … 09, BR-13, BR-14, BR-16, BR-20, BR-21, DQ-04, DQ-05, DQ-09
 
 ```mermaid
 flowchart TD
-    S(["Admin: menu 'Add asset' or button on Assets"]) --> F["SCR-06 empty form; asset number and date shown as 'set automatically'"]
+    S(["Admin: menu 'Add asset' or button on Assets"]) --> K{"Any categories exist?"}
+    K -->|"❌ No"| NC["'Add a category first' + link to SCR-07 Categories"]
+    K -->|"Yes"| F["SCR-06 empty form; asset number and date shown as 'set automatically'"]
     F --> I["Enter name, category, status, notes (optional)"]
-    I --> LOC["Tap map to place marker / drag it / 'My location' (mobile)"]
+    I --> LOC["Tap map to place marker / drag it. Optional: 'My location' (GPS). No manual coordinates."]
     LOC --> IMG{"Add image? (optional)"}
     IMG -->|"Yes"| UP{"JPG/PNG and ≤ 5 MB?"}
     UP -->|"❌ No"| EI["Error under image field; file not kept"] --> IMG
@@ -155,11 +171,14 @@ flowchart TD
     W -->|"Save anyway"| OK
     W -->|"Cancel"| F2["Back to form, data kept"] --> LOC
     OK --> DET["SCR-05 details of the new asset"]
+    F -->|"Leave with unsaved data"| DC["DLG-07 'Discard unsaved changes?'"]
+    DC -->|"Discard"| OUT["Go to chosen page"]
+    DC -->|"Stay"| F
 ```
 Notes: a duplicate asset name is **not** an error (BR-20). A Viewer never reaches this flow; a direct URL shows SCR-09 "Access denied".
 
 ### FLOW-03 — Edit asset
-Covers: REQ-AST-05, REQ-AST-07, REQ-MAP-01, REQ-MAP-06, BR-06, BR-14, BR-16, BR-21
+Covers: REQ-AST-05, REQ-AST-07, REQ-MAP-01, REQ-MAP-06, BR-06, BR-14, BR-16, BR-21, DQ-05
 
 ```mermaid
 flowchart TD
@@ -178,7 +197,9 @@ flowchart TD
     W -->|"Save anyway"| OK
     W -->|"Cancel"| CH
     OK --> DET["SCR-05 shows new values (also list, map, dashboard)"]
-    F -->|"Cancel"| DET0["SCR-05 unchanged"]
+    F -->|"Cancel / leave with unsaved changes"| DC["DLG-07 'Discard unsaved changes?'"]
+    DC -->|"Discard"| DET0["SCR-05 unchanged"]
+    DC -->|"Stay"| CH
 ```
 
 ### FLOW-04 — Delete (archive) asset
@@ -186,7 +207,7 @@ Covers: REQ-AST-06, BR-04, BR-05
 
 ```mermaid
 flowchart TD
-    S(["Admin on SCR-05 → Delete"]) --> C["DLG-02: 'Delete asset [number] – [name]? It will no longer appear in lists, map or dashboard.'"]
+    S(["Admin on SCR-05 → Delete"]) --> C["DLG-02: 'Delete asset [number] – [name]? It will no longer appear in the list, map or dashboard.'"]
     C -->|"Cancel"| N["Dialog closes; nothing changes"]
     C -->|"Confirm"| A["Asset archived"]
     A --> L["SCR-03 list with success message; asset gone from list, search, map, dashboard"]
@@ -195,13 +216,13 @@ flowchart TD
 Viewer: no Delete button; a direct request is refused (REQ-AST-06 AC4).
 
 ### FLOW-05 — Search & filter (list and map)
-Covers: REQ-AST-03, REQ-AST-08, REQ-AST-09, REQ-MAP-02 … 05, BR-04, NFR-04
+Covers: REQ-AST-03, REQ-AST-08, REQ-AST-09, REQ-MAP-02 … 05, BR-04, NFR-04, DQ-02
 
 ```mermaid
 flowchart TD
     S(["Any user opens Assets (List or Map)"]) --> E{"Any active assets?"}
     E -->|"No"| EM["Empty state: 'No assets yet' (+ 'Add asset' for Admin)"]
-    E -->|"Yes"| V["All active assets: paged list / markers coloured by status + legend"]
+    E -->|"Yes"| V["All active assets: list newest first, 20 per page / markers by status + legend"]
     V --> Q["Type name or number in search (partial, case-insensitive)"]
     V --> FI["Set filters: category, status, date from–to (DD/MM/YYYY)"]
     FI --> DR{"'From' after 'To'?"}
@@ -243,7 +264,7 @@ flowchart TD
 ```
 
 ### FLOW-07 — Manage users
-Covers: REQ-USR-03, REQ-USR-04, REQ-USR-05, BR-10, BR-17, BR-18, BR-19
+Covers: REQ-USR-03, REQ-USR-04, REQ-USR-05, BR-10, BR-17, BR-18, BR-19, DQ-06, DQ-08
 
 ```mermaid
 flowchart TD
@@ -267,39 +288,403 @@ flowchart TD
     D -->|"Cancel"| L
     D -->|"Confirm"| DV{"At least one active Admin remains?"}
     DV -->|"❌ No (e.g. two Admins deactivate each other)"| DE["Refused with message"] --> L
-    DV -->|"Yes"| DOK["User Inactive; cannot log in"] --> L
-    L --> RA["Reactivate inactive user"] --> RAOK["User Active; can log in"] --> L
+    DV -->|"Yes"| DOK["User Inactive; cannot log in; an open session ends at its next server request (FLOW-01)"] --> L
+    L --> RA["Reactivate inactive user (no confirmation)"] --> RAOK["User Active; can log in"] --> L
 ```
 No "Delete user" action exists (BR-19). No sign-up on SCR-01 (BR-10).
 
 ### FLOW-08 — Switch language
-Covers: NFR-02, NFR-04, Q-17, Q-21
+Covers: NFR-02, NFR-04, Q-17, Q-21, DQ-01, DQ-05
 
 ```mermaid
 flowchart TD
-    S(["Any screen, including SCR-01 Login"]) --> D["Default: Arabic, RTL"]
+    S(["Any screen, including SCR-01 Login"]) --> D["Language: last choice on this device; Arabic (RTL) on first use"]
     D --> T["Tap 'English' in top bar / drawer"]
-    T --> EN["Same screen reloads in English, LTR: labels, messages, statuses, category names; menu moves to the left"]
+    T --> UF{"On SCR-06 with unsaved changes?"}
+    UF -->|"Yes"| DC["DLG-07 'Discard unsaved changes?'"]
+    DC -->|"Stay"| D
+    DC -->|"Discard"| EN
+    UF -->|"No"| EN["Same screen in English, LTR: labels, messages, statuses, category names; menu moves to the left; choice remembered on this device"]
     EN --> T2["Tap 'العربية'"] --> D
     EN --> K["Kept the same in both: asset names and notes (shown as entered), asset numbers, dates DD/MM/YYYY"]
 ```
-Unsaved form data during a language switch: see DQ-05.
 
 ---
 
 ## 3. Design Questions
 
-These are design gaps that the approved requirements do not answer. Each has a proposed default.
-None of them changes a business rule. Answers will be recorded here before Step 2 is finished.
+All design questions were answered by the Business Owner on 2026-12-10. Answers are recorded exactly as received (Arabic).
+The decisions are applied in the flows (section 2), screens (section 4) and prototype.
 
-| ID | Screen / Flow | Question | Why it matters | Proposed default | Answer | Status |
+| ID | Screen / Flow | Question | Why it matters | Proposed default | Answer (Business Owner) | Status |
 |---|---|---|---|---|---|---|
-| DQ-01 | FLOW-08, all screens | Is the chosen language remembered for the next visit? | NFR-02 says the user can switch; it does not say if the choice is kept. | Remembered on the same device/browser. A new device starts in Arabic. | | Open |
-| DQ-02 | SCR-03 | What is the default sort order and page size of the asset list? Can the user change the sort? | REQ-AST-03 requires paging but no order. | Newest registration first, 20 per page. No user sorting. | | Open |
-| DQ-03 | SCR-02 | Should the dashboard show only numbers, or numbers with simple bars? Can the user click a count to open the filtered list? | "Simple dashboard"; a click-through would be a new feature. | Number cards plus simple bars for category and status. No click-through. | | Open |
-| DQ-04 | SCR-06 | Can the Admin type latitude/longitude by hand, or only pick on the map? | REQ-MAP-01 describes map picking only; field staff may already have coordinates. | Map picking and "My location" only; coordinates shown read-only. | | Open |
-| DQ-05 | SCR-06, FLOW-08 | If the Admin leaves the asset form (or switches language) with unsaved changes, should the system warn them? | Avoids losing typed data; not in the requirements. | Show a "Discard changes?" confirmation. | | Open |
-| DQ-06 | FLOW-07 | When an Admin deactivates a user who is logged in, does that user's open session end at once? | BR-19 says "cannot log in"; REQ-USR-04 says role changes apply "at next login". | The deactivated user is logged out at their next action. Role changes apply at next login (as approved). | | Open |
-| DQ-07 | FLOW-01 | Should a session end automatically after a period of no activity? | Security on shared/mobile devices; not in requirements. | No business rule now; the technical value is decided in Phase 03 (ADR). | | Open |
-| DQ-08 | DLG-06 | Should deactivation and reactivation ask for confirmation? | Confirmation is required for delete (REQ-AST-06) but not stated for users. | Confirm on deactivate (DLG-06); no confirmation on reactivate. | | Open |
-| DQ-09 | SCR-06, FLOW-02 | What happens if the Admin opens Add Asset and no categories exist? | The category is required (BR-13), so the asset cannot be saved and the form would be a dead end. | Show the message "Add a category first" with a link to the Categories screen. | | Open (sent to the Business Owner with DQ-01..08 on 2026-12-10) |
+| DQ-01 | FLOW-08, all screens | Is the chosen language remembered for the next visit? | NFR-02 says the user can switch; it does not say if the choice is kept. | Remembered on the same device/browser. A new device starts in Arabic. | (1) اللغة: معتمد، يتم الاحتفاظ باختيار اللغة على نفس الجهاز، وتكون العربية هي اللغة الافتراضية عند الاستخدام لأول مرة. | Answered |
+| DQ-02 | SCR-03 | What is the default sort order and page size of the asset list? Can the user change the sort? | REQ-AST-03 requires paging but no order. | Newest registration first, 20 per page. No user sorting. | (2) قائمة الأصول: معتمد، الأحدث تسجيلًا أولًا، و20 أصلًا في الصفحة، دون الحاجة إلى إمكانية تغيير الترتيب. | Answered |
+| DQ-03 | SCR-02 | Should the dashboard show only numbers, or numbers with simple bars? Can the user click a count to open the filtered list? | "Simple dashboard"; a click-through would be a new feature. | Number cards plus simple bars for category and status. No click-through. | (3) لوحة المؤشرات: معتمد، عرض الأرقام ورسوم الأعمدة البسيطة، دون الحاجة إلى الانتقال إلى قائمة الأصول عند الضغط على المؤشرات. | Answered |
+| DQ-04 | SCR-06 | Can the Admin type latitude/longitude by hand, or only pick on the map? | REQ-MAP-01 describes map picking only; field staff may already have coordinates. | Map picking and "My location" only; coordinates shown read-only. | (4) الموقع: معتمد، يتم تحديد الموقع من الخريطة دون الحاجة إلى إدخال الإحداثيات يدويًا. أما زر «موقعي» باستخدام GPS فهو تحسين اختياري وليس متطلبًا إلزاميًا. | Answered — changes REQ-MAP-01 AC3 (requirements.md v1.1) |
+| DQ-05 | SCR-06, FLOW-08 | If the Admin leaves the asset form (or switches language) with unsaved changes, should the system warn them? | Avoids losing typed data; not in the requirements. | Show a "Discard changes?" confirmation. | (5) التغييرات غير المحفوظة: معتمد. | Answered |
+| DQ-06 | FLOW-07 | When an Admin deactivates a user who is logged in, does that user's open session end at once? | BR-19 says "cannot log in"; REQ-USR-04 says role changes apply "at next login". | The deactivated user is logged out at their next action. Role changes apply at next login (as approved). | (6) إيقاف مستخدم أثناء استخدام النظام: معتمد، بشرط عدم السماح للمستخدم بتنفيذ أي عملية محمية أو الحصول على بيانات إضافية بعد إيقاف حسابه، وإنهاء جلسته عند أول طلب تالٍ للخادم. | Answered |
+| DQ-07 | FLOW-01 | Should a session end automatically after a period of no activity? | Security on shared/mobile devices; not in requirements. | No business rule now; the technical value is decided in Phase 03 (ADR). | (7) انتهاء الجلسة تلقائيًا: معتمد، وتُترك المدة وآلية التنفيذ للمرحلة الهندسية. | Answered — value and mechanism in Phase 03 |
+| DQ-08 | DLG-06 | Should deactivation and reactivation ask for confirmation? | Confirmation is required for delete (REQ-AST-06) but not stated for users. | Confirm on deactivate (DLG-06); no confirmation on reactivate. | (8) تأكيد إيقاف المستخدم: معتمد، ولا يشترط التأكيد عند إعادة التفعيل. | Answered |
+| DQ-09 | SCR-06, FLOW-02 | What happens if the Admin opens Add Asset and no categories exist? | The category is required (BR-13), so the asset cannot be saved and the form would be a dead end. | Show the message "Add a category first" with a link to the Categories screen. | (9) عدم وجود تصنيفات: معتمد. | Answered |
+
+### 3.1 Decisions applied
+
+| ID | Decision | Applied in |
+|---|---|---|
+| DQ-01 | Language choice is remembered on the same device. Arabic on first use. | FLOW-01, FLOW-08, SCR-01, NFR-02 note, prototype |
+| DQ-02 | Asset list: newest registration first, 20 per page, no sort control. | FLOW-05, SCR-03 |
+| DQ-03 | Dashboard: numbers + simple bars; counts are not clickable. | SCR-02 |
+| DQ-04 | Location is picked on the map only; no manual coordinates. "My location" (GPS) is optional (Could). | FLOW-02, SCR-06, requirements.md v1.1 (REQ-MAP-01 AC3) |
+| DQ-05 | Leaving the asset form or switching language with unsaved changes asks "Discard unsaved changes?". | FLOW-02, FLOW-03, FLOW-08, SCR-06, DLG-07 |
+| DQ-06 | After deactivation the user cannot do any protected action or get more data; the session ends at the next server request. | FLOW-01, FLOW-07, SCR-01 message MSG-05 |
+| DQ-07 | Automatic session timeout exists; duration and mechanism are decided in Phase 03. | FLOW-01; open item for Phase 03 (section 7) |
+| DQ-08 | Deactivate asks for confirmation; reactivate does not. | FLOW-07, DLG-06, SCR-08 |
+| DQ-09 | No categories → "Add a category first" with a link to Categories. | FLOW-02, SCR-06 |
+
+---
+
+## 4. Screen Specifications
+
+### 4.0 Common to all screens
+- **App frame** (all screens except SCR-01): top bar (☰ on mobile, app name, user name, language switch, Log out) + side menu (desktop) or drawer (mobile). See 1.2.
+- **Direction:** the whole page uses `dir="rtl"` in Arabic and `dir="ltr"` in English. Layout mirrors (menu, alignment, icons with direction such as arrows). See 5.7.
+- **Loading state:** a light placeholder ("Loading…" / «جارٍ التحميل…») in the content area; buttons that submit show a busy state and cannot be pressed twice.
+- **Error state:** if the server cannot be reached or returns an error, show MSG-28 with a "Try again" button. Data already typed in a form is kept.
+- **Success:** a short message (toast) at the top of the content, closes by itself after ~4 s.
+- **Session end:** any request refused because the session ended (logout, timeout, deactivation) sends the user to SCR-01 with MSG-05. (DQ-06, DQ-07)
+- **Dates:** DD/MM/YYYY, Gregorian, Asia/Riyadh. (NFR-04)
+- **Messages** use the IDs of the message catalog in 4.10.
+
+### SCR-01 — Login
+- **Purpose:** authenticate the user. (REQ-USR-01)
+- **Roles:** everyone (not logged in).
+- **Layout — mobile:** one centered column: app name, language switch (top corner), username, password, "Log in" button full width.
+  **Desktop:** same card, max width 400 px, centered on the page.
+- **Fields:**
+
+| Field | Type | Validation |
+|---|---|---|
+| Username | text | Required (MSG-01) |
+| Password | password (masked) | Required (MSG-01) |
+
+- **Actions:** Log in; switch language. No "Sign up" and no "Forgot password" (BR-10, out of scope).
+- **States:** default · field errors · wrong credentials (MSG-03, fields not cleared except password) · inactive account (MSG-04) · session ended (MSG-05 shown on arrival) · busy while checking.
+- **Language:** last choice on this device; Arabic on first use. (DQ-01, Q-21)
+- **Covers:** REQ-USR-01, REQ-USR-02 AC1–AC2, BR-10, BR-19, NFR-02.
+
+### SCR-02 — Dashboard (home)
+- **Purpose:** show simple indicators of active assets. (REQ-DSH-01 … 03)
+- **Roles:** Admin, Viewer (same content).
+- **Layout — mobile:** stacked: card "Total assets"; card "By status" (3 rows: status badge, count, bar); card "By category" (one row per category: name, count, bar).
+  **Desktop:** "Total" card on top; "By status" and "By category" side by side.
+- **Components:** number cards; horizontal bars whose length is proportional to the count (bar length = count ÷ total). Status rows use the status badge (color + shape, 5.2). Category names in the current language. Counts are **not** clickable. (DQ-03)
+- **States:** loading · error (MSG-28) · no assets: total 0, all status rows 0, categories listed with 0 (REQ-DSH-01 AC2, REQ-DSH-02 AC2) · no categories: "By category" shows "—".
+- **Rules:** archived assets are not counted (BR-04); status counts and category counts each add up to the total.
+- **Covers:** REQ-DSH-01, REQ-DSH-02, REQ-DSH-03.
+
+### SCR-03 — Assets: List view
+- **Purpose:** browse, search and filter active assets. (REQ-AST-03, -08, -09)
+- **Roles:** Admin, Viewer.
+- **Layout — mobile:** page title + view switch [List | Map]; search box full width; "Filters" button opens a filter panel (category, status, date from, date to, Apply, Clear); results as **cards** (number, name, category, status badge, date); pager at the bottom. Admin: floating/primary "Add asset" button.
+  **Desktop:** search and filters in one row above a **table** with columns: Asset number · Name · Category · Status · Registration date. Pager under the table. "Add asset" button (Admin) at the top end of the title row.
+- **Components:**
+
+| Component | Behaviour | Validation / rule |
+|---|---|---|
+| Search box | Matches asset **name (partial, case-insensitive)** or **asset number** | — (REQ-AST-08) |
+| Category filter | Single choice, "All" by default; names in current language | — |
+| Status filter | Single choice, "All" by default | — |
+| Date from / to | Date pickers, DD/MM/YYYY, inclusive | MSG-15 if from > to; filter not applied (REQ-AST-09 AC4) |
+| Apply / Clear filters | Apply runs search + filters together; Clear resets search and filters | — |
+| Result count | "N assets" | — |
+| Sort | Newest registration first; **no sort control** | DQ-02 |
+| Pager | 20 per page; Previous / Next + "Page x of y" | DQ-02 |
+
+- **Actions:** open a row/card → SCR-05 (all); "Add asset" → SCR-06 (Admin only); switch to Map view (filters kept).
+- **States:** loading · error (MSG-28) · **empty** (no active assets): MSG-13, plus "Add asset" button for Admin only · **no results**: MSG-14 with "Clear filters" · filter validation error (MSG-15).
+- **Rules:** only active assets (BR-04). Several assets may have the same name; all are shown (BR-20).
+- **Covers:** REQ-AST-03, REQ-AST-08, REQ-AST-09, REQ-AST-01 (entry), REQ-MAP-05 (shared set).
+
+### SCR-04 — Assets: Map view
+- **Purpose:** see active assets on a map, by status. (REQ-MAP-02 … 05)
+- **Roles:** Admin, Viewer.
+- **Layout — mobile:** view switch [List | Map]; search box; "Filters" button (same panel as SCR-03); map fills the remaining height; legend as a small collapsible box in the bottom corner; popup appears as a bottom sheet.
+  **Desktop:** same search/filter row as SCR-03; map fills the content area; legend in a corner; popup next to the marker.
+- **Components:**
+
+| Component | Behaviour |
+|---|---|
+| Map | Initial view covers Saudi Arabia (NFR-04). Zoom and pan. One marker per matching active asset. When zoomed out, close markers are grouped into a cluster showing a count (REQ-MAP-02 AC2). |
+| Marker | Color **and shape** per status (5.2) (REQ-MAP-03). |
+| Legend | The three statuses with color, shape and label (REQ-MAP-03 AC1). |
+| Popup | Asset number, name, category, status badge, thumbnail (or placeholder), link "View details" → SCR-05. **No Edit/Delete in the popup for any role** (REQ-MAP-04). |
+| Search / filters | Same as SCR-03 and shared with it (REQ-MAP-05). |
+
+- **Actions:** tap marker → popup; "View details" → SCR-05; switch to List view; Admin: "Add asset".
+- **States:** loading · map could not load: MSG-29 with "Try again" and a link to the List view · empty: map of Saudi Arabia with MSG-13 overlay · no results: no markers + MSG-14 overlay with "Clear filters".
+- **Covers:** REQ-MAP-02, REQ-MAP-03, REQ-MAP-04, REQ-MAP-05, NFR-04, NFR-06.
+
+### SCR-05 — Asset details
+- **Purpose:** show all data of one active asset. (REQ-AST-04)
+- **Roles:** Admin (with actions), Viewer (read-only).
+- **Layout — mobile:** title (name) + status badge; image (or "No image" placeholder, MSG-31) full width; data list (label / value); small map with the asset marker; Admin buttons "Edit" and "Delete" at the bottom.
+  **Desktop:** two columns: data on one side, image and small map on the other. Admin buttons in the title row. A "Back to assets" link (keeps the previous search/filters).
+- **Data shown:** asset number · name · category · status · location (small map; coordinates shown as read-only text) · image · notes (or "—") · registration date.
+- **Actions:** Admin: Edit → SCR-06; Delete → DLG-02. Viewer: none (buttons not shown).
+- **States:** loading · error (MSG-28) · not found / archived → SCR-09 MSG-16 (REQ-AST-04 AC3) · no image → placeholder (REQ-AST-04 AC2).
+- **Covers:** REQ-AST-04, REQ-AST-05 (entry), REQ-AST-06 (entry).
+
+### SCR-06 — Asset form (Add / Edit)
+- **Purpose:** register a new asset or change an existing one. (REQ-AST-01, -02, -05, -07, REQ-MAP-01, -06)
+- **Roles:** Admin only. Viewer → SCR-09 "Access denied".
+- **Layout — mobile:** one column: read-only info (asset number, registration date); name; category; status; location map (full width, ~300 px high) with the read-only coordinates under it; image (button "Take or choose photo", preview, "Remove"); notes with character counter; buttons "Save" (primary) and "Cancel" at the bottom.
+  **Desktop:** two columns: fields on one side, location map and image on the other; buttons in the bottom row.
+- **Fields:**
+
+| Field | Control | Required | Validation / rule | Message |
+|---|---|---|---|---|
+| Asset number | read-only text | system | Add: "Set automatically"; Edit: the number. Never editable (BR-01) | — |
+| Registration date | read-only text | system | Add: "Set automatically"; Edit: the date. Never editable (BR-14) | — |
+| Name | text | Yes | 1–100 characters; duplicates allowed (BR-20) | MSG-01, MSG-02 |
+| Category | select (names in current language) | Yes | Exactly one (BR-13) | MSG-01 |
+| Status | select: Good / Needs maintenance / Out of service | Yes | BR-02 | MSG-01 |
+| Location | map: tap to place, drag to move | Yes | Inside Saudi Arabia (BR-16). **No manual coordinate entry** (DQ-04). Coordinates are shown read-only. | MSG-07, MSG-06 |
+| "My location" button | button on the map | — | **Optional enhancement (Could)** (DQ-04, REQ-MAP-01 AC3). If location access is refused or unavailable: MSG-32. | MSG-32 |
+| Image | file / camera | No | One image; JPG or PNG; ≤ 5 MB; new image replaces old; "Remove" deletes it (BR-03) | MSG-08 |
+| Notes | multi-line text + counter "n / 1000" | No | ≤ 1,000 characters | MSG-02 |
+
+- **Actions:** Save; Cancel (back to SCR-05 on edit, or to SCR-03 on add).
+- **Save sequence:** (1) field validation → (2) location inside Saudi Arabia → (3) nearby check when adding, or when editing with a changed location or category (BR-21) → DLG-01 if needed → (4) save, MSG-10, go to SCR-05.
+- **States:** loading (edit) · field errors (all shown at once, focus on the first) · image error · busy while saving · server error (MSG-28, data kept) · **no categories** (add): instead of the form, MSG-27 with a link to SCR-07 (DQ-09) · unsaved changes on leave or language switch → DLG-07 (DQ-05).
+- **Covers:** REQ-AST-01, REQ-AST-02, REQ-AST-05, REQ-AST-07, REQ-MAP-01, REQ-MAP-06.
+
+### SCR-07 — Categories
+- **Purpose:** see and manage categories. (REQ-CAT-01 … 04)
+- **Roles:** Admin (manage), Viewer (read-only).
+- **Layout — mobile:** list of cards: name in current language (other-language name smaller underneath); Admin: "Rename" and "Delete" in each card; "Add category" button at the top.
+  **Desktop:** table: Arabic name · English name · (Admin) actions.
+- **Actions:** Admin: Add → DLG-03; Rename → DLG-03 filled; Delete → DLG-04. Viewer: none.
+- **States:** loading · error (MSG-28) · empty: "No categories yet." (Admin also sees "Add category").
+- **Covers:** REQ-CAT-01, REQ-CAT-02, REQ-CAT-03, REQ-CAT-04.
+
+### SCR-08 — Users
+- **Purpose:** manage user accounts. (REQ-USR-03 … 05)
+- **Roles:** Admin only. Viewer → SCR-09 "Access denied".
+- **Layout — mobile:** "Create user" button; list of cards: full name, username, role, Active/Inactive badge, actions "Edit" and "Deactivate"/"Reactivate".
+  **Desktop:** table: Full name · Username · Role · Status · actions.
+- **Actions:** Create → DLG-05; Edit → DLG-05; Deactivate (other users, active) → DLG-06; Reactivate (inactive) → immediate, MSG-30 (DQ-08). **No delete** (BR-19). On the Admin's own row: no Deactivate action; in DLG-05 the role is read-only (BR-17).
+- **States:** loading · error (MSG-28) · refused change (MSG-23, MSG-24).
+- **Covers:** REQ-USR-03, REQ-USR-04, REQ-USR-05.
+
+### SCR-09 — Message pages
+| Page | When | Content | Action |
+|---|---|---|---|
+| Asset not found | URL of an archived or unknown asset (REQ-AST-04 AC3) | MSG-16 | "Back to assets" |
+| Access denied | Viewer opens an Admin-only URL (BR-12, NFR-07) | MSG-17 | "Back to dashboard" |
+
+### 4.9 Dialogs
+
+| ID | Title | Content | Buttons | Rules |
+|---|---|---|---|---|
+| DLG-01 | MSG-09 title | MSG-09 text + list of nearby assets: number, name, distance in m | "Save anyway" · "Cancel" (default focus) | Cancel returns to the form with data kept (REQ-MAP-06 AC2) |
+| DLG-02 | "Delete asset" | MSG-11 | "Delete" (danger) · "Cancel" (default focus) | REQ-AST-06 |
+| DLG-03 | "Add category" / "Rename category" | Arabic name (required, ≤ 50, unique among Arabic names); English name (required, ≤ 50, unique among English names) | "Save" · "Cancel" | MSG-01, MSG-02, MSG-18 (BR-15) |
+| DLG-04 | "Delete category" | MSG-20 | "Delete" (danger) · "Cancel" | In use → MSG-19 (BR-11) |
+| DLG-05 | "Create user" / "Edit user" | Full name (req, ≤ 100) · Username (req, unique) · Password (create: req, ≥ 8; edit: "New password", optional, ≥ 8) · Role (Admin/Viewer; read-only on own account) | "Save" · "Cancel" | MSG-01, MSG-21, MSG-22, MSG-23, MSG-24 |
+| DLG-06 | "Deactivate user" | MSG-25 | "Deactivate" (danger) · "Cancel" | MSG-24 if it would leave no active Admin (BR-18) |
+| DLG-07 | "Unsaved changes" | MSG-26 | "Discard" · "Stay" (default focus) | DQ-05 |
+
+Dialogs on mobile open full-width from the bottom; on desktop centered, max width 480 px. `Esc` and the "Cancel"/"Stay" button close them without changes.
+
+### 4.10 Message catalog (AR + EN)
+
+| ID | English | العربية |
+|---|---|---|
+| MSG-01 | This field is required. | هذا الحقل مطلوب. |
+| MSG-02 | Maximum {n} characters. | الحد الأقصى {n} حرفًا. |
+| MSG-03 | Invalid username or password. | اسم المستخدم أو كلمة المرور غير صحيحة. |
+| MSG-04 | This account is inactive. Contact the system administrator. | هذا الحساب موقوف. يرجى التواصل مع مدير النظام. |
+| MSG-05 | Your session has ended. Please log in again. | انتهت جلستك. يرجى تسجيل الدخول مرة أخرى. |
+| MSG-06 | The location must be inside Saudi Arabia. | يجب أن يكون الموقع داخل حدود المملكة العربية السعودية. |
+| MSG-07 | Pick the location on the map. | حدد الموقع على الخريطة. |
+| MSG-08 | Use a JPG or PNG image of 5 MB or less. | استخدم صورة بصيغة JPG أو PNG بحجم 5 ميجابايت أو أقل. |
+| MSG-09 | **Similar asset nearby** — There are assets of the same category within 10 m. Is this a different asset? | **يوجد أصل مشابه قريب** — توجد أصول من نفس التصنيف على بعد 10 أمتار أو أقل. هل هذا أصل مختلف؟ |
+| MSG-10 | Asset saved. | تم حفظ الأصل. |
+| MSG-11 | Delete asset {number} – {name}? It will no longer appear in the list, map or dashboard. | حذف الأصل {number} – {name}؟ لن يظهر بعد ذلك في القائمة أو الخريطة أو لوحة المؤشرات. |
+| MSG-12 | Asset deleted. | تم حذف الأصل. |
+| MSG-13 | No assets yet. | لا توجد أصول بعد. |
+| MSG-14 | No results. Change the search or clear the filters. | لا توجد نتائج. غيّر البحث أو امسح عوامل التصفية. |
+| MSG-15 | The "From" date must be on or before the "To" date. | يجب أن يكون تاريخ «من» قبل تاريخ «إلى» أو مساويًا له. |
+| MSG-16 | Asset not found. | الأصل غير موجود. |
+| MSG-17 | You do not have permission to open this page. | ليس لديك صلاحية لفتح هذه الصفحة. |
+| MSG-18 | This name is already used by another category. | هذا الاسم مستخدم لتصنيف آخر. |
+| MSG-19 | This category cannot be deleted because it is linked to assets. | لا يمكن حذف هذا التصنيف لأنه مرتبط بأصول. |
+| MSG-20 | Delete category {name}? | حذف التصنيف {name}؟ |
+| MSG-21 | This username is already used. | اسم المستخدم مستخدم مسبقًا. |
+| MSG-22 | Password must be at least 8 characters. | يجب ألا تقل كلمة المرور عن 8 أحرف. |
+| MSG-23 | You cannot change your own role or deactivate your own account. | لا يمكنك تغيير دورك أو إيقاف حسابك. |
+| MSG-24 | Not allowed: the system must keep at least one active Admin. | غير مسموح: يجب أن يبقى مدير نظام نشط واحد على الأقل. |
+| MSG-25 | Deactivate {name}? They will not be able to log in. | إيقاف {name}؟ لن يتمكن من تسجيل الدخول. |
+| MSG-26 | Discard unsaved changes? | تجاهل التغييرات غير المحفوظة؟ |
+| MSG-27 | Add a category first. — link: "Go to Categories" | أضف تصنيفًا أولًا. — رابط: «الانتقال إلى التصنيفات» |
+| MSG-28 | Something went wrong. Try again. | حدث خطأ. حاول مرة أخرى. |
+| MSG-29 | The map could not be loaded. Try again, or use the list. | تعذر تحميل الخريطة. حاول مرة أخرى أو استخدم القائمة. |
+| MSG-30 | Changes saved. | تم حفظ التغييرات. |
+| MSG-31 | No image | لا توجد صورة |
+| MSG-32 | Your location is not available. Pick the location on the map. | تعذر تحديد موقعك. حدد الموقع على الخريطة. |
+
+---
+
+## 5. UI Guidelines
+
+### 5.1 Colors
+| Use | Color | Notes |
+|---|---|---|
+| Primary (buttons, links, active menu) | `#1F5F8B` (blue) | White text on it (contrast ≥ 4.5:1) |
+| Danger (Delete, Deactivate) | `#B3261E` | Only for destructive actions |
+| Text | `#1C1C1C`; secondary `#5F6368` | |
+| Background / surface | `#F5F6F8` page; `#FFFFFF` cards | |
+| Borders | `#D0D4DA` | |
+| Error text and field border | `#B3261E` | Always with an icon and text, not color only |
+| Success toast | `#1E7B34` background, white text | |
+
+### 5.2 Asset status — color **and** shape (REQ-MAP-03)
+| Status | AR | Color | Shape (second cue) | Badge |
+|---|---|---|---|---|
+| Good | بحالة جيدة | Green `#2E7D32` | ● circle | green circle + label |
+| Needs maintenance | يحتاج إلى صيانة | Amber `#B26A00` | ▲ triangle | amber triangle + label |
+| Out of service | خارج الخدمة | Red `#C62828` | ■ square | red square + label |
+
+The same color + shape + text label is used for map markers, the legend, badges in the list and the dashboard. A status is never shown by color alone.
+
+### 5.3 Typography
+- One sans-serif family that supports Arabic and Latin (for example Noto Sans Arabic / IBM Plex Sans Arabic; final font choice in Phase 03). Fallback: system UI fonts.
+- Sizes: body 16 px (mobile and desktop), small 14 px, page title 22 px, card number 32 px. Line height 1.5 (Arabic needs the extra height).
+- Numbers: Western digits (0–9) in both languages for asset numbers, counts and dates, so values look the same in AR and EN.
+
+### 5.4 Spacing and layout
+- 8 px spacing scale (8, 16, 24, 32).
+- Breakpoints: < 600 px phone (cards, one column); 600–1023 px tablet (cards, drawer menu); ≥ 1024 px desktop (side menu, tables). Minimum width 360 px without horizontal scrolling (NFR-03).
+- Touch targets at least 44 × 44 px.
+
+### 5.5 Buttons
+| Type | Use | Example |
+|---|---|---|
+| Primary (filled blue) | Main action of the screen/dialog, one per area | Save, Log in, Add asset |
+| Secondary (outlined) | Other actions | Cancel, Clear filters, Edit |
+| Danger (filled red) | Destructive, always behind a confirmation | Delete, Deactivate |
+| Link | Navigation | View details, Back to assets |
+
+Buttons show a busy state while working and cannot be clicked twice.
+
+### 5.6 Forms and errors
+- Label above each field; required fields marked with `*`.
+- Validate on Save (and on leaving a field after the first Save). Show the error **under the field** in red with an icon, and give the first wrong field focus.
+- Server errors that are not about one field (MSG-23, MSG-24, MSG-28) are shown in a message box at the top of the form/dialog.
+- Typed data is never cleared after an error (except the password on SCR-01).
+
+### 5.7 RTL / LTR rules
+- Arabic: `dir="rtl"`, text aligned right, menu on the right, drawer from the right. English: the mirror.
+- Use start/end, not left/right, in all layouts.
+- Mirror icons that show direction (back arrow, chevrons, pager arrows). Do not mirror logos, the map, or check marks.
+- Asset names, notes, asset numbers, dates and coordinates are shown as entered, inside their own direction-neutral box so mixed Arabic/English text displays correctly.
+- Every label, message, status and category name comes from the language catalog; no text is hard-coded in one language.
+
+### 5.8 Confirmation dialogs
+- Used for: delete asset (DLG-02), delete category (DLG-04), deactivate user (DLG-06), discard changes (DLG-07), and the nearby warning (DLG-01).
+- The title names the action; the text names the object (number + name).
+- The safe button ("Cancel"/"Stay") has default focus; the destructive button is red.
+- Not used for reactivate user (DQ-08).
+
+---
+
+## 6. Requirements Coverage
+
+### 6.1 Functional requirements
+| REQ | Screen(s) / dialog(s) | Flow(s) |
+|---|---|---|
+| REQ-USR-01 Log in | SCR-01 | FLOW-01 |
+| REQ-USR-02 Log out | App frame (top bar / drawer), SCR-01 | FLOW-01 |
+| REQ-USR-03 Create user | SCR-08, DLG-05 | FLOW-07 |
+| REQ-USR-04 Edit user | SCR-08, DLG-05 | FLOW-07 |
+| REQ-USR-05 Deactivate / reactivate | SCR-08, DLG-06 | FLOW-07, FLOW-01 |
+| REQ-AST-01 Add asset | SCR-06, SCR-03/04 ("Add asset"), menu | FLOW-02 |
+| REQ-AST-02 Automatic number | SCR-06 (read-only), SCR-05 | FLOW-02 |
+| REQ-AST-03 Asset list | SCR-03 | FLOW-05 |
+| REQ-AST-04 Asset details | SCR-05, SCR-09 | FLOW-05, FLOW-04 |
+| REQ-AST-05 Edit asset | SCR-05, SCR-06 | FLOW-03 |
+| REQ-AST-06 Delete (archive) | SCR-05, DLG-02 | FLOW-04 |
+| REQ-AST-07 Image | SCR-06, SCR-05 | FLOW-02, FLOW-03 |
+| REQ-AST-08 Search | SCR-03, SCR-04 | FLOW-05 |
+| REQ-AST-09 Filter | SCR-03, SCR-04 | FLOW-05 |
+| REQ-CAT-01 View categories | SCR-07 | FLOW-06 |
+| REQ-CAT-02 Add category | SCR-07, DLG-03 | FLOW-06 |
+| REQ-CAT-03 Edit category | SCR-07, DLG-03 | FLOW-06 |
+| REQ-CAT-04 Delete category | SCR-07, DLG-04 | FLOW-06 |
+| REQ-MAP-01 Pick location | SCR-06 | FLOW-02, FLOW-03 |
+| REQ-MAP-02 Show all on map | SCR-04 | FLOW-05 |
+| REQ-MAP-03 Distinguish by status | SCR-04 (markers, legend), 5.2 | FLOW-05 |
+| REQ-MAP-04 Data on selection | SCR-04 (popup) | FLOW-05 |
+| REQ-MAP-05 Search/filter on map | SCR-04 | FLOW-05 |
+| REQ-MAP-06 Nearby warning | SCR-06, DLG-01 | FLOW-02, FLOW-03 |
+| REQ-DSH-01 Total | SCR-02 | — |
+| REQ-DSH-02 By category | SCR-02 | — |
+| REQ-DSH-03 By status | SCR-02 | — |
+
+All 27 REQs are covered.
+
+### 6.2 Non-functional requirements
+| NFR | Where in the design |
+|---|---|
+| NFR-01 Browsers | No browser-specific design; checked in Phase 05 |
+| NFR-02 Languages, RTL/LTR, Arabic default | 4.0, 4.10, 5.7, FLOW-08, prototype language switch |
+| NFR-03 Mobile + desktop | Mobile and desktop layout for every screen (section 4), 5.4 |
+| NFR-04 Saudi context | SCR-04 initial view, date format in 4.0 |
+| NFR-05 Capacity | Paging (SCR-03), clustering (SCR-04) |
+| NFR-06 Performance targets | Paging, clustering, loading states |
+| NFR-07 Security | Login required, Access denied page, session end (FLOW-01), role visibility 1.4 |
+| NFR-08 Data protection | No public screens; user data limited to name, username, role, status |
+| NFR-09 Usability | One-click menu 1.2, messages say how to fix (4.10), 5.6 |
+| NFR-10 Map service | No technology chosen; map placeholder in prototype; Phase 03 ADR |
+
+### 6.3 Business rules with a visible design element
+BR-01, BR-14 (read-only fields, SCR-06) · BR-02, BR-06 (status select) · BR-03 (image control) · BR-04, BR-05 (no archive screen; archived hidden) · BR-07 … 09, BR-21 (DLG-01) · BR-10 (no sign-up) · BR-11 (MSG-19) · BR-12 (role visibility 1.4) · BR-13 (required category) · BR-15 (MSG-18) · BR-16 (MSG-06) · BR-17 (MSG-23, read-only own role) · BR-18 (MSG-24) · BR-19 (no delete user, MSG-04) · BR-20 (no duplicate-name error).
+
+---
+
+## 7. Prototype
+
+- **Location:** `docs/02-product-design/prototype/index.html` — open the file in a browser (double-click). No server or internet connection is needed.
+- **What it is:** a low-fidelity clickable prototype with fake sample data. It is not the product: no real server, no real map, data is lost on reload (except the language choice).
+- **Prototype controls** (grey bar at the very top, not part of the product):
+  - **Role:** log in as Admin or as Viewer, to compare what each role sees.
+  - **Language:** العربية / English (also in the app's own top bar).
+  - **Empty data:** remove all assets and categories to see empty states and DQ-09.
+  - **Simulate map error:** shows the map error state (MSG-29).
+  - **Simulate deactivation:** your account is deactivated by another Admin; the next action ends the session (DQ-06).
+  - **Reset demo data.**
+- **Demo logins:** `admin` / `admin1234` (Admin), `viewer` / `viewer1234` (Viewer), `khalid` / `khalid1234` (inactive — login refused).
+- **Map:** a grey box stands for the map. The dashed rectangle is a rough stand-in for the borders of Saudi Arabia; clicking outside it gives MSG-06. A demo button places the marker 6 m from an existing asset to show the nearby warning (DLG-01).
+- **States to try:** empty list, no results, date filter error, form validation errors, image too large or wrong type, location outside Saudi Arabia, nearby warning, delete confirmation, category in use (Public benches: linked only to an archived asset), own account limits, unsaved changes, session end after deactivation, access denied (Viewer opening `#users`), asset not found.
+
+Not shown in the prototype: MSG-24 (last active Admin) only happens when two Admins act at the same time, which a one-person prototype cannot show; the rule is specified in FLOW-07 and DLG-05/06. Marker grouping (clustering) is described in SCR-04 but not drawn.
+
+Open items for Phase 03 (not design decisions): session timeout value and mechanism (DQ-07); map service and technology (Q-11, NFR-10); final font.
+
+---
+
+## 8. Approval
+
+| Item | Value |
+|---|---|
+| Status | **Ready for Business Owner review** (not yet Approved) |
+| Version | 1.0 |
+| Date | 2026-12-10 |
+| Approver (Business Owner) | |
+| Approval date | |
+| Comments | |
+
+Note: on 2026-12-10 the Business Owner answered and approved design questions DQ-01 … DQ-09.
+Phase 02 is approved only after the Business Owner reviews these final outputs (this document and the prototype).
+Phase 03 does not start before that approval.
