@@ -2,11 +2,17 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.1 |
+| Version | 0.2 |
 | Date | 2026-12-10 |
 | Inputs | `requirements.md` v1.3 (Approved) · `design.md` v1.4 (Complete — pending joint review) · `technical-decisions.md` v0.3 and ADR-01 … ADR-09 (Accepted, pending joint BO review) · prototype |
-| Status | **Draft — Step 2 for user review.** After review: "Complete — pending joint review" (Phases 01–03 are reviewed together by the Business Owner). |
+| Status | **Complete — pending joint review.** Reviewed by the user on 2026-12-10 and accepted with fixes (v0.2). The Business Owner reviews Phases 01–03 together. |
 | Stack | React (Vite, no SSR) · Node.js current LTS · Fastify · SQLite via Knex · Leaflet (ADR-01, ADR-02). Framework / language / database may change at T-01 if TQ-09 says so; this spec does not depend on Fastify-only features except where noted. |
+
+## Change log
+| Version | Date | Change |
+|---|---|---|
+| 0.1 | 2026-12-10 | First version (Step 2). |
+| 0.2 | 2026-12-10 | User review fixes: session store named (custom Knex store, 2.2, 5.1); scrypt parameters N=2^16, r=8, p=2 with explicit `maxmem` 128 MiB and memory per concurrent login (5.2, ADR-05); unknown routes show new **MSG-40** "Page not found" instead of MSG-16 (1.4, 7.2, P-10); libvips LGPL note for the joint review (P-11). |
 
 Conventions: IDs as in the requirements (REQ, BR, NFR), design (SCR, DLG, MSG, FLOW, DQ, DR, E) and decisions (ADR, TQ).
 "Server" means the Node.js API; it is always the source of truth. No code is written in this phase; snippets show
@@ -149,7 +155,7 @@ data/                      runtime data folder (git-ignored): geoassets.db, imag
 | `/assets/:id/edit` | SCR-06 Edit | Admin | |
 | `/categories` | SCR-07 | Admin, Viewer | Actions only for Admin |
 | `/users` | SCR-08 | Admin | Viewer → SCR-09 Access denied |
-| `*` | SCR-09 | any logged in | Unknown route → "Asset not found"-style page with link to dashboard |
+| `*` | SCR-09 **Page not found** | any logged in (anonymous → `/login` first) | Unknown route → new generic message **MSG-40** "Page not found." / «الصفحة غير موجودة.» with "Back to dashboard". **Not** MSG-16 "Asset not found", which is only for an unknown or archived asset ID (`/assets/:id`). MSG-40 is new: to be added to design.md 4.10 and both catalogs in Phase 04 (section 10, P-10). |
 
 Front-end guards only **hide** things. Every protected action is refused by the server (section 5).
 Map pages and the location picker load the map module with `React.lazy` (smaller first load, NFR-06).
@@ -185,6 +191,16 @@ Index: unique on `username_key`. Only the minimum personal data is stored (NFR-0
 | `user_id` | integer | yes | FK → `users.id`; lets the server end all sessions of a deactivated user at once (DQ-06) |
 | `data` | text | no | JSON: user ID, CSRF secret, `lastSeen` |
 | `expires_at` | integer | no | epoch ms = `lastSeen` + idle timeout; index for clean-up |
+
+**How sessions are stored:** a **small custom store in our own code** (`src/server/plugins/session-store.js`, about 40
+lines) that implements the store interface of `@fastify/session` — `get(sid, cb)`, `set(sid, session, cb)`,
+`destroy(sid, cb)` — with Knex on this table. `get` returns nothing for a missing or expired row (and deletes it);
+`set` upserts `data`, `user_id` and `expires_at`; `destroy` deletes the row. Extra functions: `destroyByUser(userId)`
+(deactivation, DQ-06) and `deleteExpired()` (start-up and hourly).
+*Why custom:* the existing packages either talk to SQLite directly instead of through Knex (not portable to PostgreSQL,
+ADR-01) or are Knex stores whose maintenance and licence would need checking for a few lines of code; the default
+`MemoryStore` of `@fastify/session` is not for production (lost on restart, grows without limit). The store is
+covered by unit tests (Step 3: TC list in `traceability-matrix.md`).
 
 ### 2.3 `categories`
 
@@ -438,6 +454,8 @@ Server = source of truth. UI checks exist only for quick feedback and are never 
 ## 5. Security
 
 ### 5.1 Authentication and sessions (ADR-05)
+- Session storage: `@fastify/session` (MIT) + `@fastify/cookie` (MIT) with the **custom Knex session store** of 2.2
+  (own code, no extra package); `saveUninitialized: false` (no row before login).
 - Login → `request.session.regenerate()` (new ID, no fixation) → stores user ID, CSRF secret, `lastSeen`.
 - Cookie `ga_sid`: `HttpOnly`, `SameSite=Lax`, `Path=/`, `Secure` when `HTTPS=true`, signed with `SESSION_SECRET`.
 - **Every request** loads the user by ID (`id, role, is_active, full_name, username`). Not found or inactive → session
@@ -452,7 +470,18 @@ Server = source of truth. UI checks exist only for quick feedback and are never 
 ### 5.2 Passwords
 - Min 8 characters (MSG-22, data model 4.3); max 128 *(technical limit against very long inputs; section 10)*.
 - Case-sensitive (BR-22), never trimmed, never logged, never returned.
-- scrypt N=2^17, r=8, p=1, 16-byte salt, 64-byte key (ADR-05); `timingSafeEqual`.
+- **scrypt parameters (ADR-05, revised):** **N = 2^16, r = 8, p = 2**, 16-byte random salt, 64-byte key,
+  **`maxmem` = 128 MiB set explicitly**; compared with `timingSafeEqual`.
+  - *Why not N=2^17, r=8, p=1:* it needs 128 × N × r = **128 MiB per hash**, above Node's default `maxmem` of 32 MiB,
+    so `crypto.scrypt` would throw. N=2^16, r=8, p=2 is one of the equal-strength settings in the OWASP Password Storage
+    Cheat Sheet and needs **64 MiB per hash** (p only adds time, not memory). `maxmem` 128 MiB leaves headroom.
+  - *Memory per concurrent login:* 64 MiB each. `crypto.scrypt` runs on the libuv thread pool (4 threads by default),
+    so at most 4 hashes run at once → **≤ 256 MiB peak**, then requests wait. Hashing runs only on login, user create
+    and password reset (50 users), so this is acceptable. Expected time ~100–300 ms per hash (measured in Phase 05).
+  - Parameters are stored in each hash (`scrypt$N$r$p$salt$hash`), so they can be changed later without breaking
+    existing passwords.
+  - Unit test (Step 3): hashing and verifying with the production parameters does **not** throw (guards the `maxmem`
+    setting), the stored string carries the parameters, and a hash made with other parameters still verifies.
 - No other complexity rules (would be new business rules). Admin reset (REQ-USR-04 AC3) sets a new hash; old password stops working at once.
 
 ### 5.3 Authorization matrix (enforced by the server)
@@ -581,7 +610,7 @@ throttling, server setup), as NFR-06 requires.
 ### 7.2 Front end (design 4.0)
 - `api/client.js`: adds CSRF header; parses the envelope; **401** (not on login) → go to SCR-01 with MSG-05;
   **403 forbidden** → SCR-09 MSG-17; **403 csrf** → re-read token once via `/auth/me` and retry, else MSG-28;
-  **404 asset** → SCR-09 MSG-16; **409** → returned to the screen (DLG-01 or message box); network error / 5xx → MSG-28
+  **404 asset** → SCR-09 MSG-16; unknown front-end route → SCR-09 **MSG-40** (1.4); **409** → returned to the screen (DLG-01 or message box); network error / 5xx → MSG-28
   with "Try again"; form data is never cleared (5.6).
 - Field errors under the field, first wrong field focused; non-field errors in a message box at the top (5.6).
 - React error boundary → MSG-28 page with "Try again". Map errors → MSG-29 (6.3).
@@ -672,6 +701,8 @@ confirm them in the joint review.
 | P-07 | Image uploaded when picked (pre-upload), attached on Save | Errors appear under the image field at once (FLOW-02 "file not kept") | Avoids re-sending 5 MB after the nearby warning |
 | P-08 | Concurrent edits: last save wins | — | R-07 |
 | P-09 | Role change effective at next request | — | TQ-03 default (sent to BO) |
+| P-10 | **New message MSG-40** "Page not found." / «الصفحة غير موجودة.» for unknown front-end routes (SCR-09) | Add to **design.md 4.10** and to **both catalogs** (`ar.json`, `en.json`) in Phase 04 (task in `tasks.md`) | User review of Step 2: an unknown route must not say "Asset not found" (MSG-16) |
+| P-11 | **sharp's prebuilt binaries include libvips under LGPL-3.0-or-later** | Used unmodified and dynamically linked; listed in the licence table and release notes | The organization's licence policy may need to review LGPL components (see technical-decisions.md section 2a) |
 
 ---
 

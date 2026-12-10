@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.4 |
+| Version | 0.5 |
 | Date | 2026-12-10 |
 | Inputs | `requirements.md` v1.3 (Approved) · `design.md` v1.4 (Complete — pending joint review) · `review-findings.md` · `prototype-test-report.md` · prototype · **new input: organization's existing stack (React, Node.js, Esri / ArcGIS)** · user review notes on v0.1 |
 | Status | **Complete — pending joint review** (Business Owner reviews Phases 01–03 together). ADR-01 and ADR-02 reviewed by the user on 2026-12-10: accepted as written. |
@@ -17,6 +17,7 @@ recorded in `design.md` section 9 and in `CLAUDE.md`: Phases 01–03 are reviewe
 | 0.2 | 2026-12-10 | **New input:** the organization's existing apps use React, Node.js and Esri / ArcGIS. Added decision criterion **"alignment with the organization's stack, skills and maintenance"**. ADR-01 re-evaluated → React (Vite) + Node.js LTS + Fastify + SQLite (Knex); Django kept in the comparison with the reason it is no longer chosen. ADR-02 compares ArcGIS Maps SDK vs Leaflet (+ esri-leaflet); default Leaflet with configurable tile provider; new **TQ-08**. ADR-05 … ADR-09 revised for Node.js with every library and licence named. Review notes applied: (a) boundary checked on the server only (ADR-03); (b) unit + API tests with full permission matrix are the gate, E2E is a smoke set (ADR-08); (c) lockout-DoS risk in TQ-05; (d) CSP allows what the map needs (ADR-02, ADR-05). TQ-01 replaced; TQ-02 … TQ-07 sent to the Business Owner. All ADRs: "Accepted (pending joint Business Owner review)". |
 | 0.3 | 2026-12-10 | User reviewed ADR-01 and ADR-02: **accepted as written**. Added **TQ-09** (organization's Node framework, language and database — to confirm with the development team). |
 | 0.4 | 2026-12-10 | Step 2 (technical-spec.md): added `@fastify/compress` (MIT) for gzip of the map data (NFR-06) and listed Fastify's built-in logger pino (MIT) in the licence table. No decision changed. |
+| 0.5 | 2026-12-10 | User review of technical-spec.md: ADR-05 rev 3 (custom Knex session store named; scrypt N=2^16, r=8, p=2 with explicit `maxmem` 128 MiB); ADR-06 rev 3 (libvips LGPL note); licence table completed (session store, libvips review flag); new section 2a "Licence points for the joint review". |
 
 ---
 
@@ -31,7 +32,7 @@ Decision criteria used in every ADR: fit to requirements, simplicity, licence/co
 | [ADR-02](../decisions/ADR-02-map-library-and-base-map.md) | Map library and base map | **Leaflet + Leaflet.markercluster** (used directly, no react-leaflet), **configurable tile provider**: OSM for dev/demo; **Esri basemaps by configuration** (esri-leaflet + static basemap tiles) if an ArcGIS key is available (TQ-08). ArcGIS Maps SDK compared, not chosen for now. Keyboard picking with centre crosshair. | Accepted (pending joint BO review) — default until TQ-08 | REQ-MAP-*, NFR-04, Q-11, DR-18 |
 | [ADR-03](../decisions/ADR-03-saudi-arabia-boundary-check.md) | Saudi Arabia boundary check | **geoBoundaries SAU ADM0** (ODbL), checked **on the server only** with Turf; front end shows `MSG-06` from the API | Accepted (pending joint BO review) | BR-16, DR-13 |
 | [ADR-04](../decisions/ADR-04-nearby-asset-check.md) | Nearby-asset check | **Server**: indexed bounding box + exact haversine (own code); HTTP 409 + "confirm" re-send for "Save anyway" | Accepted (pending joint BO review) | BR-07/08/09/21, REQ-MAP-06 |
-| [ADR-05](../decisions/ADR-05-authentication-and-sessions.md) | Auth, sessions, CSRF, headers | **@fastify/session** (SQLite store), **@fastify/csrf-protection**, **@fastify/helmet** with a CSP that allows the map's inline styles and tile hosts, Node **scrypt** passwords, **30-min idle timeout**, normalized unique username key, per-route roles | Accepted (pending joint BO review) | NFR-07, DQ-06, DQ-07, BR-17/18/19/22 |
+| [ADR-05](../decisions/ADR-05-authentication-and-sessions.md) | Auth, sessions, CSRF, headers | **@fastify/session** (custom Knex store in SQLite), **@fastify/csrf-protection**, **@fastify/helmet** with a CSP that allows the map's inline styles and tile hosts, Node **scrypt** passwords (N=2^16, r=8, p=2, `maxmem` 128 MiB), **30-min idle timeout**, normalized unique username key, per-route roles | Accepted (pending joint BO review) | NFR-07, DQ-06, DQ-07, BR-17/18/19/22 |
 | [ADR-06](../decisions/ADR-06-image-storage-and-validation.md) | Image storage and validation | **Files on disk**, authenticated routes; **@fastify/multipart** 5 MB limit; **sharp**: format by content, 40 MP limit, re-encode (**metadata removed**), thumbnail | Accepted (pending joint BO review) | BR-03, NFR-08 |
 | [ADR-07](../decisions/ADR-07-i18n-and-rtl.md) | i18n and RTL | **react-i18next** with the **prototype catalog reused unchanged** (`{n}` placeholders); API returns message IDs; DD/MM/YYYY text date fields; Noto fonts self-hosted | Accepted (pending joint BO review) | NFR-02, NFR-04, DQ-01, DR-12 |
 | [ADR-08](../decisions/ADR-08-testing-tools.md) | Testing tools | **Vitest** unit + API (`inject()`) with the **full permission matrix** = main gate; **Playwright Test** E2E **smoke set** (5 tests × 360/1366 px × AR/EN); rest manual in Phase 05; ESLint; GitHub Actions | Accepted (pending joint BO review) | DR-17, Phase 04/05 gates |
@@ -51,6 +52,7 @@ library/licence table.
 | Fastify | HTTP server, routing, JSON schema validation (Ajv, MIT) | MIT | Free |
 | @fastify/static | Serve built front end | MIT | Free |
 | @fastify/session, @fastify/cookie | Server-side sessions | MIT | Free |
+| Session store (own code on Knex) | Sessions in the SQLite `sessions` table (technical-spec 2.2) | — (project code) | Free |
 | @fastify/csrf-protection | CSRF tokens | MIT | Free |
 | @fastify/helmet (helmet) | Security headers, CSP | MIT | Free |
 | @fastify/multipart | Image upload with limits | MIT | Free |
@@ -61,7 +63,7 @@ library/licence table.
 | better-sqlite3 | SQLite driver | MIT | Free |
 | SQLite | Database | Public domain | Free |
 | sharp | Image validation, re-encode, thumbnails | Apache-2.0 | Free |
-| libvips (bundled with sharp) | Image engine | LGPL-3.0-or-later (dynamically linked, unmodified) | Free |
+| libvips (in sharp's prebuilt binaries) | Image engine | **LGPL-3.0-or-later** (dynamically linked, unmodified) — **organization review, see 2a** | Free |
 | @turf/boolean-point-in-polygon | Boundary check | MIT | Free |
 | React, React DOM | UI | MIT | Free |
 | React Router | Client routing | MIT | Free |
@@ -88,6 +90,17 @@ Checked at the source on 2026-12-10: Node.js release status (nodejs.org), ArcGIS
 Platform pricing (developers.arcgis.com, esri.com), esri-leaflet static basemap tiles (developers.arcgis.com),
 OSM tile usage policy, geoBoundaries SAU licence, Docker Desktop licence terms. The other licences are the well-known
 licences of these projects; they are re-checked when versions are pinned in Step 3 / Phase 04 (`package-lock.json`).
+
+---
+
+### 2a. Licence points for the joint review
+
+| # | Component | Point | Proposed handling |
+|---|---|---|---|
+| L-01 | libvips in sharp's prebuilt binaries | **LGPL-3.0-or-later** (copyleft for the library itself). Used unmodified and dynamically linked, which LGPL allows; the organization may still need to review LGPL components under its policy. | Keep sharp; list it in release notes. If LGPL is not accepted: Jimp (MIT) for re-encoding (ADR-06 fallback). |
+| L-02 | OpenStreetMap tiles | Usage policy, no SLA, attribution | Dev/demo only; production provider via TQ-04 / TQ-08 |
+| L-03 | Esri basemaps (if TQ-08 = yes) | Esri terms of use; pay-as-you-go after the free allowance | Organization accepts the terms and owns the key |
+| L-04 | geoBoundaries SAU ADM0 | ODbL 1.0: attribution, share-alike for the data | Attribution in the app ("About / data sources") and in the data README; the file is used unchanged |
 
 ---
 

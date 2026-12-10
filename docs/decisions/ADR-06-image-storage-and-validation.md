@@ -12,6 +12,7 @@
 |---|---|---|
 | 1 | 2026-12-10 | Files on disk; Pillow (Python) validation, re-save, thumbnail. |
 | 2 | 2026-12-10 | Same storage and rules on Node.js: `@fastify/multipart` for upload limits, **sharp** for content validation, metadata removal and thumbnails. |
+| 3 | 2026-12-10 | User review: LGPL-3.0 libvips in sharp's prebuilt binaries flagged for the organization's licence review (joint review); fallback named. |
 
 ## Context
 - One optional image per asset; JPG or PNG; max 5 MB; a new image replaces the old one; "Remove" deletes it (BR-03).
@@ -68,7 +69,11 @@ Archiving an asset keeps its image (the record is kept, BR-04).
 ## Consequences
 - The data folder (SQLite file + images) must be included in backups and in the delivery setup (ADR-09).
 - Re-encoding can change the file size slightly; the 5 MB limit applies to the uploaded file.
-- sharp's LGPL libvips component is listed in the licence table and in the release notes (Phase 06).
+- **Licence note for the joint review:** sharp itself is Apache-2.0, but its **prebuilt binaries include libvips under
+  LGPL-3.0-or-later** (plus small libraries under permissive licences, listed by sharp). We use them unmodified and
+  dynamically linked, which LGPL allows, but **the organization may need to review LGPL components under its licence
+  policy** (technical-decisions.md section 2a). If LGPL is not acceptable, the fallback is option B (Jimp, MIT) for
+  re-encoding — slower and more memory per upload, with the same rules. Listed again in the Phase 06 release notes.
 
 ## Libraries (this ADR) and licences
 | Library | Use | Licence |

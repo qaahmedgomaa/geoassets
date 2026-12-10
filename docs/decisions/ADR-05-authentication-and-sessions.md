@@ -12,6 +12,7 @@
 |---|---|---|
 | 1 | 2026-12-10 | Django sessions, CSRF, PBKDF2, Django security middleware. |
 | 2 | 2026-12-10 | Same behaviour on Node.js / Fastify (ADR-01 rev 2): official Fastify plugins for sessions, CSRF and headers; Node built-in `crypto.scrypt` for passwords. CSP now explicitly allows what the map needs (review note d). Brute-force note updated with the lockout-DoS risk (TQ-05, review note c). |
+| 3 | 2026-12-10 | User review of technical-spec.md: **session store named** — custom Knex store in our own code (no extra package); **scrypt parameters corrected** — N=2^17, r=8 needs 128 MiB per hash, above Node's default `maxmem` (32 MiB), so `crypto.scrypt` would throw; changed to N=2^16, r=8, p=2 (OWASP equal-strength setting, 64 MiB) with `maxmem` 128 MiB set explicitly. CSRF token returned by login and `GET /api/auth/me` (technical-spec 3.1). |
 
 ## Context
 - Login with username + password; no self-registration (BR-10). Two roles: Admin, Viewer.
@@ -35,25 +36,30 @@
 
 | Criterion | **A. Node built-in `crypto.scrypt`** | B. `argon2` package (Argon2id) | C. `bcrypt` / `bcryptjs` |
 |---|---|---|---|
-| OWASP status | Accepted (Password Storage Cheat Sheet) with N=2^17, r=8, p=1 | First choice | Accepted for legacy; 72-byte input limit |
+| OWASP status | Accepted (Password Storage Cheat Sheet); equal-strength settings include N=2^17/r=8/p=1 (128 MiB) and N=2^16/r=8/p=2 (64 MiB) | First choice | Accepted for legacy; 72-byte input limit |
 | Dependency | None (part of Node.js) | Native module (prebuilt binaries) | Native or slow pure-JS |
 | Licence | MIT (Node.js) | MIT | MIT |
 
 ## Decision
 - **Sessions:** `@fastify/session` + `@fastify/cookie`, sessions stored in a `sessions` table in SQLite
-  (a small store of ~30 lines implementing `get` / `set` / `destroy` through Knex — the default in-memory store is not
-  used). Cookie: `HttpOnly`, `SameSite=Lax`, `Path=/`, and `Secure` when served over HTTPS (ADR-09).
+  through a **custom Knex session store in our own code** (~40 lines, `src/server/plugins/session-store.js`) that
+  implements the `@fastify/session` store interface `get` / `set` / `destroy`, plus `destroyByUser` (DQ-06) and
+  `deleteExpired`. No extra package: existing stores either bypass Knex (not portable to PostgreSQL) or would need a
+  maintenance and licence check for a few lines of code. The default in-memory store is not used (lost on restart,
+  grows without limit). Details: technical-spec.md 2.2. Cookie: `HttpOnly`, `SameSite=Lax`, `Path=/`, and `Secure` when served over HTTPS (ADR-09).
   The session ID is **regenerated at login** (prevents session fixation) and the row is deleted at logout.
 - **Idle timeout (DQ-07):** **30 minutes without any request** ends the session (`rolling: true`, cookie `maxAge` and
   store expiry 30 min, renewed on each request). The next request returns HTTP 401 and the front end shows SCR-01 with
   `MSG-05`. The value is one setting (`SESSION_IDLE_TIMEOUT_MINUTES`). Expired rows are removed at start-up and hourly.
-- **CSRF:** `@fastify/csrf-protection` with the secret kept in the session. The front end gets a token from
-  `GET /api/auth/csrf` after login and sends it in the `x-csrf-token` header on every POST / PUT / PATCH / DELETE.
+- **CSRF:** `@fastify/csrf-protection` with the secret kept in the session. The front end gets the token from the
+  login response and from `GET /api/auth/me` (rev 3; replaces a separate `GET /api/auth/csrf`) and sends it in the `x-csrf-token` header on every POST / PUT / PATCH / DELETE.
   Missing or wrong token → HTTP 403. `SameSite=Lax` is a second layer, not the only one.
 - **Deactivation (DQ-06):** the user is loaded from the database on every request (one indexed read); an inactive user
   is treated as not logged in → session destroyed, HTTP 401, no data (`MSG-05`). Login of an inactive user → `MSG-04`.
-- **Passwords:** Node built-in `crypto.scrypt` with OWASP parameters (N=2^17, r=8, p=1, 16-byte random salt, 64-byte
-  key; `maxmem` raised to allow N=2^17), stored as `scrypt$N$r$p$salt$hash` so parameters can be raised later; compared
+- **Passwords:** Node built-in `crypto.scrypt` with **N=2^16, r=8, p=2** (OWASP equal-strength setting), 16-byte random
+  salt, 64-byte key and **`maxmem` = 128 MiB set explicitly** (the default 32 MiB would make `crypto.scrypt` throw for
+  N=2^17, r=8, and is too small for 64 MiB as well). Memory: 128 × N × r = **64 MiB per hash**; at most 4 hashes run at
+  once on the libuv thread pool → **≤ 256 MiB peak** during simultaneous logins (rare for 50 users). Stored as `scrypt$N$r$p$salt$hash` so parameters can be raised later; compared
   with `crypto.timingSafeEqual`. Minimum length 8 (approved). No other password rules are added (they would be new
   business rules). Passwords are case-sensitive and never returned by the API or written to logs.
 - **Usernames (BR-22 / E-08):** stored as entered **plus** a normalized key (`username_key` = trimmed,
@@ -96,12 +102,14 @@
 - API tests (ADR-08) cover: the full permission matrix (every endpoint × anonymous / Viewer / Admin); login with other
   letter case; wrong-case password refused; inactive login refused; session ends after deactivation; idle timeout;
   missing CSRF token refused; session ID changes at login; BR-17; BR-18; security headers and CSP present.
-- scrypt with N=2^17 uses ~128 MB and ~100–300 ms per login; acceptable for 50 users.
+- scrypt with N=2^16, r=8, p=2 uses 64 MiB and ~100–300 ms per hash (≤ 256 MiB peak with 4 at once); acceptable for
+  50 users. A unit test hashes and verifies with the production parameters, so a wrong `maxmem` fails the build.
 
 ## Libraries (this ADR) and licences
 | Library | Use | Licence |
 |---|---|---|
 | @fastify/session | Server-side sessions | MIT |
+| Session store (own code, Knex) | Stores sessions in the SQLite `sessions` table | — (project code) |
 | @fastify/cookie | Cookies | MIT |
 | @fastify/csrf-protection | CSRF tokens | MIT |
 | @fastify/helmet (+ helmet) | Security headers, CSP | MIT |
