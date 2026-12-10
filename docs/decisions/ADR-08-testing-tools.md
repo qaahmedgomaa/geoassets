@@ -12,6 +12,7 @@
 |---|---|---|
 | 1 | 2026-12-10 | pytest + pytest-django + Playwright for Python; E2E for all main flows at 4 widths. |
 | 2 | 2026-12-10 | Node tools: **Vitest** (unit + API via Fastify `inject()`) and **Playwright Test** (E2E). **Review note (b):** unit + API tests with the **full permission matrix** are the main gate; E2E is a **smoke set** at **360 and 1366 px in AR and EN**; everything else is manual in Phase 05. |
+| 3 | 2026-12-10 | User review of Step 3: XSS smoke test added (TC-65), boundary pairs (TC-87), security negatives (TC-88), Arabic search normalization (TC-89), load test with **autocannon** (MIT) for 50 concurrent users (TC-74); defects tracked as **GitHub Issues** with a template and severity / priority labels. |
 
 ## Context
 - Phase 04 is done when all tests pass; Phase 05 needs repeatable tests and evidence.
@@ -85,3 +86,5 @@ A small **Postman** collection (installed Postman CLI) may be used for explorato
 | ESLint, eslint-plugin-react-hooks | Lint | MIT |
 | Postman CLI (optional, manual) | Exploratory API checks | Postman terms (free tier) |
 | GitHub Actions | CI | Service terms; free minutes on the repository's plan |
+| autocannon (dev only) | Load test, 50 concurrent users (TC-74) | MIT |
+| GitHub Issues | Defect tracking with issue template and severity / priority labels (test-strategy 7.2) | Service terms |

@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.2 |
+| Version | 0.3 |
 | Date | 2026-12-10 |
 | Inputs | `requirements.md` v1.3 (Approved) · `design.md` v1.4 (Complete — pending joint review) · `technical-decisions.md` v0.3 and ADR-01 … ADR-09 (Accepted, pending joint BO review) · prototype |
 | Status | **Complete — pending joint review.** Reviewed by the user on 2026-12-10 and accepted with fixes (v0.2). The Business Owner reviews Phases 01–03 together. |
@@ -13,6 +13,7 @@
 |---|---|---|
 | 0.1 | 2026-12-10 | First version (Step 2). |
 | 0.2 | 2026-12-10 | User review fixes: session store named (custom Knex store, 2.2, 5.1); scrypt parameters N=2^16, r=8, p=2 with explicit `maxmem` 128 MiB and memory per concurrent login (5.2, ADR-05); unknown routes show new **MSG-40** "Page not found" instead of MSG-16 (1.4, 7.2, P-10); libvips LGPL note for the joint review (P-11). |
+| 0.3 | 2026-12-10 | Step 3 review: Arabic search normalization for `name_key` and `q` (TQ-11 default, 2.4, 3.5); 5 MB defined as 5,242,880 bytes (P-12); XSS, boundary-pair, security-negative and load tests added in `test-strategy.md`. |
 
 Conventions: IDs as in the requirements (REQ, BR, NFR), design (SCR, DLG, MSG, FLOW, DQ, DR, E) and decisions (ADR, TQ).
 "Server" means the Node.js API; it is always the source of truth. No code is written in this phase; snippets show
@@ -222,7 +223,7 @@ Uniqueness is **per language**: the same text may appear once as an Arabic name 
 | `id` | integer | no | primary key, auto-increment (never reused) | — |
 | `asset_number` | text | no | **unique**; `GA-` + 6-digit sequence (`GA-000001`), from `counters` (2.5); never updated | BR-01, REQ-AST-02 |
 | `name` | text | no | 1–100 characters after trim; duplicates allowed | BR-13, BR-20 |
-| `name_key` | text | no | NFKC, lower-cased `name`, used for case-insensitive search | REQ-AST-08 |
+| `name_key` | text | no | **Search key only** (the stored `name` is never changed): NFKC, lower-cased, and — **TQ-11 default** — Arabic letter variants and marks normalized: diacritics U+064B–U+065F and U+0670 removed, tatweel U+0640 removed, أ إ آ ٱ → ا, ة → ه, ى → ي. Recomputed for all rows by a migration if TQ-11 is answered differently | REQ-AST-08, TQ-11 |
 | `category_id` | integer | no | FK → `categories.id` **ON DELETE RESTRICT** | BR-11, BR-13 |
 | `status` | text | no | check in (`GOOD`, `NEEDS_MAINTENANCE`, `OUT_OF_SERVICE`) | BR-02, BR-06 |
 | `latitude` | real | no | check between -90 and 90; WGS 84 decimal degrees, rounded to 6 decimals (≈ 0.1 m) | REQ-MAP-01 |
@@ -309,7 +310,7 @@ Format `GA-000001` follows the prototype; BR-01 requires no format (section 10).
 | 404 | `not_found` | Unknown user / category / upload | MSG-28 + list reload |
 | 409 | `rule` | BR-11 (MSG-19), BR-17 (MSG-23), BR-18 (MSG-24) | Message box (5.6) |
 | 409 | `nearby` | BR-07/08/21 without `confirmNearby` | DLG-01 (MSG-09) |
-| 413 | `validation` | Upload larger than 5 MB (stopped while streaming) | MSG-08 |
+| 413 | `validation` | Upload larger than 5 MB = **5,242,880 bytes** (stopped while streaming; P-12) | MSG-08 |
 | 500 | `server` | Unexpected error (logged with request ID) | MSG-28 |
 
 ### 3.2 Auth and configuration
@@ -355,7 +356,7 @@ each other cannot both succeed (REQ-USR-05 AC4). A role change applies at the us
 
 | Param | Rule | Match |
 |---|---|---|
-| `q` | optional, ≤ 100 chars, trimmed | `name_key LIKE %q%` (partial, case-insensitive, `%`/`_` escaped) **or** `asset_number` contains `q` (case-insensitive) — exact number always matches (REQ-AST-08 AC1–AC3) |
+| `q` | optional, ≤ 100 chars, trimmed | `name_key LIKE %key(q)%` — `q` gets the **same normalization as `name_key`** (so "اشجار" finds "أشجار", TQ-11), partial, case-insensitive, `%`/`_` escaped, bound parameter **or** `asset_number` contains `q` (case-insensitive) — exact number always matches (REQ-AST-08 AC1–AC3) |
 | `categoryId` | optional integer | equal |
 | `status` | optional `GOOD` \| `NEEDS_MAINTENANCE` \| `OUT_OF_SERVICE` | equal |
 | `from`, `to` | optional `YYYY-MM-DD` (front end converts from DD/MM/YYYY) | `registration_date BETWEEN from AND to`, inclusive, Riyadh dates (REQ-AST-09 AC2) |
@@ -703,6 +704,7 @@ confirm them in the joint review.
 | P-09 | Role change effective at next request | — | TQ-03 default (sent to BO) |
 | P-10 | **New message MSG-40** "Page not found." / «الصفحة غير موجودة.» for unknown front-end routes (SCR-09) | Add to **design.md 4.10** and to **both catalogs** (`ar.json`, `en.json`) in Phase 04 (task in `tasks.md`) | User review of Step 2: an unknown route must not say "Asset not found" (MSG-16) |
 | P-11 | **sharp's prebuilt binaries include libvips under LGPL-3.0-or-later** | Used unmodified and dynamically linked; listed in the licence table and release notes | The organization's licence policy may need to review LGPL components (see technical-decisions.md section 2a) |
+| P-12 | "5 MB" image limit (BR-03) as an exact number | **5 × 1024 × 1024 = 5,242,880 bytes** accepted; 5,242,881 refused (boundary test TC-87) | BR-03 gives no byte count; the binary reading is the usual meaning of "MB" in file dialogs and is the more lenient one |
 
 ---
 

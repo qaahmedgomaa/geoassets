@@ -2,10 +2,15 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.1 |
+| Version | 0.2 |
 | Date | 2026-12-10 |
 | Inputs | `requirements.md` v1.3 · `design.md` v1.4 · `technical-spec.md` v0.2 · ADR-08 (testing tools) · `tasks.md` |
 | Status | **Complete — pending joint review** |
+
+| Version | Change |
+|---|---|
+| 0.1 | First version (Step 3). |
+| 0.2 | User review: XSS (TC-19, TC-65), boundary pairs for every limit (TC-87), security negatives (TC-88), Arabic search normalization (TC-89, TQ-11), load test with autocannon in TC-74; defects tracked as GitHub Issues (7.2). |
 
 ---
 
@@ -23,6 +28,7 @@
 | **API** | Every endpoint through Fastify `inject()` on a fresh SQLite test database: status codes, envelopes, MSG IDs, business rules, security headers, CSRF, sessions, and the **full permission matrix** | Vitest + Fastify `inject()` | Local + CI, every push | **Phase 04 gate** |
 | **E2E smoke** | 5 flows on the production build, **4 projects: 360 / 1366 px × AR / EN**; fail on console errors or CSP violations | Playwright Test (Apache-2.0), Chromium | Local + CI, every push | Phase 04 gate (smoke) |
 | **Manual** | Browsers, all widths, RTL review, keyboard, map behaviour, screen flows, performance with 10,000 assets, usability, data protection review | Checklists below; browsers; optional Postman CLI collection for exploratory API checks (not a gate) | Phase 05 | Phase 05 exit |
+| **Load** | 50 concurrent users on the list, map and dashboard APIs with 10,000 assets (TC-74) | autocannon (MIT), `npm run load` | Phase 04 T-28 (first run), Phase 05 (measured) | Phase 05 exit (NFR-05 / NFR-06) |
 | **Static** | Lint, dependency audit | ESLint (MIT); `npm audit --omit=dev --audit-level=high` | CI | Phase 04 gate |
 
 **Coverage target** (reported, not a hard gate): ≥ 85 % lines for `src/server/rules` and `src/server/services`;
@@ -51,6 +57,9 @@
 | **Boundary points** | Accepted: Riyadh, Jeddah corniche, Dammam, Abha, Tabuk, Farasan Islands. Refused: Amman, Kuwait City, Manama, Doha, Sanaa, Red Sea mid-channel | TC-05, TC-06, TC-41 |
 | **Image files** | Valid JPG with GPS EXIF, valid PNG, GIF, PDF renamed `.jpg`, 6 MB JPG, 5 MB JPG (limit), pixel-bomb PNG | TC-13, TC-47 |
 | **Long text** | 100-character name without spaces, 1,000-character note without spaces, 101 / 1,001 characters, Arabic + emoji (code-point counting) | TC-02, TC-39, TC-71 |
+| **Boundary pairs** | Exactly at and one above every limit (table in TC-87) | TC-87 |
+| **Hostile input** | XSS payload `<img src=x onerror=alert(1)>` (and `<b>bold</b>`, `{{n}}`) as asset name, notes, category names, user full name; SQL-like search `' OR 1=1 --`; path-traversal upload IDs `../../etc/passwd`, `..%2F..%2Fdata%2Fgeoassets.db` | TC-19, TC-65, TC-88 |
+| **Arabic variants** | "أشجار", "إنارة", "آبار", "حديقة", "مبنى", "شَجَرَة", "شـــجرة" with searches written without hamza, with ه / ي, without diacritics or tatweel | TC-89 |
 | **E2E seed** | Small fixed seed (like the prototype): Admin, Viewer, inactive user, 4 categories, ~20 assets incl. a pair 6 m apart | TC-60 … TC-64 |
 | **Demo seed** | `npm run seed:demo` (prototype-like, never in production) | Manual tests, demos |
 | **Performance seed** | `npm run seed:10k`: **10,000 active assets** spread over Saudi cities, all categories and statuses, + 200 archived, + 50 users | TC-74 (NFR-05, NFR-06) |
@@ -95,22 +104,50 @@ Demo and test passwords are never used in production (`seed:demo` refuses `NODE_
 
 Priority (P1 – P3) is set separately by the Business Owner / manager for fixing order.
 
-### 7.2 Bug report format (`docs/05-testing/bugs/BUG-NN.md` or one table in the test report)
+### 7.2 Bug tracking — GitHub Issues
 
-| Field | Content |
-|---|---|
-| ID | `BUG-NN` |
-| Title | Short: what is wrong, where |
-| Related IDs | REQ / BR / NFR / MSG / SCR / TC |
-| Environment | Commit / version, browser + version, device, width, language (AR/EN), role, data set |
-| Preconditions | e.g. "Admin logged in; asset GA-000012 at point P" |
-| Steps to reproduce | Numbered, minimal |
-| Expected result | With the requirement reference (e.g. "MSG-24 shown, BR-18") |
-| Actual result | What happened, incl. message text or HTTP status |
-| Evidence | Screenshot, video, response body, log line (no passwords or session IDs) |
-| Severity / Priority | Section 7.1 |
-| Status | New → Open → Fixed → Retest passed / Reopened → Closed |
-| Fix reference | Commit and the test that now covers it (every fixed bug gets a regression test where possible) |
+Defects are tracked as **GitHub Issues** in the project repository (one issue per defect), not in Markdown files.
+
+- **Issue template:** `.github/ISSUE_TEMPLATE/bug_report.yml` (GitHub issue form) with the fields below; blank issues are
+  disabled for bugs (`.github/ISSUE_TEMPLATE/config.yml`). New bugs get the labels `bug` and `needs-triage`.
+- **Labels** (created once in the repository: *Issues → Labels*; list in `.github/labels.md`):
+
+| Label | Colour | Meaning |
+|---|---|---|
+| `bug` | `#d73a4a` | Defect |
+| `needs-triage` | `#fbca04` | Severity / priority not set yet |
+| `severity: critical` | `#b60205` | 7.1 Critical |
+| `severity: high` | `#d93f0b` | 7.1 High |
+| `severity: medium` | `#fbca04` | 7.1 Medium |
+| `severity: low` | `#0e8a16` | 7.1 Low |
+| `priority: P1` | `#5319e7` | Fix now (blocks release / testing) |
+| `priority: P2` | `#1d76db` | Fix in this phase |
+| `priority: P3` | `#c5def5` | Fix if time allows |
+| `security` | `#000000` | Security-related (always at least High until triaged) |
+
+- **Triage:** the tester sets the severity in the form; at triage the matching `severity:` label and a `priority:` label
+  (Business Owner / manager) are added and `needs-triage` is removed. The form field and the label must agree.
+- **Workflow:** open → in progress → fixed (commit "fix: … (#NN)") → retest → **closed** when the retest passes, or
+  reopened. Every fix references the test that now covers it.
+- **Gate:** "no open critical bugs" (Phase 05 exit) = no open issue with `severity: critical`.
+- **Test report:** `docs/05-testing/` lists the issues found per test case (links to the issues).
+
+**Issue fields (template)**
+
+| Field | Content | Required |
+|---|---|---|
+| Title | Short: what is wrong, where | ✅ |
+| Related IDs | REQ / BR / NFR / MSG / SCR / TC | ✅ |
+| Environment | Commit / version, browser + version, device, width, language (AR/EN), role, data set | ✅ |
+| Preconditions | e.g. "Admin logged in; asset GA-000012 at point P" | — |
+| Steps to reproduce | Numbered, minimal | ✅ |
+| Expected result | With the requirement reference (e.g. "MSG-24 shown, BR-18") | ✅ |
+| Actual result | What happened, incl. message text or HTTP status | ✅ |
+| Evidence | Screenshot, video, response body, log line — **no passwords, session IDs or API keys** | — |
+| Severity | Critical / High / Medium / Low (7.1) | ✅ |
+| Found by test case | TC-NN or "exploratory" | — |
+
+Priority, status and fix reference are handled with labels, the issue state and linked commits.
 
 ## 8. Planned test cases (TC catalogue)
 
@@ -138,6 +175,8 @@ Type: **U** unit · **A** API · **E** E2E smoke · **M** manual (Phase 05). Tas
 | TC-16 | Asset number: counter increments atomically, format `GA-000001`, never reused | BR-01 | T-02 |
 | TC-17 | Schema constraints: unique `username_key`, `name_ar_key`, `name_en_key`, `asset_number`; status check; FK RESTRICT on category | BR-01, BR-02, BR-11, BR-15, BR-22 | T-02 |
 | TC-18 | Basemap config: `osm` → tile layer with URL + attribution; `esri` → Esri static layer with style + key; unknown → error | NFR-10, ADR-02 | T-20 |
+| TC-19 | i18n does not render HTML: `t('MSG-11', {number, name: '<img src=x onerror=alert(1)>'})` and MSG-20 / MSG-25 with the same payload, rendered in a React component, produce **text**, no `<img>` element; no `Trans` / HTML in catalog values | NFR-07 (XSS) | T-08 |
+| TC-89 | Arabic search normalization (TQ-11 default): key("أشجار") = key("اشجار"); إ / آ / ٱ → ا; ة → ه ("حديقة" found by "حديقه"); ى → ي ("مبنى" by "مبني"); diacritics and tatweel ignored ("شَجَرَة", "شـــجرة"); Latin case-insensitive; stored `name` unchanged; API search finds "أشجار" with "اشجار" | REQ-AST-08, TQ-11 | T-15 |
 
 ### 8.2 API
 
@@ -178,6 +217,8 @@ Type: **U** unit · **A** API · **E** E2E smoke · **M** manual (Phase 05). Tas
 | TC-52 | Dashboard: 120 active + 5 archived → total 120; empty → 0; every category incl. 0; three statuses; sums equal total | REQ-DSH-01 … 03, BR-04 | T-24 |
 | TC-53 | `GET /config` requires login; returns map settings without secrets for `osm`; key only for `esri` | ADR-02, NFR-08 | T-06 |
 | TC-54 | Unknown `/api` path → 404 envelope; forced error → 500 MSG-28 without stack trace; health public | NFR-07 | T-03 |
+| TC-87 | **Boundary pairs for every limit** — at the limit accepted, one above refused with the right message: asset name 100 ✅ / 101 MSG-02; notes 1,000 ✅ / 1,001 MSG-02; category Arabic and English names 50 ✅ / 51 MSG-02; username 50 ✅ / 51 MSG-02; full name 100 ✅ / 101 MSG-02; password 8 ✅ / 7 MSG-22; image **5,242,880 bytes ✅ / 5,242,881 bytes MSG-08** (P-12). Lengths counted in code points (Arabic and emoji at the limit) | BR-03, BR-13, BR-15, REQ-AST-01 AC4, REQ-AST-07 AC4, REQ-USR-03 AC3, REQ-CAT-02, P-05, P-12 | T-16, T-17 |
+| TC-88 | **Security negatives:** search `' OR 1=1 --`, `%`, `_` and `"` → 200 with only literal matches (no extra rows, no 500); `imageUploadId` `../../etc/passwd`, `..%2F..%2Fdata%2Fgeoassets.db`, a non-UUID or unknown UUID → 400 MSG-08, no file read outside `data/tmp`; unknown asset ID → 404 MSG-16; unknown user / category ID → 404; non-numeric or negative IDs → 400 / 404 without stack trace | NFR-07, REQ-AST-08 | T-16, T-17 |
 
 ### 8.3 E2E smoke (each runs in 4 projects: 360 px AR, 360 px EN, 1366 px AR, 1366 px EN; each fails on console errors or CSP violations)
 
@@ -188,6 +229,7 @@ Type: **U** unit · **A** API · **E** E2E smoke · **M** manual (Phase 05). Tas
 | TC-62 | Search + filter in the list, switch to map: same set; "Clear filters" restores all | REQ-AST-08, REQ-AST-09, REQ-MAP-05 | T-23 → T-27 |
 | TC-63 | Delete (archive) an asset with confirmation; it disappears from the list; its URL shows "Asset not found" | REQ-AST-06, REQ-AST-04 AC3, BR-04 | T-19 → T-27 |
 | TC-64 | Viewer: no Add / Edit / Delete / Users; `/users` and `/assets/new` → Access denied; map popup without Edit / Delete | BR-12, REQ-AST-01 AC5, REQ-AST-05 AC6, REQ-MAP-04 AC2, REQ-CAT-01 AC2, REQ-USR-03 AC4 | T-23 → T-27 |
+| TC-65 | **Stored XSS:** an Admin saves `<img src=x onerror=alert(1)>` as asset name and notes, category names and a user's full name; the text is shown **literally** (no dialog, no `<img>` element, no console error) in the list, details, map popup, DLG-01 nearby list, DLG-02 delete message (MSG-11), DLG-04 (MSG-20), DLG-06 (MSG-25), users and categories lists, dashboard and toasts | NFR-07 (XSS), spec 5.7 | T-23 → T-27 |
 
 ### 8.4 Manual (Phase 05)
 
@@ -197,7 +239,7 @@ Type: **U** unit · **A** API · **E** E2E smoke · **M** manual (Phase 05). Tas
 | TC-71 | Widths 360 / 400 / 768 / 1366 / 1920: no horizontal scroll; long text wraps (100-char name, 1,000-char note); touch targets | NFR-03, DR-01, DR-02 | T-25 |
 | TC-72 | Every screen in AR and EN: direction, no untranslated text, statuses and categories in the language, dates DD/MM/YYYY, Western digits, user text shown as entered | NFR-02, NFR-04, Q-17 | T-25 |
 | TC-73 | Keyboard: location picker (arrows, +/−, "Set location here"), dialogs (focus, `Esc`), password toggle | DR-18, NFR-09, DR-19 | T-20 |
-| TC-74 | Performance with 10,000 assets: list first page, map, dashboard ≤ 3 s; search / filter ≤ 2 s; 50 users (NFR-05) — conditions documented | NFR-05, NFR-06, REQ-AST-03 AC2, REQ-MAP-02 AC2 | T-28 |
+| TC-74 | Performance with 10,000 assets (`seed:10k`): browser timings for list first page, map, dashboard ≤ 3 s and search / filter ≤ 2 s; **load test with autocannon (MIT): 50 concurrent connections, each with its own logged-in session cookie, for 60 s on `GET /api/assets`, `GET /api/map/assets` and `GET /api/dashboard`** — record requests/s, p50 / p95 / p99 latency and errors (must be 0) — conditions documented (NFR-06) | NFR-05, NFR-06, REQ-AST-03 AC2, REQ-MAP-02 AC2 | T-28 |
 | TC-75 | Map: initial view Saudi Arabia; marker colour **and** shape per status; legend above the map; clusters when zoomed out; popup content and thumbnail | REQ-MAP-02, REQ-MAP-03, REQ-MAP-04, NFR-04 | T-23 |
 | TC-76 | Users screen: create / edit / deactivate (confirm) / reactivate (no confirm); own row limits; messages MSG-21 … MSG-25, toasts | REQ-USR-03 … 05, BR-17, DQ-08 | T-10 |
 | TC-77 | Categories screen: add / rename / delete, MSG-18 / MSG-19, Viewer read-only | REQ-CAT-01 … 04 | T-12 |

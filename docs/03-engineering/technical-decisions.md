@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.6 |
+| Version | 0.7 |
 | Date | 2026-12-10 |
 | Inputs | `requirements.md` v1.3 (Approved) · `design.md` v1.4 (Complete — pending joint review) · `review-findings.md` · `prototype-test-report.md` · prototype · **new input: organization's existing stack (React, Node.js, Esri / ArcGIS)** · user review notes on v0.1 |
 | Status | **Complete — pending joint review** (Business Owner reviews Phases 01–03 together). ADR-01 and ADR-02 reviewed by the user on 2026-12-10: accepted as written. |
@@ -19,6 +19,7 @@ recorded in `design.md` section 9 and in `CLAUDE.md`: Phases 01–03 are reviewe
 | 0.4 | 2026-12-10 | Step 2 (technical-spec.md): added `@fastify/compress` (MIT) for gzip of the map data (NFR-06) and listed Fastify's built-in logger pino (MIT) in the licence table. No decision changed. |
 | 0.5 | 2026-12-10 | User review of technical-spec.md: ADR-05 rev 3 (custom Knex session store named; scrypt N=2^16, r=8, p=2 with explicit `maxmem` 128 MiB); ADR-06 rev 3 (libvips LGPL note); licence table completed (session store, libvips review flag); new section 2a "Licence points for the joint review". |
 | 0.6 | 2026-12-10 | Step 3: added **TQ-10** (plan length: Must scope ≈ 22.5 h ≈ 2.8 working days vs. the ~2-day target). |
+| 0.7 | 2026-12-10 | User review of Step 3: TQ-10 kept **open for the manager** (2 days cover implementation **and** testing; recommendation: measure velocity after M0 + M1, then re-plan); new **TQ-11** (Arabic search normalization) for the Business Owner; autocannon (MIT) added for the load test; GitHub Issues for defects (test-strategy 7.2). |
 
 ---
 
@@ -81,6 +82,8 @@ library/licence table.
 | @playwright/test | E2E smoke tests | Apache-2.0 | Free |
 | ESLint, eslint-plugin-react-hooks | Lint | MIT | Free |
 | concurrently (dev only) | Run API + Vite together | MIT | Free |
+| autocannon (dev only) | Load test: 50 concurrent users on list / map / dashboard APIs (TC-74) | MIT | Free |
+| GitHub Issues | Defect tracking (issue template + severity / priority labels) | Service terms | Free on the repository's plan |
 | GitHub Actions | CI | Service terms | Free minutes on the repository's plan |
 | Docker Engine / Podman (optional) | Container run on a server | Apache-2.0 | Free (Docker **Desktop** not used: paid for government entities) |
 
@@ -124,7 +127,7 @@ licences of these projects; they are re-checked when versions are pinned in Step
 ## 4. Technical questions (TQ)
 
 No business rule was changed. Where a technical choice touches a rule or needs a decision outside engineering,
-it is a question with a proposed default. TQ-01 and TQ-09 are for the user; TQ-02 … TQ-07 were sent to the Business Owner on 2026-12-10; work continues
+it is a question with a proposed default. TQ-01 and TQ-09 are for the user; TQ-10 is for the manager; TQ-02 … TQ-07 were sent to the Business Owner on 2026-12-10; work continues
 with the proposed default until an answer arrives.
 
 | ID | Topic | Question | Why it matters | Proposed default | Answer | Status |
@@ -138,7 +141,8 @@ with the proposed default until an answer arrives.
 | TQ-07 | Hosting / data | Where will the production system be **hosted**, and who provides **HTTPS**? User names are personal data (Saudi PDPL). | Data location, HTTPS, cost | Delivered to run on the organization's own server in Saudi Arabia, behind its HTTPS proxy (same as its other Node apps); no cloud service chosen by the project | | Sent — default applied until answered |
 | TQ-08 | Base map (Q-11, ADR-02) | **Is an ArcGIS account / API key available for this project?** (ArcGIS Location Platform key with the "Static basemap tiles" privilege, restricted to the app's domain — or the organization's own ArcGIS basemap service URL.) | The organization uses Esri; Esri basemaps would match its other apps, but need an account, key and acceptance of Esri terms (possible pay-as-you-go cost after the free allowance) | **Until answered:** Leaflet with a configurable tile provider, **OSM for dev/demo**; the Esri basemap is switched on by configuration (`MAP_PROVIDER=esri` + key) with no code change | | **Open — Business Owner (new)** |
 | TQ-09 | Stack details (ADR-01) | **Which Node framework (Express / Fastify / NestJS), language (JavaScript / TypeScript) and database do the organization's existing apps use?** | ADR-01 aligns with the organization's stack; these details were not given. Matching them makes maintenance easier | **Until answered:** Fastify, JavaScript, SQLite via Knex, as in ADR-01. If the answer differs, the change is made at task **T-01** (project setup) and recorded as an **ADR-01 revision**; API, data model and rules in the technical spec do not change. | | Open — **user** (confirm with the development team) |
-| TQ-10 | Plan length (`tasks.md`) | The Must scope is estimated at **≈ 22.5 h ≈ 2.8 working days** (AI-assisted), about 0.8 day above the ~2-day target. Plan **3 working days**, or keep 2 days and apply the cut list in `tasks.md` (E2E on 2 projects, 10k timing and some widths moved to Phase 05, simpler Admin screens)? | All REQs except one AC are Must (approved), so only non-functional extras can be cut without the Business Owner | Plan 3 working days; keep the cut list as fallback | | Open — **user / manager** |
+| TQ-10 | Plan length (`tasks.md`) | The Must scope is estimated at **≈ 23 h ≈ 2.9 working days** (AI-assisted) **for implementation alone**. In his **first voice message** the manager said the **2 days cover implementation and testing**, so the real gap is **larger than 0.9 day**: Phase 05 testing must fit in the same 2 days. How should scope or time be adjusted? | All REQs except one AC are Must (approved), so only non-functional extras can be cut without the Business Owner | **No default — manager decides.** Recommendation: **start with the full plan, measure actual velocity after M0 + M1** (T-01 … T-10, planned 8.5 h), then **re-plan with the cut list** in `tasks.md` and agree the scope with the manager. | | Open — **manager** |
+| TQ-11 | Arabic search (REQ-AST-08) | Should search **ignore Arabic letter variants** (أ / إ / آ / ا, ة / ه, ى / ي) **and diacritics**? Example: an asset named "أشجار" is **not** found by "اشجار" with plain matching. | REQ-AST-08 says partial and case-insensitive, which does not cover Arabic spelling variants; field staff type without hamza or diacritics | **Yes** — normalize these variants for **search only**; stored names are shown unchanged (technical-spec 2.4, 3.5; unit test TC-89). Category uniqueness (BR-15) is not affected | | Sent — default applied until answered (**new**) |
 
 ---
 
@@ -163,5 +167,7 @@ with the proposed default until an answer arrives.
 2. **TQ-01** — install Node.js current LTS (and confirm which Node the machine uses).
 3. **TQ-08** — send to the Business Owner with TQ-02 … TQ-07.
 4. **TQ-09** — confirm framework, language and database with the development team.
+5. **TQ-10** — manager decides plan length / scope. **TQ-11** — send to the Business Owner.
+6. Joint review: start with [`docs/REVIEW-GUIDE.md`](../REVIEW-GUIDE.md).
 
 After review: Step 2 (`technical-spec.md`).

@@ -1,0 +1,80 @@
+name: Bug report
+description: Report a defect found in GeoAssets (see docs/03-engineering/test-strategy.md, section 7).
+title: "[Bug] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One issue per defect. **Never paste passwords, session cookies, CSRF tokens or API keys.**
+        Severity levels are defined in `docs/03-engineering/test-strategy.md` section 7.1.
+  - type: input
+    id: related
+    attributes:
+      label: Related IDs
+      description: REQ / BR / NFR / MSG / SCR / DLG / TC IDs this defect is about.
+      placeholder: "REQ-USR-05, BR-18, MSG-24, TC-32"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Commit or version, browser + version, device, screen width, language (AR/EN), role, data set.
+      placeholder: |
+        Commit: abc1234
+        Browser: Chrome 143 on Windows 11
+        Width: 360 px · Language: AR · Role: Admin · Data: seed:demo
+    validations:
+      required: true
+  - type: textarea
+    id: preconditions
+    attributes:
+      label: Preconditions
+      placeholder: "Admin logged in; asset GA-000012 exists at point P."
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered, minimal steps.
+      placeholder: |
+        1. Open Users
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: Include the requirement or message reference (e.g. "MSG-24 shown, BR-18").
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: What happened, including message text or HTTP status.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Screenshots, video, response body or log lines (remove any secrets).
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      description: At triage the matching "severity:" label is added and must agree with this field.
+      options:
+        - Critical — security / data protection broken, data loss, or core flow blocked with no workaround
+        - High — Must requirement or business rule wrong (workaround exists)
+        - Medium — affects use but not the result
+        - Low — cosmetic or wording
+    validations:
+      required: true
+  - type: input
+    id: test_case
+    attributes:
+      label: Found by test case
+      placeholder: "TC-32 or exploratory"

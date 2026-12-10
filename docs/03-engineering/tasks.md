@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.1 |
+| Version | 0.2 |
 | Date | 2026-12-10 |
 | Inputs | `technical-spec.md` v0.2 · ADR-01 … ADR-09 · `test-strategy.md` (TC IDs) · `traceability-matrix.md` |
 | Status | **Complete — pending joint review.** Phase 04 starts only after Phases 01, 02 and 03 are all **Approved** (CLAUDE.md). |
@@ -33,7 +33,7 @@
 | T-05 | **Sessions and authorization.** Custom Knex session store (`get`/`set`/`destroy`/`destroyByUser`/`deleteExpired`, hourly clean-up); `@fastify/cookie` + `@fastify/session` (`ga_sid`, `rolling`, `saveUninitialized:false`); `auth.js`: load user every request, inactive → destroy + 401, idle timeout via `lastSeen`, role check from route config, **start-up failure for a route without roles**, `@fastify/csrf-protection`. Permission-matrix test **skeleton** (table from spec 5.3). | NFR-07, DQ-06, DQ-07, BR-12, DR-17 | T-03, T-04 | TC-04, TC-21, TC-26, TC-28 | Store and hook tests pass; an un-annotated test route makes `buildApp()` fail | 1.25 h |
 | T-06 | **Auth routes and first Admin.** `POST /auth/login` (username key, exact password, dummy hash for unknown users, MSG-03 / MSG-04, session regenerate, returns `csrfToken`), `POST /auth/logout`, `GET /auth/me`, `GET /config`. `scripts/setup.js` + `create-admin.js` (interactive or env vars; never demo users). Security-event logging for login/logout. | REQ-USR-01, REQ-USR-02, BR-19, BR-22, TQ-06 | T-05 | TC-22, TC-23, TC-24, TC-25, TC-53 | Login works with any username letter case; wrong-case password refused; `npm run setup` creates the first Admin | 0.75 h |
 | T-07 | **Users API.** `GET/POST /users`, `PATCH /users/:id`, `POST /users/:id/deactivate` (deletes that user's sessions), `/reactivate`; BR-17 / BR-18 checks inside one transaction; MSG-21 / -22 / -23 / -24; no DELETE route; logging of user changes. | REQ-USR-03, -04, -05, BR-10, BR-17, BR-18, BR-19, BR-22, DQ-06, TQ-03 | T-06 | TC-15, TC-27, TC-30, TC-31, TC-32, TC-33, TC-34 | All user API tests pass, incl. "A and B deactivate each other → second refused" | 1.0 h |
-| T-08 | **Front-end shell and i18n.** Extract `ar.json` / `en.json` from the prototype (same keys and texts); react-i18next with `{` `}` placeholders; `<html lang dir>`; AppFrame, menu, drawer, language switch (remembered, Arabic first), Toast, Dialog, ErrorBox, Loading; SCR-09 pages: Access denied (MSG-17), Asset not found (MSG-16), **Page not found (MSG-40)**. **Add MSG-40 to both catalogs and to design.md 4.10** (P-10). Base CSS from the prototype; self-hosted Noto fonts. | NFR-02, NFR-03, NFR-09, DQ-01, Q-21, P-10 | T-01 | TC-14 | Catalog parity test passes (incl. MSG-40); app frame renders in AR (RTL) and EN (LTR) | 1.0 h |
+| T-08 | **Front-end shell and i18n.** Extract `ar.json` / `en.json` from the prototype (same keys and texts); react-i18next with `{` `}` placeholders; `<html lang dir>`; AppFrame, menu, drawer, language switch (remembered, Arabic first), Toast, Dialog, ErrorBox, Loading; SCR-09 pages: Access denied (MSG-17), Asset not found (MSG-16), **Page not found (MSG-40)**. **Add MSG-40 to both catalogs and to design.md 4.10** (P-10). Base CSS from the prototype; self-hosted Noto fonts. | NFR-02, NFR-03, NFR-09, DQ-01, Q-21, P-10, NFR-07 (XSS) | T-01 | TC-14, TC-19 | Catalog parity test passes (incl. MSG-40); app frame renders in AR (RTL) and EN (LTR) | 1.0 h |
 | T-09 | **Login and session in the UI.** `api/client.js` (CSRF header, envelope parsing, 401 → SCR-01 + MSG-05, 403 → SCR-09, 404 asset → MSG-16, retry once on CSRF error, MSG-28); SessionContext; SCR-01 with PasswordField (show/hide, DR-19); route guards (`RequireAuth`, `RequireAdmin`); Log out. | REQ-USR-01, REQ-USR-02, NFR-07, DR-19, DQ-06, DQ-07 | T-06, T-08 | TC-60 (E2E written now, run in T-27) | Login / logout / session-end flows work by hand in AR and EN | 0.75 h |
 | T-10 | **Users screen.** SCR-08 table/cards, DLG-05 create/edit (own role read-only), DLG-06 deactivate confirm, reactivate without confirm, success toasts MSG-30 / -36 / -37 / -38, error boxes MSG-23 / -24. | REQ-USR-03, -04, -05, BR-17, DQ-08 | T-07, T-09 | TC-76 checklist written | Screen flows work against the API for Admin; Viewer sees SCR-09 | 0.75 h |
 
@@ -50,9 +50,9 @@
 |---|---|---|---|---|---|---|
 | T-13 | **Boundary service.** Add `sau-adm0.geojson` + data `README.md` (source, date, ODbL 1.0); load once with bbox; `@turf/boolean-point-in-polygon` (`ignoreBoundary:false`); "About / data sources" text with attributions (OSM / Esri, geoBoundaries). | BR-16, DR-13, E-01 | T-01 | TC-05, TC-06 | Accepted and refused test points pass | 0.5 h |
 | T-14 | **Nearby service.** Bounding-box query (partial index) + haversine; same category, active, `id <> self`; change detection (location or category); result sorted, distance rounded 0.1 m. | BR-07, BR-08, BR-21, BR-04, REQ-MAP-06 | T-02 | TC-07, TC-08, TC-09 | 9.9 / 10.0 / 10.1 / 11 m cases and filters pass | 0.75 h |
-| T-15 | **Dates, filters and search.** `rules/dates.js` (Riyadh date via `Intl`, ISO validation, from ≤ to); filter/search query builder (name key LIKE with escaping, number contains, category, status, date range, active only); front-end `lib/dates.js` (DD/MM/YYYY strict ↔ ISO). | BR-14, NFR-04, REQ-AST-08, REQ-AST-09, DR-12 | T-02 | TC-10, TC-11, TC-12 | Unit tests pass incl. Riyadh day boundary and 31/02 | 0.5 h |
-| T-16 | **Assets API.** `POST /assets`, `GET/PUT/DELETE /assets/:id` with the save sequence of spec 3.5 (fields → boundary → nearby 409 / `confirmNearby` → transaction with counter number and Riyadh date); archive on delete; 404 MSG-16 for archived/unknown; schemas refuse `assetNumber` / `registrationDate`. | REQ-AST-01, -02, -04, -05, -06, REQ-MAP-01, REQ-MAP-06, BR-01, -02, -04, -05, -06, -09, -13, -14, -16, -20, -21 | T-13, T-14, T-15, T-11 | TC-38, TC-39, TC-40, TC-41, TC-42, TC-43, TC-44, TC-45, TC-46 | All asset API tests pass | 1.25 h |
-| T-17 | **Images.** `POST /uploads/images` (`@fastify/multipart` 5 MB / 1 file; sharp: format by content, 40 MP, re-encode with rotate, thumbnail 320 px; tmp + 1 h clean-up); attach / replace / remove in `POST/PUT /assets`; `GET /assets/:id/image` and `/thumbnail` (auth, no-sniff, 404 when archived). Test fixtures (JPG with GPS EXIF, PNG, GIF, PDF renamed `.jpg`, 6 MB JPG, pixel bomb). | REQ-AST-07, BR-03, NFR-07, NFR-08 | T-16 | TC-13, TC-47 | Unit and API image tests pass; EXIF GPS gone after upload | 1.0 h |
+| T-15 | **Dates, filters and search.** `rules/dates.js` (Riyadh date via `Intl`, ISO validation, from ≤ to); filter/search query builder (name key LIKE with escaping, number contains, category, status, date range, active only); front-end `lib/dates.js` (DD/MM/YYYY strict ↔ ISO); **Arabic search normalization** for `name_key` and `q` (TQ-11 default, spec 2.4). | BR-14, NFR-04, REQ-AST-08, REQ-AST-09, DR-12, TQ-11 | T-02 | TC-10, TC-11, TC-12, TC-89 | Unit tests pass incl. Riyadh day boundary and 31/02 | 0.5 h |
+| T-16 | **Assets API.** `POST /assets`, `GET/PUT/DELETE /assets/:id` with the save sequence of spec 3.5 (fields → boundary → nearby 409 / `confirmNearby` → transaction with counter number and Riyadh date); archive on delete; 404 MSG-16 for archived/unknown; schemas refuse `assetNumber` / `registrationDate`. | REQ-AST-01, -02, -04, -05, -06, REQ-MAP-01, REQ-MAP-06, BR-01, -02, -04, -05, -06, -09, -13, -14, -16, -20, -21 | T-13, T-14, T-15, T-11 | TC-38, TC-39, TC-40, TC-41, TC-42, TC-43, TC-44, TC-45, TC-46, TC-87 (text limits), TC-88 | All asset API tests pass | 1.25 h |
+| T-17 | **Images.** `POST /uploads/images` (`@fastify/multipart` 5 MB / 1 file; sharp: format by content, 40 MP, re-encode with rotate, thumbnail 320 px; tmp + 1 h clean-up); attach / replace / remove in `POST/PUT /assets`; `GET /assets/:id/image` and `/thumbnail` (auth, no-sniff, 404 when archived). Test fixtures (JPG with GPS EXIF, PNG, GIF, PDF renamed `.jpg`, 6 MB JPG, pixel bomb). | REQ-AST-07, BR-03, NFR-07, NFR-08 | T-16 | TC-13, TC-47, TC-87 (5,242,880 / +1 bytes), TC-88 (upload IDs) | Unit and API image tests pass; EXIF GPS gone after upload | 1.0 h |
 | T-18 | **Asset list.** `GET /assets` (20 per page, newest first, totals); SCR-03 (table desktop / cards mobile, FilterBar with DateField DD/MM/YYYY, Pager, empty MSG-13, no results MSG-14, MSG-15 / -39); filters in the URL. | REQ-AST-03, -08, -09, BR-04, BR-20, DQ-02, DR-12 | T-15, T-16, T-09 | TC-48, TC-49, TC-50 | API tests pass; list works in AR and EN with filters kept in the URL | 1.0 h |
 | T-19 | **Asset details and delete.** SCR-05 (data, image or MSG-31 placeholder, small map placeholder until T-20, notes "—", Admin Edit/Delete), DLG-02 (MSG-11), after delete → SCR-03 + MSG-12. | REQ-AST-04, REQ-AST-06, BR-04 | T-16, T-17 | TC-63 (E2E written now) | Details and delete work; archived URL shows MSG-16 | 0.5 h |
 | T-20 | **Map module foundation and location picker.** `basemap.js` (OSM / Esri from `/api/config`, attribution), `SmallMap`, `LocationPicker`: tap / drag, **centre crosshair + "Set location here" button with arrow-key pan and +/− zoom (DR-18)**, read-only coordinates, map container `dir="ltr"`, MSG-29 on load failure. New label keys added to both catalogs and design.md 4.10. Lazy-loaded. | REQ-MAP-01, REQ-AST-04 AC1, NFR-04, NFR-09, DR-18, DR-15, ADR-02 | T-08, T-06 | TC-18; TC-73 checklist written | Picker works by mouse, touch and keyboard; small map on SCR-05 | 1.0 h |
@@ -82,8 +82,8 @@
 | ID | Task | Covers | Depends | Tests first | Done when | Est. |
 |---|---|---|---|---|---|---|
 | T-26 | **Security completion.** Complete the permission-matrix test for **every** registered route × anonymous / Viewer / Admin / deactivated (fails if a route is missing from the table); check redaction of secrets in logs; `npm audit` gate in CI. | NFR-07, NFR-08, BR-12, DR-17 | T-07, T-11, T-16, T-17, T-22, T-24 | TC-20 | Matrix test covers 100 % of routes and passes | 0.75 h |
-| T-27 | **E2E smoke suite.** Finish TC-60 … TC-64 on the production build, 4 projects (360 / 1366 × AR / EN), each failing on browser console errors or CSP violations; run in CI. | ADR-08, NFR-02, NFR-03 | T-25 | TC-60 … TC-64 | Smoke suite green locally and in CI | 1.0 h |
-| T-28 | **Seeds, backup and run notes.** `seed:demo` (prototype-like data; refuses in production), `seed:10k` (10,000 active + 200 archived + 50 users), `backup` (SQLite online backup + images); `README.md` run steps (clean setup); quick timing check of list / map / dashboard with 10k (results noted for Phase 05). | NFR-05, NFR-06, Phase 06 gate | T-24, T-22 | TC-74 preparation | Clean clone → setup → start works; 10k seed loads; timings noted | 0.75 h |
+| T-27 | **E2E smoke suite.** Finish TC-60 … TC-65 (incl. stored XSS) on the production build, 4 projects (360 / 1366 × AR / EN), each failing on browser console errors or CSP violations; run in CI. | ADR-08, NFR-02, NFR-03, NFR-07 | T-25 | TC-60 … TC-65 | Smoke suite green locally and in CI | 1.25 h |
+| T-28 | **Seeds, backup and run notes.** `seed:demo` (prototype-like data; refuses in production), `seed:10k` (10,000 active + 200 archived + 50 users), `backup` (SQLite online backup + images); **`load` script with autocannon (MIT): 50 concurrent logged-in sessions on `/api/assets`, `/api/map/assets`, `/api/dashboard`** (spec 6.1, TC-74); `README.md` run steps (clean setup); first timing and load run with 10k (results noted for Phase 05). | NFR-05, NFR-06, Phase 06 gate | T-24, T-22 | TC-74 preparation | Clean clone → setup → start works; 10k seed loads; load run has 0 errors; numbers noted | 1.0 h |
 
 ## Optional and conditional tasks
 
@@ -106,13 +106,19 @@
 | M4 Map | T-22, T-23 | 1.5 h |
 | M5 Dashboard | T-24 | 0.75 h |
 | M6 i18n / RTL | T-25 | 0.75 h |
-| M7 Hardening | T-26 … T-28 | 2.5 h |
-| **Must total** | **28 tasks** | **≈ 22.5 h ≈ 2.8 working days** (8 h/day) |
+| M7 Hardening | T-26 … T-28 | 3.0 h |
+| **Must total** | **28 tasks** | **≈ 23 h ≈ 2.9 working days** (8 h/day), implementation only |
 | Optional / conditional | T-29 … T-31 | up to 2 h |
 
-**Honest view:** the Must scope is about **0.8 day above** the ~2-day target. All 27 REQs except one acceptance criterion
-are **Must** (approved), so functional scope cannot be cut without the Business Owner. The plan therefore needs a choice
-→ **TQ-10** (in `technical-decisions.md`): plan **3 working days**, or keep 2 days and apply the cut list below.
+**Honest view — TQ-10 (open, for the manager; not decided here):**
+- The Must scope is about **0.9 day above** a 2-day target **for implementation alone**.
+- In his **first voice message** the manager said the **2 days cover implementation and testing**. Phase 05 (testing,
+  defect fixing, test report) must fit in the same 2 days, so the **real gap is larger than 0.9 day**.
+- All 27 REQs except one acceptance criterion are **Must** (approved), so functional scope cannot be cut without the
+  Business Owner.
+- **Recommendation:** start with the **full plan**, **measure actual velocity after M0 + M1** (T-01 … T-10, planned
+  8.5 h: compare planned vs. actual hours in `WORKLOG.md`), then **re-plan with the cut list below** and agree the scope
+  and dates with the manager.
 
 ### What to cut first if time runs out (in this order)
 | # | Cut | Effect | Who must agree |
