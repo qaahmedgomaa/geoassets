@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | **Recommended — user decision needed; depends on TQ-14 (BO / organization IT)** (new in Batch 3) |
+| Status | **Decided by the user (2026-12-13, D-60)** — one domain, API under `/api`, behind the organization's HTTPS reverse proxy; TQ-14 sent to the BO (who may reach it from where) |
 | Date | 2026-12-13 (revision 1) |
 | Serves | NFR-03 (mobile use), NFR-07 (HTTPS, server-side security), NFR-08 (no public data); F-08 map; F-11 (Could) |
 | Related | `context.md`; ADR-02 (map hosts), ADR-05 (cookies, CSP, forwarded headers), ADR-13 (deployment — separate choice); TQ-05, TQ-07, TQ-14 |
@@ -11,6 +11,7 @@
 | Rev | Date | Change |
 |---|---|---|
 | 1 | 2026-12-13 | First version: network choices separated from deployment (manager review). |
+| 2 | 2026-12-13 | **User decision D-60: option B** — one domain, the API under `/api`, behind the organization's HTTPS reverse proxy. TQ-14 now asks only *who* may reach it from *where* and whether browsers may reach Esri; status Sent, defaults applied. |
 
 ## Context (from `context.md`)
 - **Who must reach GeoAssets, and from where, is UNKNOWN** (TQ-14). The app is built for mobile browsers (NFR-03) and has
@@ -51,7 +52,14 @@ Rules that hold in every option:
 | Outbound from browsers | Map hosts only: Esri cloud hosts **or** the organization's ArcGIS Enterprise (TQ-13); exact host list fixed with the CSP in T-20 (ADR-02 E11, UNVERIFIED) |
 | Demo package | Listens on `localhost` only; refuses other addresses (ADR-09) |
 
-**User decision:** *needed in this review* (and TQ-14 to the BO / organization IT).
+**User decision (2026-12-13, D-60): B — one domain (e.g. `https://geoassets.<organization domain>`), the SPA at `/`
+and the API under `/api`, published through the organization's HTTPS reverse proxy.** TLS ends at the proxy (the proxy
+→ IIS leg uses HTTPS too unless the organization's practice says otherwise — TQ-14). The rules above apply unchanged;
+same origin means no CORS and the session cookie stays `SameSite=Lax`, `Secure`.
+
+**TQ-14 (Sent, default applied):** who may reach it from where (default: the proxy publishes it to the organization's
+users, including field staff on mobile data, only if the organization's policy allows; otherwise internal + VPN) and
+whether browsers may reach Esri hosts (default: yes).
 
 ## Consequences
 - If users' browsers cannot reach Esri's cloud (closed network), the map needs the organization's ArcGIS Enterprise
@@ -59,5 +67,5 @@ Rules that hold in every option:
 - Release notes (Phase 06) list the firewall/proxy rules above.
 
 ## Revisit triggers
-- TQ-14 answered → choose A or B and record it here (rev 2).
+- TQ-14 answered → record who may reach it from where, and the Esri host rule (rev 3).
 - A public (citizen) view is requested → new business scope (BO, Change Request), new network design.

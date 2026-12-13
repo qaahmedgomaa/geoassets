@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | **Recommended — user decision to confirm (rev 5)**; rev 4 accepted by the user with Step 2 (2026-12-10, D-40); pending joint Business Owner review |
+| Status | **Decided by the user (2026-12-13, D-58)** — pending joint Business Owner review |
 | Date | 2026-12-13 (revision 5 — 9 criteria, .NET 10, organization's identity options; design unchanged) |
 | Serves | REQ-USR-01 … REQ-USR-05; BR-10, BR-12, BR-17, BR-18, BR-19, BR-22; NFR-07, NFR-08; DQ-06, DQ-07; DR-17 (E-02), E-04, E-08 |
 | Related | ADR-01, ADR-02 (CSP for the map), ADR-06, ADR-08, ADR-09, TQ-03, TQ-05, TQ-06 |
@@ -33,7 +33,8 @@
 **Recommendation: A** (unchanged since rev 4). B is the organization's pattern but cannot meet two approved BO rules
 (DQ-06, DQ-07) — details in "Why not the organization's 7-day JWT" below. E is a revisit trigger, not an option now.
 
-**User decision:** *to confirm in this review* (rev 4 was accepted with Step 2, D-40).
+**User decision (2026-12-13, D-58): A confirmed.** Reason (user): DQ-06 (immediate end of access on deactivation) and
+DQ-07 (30-minute idle timeout) need sessions that the server checks on every request; a 7-day JWT cannot do that.
 
 ## Revisit triggers
 - The organization requires single sign-on or Active Directory for all apps (Q-C2) → new ADR; BR-10 change by the BO.

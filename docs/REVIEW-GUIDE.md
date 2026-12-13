@@ -25,10 +25,10 @@
 | 02 | Clickable prototype | [`docs/02-product-design/prototype/index.html`](02-product-design/prototype/index.html) | Demo logins: `admin` / `admin1234`, `viewer` / `viewer1234` |
 | 02 | Design review findings DR-01 … DR-19 | [`docs/02-product-design/review-findings.md`](02-product-design/review-findings.md) | All fixed or handed to Phase 03, except DR-11 (BO observation) |
 | 02 | Automated prototype test report | [`docs/02-product-design/prototype-test-report.md`](02-product-design/prototype-test-report.md) | Retest passed |
-| 03 | **Organization context** (Step 0) | [`docs/03-engineering/context.md`](03-engineering/context.md) | New — pending user review |
+| 03 | **Organization context** (Step 0) | [`docs/03-engineering/context.md`](03-engineering/context.md) | Reviewed by the user; Q-C1 still open |
 | 03 | Technical decisions summary, licences, TQs (v0.11) | [`docs/03-engineering/technical-decisions.md`](03-engineering/technical-decisions.md) | Pending user review, then joint review |
-| 03 | Architecture decision records **ADR-01 … ADR-14** | [`docs/decisions/`](decisions/) | ADR-01/02/10/11 **decided by the user** (D-46); ADR-05/06/08 to confirm; **ADR-12/13/14 need a user decision** |
-| 03 | Technical specification **v1.0** (architecture explained, four topology choices, API per Feature, scalability) | [`docs/03-engineering/technical-spec.md`](03-engineering/technical-spec.md) | Pending user review |
+| 03 | Architecture decision records **ADR-01 … ADR-14** | [`docs/decisions/`](decisions/) | **All technical decisions made by the user** (D-46, D-58 … D-61); pending joint BO review |
+| 03 | Technical specification **v1.1** (architecture explained, four topology choices, API per Feature, scalability) | [`docs/03-engineering/technical-spec.md`](03-engineering/technical-spec.md) | Reviewed by the user (D-58 … D-62); pending joint review |
 | 03 | Traceability matrix | [`docs/03-engineering/traceability-matrix.md`](03-engineering/traceability-matrix.md) | Complete — pending joint review |
 | 03 | Test strategy (82 planned test cases) | [`docs/03-engineering/test-strategy.md`](03-engineering/test-strategy.md) | Complete — pending joint review |
 | 03 | Implementation task plan (incl. Phase 06 release task T-32) | [`docs/03-engineering/tasks.md`](03-engineering/tasks.md) | Complete — pending joint review |
@@ -87,12 +87,15 @@
   developer account for dev/demo, **production licence = TQ-13 for the BO**, Leaflet fallback behind one map module (ADR-02).
 - **Spatial:** Oracle's EF Core spatial package is a production release since April 2026 (checked); not needed now —
   locations are two numeric columns and the boundary / 10 m checks run in the service layer, identical on both databases.
-- **Recommended, user to confirm:** cookie sessions with a 30-minute idle timeout instead of the organization's 7-day
-  JWT (which cannot meet DQ-06 / DQ-07) (ADR-05); images on disk with SkiaSharp, ImageSharp avoided for its licence
-  (ADR-06); testing on both databases + visual comparison (ADR-08).
-- **Four topology choices, separate:** one repository (ADR-12) · layered monolith (ADR-01) · one IIS site + Oracle
-  server (ADR-13) · works behind a proxy, internal-only until TQ-14 (ADR-14).
-- **Scalability** (technical-spec 11): 12 questions answered with current limits and the triggers for change.
+- **Also decided by the user (D-58 … D-61):** cookie sessions with a 30-minute idle timeout instead of the organization's
+  7-day JWT (which cannot meet DQ-06 / DQ-07) (ADR-05); images on disk with SkiaSharp, ImageSharp avoided for its licence
+  (ADR-06); testing on both databases + visual comparison (ADR-08); map engine confirmed by the first task, one engine
+  only, never an API key in a package (ADR-02).
+- **Four topology choices, separate (all decided):** one repository (ADR-12) · layered monolith (ADR-01) · one package
+  for this delivery, SPA/API may be split in production on one domain (ADR-13) · one domain, `/api`, behind the HTTPS
+  reverse proxy (ADR-14).
+- **Scalability** (technical-spec 11): the manager's 12 questions answered — how the design achieves each, the current
+  limit and the trigger to evolve; initial volume is not the lifetime maximum; nothing over-engineered.
 - **Plan:** the re-plan for the 2-day time box (D-45) is **Step 3, next** — the new decisions add effort (Oracle path
   ≈ +3–4 h, repositories ≈ +0.5 h, visual check +0.25 h); scope options will go to the BO.
 - **Licences:** all free; proprietary terms only for the ArcGIS SDK (L-06) and Oracle's provider (L-05); no LGPL, no
@@ -128,9 +131,9 @@ or until you answer.
 | TQ-10 | ~~Plan length~~ | **Answered** (D-45): time box kept (2 days for implementation + testing + delivery) → re-plan in Step 3 | — |
 | TQ-11 | ~~Arabic search variants~~ | **Answered** (D-43): yes → BR-23 | — |
 | TQ-12 | ~~.NET 10 instead of .NET 8~~ | **Decided** (D-46): .NET 10 LTS | — |
-| **TQ-13** | **Production map licence:** does the organization have ArcGIS Online / Enterprise that GeoAssets may use in production? If not: buy a Location Platform plan, or use another tile service? | Free developer account for dev/demo only; **no production default** | **BO** |
-| **TQ-14** | **Network:** must field staff reach GeoAssets from outside the office network? Is there a reverse proxy / WAF? May browsers reach Esri's cloud? | Internal network only; built to work behind a proxy | **BO / organization IT** |
-| **TQ-15** | **Oracle:** production version and edition; a test schema for CI or Oracle Database Free; Spatial licensed? | Oracle Database Free in CI; no spatial column | **Dev team** |
+| **TQ-13** | **Production map licence:** does the organization have ArcGIS Online / Enterprise that GeoAssets may use in production? If not: buy a Location Platform plan, or use another tile service? | Free developer account for dev/demo only; **no production default** | **BO** — **Sent (D-63), default applied** |
+| **TQ-14** | **Network:** must field staff reach GeoAssets from outside the office network? Is there a reverse proxy / WAF? May browsers reach Esri's cloud? | Internal network only; built to work behind a proxy | **BO / organization IT** — **Sent (D-63), default applied** |
+| **TQ-15** | **Oracle:** production version and edition; a test schema for CI or Oracle Database Free; Spatial licensed? | Oracle Database Free in CI; no spatial column | **Dev team** — **Sent (D-63), default applied** |
 
 (TQ-01 — install the .NET 10 SDK and Node.js LTS on the development machine — is an environment task for the team.)
 
@@ -150,13 +153,13 @@ or until you answer.
 | P-10 | New message MSG-40 "Page not found" / «الصفحة غير موجودة.» for unknown pages | Add to design.md 4.10 and both catalogs in Phase 04 | BO |
 | P-11 | ~~sharp / libvips (LGPL-3.0)~~ | **Withdrawn**: SkiaSharp (MIT) is used now | — |
 | P-12 | "5 MB" as an exact number | 5 × 1024 × 1024 = 5,242,880 bytes accepted; one byte more refused | BO |
-| P-13 | Reviewer package basemap | OpenStreetMap through the ArcGIS SDK (no personal Esri key in the zip) | **U** |
-| P-14 | Leaflet fallback | Built only if a trigger fires (ADR-02) | **U** |
-| P-15 | Oracle tests | Every push to `main` and every PR; nightly if > 10 min | **U** |
-| P-16 | Back-end projects | Api / Application / Data + two migration projects | **U** |
-| P-17 | Front-end state | No global state or data-fetching library | **U** |
-| P-18 | Topology | ADR-12 one repo · ADR-13 one IIS site · ADR-14 internal until TQ-14 | **U** |
-| P-19 | Scalability questions | The 12 points of the solution-design skill = the manager's questions? | **M** |
+| P-13 | Reviewer package basemap | **Decided (D-61):** T-20 checks ArcGIS + OSM without a key; yes → ArcGIS, no → Leaflet; never a key in a package | — |
+| P-14 | Leaflet fallback | **Decided (D-61):** one engine only | — |
+| P-15 | Oracle tests | Scope is a **BO option** in plan.md (time box) | **BO** |
+| P-16 | Back-end projects | **Accepted** (D-58) | — |
+| P-17 | Front-end state | **Accepted** (ADR-10) | — |
+| P-18 | Topology | **Decided** (D-59, D-60) | — |
+| P-19 | Scalability questions | **Answered**: manager's exact 12 questions in technical-spec 11 (D-62) | — |
 | L-01 | ~~LGPL-3.0 libvips in sharp~~ | **Withdrawn** (no LGPL component left) | — |
 | L-02 | OpenStreetMap tiles: no SLA, attribution required | Dev/demo only; production provider per TQ-04 / TQ-08 | BO |
 | L-03 | Esri basemaps: Esri terms, pay-as-you-go after the free allowance | Only if TQ-08 = yes; organization owns the key | BO |

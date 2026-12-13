@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | **Recommended — user decision needed** (new in Batch 3; hosting options moved here from ADR-09 rev 4) |
+| Status | **Decided by the user (2026-12-13, D-60)** — one package / one process for this delivery and the demo; production may deploy the SPA and the API separately (documented below) |
 | Date | 2026-12-13 (revision 1) |
 | Serves | NFR-05, NFR-06, NFR-07, NFR-08; Phase 06 |
 | Related | `context.md`; ADR-01, ADR-11 (Oracle), ADR-06 (image files), ADR-05 (sessions, Data Protection keys), ADR-09 (build, reviewer package), ADR-12 (repository — separate choice), ADR-14 (network — separate choice); TQ-07, Q-C5 |
@@ -11,6 +11,7 @@
 | Rev | Date | Change |
 |---|---|---|
 | 1 | 2026-12-13 | First version. Production now uses **Oracle** (ADR-11), so the app server no longer holds the database. Options for one or several app servers compared. ADR-09 keeps the build, demo and reviewer package. |
+| 2 | 2026-12-13 | **User decision D-60:** A (one package, one process) for this delivery and the demo; **production may deploy the SPA and the API separately** — documented as variant B-same-domain (below), which keeps one domain and `/api` (ADR-14). |
 
 ## Context (from `context.md`)
 - The organization deploys **ASP.NET Core to IIS on Windows** with **Jenkins**; **no Docker** (DT-1).
@@ -54,7 +55,20 @@ Browser ──HTTPS──> ArcGIS basemap/services (Esri cloud or organization's
 - **Prepared for C** (not built now): sessions already in the database; the app keeps no in-memory state between
   requests. Moving to C needs a shared image folder (or BLOB/object storage, ADR-06) and shared Data Protection keys.
 
-**User decision:** *needed in this review.*
+**User decision (2026-12-13, D-60):**
+1. **This delivery and the demo: A** — one package, one process (the API serves the built SPA).
+2. **Production may deploy the SPA and the API separately** (variant **B-same-domain**), documented for the organization:
+
+| Part | Where | How |
+|---|---|---|
+| SPA | Static IIS site (or the proxy's static hosting) | Contents of the Vite build output (`web/dist`), with a fallback rule: unknown paths → `index.html` |
+| API | IIS site with the ASP.NET Core 10 app | Same `dotnet publish` output; setting **`Hosting:ServeSpa = false`** (the app then serves only `/api`) |
+| Domain | Reverse proxy (ADR-14) | `https://<one host>/` → SPA site, `https://<one host>/api/*` → API site |
+
+   Because both stay on **one domain**, nothing else changes: no CORS, same cookie, same CSP (sent by the API for
+   `/api`, and set as headers on the static site for `/` — the release notes list them). The SPA calls relative
+   `/api/...` URLs, so no build-time API address is needed. Cost now: one setting and one release-notes section
+   (≈ 0.25 h); no second package is built in this delivery.
 
 ## Consequences
 - IIS servers need the .NET 10 Hosting Bundle (Q-C5).

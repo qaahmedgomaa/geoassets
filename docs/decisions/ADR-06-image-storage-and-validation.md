@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | **Recommended — user decision to confirm (rev 5)**; rev 4 accepted with Step 2 (D-40); pending joint Business Owner review |
+| Status | **Decided by the user (2026-12-13, D-58)** — pending joint Business Owner review |
 | Date | 2026-12-13 (revision 5 — licences re-verified, 9 criteria, Oracle production; decision unchanged) |
 | Serves | REQ-AST-07, REQ-AST-04, REQ-MAP-04; BR-03; NFR-06, NFR-07, NFR-08; MSG-08, MSG-31 |
 | Related | ADR-01, ADR-05, ADR-09 |
@@ -38,7 +38,7 @@
 | 8. Testing and delivery | Same on dev, demo, production | Two DB paths for large binaries | External service in tests | same as A |
 | 9. Product continuity | Microsoft-maintained SkiaSharp | — | — | Vendor licence terms may change |
 
-**Recommendation: A** (unchanged). **User decision:** *to confirm in this review*.
+**Recommendation: A** (unchanged). **User decision (2026-12-13, D-58): A confirmed.**
 
 ## Revisit triggers
 - GeoAssets runs on more than one app server (ADR-13) → image folder on a shared path, or Oracle BLOB / object storage (new ADR).

@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | **Decided by the user (2026-12-13, D-46) — conditional; production licence open (TQ-13); pending joint Business Owner review** |
+| Status | **Decided by the user (2026-12-13, D-46, D-61)** — conditional; engine confirmed by a check in the **first** implementation task; production licence TQ-13 (Sent); pending joint Business Owner review |
 | Date | 2026-12-13 (revision 4) |
 | Decided by | User (technical decision), 2026-12-13 |
 | Serves | F-08, F-04 (location picker), F-11 ("My location", Could); REQ-MAP-01 … REQ-MAP-06, REQ-AST-04; NFR-01, NFR-03, NFR-04, NFR-06, NFR-10; Q-11; DQ-04; DR-18 (E-03) |
@@ -14,6 +14,7 @@
 | 1 | 2026-12-10 | Leaflet + markercluster, OSM tiles, configurable URL. |
 | 2 | 2026-12-10 | Organization uses ArcGIS. ArcGIS Maps SDK vs Leaflet compared; Leaflet chosen, Esri basemaps by configuration; TQ-08 added. |
 | 3 | 2026-12-10 | Setting names for ASP.NET Core; `esriToken` per user noted (TQ-09). Decision unchanged. |
+| **5** | **2026-12-13** | **User decision D-61 (P-13, P-14):** the **first implementation task** (**T-20 map engine check**, scheduled directly after T-01 in plan.md) verifies whether the ArcGIS Maps SDK shows **OpenStreetMap tiles without any Esri key** (E9). **If yes:** ArcGIS SDK is the engine, with OSM in the reviewer package. **If no:** the **Leaflet** implementation is the engine. **Only one engine is built** — no parallel Leaflet adapter. **No API key is ever shipped in a distributed package.** |
 | **4** | **2026-12-13** | **User decision D-46: ArcGIS Maps SDK for JavaScript**, conditional: **free ArcGIS developer account for development/demo**; **production licence depends on the organization's ArcGIS Online / Enterprise** → **TQ-13** for the BO; **fallback Leaflet** behind the **single map module**. TQ-08 answered (BO need not provide a key, D-44). Esri licensing, pricing, attribution and SDK system requirements re-checked at the official pages. |
 
 ## Context (from `context.md`)
@@ -62,7 +63,7 @@ behind one map module.**
 | Environment | Map engine | Basemap | Account / key |
 |---|---|---|---|
 | Development | ArcGIS SDK | Esri basemap | Developer's **free ArcGIS developer (Location Platform) account**, API key restricted to `localhost` referrers and basemap privileges; kept in .NET user-secrets / environment variable, **never committed** |
-| Demo / reviewer package | ArcGIS SDK | **Proposed: OpenStreetMap via `WebTileLayer`** (E8), so no personal key is shipped in the zip — **user to confirm (P-13)**; alternative: Esri basemap with the developer key | none (if E9 holds) |
+| Demo / reviewer package | Engine chosen by the T-20 check (D-61) | **OpenStreetMap** (ArcGIS `WebTileLayer` if E9 holds; else Leaflet tile layer) | **none — no API key is ever shipped in a distributed package** (D-61) |
 | Production | ArcGIS SDK | Per **TQ-13**: the organization's **ArcGIS Online / Enterprise** (no extra purchase, E1; token approach like `esriToken`) **or** a Location Platform plan bought by the organization | Organization's |
 | Fallback (triggers below) | **Leaflet** + markercluster | OSM or the organization's tile service | — |
 
@@ -80,8 +81,9 @@ interface AssetMap {
   destroy(): void;
 }
 ```
-- Implementations: `ArcGisAssetMap` (built in Phase 04) and `LeafletAssetMap` (**fallback, not built now**; about 3 h
-  if a trigger fires — estimate, Step 3). Chosen by setting `Map:Engine = arcgis | leaflet`.
+- **One implementation is built** (D-61): `ArcGisAssetMap` if the T-20 check shows OSM tiles work without a key,
+  otherwise `LeafletAssetMap`. The other one is not written. A later switch (revisit triggers) replaces the
+  implementation behind the same interface.
 - The module is **lazy-loaded** (`React.lazy`) only on map screens and the location picker (NFR-06 first load).
 - Settings come from `GET /api/config` (`engine`, `basemap`, `apiKey` or token endpoint, `tileUrl`, `attribution`);
   the CSP is built from the same settings (ADR-05).

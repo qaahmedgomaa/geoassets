@@ -2,10 +2,10 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.0 |
+| Version | 1.1 |
 | Date | 2026-12-13 |
 | Inputs | `requirements.md` v1.4 · `features.md` v1.0 · `design.md` v1.6, `design-system.md` v1.0, `edge-cases.md` · `context.md` v1.0 · ADR-01 … ADR-14 · prototype |
-| Status | **Complete — pending user review (Batch 3), then joint review.** |
+| Status | **Complete — reviewed by the user (2026-12-13, D-58 … D-62); pending joint review.** |
 | Stack | **.NET 10 LTS** · ASP.NET Core Web API (C#) · EF Core 10 with **SQLite (dev/demo)** and **Oracle (production)** · **React + TypeScript** (Vite) · **ArcGIS Maps SDK for JavaScript** behind one map module (Leaflet fallback) — ADR-01, ADR-10, ADR-11, ADR-02 |
 
 ## Change log
@@ -14,6 +14,7 @@
 | 0.1 – 0.3 | 2026-12-10 | First versions (Node.js / Fastify stack); user review fixes; Arabic search, 5 MB, tests. |
 | 0.4 – 0.5 | 2026-12-10 | Rewritten for ASP.NET Core (TQ-09); simple, reliable delivery. |
 | 0.6 | 2026-12-13 | Batch 1: CR-01, CR-02, BR-23. |
+| **1.1** | **2026-12-13** | User decisions D-58 … D-62: section 11 rewritten as the **manager's exact 12 questions** (how our decisions achieve it, current limit, trigger; initial volume is not the lifetime maximum; nothing over-engineered); topology decided (section 2: one repository; one package for this delivery, SPA/API may be split in production on one domain; one domain + `/api` behind the HTTPS reverse proxy); map engine by the T-20 check, one engine only, no key in packages; `Hosting:ServeSpa` setting. |
 | **1.0** | **2026-12-13** | **Batch 3 rewrite.** User decisions D-46 applied (.NET 10, React + TypeScript, SQLite + Oracle with tests on both, ArcGIS SDK + Leaflet fallback). New: architecture pattern **explained** (1); **four topology choices** kept separate (2); **Controller → Service → Repository** with interfaces; front end with feature folders and design-system components; data model as **EF Core entities** with provider differences (4); **API per Feature** (5); logging vs business audit trail (8); full **scalability / extensibility / maintainability** section with limits and triggers (11); risks and review points updated. **Unchanged:** business rules, API paths and payloads, error envelope, MSG IDs, save sequence, test-case IDs. |
 
 Conventions: IDs as in requirements (F, REQ, BR, NFR), design (SCR, DLG, MSG, FLOW, DQ, DR, E, C-NN components) and
@@ -141,7 +142,7 @@ Nothing in existing Features changes.
 | **Feature folders** | `web/src/features/{auth,users,categories,assets,map,dashboard}/` | Pages (SCR-xx), dialogs (DLG-xx) and feature-only components; one `api.ts` with the calls of that Feature | A feature may use `components/`, `api/`, `map/`, `i18n/`, `lib/`; **features do not import each other** (shared things move to `components/` or `lib/`) |
 | **Design-system components** | `web/src/components/` | The 37 components of design-system.md (Button, Field, Select, DateField, PasswordField, Dialog, ConfirmDialog, Toast, StatusBadge, Pager, FilterBar, EmptyState, ErrorBox, Loading, …) with all states; typed props; tokens as CSS variables (`styles/tokens.css`) | No business logic; no API calls; texts come in as props or `t()` keys |
 | **API layer** | `web/src/api/` | `client.ts`: `fetch` wrapper — same-origin cookie, `X-CSRF-TOKEN` on unsafe methods, envelope parsing, 401 → login + MSG-05, 403 → SCR-09, 403 csrf → refresh token once, network error → MSG-28. `types.ts`: request/response types of section 5 | Pages never call `fetch` directly |
-| Map module | `web/src/map/` | `AssetMap` interface + `ArcGisAssetMap` (Leaflet fallback later); lazy-loaded (ADR-02) | Only this folder imports the map SDK |
+| Map module | `web/src/map/` | `AssetMap` interface + **one** implementation (ArcGIS or Leaflet, chosen by the T-20 check, D-61); lazy-loaded (ADR-02) | Only this folder imports the map SDK |
 | i18n | `web/src/i18n/` | `ar.json`, `en.json` (prototype catalog), typed keys (ADR-07) | — |
 | Helpers | `web/src/lib/` | `dates.ts` (DD/MM/YYYY ↔ ISO), `text.ts` (code-point count), `filters.ts` (URL ⇄ filters) | Pure functions, unit-tested |
 
@@ -213,10 +214,10 @@ Each choice was made on its own; none is derived from another.
 
 | Choice | Question it answers | Options compared | Recommended / decided | ADR |
 |---|---|---|---|---|
-| **Repository topology** | How is the source code organized in version control? | one repository · front end and back end apart · one repo with workspaces · many repos | **One repository** (docs, back end, front end, tests). *User decision needed.* | ADR-12 |
+| **Repository topology** | How is the source code organized in version control? | one repository · front end and back end apart · one repo with workspaces · many repos | **One repository** (docs, back end, front end, tests). **Decided** (D-59) | ADR-12 |
 | **Application architecture** | How is the running software structured inside? | (in ADR-01) layered monolith · separate front-end server · microservices | **Layered monolith**: one ASP.NET Core app with Controller → Service → Repository; React SPA built into the same app. **Decided** (D-46, ADR-01 rev 4) | ADR-01, ADR-10 |
-| **Deployment architecture** | On which machines do the parts run? | one IIS site · two IIS sites · web farm · cloud/containers | **One IIS site** (app) + Oracle on the organization's DB server; data folder on the app server. *User decision needed.* | ADR-13 |
-| **Network configuration** | Who can reach it, through what, and what may it reach? | internal only (VPN) · reverse proxy / WAF · direct internet | **Works behind a proxy; deploy internal-only until TQ-14** is answered; HTTPS only; same origin; no server outbound. *User decision needed; TQ-14 to BO / IT.* | ADR-14 |
+| **Deployment architecture** | On which machines do the parts run? | one IIS site · two IIS sites · web farm · cloud/containers | **One package / one process** for this delivery and the demo; **production may deploy the SPA and the API separately** on one domain (`Hosting:ServeSpa = false`, documented); Oracle on the organization's DB server. **Decided** (D-60) | ADR-13 |
+| **Network configuration** | Who can reach it, through what, and what may it reach? | internal only (VPN) · reverse proxy / WAF · direct internet | **One domain, API under `/api`, behind the organization's HTTPS reverse proxy**; same origin; no server outbound. **Decided** (D-60); TQ-14 (who / from where) Sent | ADR-14 |
 
 Why kept apart (examples): one repository can deploy to several servers (ADR-12 ≠ ADR-13); a monolith can sit behind a
 WAF or on an intranet (ADR-01 ≠ ADR-14); a web farm needs shared files and keys, not a different code structure.
@@ -578,11 +579,12 @@ Libraries: Serilog.AspNetCore and Serilog.Sinks.File (Apache-2.0). EF Core sensi
 | `Session:IdleTimeoutMinutes` | `30` | DQ-07 |
 | `Https:Enabled` | `false` | `true` in production |
 | `ForwardedHeaders:KnownProxies` | — | ADR-14 |
-| `Map:Engine` | `arcgis` | `arcgis` \| `leaflet` (fallback) |
+| `Map:Engine` | set once by the T-20 check (D-61) | only the engine that was built; no runtime switch between two engines |
 | `Map:Basemap` | `osm` (demo) | `esri` (dev with key; production per TQ-13) \| `osm` \| `custom` (organization tile URL) |
-| `Map:EsriApiKey` | — | **secret**; user-secrets / environment only |
+| `Map:EsriApiKey` | — | **secret**; developer user-secrets / server environment only; **never in a distributed package** (D-61) |
 | `Map:TileUrl`, `Map:Attribution` | OSM URL, `© OpenStreetMap contributors` | for `osm` / `custom` |
 | `Serilog:MinimumLevel` | `Information` | |
+| `Hosting:ServeSpa` | `true` | `false` when production deploys the SPA separately on the same domain (ADR-13) |
 
 Business values (5 MB, JPG/PNG, 10 m, 20 per page, lengths) are **code constants** in `Rules/Limits.cs`, not settings —
 changing them changes an approved rule.
@@ -596,45 +598,140 @@ changing them changes an approved rule.
 
 ---
 
-## 11. Scalability, extensibility, maintainability
+## 11. Scalability, extensibility, maintainability — the manager's 12 questions
 
-The manager's 12 questions are not stored in the repository. This section answers the 12 points of the
-solution-design skill, step 2.4 (**ASSUMPTION:** these are the manager's questions — please confirm in the review).
+**Principles (manager, relayed by the user 2026-12-13, D-62):** the initial volume of NFR-05 (50 user accounts,
+10,000 assets) is **not the system's lifetime maximum**; the architecture must allow growth. At the same time **no
+future Feature is built now and nothing is over-engineered**: every answer below says what the current decisions
+already give, the **current limit**, and the **trigger** (a measurement or a decision) that would justify the next step.
 
-| # | Question | Answer for GeoAssets |
-|---|---|---|
-| 1 | **How can the number of users grow?** | Sessions are in the database and the app keeps no in-memory state between requests, so more users first need a bigger server, then a second app server (ADR-13 option C) with shared Data Protection keys and image folder. No concurrent-users figure exists (NFR-05); none is assumed. |
-| 2 | **How can the data grow?** | 10,000 assets are a few MB of rows. Lists are paged (20); filters and nearby use indexes; the dashboard uses aggregates. The **map endpoint returns all matching markers** — the first limit to hit (row 12). Images grow on disk (up to ~5 MB each). |
-| 3 | **How are new Features added?** | Steps in 1.2 "How a new Feature is added": entity + both migrations, repository, service + mocked unit tests, controller + permission-matrix row, feature folder in the UI using design-system components. Existing Features do not change. |
-| 4 | **How can roles and permissions evolve?** | Today: two roles, one per user, attributes per action, start-up check, data-driven permission-matrix test. A third role = new enum value + attributes + matrix rows. Fine-grained permissions (per action or per category) → change to policy-based authorization (`[Authorize(Policy=…)]`) with a role→permission table; the matrix test stays the guard. |
-| 5 | **How can integrations be added?** | The API is already a JSON API with message IDs and an OpenAPI document can be produced (UNVERIFIED for .NET 10 built-in support). A new integration (e.g. the organization's maintenance system) = a new service behind an interface in Application and an adapter in Data; outbound calls would need an allow-list and an ADR (today the server makes none). SSO is ADR-05's trigger. |
-| 6 | **How can GIS capabilities evolve?** | The map is the ArcGIS SDK (ADR-02): the organization's layers, feature services, geocoding and spatial analysis can be added inside the map module. Server side: Oracle's EF Core NTS package (production since April 2026) allows `SDO_GEOMETRY` columns and spatial queries when needed (ADR-11 trigger); boundary and nearby logic sit behind `IBoundary` / repository methods and can move to the database without touching callers. |
-| 7 | **How can file storage evolve?** | Behind `IImageStore`: disk today; shared folder for several servers; Oracle BLOB or object storage later (ADR-06 triggers). Rules (one image, JPG/PNG, 5 MB) stay in `ImageService`. |
-| 8 | **How can the database evolve?** | Provider chosen by configuration; two migration sets kept in step by CI; all repository and API tests run on SQLite and Oracle. Schema changes reach production as reviewed, idempotent SQL scripts. If SQLite stops being worth it, developers switch to Oracle Database Free (ADR-11 trigger). |
-| 9 | **How can the runtime evolve?** | .NET 10 LTS to 2028-11-14. Upgrade path: next LTS (UNVERIFIED date) when the Oracle provider supports its EF Core version; `global.json` and package versions change, code mostly not. Node.js is build-time only (pinned in `.nvmrc`). |
-| 10 | **Which performance levers exist?** | (1) indexes already planned (4.2); (2) response compression for list/map JSON; (3) lazy-loaded map module; (4) SDK clustering; (5) thumbnails for popups, `Cache-Control: private` on images; (6) later: bounding-box map loading (only markers in view), server-side clustering or an ArcGIS feature service; (7) output caching for the dashboard; (8) more server resources / second server. Each later lever is used only when a measurement (NFR-06) shows a need. |
-| 11 | **How are parts separated and reused?** | Back end: projects enforce Api → Application ← Data; rules only in services; ports for files, images, boundary, hashing, clock. Front end: feature folders that do not import each other; design-system components without business logic; one API layer; one map module. Shared: message IDs (catalog), API types, `TextRules` (keys used by create, edit and search). |
-| 12 | **What are the current limits, and what triggers a change?** | Table below. |
+### Q1 — How can the number of users and data volume grow?
+- **How our decisions achieve it:** production on **Oracle** (many concurrent writers, own server, ADR-11); sessions
+  stored in the database and **no in-memory state between requests**, so a second app server can be added without code
+  changes (ADR-13); lists paged (20), filters, nearby and dashboard on indexes (4.2); images on disk, not in the database.
+- **Current limit:** one app server (ADR-13 A); the map endpoint sends all matching markers in one response; images on
+  the local disk of that server.
+- **Trigger to evolve:** measured NFR-06 timings missed with real data, server CPU or memory > 70 % at peak, a BO
+  availability target, or > ~50,000 active assets → second app server (shared Data Protection keys + shared image
+  folder), map loading by extent (Q8).
 
-**Current limits and triggers**
+### Q2 — How can new Features be added without rebuilding large parts?
+- **How:** one Feature = a vertical slice that touches only new files: entity + one migration per provider, repository
+  interface + class, service with its rules and mocked unit tests, controller + DTOs + permission-matrix rows, and a new
+  front-end **feature folder** that reuses design-system components (1.2 "How a new Feature is added"). Features do not
+  import each other in the front end; services do not call controllers. The CI permission-matrix test and the two
+  migration checks fail if a step is forgotten.
+- **Current limit:** one deployable app — every Feature ships with the whole app.
+- **Trigger:** a Feature needs its own release cycle, team or scaling → split it out as its own service (new ADR).
 
-| Limit (now) | Why it is fine now | Trigger to evolve | Evolution |
+### Q3 — How can the permissions system evolve?
+- **How:** roles are checked **only on the server**, declared per endpoint, verified at start-up and by the
+  data-driven permission-matrix test (section 7). A new role = a new enum value + attributes + matrix rows.
+- **Current limit:** two fixed roles (Admin, Viewer), one per user (approved scope, BR-12); no per-category or
+  per-region rights.
+- **Trigger:** a Change Request for a new role or finer rights (e.g. "edit only my region") → policy-based authorization
+  (`[Authorize(Policy=…)]`) backed by a role → permission table; the matrix test stays the safety net. Organization SSO
+  required → ADR-05 trigger (identity provider).
+
+### Q4 — How can integrations with other systems be added?
+- **How:** the API is already a documented JSON API (section 5) with stable message IDs; integrations sit behind an
+  interface in `Application` with an adapter in `Data` (same pattern as `IImageStore`), so services do not depend on the
+  other system's client library. The server makes no outbound calls today, so each new one is a visible, reviewed step.
+- **Current limit:** no outbound calls; no import/export (out of scope, D-13); no published API contract file.
+- **Trigger:** an approved integration (e.g. the organization's maintenance or GIS system) → adapter + allow-listed
+  outbound host + ADR; an external client of the API → OpenAPI document (UNVERIFIED built-in support in .NET 10) and
+  API versioning (`/api/v2`).
+
+### Q5 — How can map and geographic capabilities evolve?
+- **How:** all map code is in **one map module** behind the `AssetMap` interface (ADR-02); screens never touch the map
+  library. The engine is chosen by the T-20 check (D-61); with the ArcGIS SDK the organization's own layers, geocoding
+  and analysis can be added inside the module. Server-side geometry is behind `IBoundary` and repository methods;
+  Oracle's EF Core spatial package (production release, ADR-11 F4) allows an `SDO_GEOMETRY` column when needed.
+- **Current limit:** points only; one fixed boundary polygon; nearby = bounding box + haversine in C#; no spatial index;
+  basemap licence for production open (TQ-13).
+- **Trigger:** area or radius search across categories, map layers from the organization's GIS, or nearby checks
+  > 100 ms measured → Oracle spatial column + spatial index (`SDO_WITHIN_DISTANCE`), new ADR; ArcGIS licence answer
+  (TQ-13) → production basemap by configuration.
+
+### Q6 — How can image/file storage evolve as usage grows?
+- **How:** storage is behind **`IImageStore`** and processing behind **`IImageProcessor`** (ADR-06); rules (one image,
+  JPG/PNG, 5 MB) stay in `ImageService`. Images are re-encoded (smaller, no metadata) and have thumbnails for the map.
+- **Current limit:** local disk of one server; up to 10,000 × ≤ 5 MB ≈ 50 GB worst case (estimate); one image per asset
+  (BR-03).
+- **Trigger:** a second app server, disk > 80 %, or backup time too long → shared folder, then Oracle BLOB or object
+  storage (new `IImageStore` implementation, data copied once). More images per asset = BO Change Request.
+
+### Q7 — How can the database or runtime environment evolve?
+- **How:** **database:** provider chosen by configuration; two migration sets kept in step by CI; all repository and API
+  tests run on SQLite **and** Oracle, so a provider change is proven, not assumed (ADR-11, ADR-08). **Runtime:**
+  .NET 10 LTS (to 2028-11-14), pinned in `global.json`; Node.js is build-time only.
+- **Current limit:** Oracle provider supports EF Core 8–10 only (not 11); SQLite is dev/demo only; Oracle 19c or later.
+- **Trigger:** 6 months before .NET 10 end of support, or the Oracle provider supporting a newer EF Core → upgrade to the
+  next LTS (version bump, tests on both databases); migration drift costs more than SQLite saves → developers move to
+  Oracle Database Free and SQLite stays only for the reviewer demo.
+
+### Q8 — How can performance improve as data grows?
+- **How (already in the design):** indexes for every list/filter/nearby/dashboard query; paging; compact compressed map
+  payload; lazy-loaded map module; clustering in the map; thumbnails; `Cache-Control: private` on images; one `DbContext`
+  per request; measurement with `seed-10k` under documented conditions (D-24).
+- **Current limit:** map = all matching markers per request; search = `LIKE %…%` on `name_key`; no caching layer.
+- **Trigger (each step only when a measurement shows the need):** map > 3 s → load by map extent and/or server-side
+  clustering; search > 2 s → Oracle Text index; dashboard slow → output cache for a short time; nearby slow → spatial
+  index (Q5); CPU-bound → bigger server, then a second one (Q1).
+
+### Q9 — How are responsibilities separated and direct dependencies between components reduced?
+- **How:** back end in projects with a fixed direction **Api → Application ← Data** (1.2): controllers only HTTP,
+  services all business rules, repositories and ports all I/O; `Application` references no web, database, image or
+  geometry library; `Program.cs` is the only wiring point. Front end: feature folders that never import each other,
+  one API layer, one map module, design-system components without business logic (1.3). The topology choices are
+  separate decisions (section 2).
+- **Current limit:** one solution and one process; the layering is enforced by project references and review, not by
+  an architecture-test tool.
+- **Trigger:** a forbidden reference found in review twice → add an automated architecture test (e.g. a small xUnit test
+  over assembly references; no new library needed).
+
+### Q10 — How can Components and Services be reused?
+- **How:** **UI:** 37 design-system components (design-system.md) with typed props and tokens, reused by every screen
+  and by any new Feature; the map module reused by list-to-map, details mini-map and the location picker. **Server:**
+  `TextRules` (keys for usernames, categories, Arabic search BR-23) shared by create, edit and search; `RiyadhDate`,
+  `Haversine`, `IBoundary`, `IImageStore` reused wherever needed; the error envelope and message IDs shared by all
+  endpoints; API types shared by all front-end features.
+- **Current limit:** components live inside this repository (not a published package); no shared library with the
+  organization's other apps.
+- **Trigger:** another organization app wants the same components or rules → extract them into a package (npm / NuGet)
+  with its own version (new ADR).
+
+### Q11 — How is maintenance, testing and fixing problems kept easy?
+- **How:** one repository (ADR-12); TypeScript strict and C# nullable with warnings as errors; formatting and
+  vulnerability checks in CI; tests at the lowest useful level (mocked service tests for rules, repository/API tests on
+  both databases, few E2E, visual comparison with human review); every bug gets a regression test (qa-testing);
+  technical and security logs with request IDs (8.2); ADRs with revisit triggers; traceability Feature → REQ → API →
+  task → TC; one-command build and a reviewer package proved on a clean machine (ADR-09).
+- **Current limit:** no central monitoring or alerting (logs are files); one developer's knowledge in the first version.
+- **Trigger:** production go-live → connect logs to the organization's monitoring (TQ-07 / Phase 06 notes); more than
+  one maintainer → code-review rule in the repository (branch protection).
+
+### Q12 — What are the limits of the current architecture, and what conditions require evolving it?
+
+| Limit (now) | Why it is acceptable now | Condition that requires evolving | Next step |
 |---|---|---|---|
-| One app server | 50 accounts; no availability target | BO sets an availability target, or server CPU-bound under real use | Web farm (ADR-13 C): shared keys + image folder |
-| SQLite in dev/demo (one writer) | Not used in production | Developers hit SQLite/Oracle differences often | Oracle Database Free for developers (ADR-11) |
-| Map loads all matching markers in one request (~10,000 × ~80 bytes) | Meets NFR-06 target with compression (to be measured) | > ~50,000 active assets, or NFR-06 map target missed | Load by map extent; server-side clustering / feature service |
-| Nearby check: bounding box + haversine in C# | ≤ handful of candidates per check | Nearby check > 100 ms measured | Oracle spatial index (`SDO_WITHIN_DISTANCE`) |
-| Search: `LIKE %…%` on `name_key` | 10,000 rows | Search > 2 s (NFR-06) | Oracle Text / full-text index (new ADR) |
-| Images on local disk | One server | Second server, or disk > 80 % | Shared storage / BLOB / object storage |
-| Two roles, role per action | Approved scope | New role or per-category rights (Change Request) | Policy-based permissions |
-| No audit trail | Out of scope (D-05) | BO asks (Change Request) | Audit table + retention rule |
-| ArcGIS SDK needs WebGL2 / 8 GB desktop | Latest browsers (NFR-01) | Field phones fail or are slow (Phase 05) | Leaflet fallback (ADR-02) |
-| Free ArcGIS developer account | Dev/demo only | Go-live | Organization's ArcGIS licence (TQ-13) |
-| .NET 10 support ends 2028-11-14 | 2 years left | 6 months before end | Upgrade to the next LTS |
+| One app server, one process | Initial volume; no availability target | BO availability target; CPU/memory > 70 % at peak; NFR-06 missed under real use | Second server (shared keys + images) behind the proxy |
+| One deployable app | One team, one release | A part needs its own team, release or scaling | Split that part out (new ADR) |
+| Map loads all matching markers | Measured with 10,000 (Phase 05) | > ~50,000 active assets or map > 3 s | Load by extent / server clustering |
+| Nearby in C# with bounding box | A handful of candidates per check | Nearby check > 100 ms | Oracle spatial index |
+| `LIKE` search | 10,000 rows | Search > 2 s | Oracle Text |
+| Images on local disk | One server | Second server; disk > 80 % | Shared storage / BLOB / object storage |
+| Two roles | Approved scope | Change Request for roles or finer rights | Policy-based permissions |
+| No audit trail | Out of scope (D-05) | BO requests one (Change Request) | Audit table + retention |
+| SQLite only for dev/demo | Tests also run on Oracle | Frequent provider differences | Oracle Database Free for developers |
+| Map engine needs WebGL2 (ArcGIS, if chosen) | Latest browsers (NFR-01) | Field phones fail (Phase 05) | Switch implementation behind the map interface |
+| Free ArcGIS account / OSM tiles | Dev/demo only | Go-live | Organization's licence (TQ-13) |
+| .NET 10 support to 2028-11-14 | Two years left | Six months before the end | Next LTS |
+| File logs only | Delivery and demo | Go-live | Organization's monitoring |
 
-**Maintainability measures:** one repository (ADR-12); TypeScript strict + C# nullable, warnings as errors; formatting
-checks in CI; ADRs with revisit triggers; traceability matrix; tests at the right level (mocked units for rules, real
-databases for queries, few E2E); no unused abstractions (no generic repository, no CQRS, no message bus).
+**What is deliberately not built now** (would be over-engineering for the approved scope): microservices, message
+queues, caching layers, a generic repository / CQRS framework, multi-tenant support, a spatial database column, a second
+map engine, a second deployment package, an audit trail, API versioning.
 
 ---
 
@@ -675,10 +772,19 @@ Business-facing points (for the BO in the joint review) keep their IDs from v0.6
 edits (now DQ-11) · **P-09** role change at next request (TQ-03) · **P-10** MSG-40 (done, D-51) · **P-12** 5 MB =
 5,242,880 bytes.
 
-Technical choices for the **user / manager** (new in v1.0):
+Technical choices for the **user / manager** (v1.0 → decided in v1.1):
 
-| # | Point | Proposal | Where |
-|---|---|---|---|
+| # | Point | Decision |
+|---|---|---|
+| P-13 | Reviewer package basemap | **D-61:** T-20 (first task after setup) checks ArcGIS + OSM without a key; yes → ArcGIS, no → Leaflet; never a key in a package |
+| P-14 | Leaflet fallback | **D-61:** only one engine is built |
+| P-15 | Oracle tests on every PR or nightly | Scope is a **BO option** in plan.md (time box) |
+| P-16 | Project split | Accepted with the architecture (D-58) |
+| P-17 | No global state / data-fetching library | Accepted with ADR-10 (D-46) |
+| P-18 | Topology | **D-59, D-60** |
+| P-19 | 12 scalability questions | **D-62:** the manager's exact questions, answered in section 11 |
+
+---|---|---|---|
 | P-13 | Reviewer package basemap | OSM via `WebTileLayer` (no personal Esri key shipped); Esri basemap only in development | ADR-02 |
 | P-14 | Leaflet fallback built now or only when triggered | Only when triggered (~3 h estimate) — keeps the time box | ADR-02 |
 | P-15 | Oracle tests on every pull request or nightly | Every push to `main` and every PR; nightly if > 10 min | ADR-08 |

@@ -2,10 +2,10 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.0 |
+| Version | 1.1 |
 | Date | 2026-12-13 |
 | Purpose | What we know about the organization's technology, people, infrastructure and limits **before** any technology is compared. Every ADR uses this page (solution-design skill, rule 1). |
-| Status | **Complete — pending joint review.** Unknown items are listed in section 9 with the question that will close them. |
+| Status | **Complete — reviewed by the user (2026-12-13); pending joint review.** v1.1: TQ-13 … TQ-15 sent; Q-C1 still open. |
 
 **How to read the "Source" column.** `DT-1` = answer of a back-end developer of the organization from the "Emana"
 repository, relayed by the user on 2026-12-10 (TQ-09, decisions-log D-41). `U-QA` = the user's own QA work on the
@@ -97,14 +97,14 @@ web page, link and date in the row. Anything without a source is marked **UNKNOW
 
 ## 9. Unknowns and how they are closed
 
-| ID | Unknown | Asked to | Default until answered | Affects |
+| ID | Unknown | Asked to | Default until answered | Affects / status |
 |---|---|---|---|---|
-| Q-C1 | Do the team's React apps use TypeScript or JavaScript? | User (from QA work) / DT | TypeScript (user decision D-46) | ADR-10 |
+| Q-C1 | Do the team's React apps use TypeScript or JavaScript? | User (from QA work) / DT | TypeScript (user decision D-46). **Still open:** the user's reply of 2026-12-13 contained the placeholder, not an answer | ADR-10 |
 | Q-C2 | Is there an organization identity provider (AD / SSO) that apps must use? | DT | No; local accounts managed by the Admin (BR-10) | ADR-05 |
 | Q-C3 | One repository per app, or front end and back end in separate repositories? | DT | One repository (ADR-12) | ADR-12 |
 | Q-C4 | Who maintains GeoAssets after the assignment? | M | Organization's .NET + React team | ADR-01, ADR-10 |
 | Q-C5 | Windows Server version and Hosting Bundle versions on the IIS servers; can .NET 10 Hosting Bundle be installed? | DT | Yes (needed for .NET 10) | ADR-01, ADR-13 |
 | Q-C6 | Security policy: approved-library list, pen-test before go-live? | M / DT | Licences checked by us (technical-decisions.md section 2) | all ADRs |
-| **TQ-13** | Does the organization have **ArcGIS Online or ArcGIS Enterprise**, and may GeoAssets use it in **production** (or must it buy a Location Platform plan)? | **BO** | Free developer account for dev/demo only; production map licence open | ADR-02 |
-| **TQ-14** | **Network:** must field staff reach GeoAssets from outside the office network (mobile data)? Is there a reverse proxy / WAF? Can users' browsers reach Esri's cloud? | **BO** / organization IT | Internal + published through the organization's reverse proxy over HTTPS; browsers may reach Esri hosts | ADR-14, ADR-02 |
-| **TQ-15** | **Oracle:** production version (19c / 23ai / 26ai) and edition; is a test schema available for CI, or may CI use Oracle Database Free? Are Oracle Spatial functions licensed? | DT | Oracle Database Free in CI only; no spatial column used | ADR-11, ADR-08 |
+| **TQ-13** | Does the organization have **ArcGIS Online or ArcGIS Enterprise**, and may GeoAssets use it in **production** (or must it buy a Location Platform plan)? | **BO** | Free developer account for dev/demo only; production map licence open | ADR-02 — **Sent 2026-12-13, default applied (D-63)** |
+| **TQ-14** | **Network:** must field staff reach GeoAssets from outside the office network (mobile data)? Is there a reverse proxy / WAF? Can users' browsers reach Esri's cloud? | **BO** / organization IT | Internal + published through the organization's reverse proxy over HTTPS; browsers may reach Esri hosts | ADR-14, ADR-02 — **Sent 2026-12-13, default applied (D-63)** |
+| **TQ-15** | **Oracle:** production version (19c / 23ai / 26ai) and edition; is a test schema available for CI, or may CI use Oracle Database Free? Are Oracle Spatial functions licensed? | DT | Oracle Database Free in CI only; no spatial column used | ADR-11, ADR-08 — **Sent 2026-12-13, default applied (D-63)** |

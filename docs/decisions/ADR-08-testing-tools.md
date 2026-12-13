@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | **Recommended — user decision to confirm (rev 6)**; rev 4 accepted with Step 2 (D-40); "tests on both databases" decided by the user (D-46); visual comparison in T-27 decided by the user (D-52); pending joint Business Owner review |
+| Status | **Decided by the user (2026-12-13, D-58)**; parts earlier: tests on both databases (D-46), visual comparison (D-52); scope of some tests is a BO option in plan.md (time box) — pending joint Business Owner review |
 | Date | 2026-12-13 (revision 6) |
 | Serves | Phase 04 gate "all tests pass in CI", Phase 05; DR-17, DR-50; NFR-01 … NFR-07; all REQ/BR (traceability-matrix.md) |
 | Related | `context.md`; ADR-01, ADR-10, ADR-11, ADR-02, ADR-05, ADR-09; design.md 10.2 |
@@ -43,7 +43,7 @@
 | 8. Testing and delivery | One `dotnet test` + `npm test` + `npm run e2e` | Easy | Easy | Extra runner |
 | 9. Product continuity | Widely used | — | — | Vendor product |
 
-**Recommendation: A.** Postman stays **optional** (TC-84) for exploratory checks with the user's Postman CLI.
+**Recommendation: A. User decision (2026-12-13, D-58): A confirmed.** Postman stays **optional** (TC-84) for exploratory checks with the user's Postman CLI.
 
 ## Decision
 

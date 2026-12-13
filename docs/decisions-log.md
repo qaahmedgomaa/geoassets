@@ -2,8 +2,8 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.2 |
-| Date | 2026-12-13 (v1.1: Batch 2, D-50 … D-51; v1.2: Batch 3, D-52 … D-57) |
+| Version | 1.3 |
+| Date | 2026-12-13 (v1.1: Batch 2, D-50 … D-51; v1.2: Batch 3, D-52 … D-57; v1.3: Batch 3 review + Batch 4, D-58 … D-65) |
 | Purpose | One place for every **business, design and scope decision and every approval**: who, when, what, where it is applied. Technical decisions are ADRs in `docs/decisions/`; this log only points to them. |
 | Sources | `clarifications.md` (Q-01 … Q-22, A-09, A-10), `design.md` section 3 (DQ-01 … DQ-10) and section 9, `requirements.md` section 11, `technical-decisions.md` section 4 (TQ), `WORKLOG.md`, messages relayed by the user |
 
@@ -75,6 +75,14 @@ Type: **B** business rule / scope · **D** design · **P** priority · **A** app
 | D-55 | 2026-12-13 | U | D | Answer to Batch 2 question 4: **design enhancements approved by the user: DR-26** (name counter), **DR-27** (user status badge), **DR-31** (reduced motion), **DR-35** ("Filters (n)"), **DR-40** (separate camera control for F-11, Could). They stay visible to the BO in the joint review (design outputs are confirmed there, D-50). | User message (Batch 3), 2026-12-13 | review-findings.md; design.md; prototype |
 | D-56 | 2026-12-13 | U | T | **D-46 recorded in ADRs:** ADR-01 rev 4 (.NET 10 LTS, Controller → Service → Repository), ADR-10 (React + TypeScript; earlier AI statement about TypeScript corrected), ADR-11 (SQLite dev/demo, Oracle production, tests on both), ADR-02 rev 4 (ArcGIS SDK conditional, Leaflet fallback). TQ-12 closed. | User message (Batch 3) + D-46 | docs/decisions/; technical-decisions.md v0.11 |
 | D-57 | 2026-12-13 | U | PL | Batch 3 requested: solution-design Steps 0–2 (context.md, ADRs on 9 criteria with verified facts, technical-spec v1.0), then stop for review. Step 3 (traceability, test strategy, 2-day re-plan) follows after this review. | User message (Batch 3), 2026-12-13 | context.md, ADR-01 … ADR-14, technical-spec.md v1.0 |
+| D-58 | 2026-12-13 | U | T | **ADR-05 confirmed** (cookie sessions — DQ-06 immediate end on deactivation and DQ-07 30-min idle need server-checked sessions), **ADR-06 confirmed** (files on disk + SkiaSharp), **ADR-08 confirmed** (testing tools). | User message (Batch 3 review), 2026-12-13 | ADR-05 rev 5, ADR-06 rev 5, ADR-08 rev 6 |
+| D-59 | 2026-12-13 | U | T | **ADR-12: one repository.** | same | ADR-12 |
+| D-60 | 2026-12-13 | U | T | **ADR-13:** one package / one process for this delivery and the demo; production may deploy the SPA and the API separately (documented). **ADR-14:** one domain, API under `/api`, behind the organization's HTTPS reverse proxy. | same | ADR-13 rev 2, ADR-14 rev 2, technical-spec 2 |
+| D-61 | 2026-12-13 | U | T | **Map engine (P-13, P-14):** the first implementation task (T-20, moved early) checks whether the ArcGIS Maps SDK shows OpenStreetMap tiles without an Esri key. Yes → ArcGIS SDK; no → Leaflet. **Only one engine is built. No API key is ever shipped in a distributed package.** | same | ADR-02 rev 5, plan.md T-20 |
+| D-62 | 2026-12-13 | M (via U) | T / PL | The manager's **exact 12 scalability questions** are to be answered one by one (how our decisions achieve it, current limit, trigger). The initial volume (50 accounts, 10,000 assets) is **not the lifetime maximum**; do not build future Features or over-engineer. | User message relaying the manager, 2026-12-13 | technical-spec 1.1 section 11 |
+| D-63 | 2026-12-13 | U | PL | **TQ-13 and TQ-14 sent to the BO, TQ-15 to the development team**; status Sent, defaults applied. **Q-C1** (TypeScript in the team's apps) not answered — the reply contained the template placeholder; stays open with default TypeScript (D-46). | same | technical-decisions v0.12, context.md v1.1 |
+| D-64 | 2026-12-13 | BO (via U) | PL | **Time box fixed:** implementation + testing + bug fixing + delivery in **2 working days** (restates and sharpens D-45: bug fixing included). | Relayed by the user, 2026-12-13 | plan.md (fit and scope options) |
+| D-65 | 2026-12-13 | U | PL | Batch 4 requested without a stop: solution-design Step 3 — traceability per Feature, test strategy per the qa-testing skill, plan.md for all remaining phases with estimation basis, dependency graph, computed critical path and scope options for the BO (Must Features kept). | User message, 2026-12-13 | traceability-matrix v1.0, test-strategy v1.0, plan.md v1.0 |
 
 ## 2. Approvals — current state
 

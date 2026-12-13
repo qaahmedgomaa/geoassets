@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | **Recommended — user decision needed** (new in Batch 3; earlier implied in ADR-01 rev 3 / technical-spec 1.3) |
+| Status | **Decided by the user (2026-12-13, D-59)** — one repository |
 | Date | 2026-12-13 (revision 1) |
 | Serves | Phase 04 (one CI, one definition of done), Phase 06 (one release), project tracking (Issues reference commits) |
 | Related | `context.md` (Q-C3); ADR-01, ADR-10, ADR-11, ADR-13 (deployment — a separate choice), ADR-09 |
@@ -42,7 +42,7 @@ web/   tests/
 ```
 (details: technical-spec section 3).
 
-**User decision:** *needed in this review.*
+**User decision (2026-12-13, D-59): A — one repository.**
 
 ## Consequences
 - One `main` branch, one CI workflow file per purpose (`ci.yml`, `release.yml`), version tags `v*` for releases.
