@@ -18,3 +18,5 @@
   slightly from the committed baselines in every image (rendering noise, e.g. anti-aliasing and the dialog backdrop).
   Comparisons therefore need a tolerance and masks (design.md 10.2); never compare old baselines with a new machine
   without a human look.
+- **Re-captured 2026-12-13 for DC-03 (toast top center, D-73) — 4 files only:** `GALLERY-components_{ar,en}_{360,1366}`
+  (C-21 description). No screen baseline shows a toast, so no other file changed (old-vs-new comparison).

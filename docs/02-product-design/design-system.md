@@ -7,7 +7,7 @@
 | Inputs | `features.md` v1.0 · `requirements.md` v1.4 · `design.md` v1.6 (screens, flows, message catalog MSG-01 … MSG-40) · `decisions-log.md` (DQ-01 … DQ-10) |
 | Prototype | `prototype/index.html` — the CSS variables are these tokens (same names); each component has one prototype class. Component gallery: open the prototype and press **Component gallery** (or `#/gallery`). |
 | Status | **Complete — pending joint review** (Phases 01–03, D-38). Not Approved. |
-| Changes | **1.1 (2026-12-13, user's visual review, D-72):** C-07 DateField gets a calendar picker (DC-02, BUG-01 / VR-01); C-09 TextArea never grows wider than its column (BUG-02 / VR-04); C-21 Toast is compact, at the reading-start corner, ~5 s, with a close button (DC-01 / VR-02). |
+| Changes | **1.1 (2026-12-13, user's visual review, D-72):** C-07 DateField gets a calendar picker (DC-02, BUG-01 / VR-01); C-09 TextArea never grows wider than its column (BUG-02 / VR-04); C-21 Toast is compact, ~5 s, with a close button (DC-01 / VR-02); **position changed to top center by DC-03** (user decision, D-73). |
 
 **Rules of use.** Every screen is built **only** from the components and patterns below (design.md section 4 lists
 them per screen). A new component, variant or state is a **design change** (`DC-NN`, design.md section 10): it is
@@ -356,13 +356,16 @@ C-28 ErrorState · C-29 MessagePage — **Navigation and overlays** C-30 TopBar 
 - **Features:** F-07, F-08.
 
 ### C-21 Toast
-- **Purpose:** confirm a success. Rules design 5.9 (DR-03, DR-09, **DC-01** / VR-02). **Class:** `.toast` inside one
+- **Purpose:** confirm a success. Rules design 5.9 (DR-03, DR-09, **DC-01** / VR-02, **DC-03**). **Class:** `.toast` inside one
   persistent host `#toast-host` (`role="status"`, `aria-live="polite"`, `aria-atomic="true"`) outside the re-rendered
   page, so each message is announced once.
 - **Anatomy:** message text · close button ✕ (labelled "Close message" / «إغلاق الرسالة», 32 px target inside the toast).
-- **Size and place:** compact, **sized to the message** (max 420 px, and never wider than the screen − 32 px); top of
-  the content area just below the sticky header, at the **reading-start corner** — right in Arabic, left in English.
-  It floats (does not push the page down).
+- **Size:** compact, **sized to the message** (max 420 px, never wider than the content area minus its padding);
+  long messages wrap.
+- **Place (DC-03):** **top center of the content area**, the same in Arabic and English, 8 px below the sticky header.
+  It floats above the content (does not push the page down) and **never covers the page title or the main actions**:
+  if it would overlap the title text or a button / view switch / back link of the title area, it moves down just
+  below that row (repeated row by row). It may briefly cover ordinary content (e.g. a table header or a card).
 - **States:** shown · long text (wraps) · close button hover / focus. Closes by itself after **~5 s**; the timer pauses
   while the pointer is over it or focus is inside it; ✕ closes at once. Disabled n/a. Errors are **never** toasts.
 - **Used by:** add / edit / delete asset (MSG-10, -30, -12), categories (MSG-33 … -35), users (MSG-36 … -38, MSG-30).

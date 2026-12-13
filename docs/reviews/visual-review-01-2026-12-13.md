@@ -69,3 +69,13 @@ At 360 px the filters are collapsed in these views, and no baseline shows a toas
 ## Next
 User re-checks each item (VR-03 on a real phone) and closes it with evidence, or reopens it. DC-01 and DC-02 are
 visible changes: BO approval in the joint review (D-72).
+
+## Follow-up — DC-03 (user decision, 2026-12-13)
+The user changed DC-01's position: the toast sits at the **top center of the content area**, the same in AR and EN,
+floating, never over the page title or main actions; compact with a max width, long text wraps; ~5 s, ✕ and
+`role="status"` kept. Fixed in the C-21 component (prototype), design-system C-21, design 4.x / 5.9 / 10.1, gallery.
+**Evidence:** Playwright (Chromium 156), AR/EN × 360 / 768 / 1366 px, after toasts on categories, users, asset details
+and list: centred on the content area (< 2 px), width ≤ 420 px, below the header, **no overlap** with the title text,
+buttons, view switch or back link (at 360 px it moves below the title / Filters rows); long message wraps; ✕ closes;
+shown at 4.7 s, gone after 5 s; `check-prototype.js` 234 checks, 0 failed.
+**Changed baselines:** `GALLERY-components_ar_360`, `_ar_1366`, `_en_360`, `_en_1366`. Tracker: #56 → Retest.

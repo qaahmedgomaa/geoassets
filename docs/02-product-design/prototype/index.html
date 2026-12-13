@@ -110,10 +110,12 @@
   .banner{border-radius:6px;padding:12px;margin-bottom:12px}
   .banner.error{background:var(--color-danger-subtle);color:var(--color-danger);border:1px solid var(--color-danger-border)}
   .banner.info{background:var(--color-info-subtle);color:var(--color-info);border:1px solid var(--color-info-border)}
-  /* C-21 Toast (DC-01, VR-02): compact, sized to the message, top of the content area at the reading-start corner
-     (RTL: right, LTR: left), below the sticky header; ~5 s, close button, pauses on hover/focus. One host outside the
+  /* C-21 Toast (DC-01, VR-02; position DC-03): compact, sized to the message, long text wraps; TOP CENTER of the
+     content area (same in AR and EN), below the sticky header, floating — moved down past the page title row so it
+     never covers the title or the main actions; ~5 s, close button, pauses on hover/focus. One host outside the
      re-rendered app, role="status" + aria-live="polite", so every new message is announced once. */
-  #toast-host{position:fixed;top:var(--toast-top,112px);inset-inline-start:var(--toast-start,16px);z-index:var(--z-toast);max-width:min(420px,calc(100vw - 32px))}
+  #toast-host{position:fixed;top:var(--toast-top,112px);left:var(--toast-x,50%);transform:translateX(-50%);z-index:var(--z-toast);width:max-content;max-width:min(420px,var(--toast-max,calc(100vw - 32px)))}
+  #toast-host .toast{margin-inline:auto}
   .toast{display:flex;align-items:flex-start;gap:8px;width:max-content;max-width:100%;background:var(--color-success);color:#fff;padding:8px 8px 8px 14px;border-radius:var(--radius-md,6px);box-shadow:var(--elevation-2);animation:toast-in var(--motion-base,150ms) var(--motion-easing,ease-out)}
   html[dir=rtl] .toast{padding:8px 14px 8px 8px}
   .toast .toast-msg{flex:1;min-width:0;padding-block:6px}
@@ -273,7 +275,7 @@ const I18N = {
     MSG01:'هذا الحقل مطلوب.', MSG02:'الحد الأقصى {n} حرفًا.', MSG03:'اسم المستخدم أو كلمة المرور غير صحيحة.', MSG04:'هذا الحساب موقوف. يرجى التواصل مع مدير النظام.',
     MSG05:'انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.', MSG06:'يجب أن يكون الموقع داخل حدود المملكة العربية السعودية.', MSG07:'حدد الموقع على الخريطة.',
     MSG08:'استخدم صورة بصيغة JPG أو PNG بحجم 5 ميجابايت أو أقل.', MSG09t:'يوجد أصل مشابه قريب', MSG09:'توجد أصول من نفس التصنيف على بعد 10 أمتار أو أقل. هل هذا أصل مختلف؟',
-    MSG10:'تمت إضافة الأصل.', MSG33:'تمت إضافة التصنيف.', MSG34:'تمت إعادة تسمية التصنيف.', MSG35:'تم حذف التصنيف.', MSG36:'تم إنشاء المستخدم.', MSG37:'تم إيقاف المستخدم.', MSG38:'تمت إعادة تفعيل المستخدم.', MSG39:'أدخل تاريخًا صحيحًا بصيغة يوم/شهر/سنة (DD/MM/YYYY).', dateFmt:'DD/MM/YYYY', calOpen:'فتح التقويم', closeMsg:'إغلاق الرسالة', calNote:'النقر على الحقل أو زر التقويم أو Alt+↓ / F4 يفتح التقويم؛ الكتابة بصيغة DD/MM/YYYY ممكنة أيضًا', toastNote:'أعلى منطقة المحتوى في زاوية بداية القراءة (يمين في العربية، يسار في الإنجليزية)، بحجم الرسالة، يُغلق بعد ~5 ثوانٍ أو بزر ✕، ويتوقف المؤقت عند التمرير أو التركيز؛ role="status" و aria-live="polite"؛ الأخطاء ليست رسائل منبثقة.', MSG11:'حذف الأصل {number} – {name}؟ لن يظهر بعد ذلك في القائمة أو الخريطة أو لوحة المؤشرات.', MSG12:'تم حذف الأصل.',
+    MSG10:'تمت إضافة الأصل.', MSG33:'تمت إضافة التصنيف.', MSG34:'تمت إعادة تسمية التصنيف.', MSG35:'تم حذف التصنيف.', MSG36:'تم إنشاء المستخدم.', MSG37:'تم إيقاف المستخدم.', MSG38:'تمت إعادة تفعيل المستخدم.', MSG39:'أدخل تاريخًا صحيحًا بصيغة يوم/شهر/سنة (DD/MM/YYYY).', dateFmt:'DD/MM/YYYY', calOpen:'فتح التقويم', closeMsg:'إغلاق الرسالة', calNote:'النقر على الحقل أو زر التقويم أو Alt+↓ / F4 يفتح التقويم؛ الكتابة بصيغة DD/MM/YYYY ممكنة أيضًا', toastNote:'أعلى منتصف منطقة المحتوى (المكان نفسه في العربية والإنجليزية)، عائمة ولا تغطي عنوان الصفحة أو الأزرار الرئيسية، بحجم الرسالة مع حد أقصى للعرض والنص الطويل يلتف، يُغلق بعد ~5 ثوانٍ أو بزر ✕، ويتوقف المؤقت عند التمرير أو التركيز؛ role="status" و aria-live="polite"؛ الأخطاء ليست رسائل منبثقة.', MSG11:'حذف الأصل {number} – {name}؟ لن يظهر بعد ذلك في القائمة أو الخريطة أو لوحة المؤشرات.', MSG12:'تم حذف الأصل.',
     MSG13:'لا توجد أصول بعد.', MSG14:'لا توجد نتائج. غيّر البحث أو امسح عوامل التصفية.', MSG15:'يجب أن يكون تاريخ «من» قبل تاريخ «إلى» أو مساويًا له.',
     MSG16:'الأصل غير موجود.', MSG17:'ليس لديك صلاحية لفتح هذه الصفحة.', MSG18:'هذا الاسم مستخدم لتصنيف آخر.', MSG19:'لا يمكن حذف هذا التصنيف لأنه مرتبط بأصول.',
     MSG20:'حذف التصنيف {name}؟', MSG21:'اسم المستخدم مستخدم مسبقًا.', MSG22:'يجب ألا تقل كلمة المرور عن 8 أحرف.', MSG23:'لا يمكنك تغيير دورك أو إيقاف حسابك.',
@@ -308,7 +310,7 @@ const I18N = {
     MSG01:'This field is required.', MSG02:'Maximum {n} characters.', MSG03:'Invalid username or password.', MSG04:'This account is inactive. Contact the system administrator.',
     MSG05:'Your session has ended. Please log in again.', MSG06:'The location must be inside Saudi Arabia.', MSG07:'Pick the location on the map.',
     MSG08:'Use a JPG or PNG image of 5 MB or less.', MSG09t:'Similar asset nearby', MSG09:'There are assets of the same category within 10 m. Is this a different asset?',
-    MSG10:'Asset added.', MSG33:'Category added.', MSG34:'Category renamed.', MSG35:'Category deleted.', MSG36:'User created.', MSG37:'User deactivated.', MSG38:'User reactivated.', MSG39:'Enter a valid date as DD/MM/YYYY.', dateFmt:'DD/MM/YYYY', calOpen:'Open calendar', closeMsg:'Close message', calNote:'Clicking the field or the calendar button, or Alt+↓ / F4, opens the calendar; typing DD/MM/YYYY still works', toastNote:'Top of the content area at the reading-start corner (right in Arabic, left in English), sized to the message, closes after ~5 s or with ✕, timer paused on hover or focus; role="status" + aria-live="polite"; errors are never toasts.', MSG11:'Delete asset {number} – {name}? It will no longer appear in the list, map or dashboard.', MSG12:'Asset deleted.',
+    MSG10:'Asset added.', MSG33:'Category added.', MSG34:'Category renamed.', MSG35:'Category deleted.', MSG36:'User created.', MSG37:'User deactivated.', MSG38:'User reactivated.', MSG39:'Enter a valid date as DD/MM/YYYY.', dateFmt:'DD/MM/YYYY', calOpen:'Open calendar', closeMsg:'Close message', calNote:'Clicking the field or the calendar button, or Alt+↓ / F4, opens the calendar; typing DD/MM/YYYY still works', toastNote:'Top center of the content area (same place in Arabic and English), floating, never over the page title or main actions; sized to the message with a maximum width, long text wraps; closes after ~5 s or with ✕, timer paused on hover or focus; role="status" + aria-live="polite"; errors are never toasts.', MSG11:'Delete asset {number} – {name}? It will no longer appear in the list, map or dashboard.', MSG12:'Asset deleted.',
     MSG13:'No assets yet.', MSG14:'No results. Change the search or clear the filters.', MSG15:'The "From" date must be on or before the "To" date.',
     MSG16:'Asset not found.', MSG17:'You do not have permission to open this page.', MSG18:'This name is already used by another category.', MSG19:'This category cannot be deleted because it is linked to assets.',
     MSG20:'Delete category {name}?', MSG21:'This username is already used.', MSG22:'Password must be at least 8 characters.', MSG23:'You cannot change your own role or deactivate your own account.',
@@ -404,11 +406,21 @@ function renderToast(){ const host = document.getElementById('toast-host'); if (
   if (host.dataset.key !== key){ host.dataset.key = key;                                    // no re-announce on re-render
     host.innerHTML = S.toast ? `<div class="toast" onmouseenter="clearTimeout(toast.h)" onmouseleave="toastTimer()" onfocusin="clearTimeout(toast.h)" onfocusout="toastTimer()"><span class="toast-msg">${esc(t(S.toast.k))}</span><button type="button" class="toast-close" onclick="A.closeToast()" aria-label="${t('closeMsg')}" title="${t('closeMsg')}">✕</button></div>` : ''; }
   placeToast(); }
+// DC-03: top center of the content area (same in AR and EN); never over the page title or the main actions
 function placeToast(){ const host = document.getElementById('toast-host'); if (!host) return;
   const bar = document.querySelector('.topbar'), c = document.querySelector('.content');
-  const top = bar ? Math.max(bar.getBoundingClientRect().bottom, 0) : 0;
-  let start = 16; if (c){ const r = c.getBoundingClientRect(); start = (document.documentElement.dir==='rtl' ? innerWidth - r.right : r.left) + (innerWidth < 1024 ? 16 : 24); }
-  host.style.setProperty('--toast-top', (top + 12) + 'px'); host.style.setProperty('--toast-start', Math.max(start, 16) + 'px'); }
+  let top = (bar ? Math.max(bar.getBoundingClientRect().bottom, 0) : 0) + 8, x = innerWidth/2, max = innerWidth - 32;
+  if (c){ const r = c.getBoundingClientRect(), pad = innerWidth < 1024 ? 16 : 24; x = r.left + r.width/2; max = r.width - 2*pad; }
+  host.style.setProperty('--toast-x', x + 'px'); host.style.setProperty('--toast-max', max + 'px');
+  host.style.setProperty('--toast-top', top + 'px');
+  const tr = host.getBoundingClientRect(); if (!tr.height || !c) return;
+  // protected: the page title and the actions/controls in the title area (buttons, links styled as buttons, view switch)
+  const box = e => { if (e.tagName !== 'H1') return e.getBoundingClientRect(); const rg = document.createRange(); rg.selectNodeContents(e); return rg.getBoundingClientRect(); };   // title = its text, not the full-width block
+  const all = [...c.querySelectorAll('h1, .btn, .seg a, .back')].map(box).filter(b => b.width);
+  for (let i = 0; i < 6; i++){                       // step down past each title / action row the toast would cover
+    const hit = all.filter(b => b.bottom > top && b.top < top + tr.height + 4 && b.right > tr.left && b.left < tr.right);
+    if (!hit.length) break; top = Math.max(...hit.map(b => b.bottom)) + 8; }
+  host.style.setProperty('--toast-top', top + 'px'); }
 addEventListener('scroll', placeToast, {passive:true}); addEventListener('resize', placeToast);
 
 /* =========================================================================
