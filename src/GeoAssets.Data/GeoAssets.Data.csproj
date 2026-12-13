@@ -4,9 +4,15 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+    <PackageReference Include="NetTopologySuite" />
+    <PackageReference Include="NetTopologySuite.IO.GeoJSON" />
   </ItemGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- geoBoundaries gbOpen SAU ADM0, ODbL 1.0 (© OpenStreetMap contributors) — see Geo/Resources/README.md (ADR-03) -->
+    <EmbeddedResource Include="Geo/Resources/sau-adm0.geojson" LogicalName="GeoAssets.Data.Geo.Resources.sau-adm0.geojson" />
+  </ItemGroup>
 </Project>

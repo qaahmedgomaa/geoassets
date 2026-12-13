@@ -64,6 +64,19 @@
 - GeoJSON axis order is longitude, latitude; a unit test with Riyadh and Amman guards against swapping them.
 - Updating the boundary later = replacing one file.
 
+## Implementation notes (T-13, 2026-12-13) — decision unchanged
+- File downloaded 2026-12-13 from the geoBoundaries API (`SAU-ADM0-44563762`, ODbL 1.0, source "OpenStreetMap,
+  Wambacher", build 2026-11-06); source, licence and SHA-256 in `src/GeoAssets.Data/Geo/Resources/README.md`.
+- Location in code follows technical-spec 1.6 (layered, ADR-11): `IBoundary` in Application, `NtsBoundary` + the file
+  (embedded resource) in `GeoAssets.Data/Geo/` — not `GeoAssets.Api/Resources/` as written above. Same behaviour:
+  loaded once at start, prepared geometry, `Covers`, start-up fails when the file is missing or invalid.
+- **Coastline detail (R-04, TQ-02):** the polygon follows the land coastline (no territorial sea). At Jeddah,
+  latitude 21.581, the coast is at longitude 39.10872; a point 70 m into the sea is refused, a point on the corniche
+  road (≈ 130 m inland) is accepted. Piers, marinas or reclaimed land newer than the source data may be refused.
+  TQ-02 is still open with its proposed default (official boundary, no tolerance).
+- Packages verified on NuGet 2026-12-13: NetTopologySuite 2.6.0 (BSD-3-Clause), NetTopologySuite.IO.GeoJSON 4.0.0
+  (BSD-3-Clause; it depends on Newtonsoft.Json, MIT).
+
 ## Libraries (this ADR) and licences
 | Library / data | Use | Licence |
 |---|---|---|

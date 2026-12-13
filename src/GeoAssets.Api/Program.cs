@@ -7,6 +7,7 @@ using GeoAssets.Api.Security;
 using GeoAssets.Application.Abstractions;
 using GeoAssets.Application.Services;
 using GeoAssets.Data;
+using GeoAssets.Data.Geo;
 using GeoAssets.Data.Repositories;
 using GeoAssets.Data.Security;
 using Microsoft.EntityFrameworkCore;
@@ -48,6 +49,7 @@ builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<CategoryService>();
+builder.Services.AddSingleton<IBoundary>(NtsBoundary.LoadSaudiArabia()); // loaded at start; missing / invalid file stops start-up (ADR-03)
 builder.Services.AddGeoAssetsAuth(builder.Configuration, dataDir);
 
 builder.Services.AddControllers(o =>
