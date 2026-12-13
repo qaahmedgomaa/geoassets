@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Status | **Accepted (pending joint Business Owner review)** |
-| Date | 2026-12-10 (revision 3 — ASP.NET Core stack, ADR-01 rev 3) |
+| Date | 2026-12-13 (revision 4 — repository interface; tests on SQLite and Oracle) |
 | Serves | REQ-MAP-06, REQ-AST-01, REQ-AST-05; BR-07, BR-08, BR-09, BR-21, BR-04; DLG-01, MSG-09 |
 | Related | ADR-01 |
 
@@ -44,6 +44,7 @@ Rules (approved, unchanged):
 | 1 | 2026-12-10 | First version (Python). |
 | 2 | 2026-12-10 | Same rule and algorithm; implemented in Node.js (ADR-01 rev 2). Query written with Knex (portable SQL). The front end only shows DLG-01 from the API response; it does not compute distances. |
 | 3 | 2026-12-10 | Same rule and algorithm in C# (ADR-01 rev 3): the bounding-box query is an EF Core LINQ query (translated to portable SQL on SQLite and Oracle); haversine is a small static method. Request field name aligned with the API spec (`confirmNearby`). |
+| 4 | 2026-12-13 | Batch 3 (ADR-01 rev 4, ADR-11): the bounding-box query is `IAssetRepository.FindNearbyCandidatesAsync(categoryId, box, excludeId)`; the 10 m decision stays in `NearbyService` and is unit-tested with a mocked repository; the query is tested on **SQLite and Oracle**. Option B re-checked: Oracle's EF Core NTS package (production since April 2026) translates `IsWithinDistance` to `SDO_WITHIN_DISTANCE` (checked 2026-12-13, [Oracle docs](https://docs.oracle.com/en/database/oracle/oracle-database/26/odpnt/SpatialDataandNetTopologySuite.html)) — kept as the **revisit trigger** for large volumes (ADR-11), not needed for 10,000 assets. Decision unchanged. |
 
 ## Reasons
 - Exact, fast and authoritative with the simplest technology (no spatial extension).

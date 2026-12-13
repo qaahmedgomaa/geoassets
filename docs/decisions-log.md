@@ -2,8 +2,8 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.1 |
-| Date | 2026-12-13 (v1.1: Batch 2, D-50 … D-51) |
+| Version | 1.2 |
+| Date | 2026-12-13 (v1.1: Batch 2, D-50 … D-51; v1.2: Batch 3, D-52 … D-57) |
 | Purpose | One place for every **business, design and scope decision and every approval**: who, when, what, where it is applied. Technical decisions are ADRs in `docs/decisions/`; this log only points to them. |
 | Sources | `clarifications.md` (Q-01 … Q-22, A-09, A-10), `design.md` section 3 (DQ-01 … DQ-10) and section 9, `requirements.md` section 11, `technical-decisions.md` section 4 (TQ), `WORKLOG.md`, messages relayed by the user |
 
@@ -69,6 +69,12 @@ Type: **B** business rule / scope · **D** design · **P** priority · **A** app
 | D-49 | 2026-12-13 | M (via U) | B | Requirements organized by Feature; consultative proposals kept separately; change-request process defined; audit trail vs technical/security logs defined. | Manager review, summarized by the user | features.md, requirements.md v1.4, proposals.md |
 | D-50 | 2026-12-13 | U | PL / D | Batch 2 requested: update Phase 02 per the product-design skill — Feature map, design system with component gallery, edge-case matrix, heuristic + WCAG evaluation, design change control (DC-NN), visual approval package (AR/EN × 360/1366 px). **Design outputs are proposals until approved** (joint review). | User message, 2026-12-13 | design.md v1.6, design-system.md v1.0, edge-cases.md, review-findings.md DR-20 … DR-51, prototype, screens/ |
 | D-51 | 2026-12-13 | U (Phase 03 decision D-40) | D | MSG-40 "Page not found" (P-10), accepted in Phase 03, is now part of the design catalog and SCR-09 (DR-51). No new decision; consistency only. | D-40, technical-spec P-10 | design.md 4.10, SCR-09; prototype |
+| D-52 | 2026-12-13 | U | PL / D | Answer to Batch 2 question 1: **add visual comparison against the baselines to T-27** (+0.25 h). | User message (Batch 3), 2026-12-13 | tasks.md v0.6 T-27; design.md 10.2; ADR-08 rev 6 |
+| D-53 | 2026-12-13 | U | D | Answer to Batch 2 question 2: **send DQ-11 (concurrent changes) to the BO with its defaults; status "Sent — default applied until answered".** Defaults: (a) last save wins; (b) asset archived meanwhile → MSG-16; (c) category deleted meanwhile → MSG-01 on Category. | User message (Batch 3), 2026-12-13 | edge-cases.md DQ-11; technical-spec 5.5 |
+| D-54 | 2026-12-13 | U | PL | Answer to Batch 2 question 3: **visual approval goes to the BO with the delivery** (joint review). | User message (Batch 3), 2026-12-13 | design.md 11; REVIEW-GUIDE |
+| D-55 | 2026-12-13 | U | D | Answer to Batch 2 question 4: **design enhancements approved by the user: DR-26** (name counter), **DR-27** (user status badge), **DR-31** (reduced motion), **DR-35** ("Filters (n)"), **DR-40** (separate camera control for F-11, Could). They stay visible to the BO in the joint review (design outputs are confirmed there, D-50). | User message (Batch 3), 2026-12-13 | review-findings.md; design.md; prototype |
+| D-56 | 2026-12-13 | U | T | **D-46 recorded in ADRs:** ADR-01 rev 4 (.NET 10 LTS, Controller → Service → Repository), ADR-10 (React + TypeScript; earlier AI statement about TypeScript corrected), ADR-11 (SQLite dev/demo, Oracle production, tests on both), ADR-02 rev 4 (ArcGIS SDK conditional, Leaflet fallback). TQ-12 closed. | User message (Batch 3) + D-46 | docs/decisions/; technical-decisions.md v0.11 |
+| D-57 | 2026-12-13 | U | PL | Batch 3 requested: solution-design Steps 0–2 (context.md, ADRs on 9 criteria with verified facts, technical-spec v1.0), then stop for review. Step 3 (traceability, test strategy, 2-day re-plan) follows after this review. | User message (Batch 3), 2026-12-13 | context.md, ADR-01 … ADR-14, technical-spec.md v1.0 |
 
 ## 2. Approvals — current state
 
@@ -76,9 +82,9 @@ Type: **B** business rule / scope · **D** design · **P** priority · **A** app
 |---|---|---|---|
 | Phase 01 — requirements.md | Approved v1.0 (D-27); v1.1 (DQ-04) and v1.3 (DQ-10) are BO decisions | BO, 2026-12-10 | v1.2 (DR-10) and **v1.4 (CR-01, CR-02, CR-03, features, Could marks)** — BO confirmation in the joint review |
 | Phase 01 — features.md, proposals.md | New (v1.0) | — | Joint review (BO) |
-| Phase 02 — design.md v1.6, design-system.md, edge-cases.md, prototype + gallery | Complete — pending joint review | — | Joint review (BO): **visual approval** of `screens/` (design.md 11); **DQ-11** concurrent changes (edge-cases.md); DR-11 observation; confirm the design enhancements DR-26 (name counter), DR-27 (user status badge), DR-31 (reduced motion), DR-35 ("Filters (n)"), DR-40 (separate camera control for F-11) |
-| Phase 03 plan — visual comparison | Proposed | — | **User decision:** add screenshot comparison against the baselines to T-27 (≈ +0.25 h) — design.md 10.2; DR-50 tests for UI error/busy states into T-27 / Phase 05 |
-| Phase 03 — ADRs, spec, plan | Complete — pending joint review; ADR revisions for D-46 pending | — | User review of ADR revisions; manager review; joint review |
+| Phase 02 — design.md v1.6, design-system.md, edge-cases.md, prototype + gallery | Complete — pending joint review | Design enhancements DR-26/27/31/35/40: user, 2026-12-13 (D-55) | Joint review (BO): **visual approval** of `screens/` with the delivery (D-54); **DQ-11** sent, default applied (D-53); DR-11 observation |
+| Phase 03 plan — visual comparison | **Decided** (D-52) | User, 2026-12-13 | — (in T-27) |
+| Phase 03 — context, ADRs, spec (Batch 3 Steps 0–2) | Complete — **pending user review**, then joint review | D-46 decisions recorded (D-56) | User: confirm ADR-05/06/08, decide ADR-12/13/14, P-13 … P-19; TQ-13, TQ-14 to the BO; TQ-15 to the dev team; Step 3 (re-plan) next |
 | Change requests CR-01 … CR-03 | See requirements.md section 12 | CR-03: BO (D-43) | CR-01, CR-02: BO confirmation |
 
 ## 3. How to add an entry

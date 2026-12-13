@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Status | **Accepted (pending joint Business Owner review)** |
-| Date | 2026-12-10 (revision 3 — ASP.NET Core stack, ADR-01 rev 3) |
+| Date | 2026-12-13 (revision 4 — runs unchanged on SQLite and Oracle; Oracle spatial re-checked) |
 | Serves | BR-16, REQ-MAP-01 AC4, MSG-06; DR-13 (E-01); NFR-07 |
 | Related | ADR-01, ADR-02, ADR-08, TQ-02 |
 
@@ -13,6 +13,7 @@
 | 1 | 2026-12-10 | geoBoundaries SAU ADM0, checked on the server with Shapely (Python); front end repeated the check. |
 | 2 | 2026-12-10 | Node.js stack: Turf point-in-polygon. **Review note (a):** boundary checked on the **server only**; the front end shows `MSG-06` from the API. |
 | 3 | 2026-12-10 | ASP.NET Core stack (ADR-01 rev 3): **NetTopologySuite** (BSD-3-Clause) with a prepared geometry. Data, rule, server-only check and test points unchanged. |
+| 4 | 2026-12-13 | Batch 3 (ADR-11): the check stays **in memory in the service layer**, behind a small `IBoundary` port, so it gives the same result whatever database is used (SQLite dev/demo, Oracle production). Option B updated: Oracle's EF Core spatial package is now a **production release** (10.23.26200, April 2026 — checked 2026-12-13, [NuGet](https://www.nuget.org/packages/Oracle.EntityFrameworkCore.NetTopologySuite)), so a database check is possible on Oracle, but not on SQLite without SpatiaLite and not needed for one fixed polygon. Decision unchanged. |
 
 ## Context
 - BR-16: an asset location must be inside the borders of Saudi Arabia.
@@ -34,7 +35,7 @@
 | Criterion | **A. Server only, NetTopologySuite `PreparedGeometry.Covers` on the polygon loaded once at start** | B. Database spatial type (SpatiaLite now, Oracle Spatial later) | C. Own ray-casting code | D. Front end only |
 |---|---|---|---|---|
 | Correctness | Authoritative; robust geometry algorithms; boundary points count as inside (`Covers`) | Authoritative | Authoritative, but own code for holes, multi-polygons (islands) and edge cases | Can be bypassed (fails DR-17 / NFR-07) |
-| Alignment | NTS is the standard .NET geometry library (also used by EF Core spatial providers) | Oracle Spatial would match an Oracle future, but SpatiaLite setup on Windows and the Oracle NTS package is preview | — | — |
+| Alignment | NTS is the standard .NET geometry library (also used by EF Core spatial providers) | Oracle spatial (`SDO_RELATE`) is production-ready since April 2026 (rev 4), but SQLite would need SpatiaLite, and results would depend on the database | — | — |
 | Simplicity | Two NuGet packages, in memory, ~1 ms per check with a prepared geometry | Extension install, provider-specific | More code and tests | — |
 | Licence | NetTopologySuite **BSD-3-Clause**; NetTopologySuite.IO.GeoJSON BSD-3-Clause | Free, setup cost | — | — |
 

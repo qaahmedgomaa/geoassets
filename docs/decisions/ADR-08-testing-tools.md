@@ -1,102 +1,98 @@
-# ADR-08 — Testing tools (unit, API, end-to-end)
+# ADR-08 — Testing tools (unit, repository/API on two databases, front end, end-to-end, visual)
 
 | Item | Value |
 |---|---|
-| Status | **Accepted (pending joint Business Owner review)** |
-| Date | 2026-12-10 (revision 4 — ASP.NET Core stack, ADR-01 rev 3) |
-| Serves | Phase 04 gate "all tests pass", Phase 05; DR-17 (API tests), NFR-01, NFR-02, NFR-03, NFR-05, NFR-06; all REQ/BR (traceability-matrix.md) |
-| Related | ADR-01, ADR-03, ADR-05, ADR-09 |
+| Status | **Recommended — user decision to confirm (rev 6)**; rev 4 accepted with Step 2 (D-40); "tests on both databases" decided by the user (D-46); visual comparison in T-27 decided by the user (D-52); pending joint Business Owner review |
+| Date | 2026-12-13 (revision 6) |
+| Serves | Phase 04 gate "all tests pass in CI", Phase 05; DR-17, DR-50; NFR-01 … NFR-07; all REQ/BR (traceability-matrix.md) |
+| Related | `context.md`; ADR-01, ADR-10, ADR-11, ADR-02, ADR-05, ADR-09; design.md 10.2 |
 
 ## Revision history
 | Rev | Date | Change |
 |---|---|---|
-| 1 | 2026-12-10 | pytest + Playwright for Python; E2E for all main flows at 4 widths. |
-| 2 | 2026-12-10 | Vitest (unit + API via Fastify `inject()`) and Playwright Test. **Review note (b):** unit + API tests with the full permission matrix are the main gate; E2E is a smoke set at 360 / 1366 px in AR and EN. |
-| 3 | 2026-12-10 | XSS (TC-19, TC-65), boundary pairs (TC-87), security negatives (TC-88), Arabic search (TC-89), autocannon load test (TC-74); GitHub Issues for defects. |
-| 5 | 2026-12-13 | autocannon load test removed (CR-01, NFR-05 corrected). Stack points superseded by the user's decision D-46 (tests on SQLite **and** Oracle) — full revision in the next batch. |
-| 4 | 2026-12-10 | **ASP.NET Core stack (ADR-01 rev 3).** Server unit + API tests: **xUnit + `WebApplicationFactory`** on **SQLite** (not EF Core InMemory) + **coverlet**; `FakeTimeProvider` for the idle timeout. Front-end unit tests stay **Vitest**; E2E stays **Playwright Test**; autocannon kept for the load test; **Postman** optional. Gate, scope and TC IDs unchanged. |
+| 1 | 2026-12-10 | pytest + Playwright (Python); E2E for all main flows at 4 widths. |
+| 2 | 2026-12-10 | Vitest + Fastify `inject()` + Playwright; unit + API with full permission matrix = main gate; E2E smoke 360/1366 × AR/EN. |
+| 3 | 2026-12-10 | XSS, boundary pairs, security negatives, Arabic search, autocannon load test; GitHub Issues for defects. |
+| 4 | 2026-12-10 | ASP.NET Core: xUnit + `WebApplicationFactory` on SQLite (not InMemory) + coverlet; `FakeTimeProvider`; Vitest; Playwright; Postman optional. |
+| 5 | 2026-12-13 | Load test removed (CR-01); stack points superseded by D-46. |
+| **6** | **2026-12-13** | **Batch 3.** (1) **Service unit tests with mocks** (NSubstitute) because services now depend on repository interfaces (ADR-01 rev 4). (2) **Repository and API tests run on SQLite and on Oracle** (D-46, ADR-11). (3) Front end in **TypeScript**: type check in CI (ADR-10). (4) **Visual comparison against the approved baselines in T-27** (D-52). (5) 9-criteria table; Microsoft's testing guidance verified. |
 
-## Context
-- Phase 04 is done when all tests pass; Phase 05 needs repeatable tests and evidence.
-- DR-17: API tests must call Admin actions as Viewer and without login.
-- The organization tests with **xUnit + EF Core InMemory / SQLite + coverlet** and uses **Postman** collections (TQ-09).
-- E2E tests are slow and fragile compared with API tests; in 2 days they must be few and valuable.
+## Context (from `context.md`)
+- The organization tests with **xUnit, EF Core InMemory / SQLite, coverlet**, and uses **Postman** (DT-1). The user has
+  Postman CLI installed.
+- Rules live in the services; permissions on the server (DR-17); time box 2 days → few, valuable E2E tests.
 
-## Options — server tests
+## Verified facts (checked 2026-12-13)
+| Fact | Source |
+|---|---|
+| "We recommend that developers have good test coverage of their application running against their **actual production database system**." SQLite "does not guarantee the same results" as another database. In-memory provider: "**highly discouraged**". With the repository pattern, business logic can be tested with test doubles. | [EF Core: choosing a testing strategy](https://learn.microsoft.com/en-us/ef/core/testing/choosing-a-testing-strategy) |
+| FluentAssertions v8+ needs a commercial licence for commercial use (v7 Apache-2.0) | Checked 2026-12-10 ([InfoQ report](https://www.infoq.com/news/2025/01/fluent-assertions-v8-license)); not used |
+| xUnit Apache-2.0; NSubstitute BSD-3-Clause; coverlet MIT; Playwright Apache-2.0; Vitest MIT | Well-known licences, checked 2026-12-10; re-checked at pinning (T-01) |
 
-| Criterion | **A. xUnit + `WebApplicationFactory` + real SQLite file per test class + coverlet** | B. Same, with the **EF Core InMemory** provider | C. NUnit / MSTest + `WebApplicationFactory` | D. Postman / Newman collections as the API suite |
+## Options on the 9 criteria
+
+| Criterion | **A. xUnit (unit with NSubstitute mocks; repository + API with `WebApplicationFactory` on SQLite and Oracle) + Vitest + Playwright** | B. Organization's set: xUnit + EF Core **InMemory** + coverlet + Postman | C. NUnit / MSTest + same | D. Postman / Newman collections as the API suite |
 |---|---|---|---|---|
-| Alignment with the organization | **High** (xUnit, coverlet, SQLite as in their projects) | High | Medium | Medium (they use Postman, but not as the gate) |
-| Tests the real rules | **Yes**: unique indexes, FK RESTRICT, check constraints, transactions (BR-01, BR-11, BR-15, BR-18, BR-22) are enforced by SQLite | **No**: InMemory ignores unique / FK / check constraints and transactions, so TC-17 and TC-32 would pass falsely | Yes | Yes, but slower, needs a running server |
-| Speed | Fast (in-process host, no network) | Fastest | Fast | Slow |
-| Licence | xUnit Apache-2.0; Microsoft.AspNetCore.Mvc.Testing MIT; coverlet MIT | Same | NUnit MIT / MSTest MIT | Postman terms / Newman Apache-2.0 |
+| 1. Fit (rules, permissions, DR-17) | **High**: rules in isolation + real constraints and transactions on both databases | Low: InMemory ignores unique/FK/check constraints and transactions → TC-17, TC-32 pass falsely | High | Medium (black box only) |
+| 2. Organization's technologies | **High** (xUnit, coverlet; SQLite also used by them) | **Highest** | Medium | High (Postman) |
+| 3. Team skills | High | High | Medium | High |
+| 4. Development and maintenance | Medium: two database runs in CI | Simple | Medium | Collections drift from code |
+| 5. Security and performance | Full permission matrix as data-driven test; fast in-process | Same speed, weaker | same | Needs a running server; slower |
+| 6. Scalability | New Feature = new test classes; matrix grows automatically | — | — | — |
+| 7. Licence / cost | Free (Apache-2.0 / MIT / BSD-3) | Free | Free | Postman terms / Newman Apache-2.0 |
+| 8. Testing and delivery | One `dotnet test` + `npm test` + `npm run e2e` | Easy | Easy | Extra runner |
+| 9. Product continuity | Widely used | — | — | Vendor product |
+
+**Recommendation: A.** Postman stays **optional** (TC-84) for exploratory checks with the user's Postman CLI.
 
 ## Decision
-**Option A** for server unit and API tests; front-end and browser tools unchanged.
 
-### Main gate (Phase 04 "all tests pass") — unit + API
-- **Server unit tests (xUnit, `tests/GeoAssets.UnitTests`)** — rules and services: nearby distance and filters
-  (9.9 / 10.0 / 10.1 m), boundary test points (ADR-03), username key (BR-22), last active Admin (BR-18), Riyadh date and
-  ISO parsing (BR-14, DR-12), Arabic search normalization (TC-89), image pipeline incl. EXIF removal (BR-03),
-  password hasher settings, session ticket store.
-- **API tests (xUnit + `WebApplicationFactory<Program>`, `tests/GeoAssets.ApiTests`)** — every endpoint in-process
-  (no network) on a **fresh SQLite file per test class** (temporary data folder, migrations applied), with a helper that
-  logs in and carries the cookie and the `X-CSRF-TOKEN` header. Status codes, envelopes, message IDs, nearby 409 +
-  confirm, `MSG-06` for Amman, and the **full permission matrix**: a data-driven test (`[Theory]` + `MemberData`) that
-  calls **every endpoint × {anonymous, Viewer, Admin, deactivated user}**; it **fails if an endpoint registered in the
-  app is missing from the matrix table** (read from `EndpointDataSource`). The start-up role check is tested too (TC-21).
-- **Time:** the app uses `TimeProvider`; tests replace it with **`FakeTimeProvider`** to move the clock 29 / 31 minutes
-  (idle timeout, TC-26) and across midnight in Riyadh (TC-10).
-- **Assertions:** xUnit's own `Assert`. **Not used:** FluentAssertions **v8+** (commercial licence for commercial use
-  since 2025; v7 is Apache-2.0) and Moq (past SponsorLink controversy). Real SQLite replaces most mocks; if a fake is
-  needed, NSubstitute (BSD-3-Clause).
-- **Coverage:** coverlet (`coverlet.collector`), report in CI; target in test-strategy.md.
-- **Front-end unit tests (Vitest + jsdom + Testing Library):** catalog parity, DD/MM/YYYY parsing, basemap config,
-  i18n renders no HTML (TC-14, TC-11 front-end part, TC-18, TC-19).
+| Level | Tool | Database | What | When |
+|---|---|---|---|---|
+| **Service unit tests** | xUnit + **NSubstitute** (mocks of repository interfaces, `IImageStore`, `IBoundary`) + `FakeTimeProvider` | none | Every business rule BR-01 … BR-23 in isolation: nearby 9.9 / 10.0 / 10.1 m, BR-17/18 decisions, BR-21 change detection, dates across Riyadh midnight, Arabic search key (BR-23), username key (BR-22), password settings, image pipeline (real SkiaSharp on fixtures) | every push |
+| **Repository tests** | xUnit + real `GeoAssetsDbContext` | **SQLite** (every push) **and Oracle** (CI job 2) | Queries, unique/FK/check constraints, counter and last-Admin transactions, filtered/normal index use, empty string → NULL | every push (SQLite); every push to `main` and every pull request (Oracle) |
+| **API tests** | xUnit + `WebApplicationFactory<Program>` | **SQLite and Oracle** (same test classes; provider from `TEST_DB_PROVIDER`) | Every endpoint: status codes, envelopes, MSG IDs, save sequence, nearby 409 + confirm, Amman → MSG-06, **permission matrix** (every endpoint × anonymous / Viewer / Admin / deactivated; fails if an endpoint is missing from the table), start-up role check | as above |
+| **Front-end unit** | Vitest + jsdom + Testing Library; `tsc --noEmit` | — | Catalog parity AR/EN, DD/MM/YYYY parsing, API client error mapping, map-module interface with a fake engine, no HTML injection | every push |
+| **E2E smoke** | Playwright Test, 4 projects (360 / 1366 px × AR / EN) on the **published** app (SQLite) | SQLite | TC-60 … TC-65; fails on console error or CSP violation | every push to `main` |
+| **Visual comparison (T-27, D-52)** | Playwright screenshot assertion | SQLite (demo seed) | Same views as `docs/02-product-design/screens/`. **First run:** human side-by-side review against the prototype baselines (design.md 10.2). After the BO accepts the first build, its screenshots become the pixel baselines; diffs reviewed by a person (expected / defect / noise); map tiles and dates masked | T-27; Phase 05 |
+| **Volume check** | `seed-10k` + Playwright timings | SQLite (and Oracle once, Phase 05) | NFR-05 / NFR-06 (CR-01: no concurrent-user load test) | Phase 05 |
+| Exploratory API | Postman CLI (optional) | — | TC-84 | manual |
 
-### E2E smoke set — Playwright Test (unchanged scope)
-Runs against the **published app** (`dotnet publish` output with the built React files) started by Playwright's
-`webServer` on a free port with a temporary data folder and a small seed. **4 projects: 360 px and 1366 px × AR (RTL)
-and EN (LTR).** Smoke tests TC-60 … TC-65 (login/logout, add with nearby warning, search and filter in list and map,
-delete, Viewer restrictions, stored XSS). Each fails on a browser console error or CSP violation. Chromium in CI.
+- **Test isolation:** SQLite = fresh file per test class; Oracle = fresh schema (or transaction rollback) per test class,
+  migrations from the Oracle migration set applied once per run.
+- **Oracle database for CI:** Oracle Database Free as a GitHub Actions service container (image and limits UNVERIFIED,
+  ADR-11 F9) or an organization test schema (TQ-15). If none is reachable, the Oracle job is reported **blocked** — never
+  silently skipped.
+- **Coverage:** coverlet (`coverlet.collector`); report in CI; target in test-strategy.md.
+- **Lint and supply chain:** `dotnet format --verify-no-changes`, analyzers as errors; ESLint (TypeScript parser);
+  `dotnet list package --vulnerable --include-transitive`; `npm audit --omit=dev --audit-level=high`.
+- **Not used:** EF Core InMemory (discouraged by Microsoft, ignores constraints); FluentAssertions v8+ (commercial); Moq.
 
-### Volume check (rev 5, CR-01)
-No load test with concurrent connections: the input gives an initial volume (50 user accounts, 10,000 assets), not a
-number of simultaneous users. TC-74 checks all views with the seeded volume and measures the NFR-06 timings.
-
-### Optional — Postman
-A small **Postman collection** (`tests/postman/`) for exploratory API checks with the installed Postman CLI, in the
-organization's usual format (TC-84). **Not part of the gate.**
-
-### Lint and CI
-- `dotnet format --verify-no-changes` and the built-in .NET analyzers (warnings as errors) for C#; ESLint for the front end.
-- Vulnerable packages: `dotnet list package --vulnerable --include-transitive` and `npm audit --omit=dev --audit-level=high`.
-- **GitHub Actions** (this repository): restore → format check → build → xUnit (unit + API, coverage) → npm ci → ESLint →
-  Vitest → Vite build → publish → Playwright smoke → vulnerability checks. **Jenkins** steps for the organization are the
-  same commands (ADR-09).
-
-## Reasons
-- Rules and permissions live on the server, so server tests are the most reliable and fastest proof (DR-17); real SQLite
-  makes constraint and transaction tests meaningful.
-- Same tools as the organization's .NET projects (xUnit, coverlet) and as React projects (Vitest, Playwright).
+### Reasons
+- Rules are proven in isolation (fast, precise) **and** against both real databases (Microsoft's recommendation).
+- Same main tools as the organization (xUnit, coverlet), plus Playwright for the browser.
 
 ## Consequences
-- Two toolchains in CI (.NET SDK and Node LTS); both pinned (`global.json`, `.nvmrc`).
-- Playwright Chromium installed once (`npx playwright install chromium`).
-- The 10,000-asset seed is a separate command for Phase 05 performance checks.
+- CI has three jobs: build + SQLite tests + front end; **Oracle tests**; E2E + visual. Estimated **+1 h** for the
+  Oracle job and **+0.25 h** for visual comparison (Step 3 re-plan).
+- Map E2E needs WebGL in headless Chromium (ArcGIS SDK, ADR-02 E7) — proved in T-20; Leaflet fallback trigger.
+- Test-strategy.md is updated in Step 3 (levels, TC list, Oracle job, visual review).
+
+## Revisit triggers
+- Oracle job too slow for every pull request (> 10 min) → run it nightly + before release.
+- E2E flaky more than twice a week → fewer E2E, more API tests.
 
 ## Libraries (this ADR) and licences
 | Library | Use | Licence |
 |---|---|---|
-| xUnit (same major as the organization's projects) | Server unit + API test framework | Apache-2.0 |
-| Microsoft.AspNetCore.Mvc.Testing (`WebApplicationFactory`) | In-process API tests | MIT |
-| Microsoft.Extensions.TimeProvider.Testing (`FakeTimeProvider`) | Controlled clock | MIT |
+| xUnit | Unit, repository, API tests | Apache-2.0 |
+| Microsoft.AspNetCore.Mvc.Testing, Microsoft.NET.Test.Sdk, Microsoft.Extensions.TimeProvider.Testing | API host, test SDK, fake clock | MIT |
+| NSubstitute | Mocks of interfaces | BSD-3-Clause |
 | coverlet.collector | Coverage | MIT |
-| Microsoft.NET.Test.Sdk | Test host | MIT |
-| NSubstitute (only if a fake is needed) | Test doubles | BSD-3-Clause |
-| Vitest, jsdom, @testing-library/react | Front-end unit tests | MIT |
-| @playwright/test | E2E smoke | Apache-2.0 |
-| ESLint, eslint-plugin-react-hooks | Front-end lint | MIT |
-
-| Postman CLI (optional, manual) | Exploratory API checks | Postman terms (free tier) |
-| GitHub Actions / GitHub Issues | CI / defect tracking | Service terms |
+| Vitest, jsdom, @testing-library/react | Front-end unit | MIT |
+| TypeScript (`tsc --noEmit`) | Type check | Apache-2.0 (verified 2026-12-13) |
+| @playwright/test | E2E + screenshot comparison | Apache-2.0 |
+| ESLint, typescript-eslint | Lint | MIT |
+| Oracle Database Free (CI only) | Oracle test database | UNVERIFIED terms (ADR-11 F9) |
+| Postman CLI (optional) | Exploratory API | Postman terms (free tier) |
+| GitHub Actions / Issues | CI, defects | Service terms |

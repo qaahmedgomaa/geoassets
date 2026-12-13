@@ -1,129 +1,122 @@
-# ADR-02 — Map library and base map service
+# ADR-02 — Maps: ArcGIS Maps SDK for JavaScript (conditional), Leaflet fallback behind one map module
 
 | Item | Value |
 |---|---|
-| Status | **Accepted (pending joint Business Owner review)** — **superseded by the user's decision of 2026-12-13 (decisions-log D-46): ArcGIS Maps SDK for JavaScript with a free developer account for dev/demo, production licence = question for the BO, Leaflet as fallback behind the map module; TQ-08 answered (D-44). Revision 4 follows in the next batch.** |
-| Date | 2026-12-10 (revision 3 — settings names for the ASP.NET Core back end; decision unchanged) |
-| Serves | REQ-MAP-01 … REQ-MAP-06, REQ-AST-04; NFR-04, NFR-05, NFR-06, NFR-10; Q-11; DQ-04; DR-18 (E-03); E-05 |
-| Related | ADR-01 (stack), ADR-03 (boundary), ADR-05 (CSP), TQ-04, TQ-08 |
+| Status | **Decided by the user (2026-12-13, D-46) — conditional; production licence open (TQ-13); pending joint Business Owner review** |
+| Date | 2026-12-13 (revision 4) |
+| Decided by | User (technical decision), 2026-12-13 |
+| Serves | F-08, F-04 (location picker), F-11 ("My location", Could); REQ-MAP-01 … REQ-MAP-06, REQ-AST-04; NFR-01, NFR-03, NFR-04, NFR-06, NFR-10; Q-11; DQ-04; DR-18 (E-03) |
+| Related | `context.md`; ADR-03, ADR-05 (CSP), ADR-10 (front end), ADR-14 (network); TQ-04, TQ-08, TQ-13, TQ-14 |
 
 ## Revision history
 | Rev | Date | Change |
 |---|---|---|
-| 1 | 2026-12-10 | Leaflet + markercluster, OSM tiles with configurable URL. |
-| 2 | 2026-12-10 | New input: the organization uses **Esri / ArcGIS**. Compared the **ArcGIS Maps SDK for JavaScript** with **Leaflet (+ esri-leaflet for Esri basemaps, or OSM tiles)**. Added TQ-08 (ArcGIS account / API key). Decision: Leaflet with a **configurable tile provider**; ArcGIS basemaps can be switched on by configuration. |
-| 3 | 2026-12-10 | Back end changed to ASP.NET Core (ADR-01 rev 3). **Decision unchanged.** Settings renamed to .NET configuration keys (`Map:Provider`, … ; environment variables `Map__…`). The organization's existing ArcGIS pattern (an `esriToken` per user, TQ-09 answer) is noted as a possible answer to TQ-08: the server could hand a per-user token to the map instead of a shared API key — decided with TQ-08, no change now. |
+| 1 | 2026-12-10 | Leaflet + markercluster, OSM tiles, configurable URL. |
+| 2 | 2026-12-10 | Organization uses ArcGIS. ArcGIS Maps SDK vs Leaflet compared; Leaflet chosen, Esri basemaps by configuration; TQ-08 added. |
+| 3 | 2026-12-10 | Setting names for ASP.NET Core; `esriToken` per user noted (TQ-09). Decision unchanged. |
+| **4** | **2026-12-13** | **User decision D-46: ArcGIS Maps SDK for JavaScript**, conditional: **free ArcGIS developer account for development/demo**; **production licence depends on the organization's ArcGIS Online / Enterprise** → **TQ-13** for the BO; **fallback Leaflet** behind the **single map module**. TQ-08 answered (BO need not provide a key, D-44). Esri licensing, pricing, attribution and SDK system requirements re-checked at the official pages. |
 
-## Context
-- The map must cover Saudi Arabia, show up to 10,000 markers with grouping when zoomed out (SCR-04), let the Admin
-  pick a location by tap/click (no typed coordinates, DQ-04), and work on mobile and desktop.
-- Q-11: no map or GIS product is required; choose one that fits licence and cost.
-- DR-18: the location picker must also work **with the keyboard**.
-- **The organization's existing applications use Esri / ArcGIS** (new input). Alignment with that stack is a criterion.
-- **ArcGIS licensing (checked 2026-12-10, developers.arcgis.com/javascript/latest/licensing/ and Esri pricing pages):**
-  the ArcGIS Maps SDK for JavaScript is Esri software under **Esri's product terms of use (proprietary, not open source)**.
-  Its location services (basemaps, geocoding) need an **ArcGIS Location Platform** account with an **API key**
-  (pay-as-you-go with a monthly free allowance, published as 2,000,000 basemap tiles per month) or an **ArcGIS Online /
-  Enterprise** organization licence. We do not know if GeoAssets may use the organization's ArcGIS account → **TQ-08**.
-- **Esri basemaps with Leaflet** (checked 2026-12-10, developers.arcgis.com/esri-leaflet/): the open-source plugins
-  `esri-leaflet` + `esri-leaflet-static-basemap-tile` show Esri **raster** basemap tiles in Leaflet; they need a
-  Location Platform API key with the "Static basemap tiles" privilege. ArcGIS Online / Enterprise accounts are **not**
-  supported for that service, which Esri still labels **beta** (host `static-map-tiles-api.arcgis.com`, 512 px PNG
-  tiles, Esri and data attribution required). (Vector basemaps use `esri-leaflet-vector`, which adds MapLibre GL — not
-  needed.) If the organization only has ArcGIS Online / Enterprise, its own tiled basemap service URL can be used with
-  the plain `osm`-style tile layer (URL + attribution settings), subject to its licence.
-- **OpenStreetMap tile usage policy** (checked 2026-12-10, operations.osmfoundation.org/policies/tiles): best-effort,
-  **no SLA**, access may be blocked without notice, visible attribution required, no bulk download, tile URL should be
-  configurable. Fine for development, demo and pilot; not guaranteed for production (TQ-04).
+## Context (from `context.md`)
+- The organization's apps integrate **ArcGIS** and keep an `esriToken` per user (DT-1); its licence type is UNKNOWN.
+- Q-11 / NFR-10: no GIS product is prescribed; the choice must cover Saudi Arabia and respect licence and cost.
+- Map needs: up to 10,000 markers grouped when zoomed out (REQ-MAP-02), status by colour **and** shape (REQ-MAP-03),
+  popup (REQ-MAP-04), same filters as the list (REQ-MAP-05), location picked on the map only (DQ-04), keyboard
+  picking (DR-18), works on phones (NFR-03).
 
-## Options — map library
+## Verified facts (Esri pages checked 2026-12-13)
 
-| Criterion | A. ArcGIS Maps SDK for JavaScript (`@arcgis/core`) | **B. Leaflet + Leaflet.markercluster, configurable tile provider (OSM, or Esri basemaps via esri-leaflet)** | C. MapLibre GL JS (vector tiles) |
-|---|---|---|---|
-| Alignment with org stack, skills, maintenance | **High**: same SDK as the organization's GIS apps | Medium-high: can show **Esri basemaps**; Leaflet is widely known; no Esri feature services needed for this app | Medium |
-| Fit to requirements | Very high: markers, built-in clustering, keyboard navigation, Esri basemaps with Arabic labels | High: markers, clustering plugin, click events, keyboard pan/zoom built in | High, needs a vector style source |
-| Simplicity | Medium: large SDK (many MB), its own concepts (Map, MapView, layers, graphics), web components | **Very simple**: small, plain JS, used directly from a React component | Medium (styles, WebGL) |
-| Account / key needed | **Yes** — ArcGIS account + API key (or org licence) **before anything shows** | **No** for OSM; key only if Esri basemaps are switched on | No (tiles may need a key) |
-| Licence / cost | Esri terms of use (proprietary); SDK free to use with a key; services pay-as-you-go after the free allowance, or covered by an org licence | Leaflet BSD-2-Clause; markercluster MIT; esri-leaflet Apache-2.0; esri-leaflet-static-basemap-tile Apache-2.0; all free. Esri tiles: Location Platform free allowance then pay-as-you-go | BSD-3-Clause; free |
-| Effort for 2 days | Medium-high (SDK learning, key setup, bundle size, CSP for its workers/assets) | **Lowest** | Medium |
-| Risk | **Blocked** until TQ-08 is answered; licence terms to accept; bundle size on mobile | Low; production tiles depend on TQ-04 / TQ-08 | Medium (tile source) |
+| # | Fact | Source |
+|---|---|---|
+| E1 | SDK use "is subject to the terms outlined in the product-specific terms of use". With **ArcGIS Online or ArcGIS Enterprise**: "**No additional purchase is required.** Use the JavaScript Maps SDK in conjunction with your ArcGIS Online or ArcGIS Enterprise services." With **ArcGIS Location Platform**: sign up, obtain an API key; "ArcGIS Location Platform follows a **pay-as-you-go** model." | [SDK licensing](https://developers.arcgis.com/javascript/latest/licensing/), [terms of use hub](https://developers.arcgis.com/documentation/terms-of-use/) |
+| E2 | Location services (basemap styles, static tiles, geocoding, routing, …) need "An ArcGIS Location Platform or ArcGIS Online account"; API keys are "for building public apps with location services". ArcGIS Enterprise is supported. | [Security and authentication](https://developers.arcgis.com/documentation/security-and-authentication/) |
+| E3 | Free allowance then pay-as-you-go, e.g. basemap tiles "**2M free** then $0.15 per 1,000 tiles"; basemap sessions "1K free then $4 per 1,000 sessions"; geocodes (not stored) "20K free". "Get started for free". | [Location Platform pricing](https://location.arcgis.com/pricing/) |
+| E4 | "You can deploy commercial and revenue-generating applications with ArcGIS Location Platform", using tokens from your Location Platform subscription, authenticated calls, and the Location Platform agreement. | [Licensing and attribution](https://location.arcgis.com/help/licensing-and-attribution/) |
+| E5 | **Whether the free allowance of a free developer account may be used in production** | **UNVERIFIED** — not stated on the pages read; the Location Platform Agreement PDF could only be read in part. Does not drive the decision: the user limited the free account to dev/demo. |
+| E6 | Attribution: "Attribution is required when your app uses Esri basemaps, data, or services"; keep the required "**Powered by Esri**" attribution; "You cannot remove required Esri attribution while continuing to use Esri resources." Shown by default at the bottom of the map. | [Licensing and attribution](https://location.arcgis.com/help/licensing-and-attribution/), [SDK attribution](https://developers.arcgis.com/javascript/latest/attribution/) |
+| E7 | **SDK 5.2** browsers: Chrome 154+, Edge 154+, Firefox 159+ (153 ESR), Safari 26+, iOS Safari 26+. "Only **WebGL2**-enabled, 64-bit browsers are supported." "Desktop browsers — at least **8 GB** system memory." npm peer packages `@arcgis/core ^5.2`, `@esri/calcite-components ^5.2`. | [System requirements](https://developers.arcgis.com/javascript/latest/system-requirements/) |
+| E8 | `WebTileLayer` "provides a simple way to add **non-ArcGIS Server map tiles** as a layer" (URL template; OpenStreetMap example; `OpenStreetMapLayer` is a subclass). Cross-domain tiles need CORS. | [WebTileLayer](https://developers.arcgis.com/javascript/latest/references/core/layers/WebTileLayer/) |
+| E9 | That WebTileLayer with OSM tiles works **without any Esri account or key** | **UNVERIFIED** (inferred: no page says an account is needed for non-Esri tiles) → checked in T-20 by running without a key |
+| E10 | `@arcgis/core` npm licence field and current version on npm | **UNVERIFIED** (npmjs.com returned 403) |
+| E11 | CSP needs of SDK 5.x (workers, `blob:`, WebAssembly, any `unsafe-eval`), and whether SDK assets can be self-hosted instead of loaded from Esri's CDN | **UNVERIFIED** → checked in T-20 before the CSP is fixed (ADR-05) |
+| E12 | Leaflet: BSD-2-Clause | [Leaflet LICENSE](https://github.com/Leaflet/Leaflet/blob/main/LICENSE) |
+| E13 | OpenStreetMap tiles: best-effort, **no SLA**, attribution required (checked 2026-12-10) | [OSM tile policy](https://operations.osmfoundation.org/policies/tiles/) |
 
-Rejected earlier and still rejected: Google Maps JavaScript API (proprietary, billing account, not the org's stack);
-OpenLayers (BSD-2-Clause, free, but heavier API than Leaflet with no extra benefit here).
+## Options
 
-**React wrapper:** `react-leaflet` is **not** used. Its current versions are under the **Hippocratic License 2.1**, which
-is not an OSI open-source licence and needs legal review in a government organization. Leaflet is used directly from a
-small React component (`useEffect` creates and removes the map). This is about 50 lines and keeps all map code in one
-module.
-
-## Options — base map tiles
-
-| Criterion | A. OpenStreetMap standard tiles | B. Esri basemaps (ArcGIS Location Platform static basemap tiles) | C. Other commercial provider (MapTiler, Stadia, …) | D. Self-hosted tiles |
+| Criterion | **A. ArcGIS Maps SDK for JavaScript** | B. Leaflet + markercluster (rev 3) | C. MapLibre GL JS | D. OpenLayers |
 |---|---|---|---|---|
-| Coverage of Saudi Arabia | Good, local (mostly Arabic) labels | Good; same look as the organization's GIS apps | Good | Good |
-| Licence / cost | Free; data ODbL; attribution; **no SLA** | Esri terms; API key; free monthly allowance then pay-as-you-go; Esri attribution required | Free tier then paid; key | Free data; server and maintenance cost |
-| Effort | None (URL only) | Low **once a key exists** (configuration) | Low (account + key) | High (not for 2 days) |
-| Risk | May block without notice; not for production | Key and account needed (TQ-08); key is visible in the browser, so it must be restricted | Cost; not the org's stack | Operations effort |
+| 1. Fit to Features | **Very high**: clustering, symbols by status, popups, keyboard, Esri basemaps with Arabic labels; growth to GIS layers and analysis | High for markers; plugins for clustering | High (vector) | High |
+| 2. Organization's technologies | **Highest**: the organization's GIS platform | Medium (can show Esri tiles via esri-leaflet) | Low | Low |
+| 3. Team skills | High in the organization (ArcGIS integration) | Medium-high (widely known) | Medium | Medium |
+| 4. Development and maintenance | Medium: large SDK, own concepts (Map, MapView, layers) | **Simplest** | Medium | Medium |
+| 5. Security and performance | WebGL2, 64-bit browser, ≥ 8 GB desktop memory (E7); larger download; CSP needs UNVERIFIED (E11) | Small; works on older/low-end devices | WebGL | Canvas/WebGL |
+| 6. Scalability | **Best**: large point sets, server-side layers (feature services) later | 10,000 markers with chunked clustering | Good | Good |
+| 7. Licence / cost | Esri terms; **no extra purchase with ArcGIS Online/Enterprise** (E1); otherwise Location Platform pay-as-you-go with free allowance (E3); production use of the free tier UNVERIFIED (E5) | BSD-2 (E12); tiles: OSM no SLA (E13) or a provider | BSD-3; tile source needed | BSD-2; tile source needed |
+| 8. Testing and delivery | Needs a key for Esri basemaps; WebGL in headless test browsers to be proved (T-20); larger reviewer zip | Easy | Medium | Medium |
+| 9. Product continuity | Commercial vendor product, versioned (5.2) | Long-lived open source | Active | Active |
 
 ## Decision
-Default **until TQ-08 is answered** (and the final choice if the answer is "no"):
+**User decision (2026-12-13, D-46): Option A — ArcGIS Maps SDK for JavaScript, conditional, with Leaflet as fallback
+behind one map module.**
 
-- **Library: Option B — Leaflet (current stable 1.x) + Leaflet.markercluster** (REQ-MAP-02 AC2), installed from npm and
-  bundled by Vite (no CDN), used directly in one React map module (no `react-leaflet`).
-- **Tile provider is configuration, not code.** One small "basemap" function reads the settings and creates the layer:
+| Environment | Map engine | Basemap | Account / key |
+|---|---|---|---|
+| Development | ArcGIS SDK | Esri basemap | Developer's **free ArcGIS developer (Location Platform) account**, API key restricted to `localhost` referrers and basemap privileges; kept in .NET user-secrets / environment variable, **never committed** |
+| Demo / reviewer package | ArcGIS SDK | **Proposed: OpenStreetMap via `WebTileLayer`** (E8), so no personal key is shipped in the zip — **user to confirm (P-13)**; alternative: Esri basemap with the developer key | none (if E9 holds) |
+| Production | ArcGIS SDK | Per **TQ-13**: the organization's **ArcGIS Online / Enterprise** (no extra purchase, E1; token approach like `esriToken`) **or** a Location Platform plan bought by the organization | Organization's |
+| Fallback (triggers below) | **Leaflet** + markercluster | OSM or the organization's tile service | — |
 
-  | Setting | Example (OSM, default) | Example (Esri, if TQ-08 = yes) |
-  |---|---|---|
-  | `Map:Provider` | `osm` | `esri` |
-  | `Map:TileUrl` | `https://tile.openstreetmap.org/{z}/{x}/{y}.png` | *(not used: the plugin builds the URL)* |
-  | `Map:Attribution` | `© OpenStreetMap contributors` | *(added by the Esri plugin: "Powered by Esri" + data sources)* |
-  | `Map:EsriStyle` | — | e.g. `arcgis/navigation` |
-  | `Map:EsriApiKey` | — | key from the organization (never committed: environment variable `Map__EsriApiKey` or .NET user-secrets) |
+### The single map module
+All map code lives in `web/src/map/`. Screens use only this typed interface; they never import the SDK:
 
-  - `osm` → `L.tileLayer(tileUrl, { attribution })`. Used for **development, demo and pilot**.
-  - `esri` → `L.esri.Static.staticBasemapTileLayer(esriStyle, { token })` from `esri-leaflet` +
-    `esri-leaflet-static-basemap-tile` (both Apache-2.0). These two packages are installed in Phase 04 so the switch is a
-    real configuration change, tested once with a key if one is provided.
-  - The server passes the public map settings to the front end (`GET /api/config`); the Content Security Policy is built
-    from the same settings (ADR-05), so changing the provider does not need code changes.
-  - **Esri key safety:** a browser map key is visible to users. The organization should create a key restricted to the
-    "Static basemap tiles" privilege and to the app's domain (referrer), with a usage limit.
-- **Initial view:** bounds of Saudi Arabia (NFR-04).
-- **Keyboard picking (DR-18 / E-03):** the location picker shows a fixed **crosshair in the map centre**. Keyboard users
-  move the map with the arrow keys and zoom with `+` / `-` (built into Leaflet), then press "Set location here" (AR/EN)
-  to place the marker at the centre. Mouse/touch users can still tap the map. No coordinate typing (DQ-04).
-- **"My location" (Could, REQ-MAP-01 AC3):** browser geolocation API, only if time allows.
+```ts
+interface AssetMap {
+  mount(el: HTMLElement, opts: { language: 'ar' | 'en'; mode: 'view' | 'pick' }): Promise<void>;
+  showAssets(items: MapAsset[]): void;      // markers by status colour + shape, clustered (REQ-MAP-02/03)
+  onAssetOpen(cb: (id: number) => void): void; // popup "View details" (REQ-MAP-04)
+  fitSaudiArabia(): void;                    // initial view (NFR-04)
+  startPicking(initial?: LatLng): void;      // tap/click or centre crosshair + "Set location here" (DQ-04, DR-18)
+  onPicked(cb: (p: LatLng) => void): void;
+  destroy(): void;
+}
+```
+- Implementations: `ArcGisAssetMap` (built in Phase 04) and `LeafletAssetMap` (**fallback, not built now**; about 3 h
+  if a trigger fires — estimate, Step 3). Chosen by setting `Map:Engine = arcgis | leaflet`.
+- The module is **lazy-loaded** (`React.lazy`) only on map screens and the location picker (NFR-06 first load).
+- Settings come from `GET /api/config` (`engine`, `basemap`, `apiKey` or token endpoint, `tileUrl`, `attribution`);
+  the CSP is built from the same settings (ADR-05).
+- **Attribution** (E6, E13) always visible; never hidden by CSS.
+- Precision: coordinates stored with 6 decimals; the picker opens at street zoom when editing (BR-07 10 m rule).
 
-If TQ-08 is answered **yes** and the organization wants the **full ArcGIS Maps SDK** (e.g. to reuse its own Esri layers),
-that is a new ADR. Because all map code sits in one module behind a small interface (show markers, pick a location,
-fit bounds), only that module changes; API, data model and rules do not.
-
-## Reasons
-- Works **today** without an account, key or licence decision, inside the 2-day budget.
-- Leaflet is small, free (BSD-2-Clause), well known, and fits a React app without a wrapper library.
-- The organization's Esri basemaps can be used **by configuration**, which gives visual alignment with its GIS apps
-  without the size, licence and learning cost of the full SDK for a simple marker map.
+### Reasons (user)
+1. The organization's GIS platform: same look, same skills, and a path to its own layers later.
+2. Licence cost can be zero in production if the organization's ArcGIS Online / Enterprise may be used (E1) — the
+   BO decides (TQ-13).
+3. The single map module keeps the risk small: if the licence or a technical limit blocks ArcGIS, only the module changes.
 
 ## Consequences
-- **Production tiles:** OSM public tiles have no guarantee. Before go-live the organization chooses Esri (TQ-08) or
-  another provider (TQ-04). Only settings change.
-- **Map labels:** OSM tiles show local names (mostly Arabic) in both UI languages. App text (legend, popups, buttons)
-  follows the UI language. Esri basemap language options are checked if TQ-08 = yes.
-- **Precision:** the 10 m nearby rule (BR-07) needs the Admin to zoom in when placing an asset; the picker opens at a
-  street-level zoom when editing; coordinates are stored with 6 decimals (≈ 0.1 m).
-- **Content Security Policy (ADR-05):** must allow what the map needs — inline styles (Leaflet and markercluster set
-  `style` on elements), tile images from the configured host (`tile.openstreetmap.org`, or
-  `static-map-tiles-api.arcgis.com` for Esri), and `data:` images (Leaflet icons).
-- **Attribution** of the active provider is always visible on every map (OSM / Esri requirement).
+- **TQ-13** (BO): production ArcGIS licence. TQ-04 (production tile provider) is merged into TQ-13.
+- **Browser requirement** (E7): WebGL2, 64-bit, recent versions — matches NFR-01 "latest stable"; low-end phones are a
+  risk → measured in Phase 05 (NFR-06), Leaflet fallback trigger.
+- Bundle size grows; the map module is loaded only where needed.
+- E9, E10, E11 are checked in the first map task (T-20) **before** the CSP is fixed.
+- Network: users' browsers must reach Esri hosts (or the organization's ArcGIS Enterprise) — TQ-14, ADR-14.
+- Esri attribution "Powered by Esri" stays visible (E6).
+
+## Revisit triggers (switch to the Leaflet implementation)
+| Trigger | Measured / decided where |
+|---|---|
+| TQ-13 answer: no ArcGIS licence the organization may use in production, and no budget for Location Platform | BO |
+| WebGL2 / memory requirement (E7) fails on the field staff's phones, or NFR-06 map target missed on mobile | Phase 05 performance check |
+| SDK CSP needs (E11) not acceptable for security (e.g. `unsafe-eval`) | T-20 |
+| Headless E2E cannot render the SDK reliably in CI | T-20 / T-27 |
 
 ## Libraries (this ADR) and licences
 | Library / service | Use | Licence / terms |
 |---|---|---|
-| Leaflet 1.x | Map | BSD-2-Clause |
-| Leaflet.markercluster | Marker grouping | MIT |
-| esri-leaflet | Esri services in Leaflet (only when `Map:Provider = esri`) | Apache-2.0 |
-| esri-leaflet-static-basemap-tile | Esri raster basemap tiles | Apache-2.0 |
-| OpenStreetMap tiles | Base map (dev / demo / pilot) | Data ODbL; tile usage policy, no SLA, attribution |
-| ArcGIS Location Platform basemaps | Base map (if TQ-08 = yes) | Esri terms of use; API key; free allowance then pay-as-you-go |
-| ArcGIS Maps SDK for JavaScript | **Not used** (option A) | Esri terms of use (proprietary) |
+| ArcGIS Maps SDK for JavaScript 5.x (`@arcgis/core`, `@esri/calcite-components` peer) | Map engine | Esri product-specific terms of use (E1); npm licence field UNVERIFIED (E10) |
+| ArcGIS Location Platform (dev, free account) | Esri basemaps in development | Esri terms; free allowance then pay-as-you-go (E3) |
+| Organization's ArcGIS Online / Enterprise (production, TQ-13) | Basemaps / services | Organization's agreement |
+| OpenStreetMap tiles (demo default, P-13) | Basemap through `WebTileLayer` | Data ODbL; tile policy, no SLA, attribution (E13) |
+| Leaflet 1.x + Leaflet.markercluster (**fallback only**) | Map engine if triggered | BSD-2-Clause (E12) / MIT |
 | react-leaflet | **Not used** | Hippocratic License 2.1 (not OSI) |

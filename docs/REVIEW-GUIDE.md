@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | For | Manager / Business Owner — joint review of Phases 01, 02 and 03 (BO decision, voice message 2026-12-10, 19:30) |
-| Date | 2026-12-10 |
+| Date | 2026-12-13 (Batch 3: Phase 03 Steps 0–2 updated) |
 | Purpose | Where every output is, what each phase decided, and **every decision still needed**, with a proposed default |
 | Gate | **Phase 04 (Implementation) starts only when Phases 01, 02 and 03 are all marked Approved** after this review |
 
@@ -25,9 +25,10 @@
 | 02 | Clickable prototype | [`docs/02-product-design/prototype/index.html`](02-product-design/prototype/index.html) | Demo logins: `admin` / `admin1234`, `viewer` / `viewer1234` |
 | 02 | Design review findings DR-01 … DR-19 | [`docs/02-product-design/review-findings.md`](02-product-design/review-findings.md) | All fixed or handed to Phase 03, except DR-11 (BO observation) |
 | 02 | Automated prototype test report | [`docs/02-product-design/prototype-test-report.md`](02-product-design/prototype-test-report.md) | Retest passed |
-| 03 | Technical decisions summary, licences, TQs | [`docs/03-engineering/technical-decisions.md`](03-engineering/technical-decisions.md) | Complete — pending joint review |
-| 03 | Architecture decision records ADR-01 … ADR-09 | [`docs/decisions/`](decisions/) | Accepted (pending joint BO review); **ADR-01 rev 3** (ASP.NET Core) to be reviewed by the user |
-| 03 | Technical specification | [`docs/03-engineering/technical-spec.md`](03-engineering/technical-spec.md) | Complete — pending joint review |
+| 03 | **Organization context** (Step 0) | [`docs/03-engineering/context.md`](03-engineering/context.md) | New — pending user review |
+| 03 | Technical decisions summary, licences, TQs (v0.11) | [`docs/03-engineering/technical-decisions.md`](03-engineering/technical-decisions.md) | Pending user review, then joint review |
+| 03 | Architecture decision records **ADR-01 … ADR-14** | [`docs/decisions/`](decisions/) | ADR-01/02/10/11 **decided by the user** (D-46); ADR-05/06/08 to confirm; **ADR-12/13/14 need a user decision** |
+| 03 | Technical specification **v1.0** (architecture explained, four topology choices, API per Feature, scalability) | [`docs/03-engineering/technical-spec.md`](03-engineering/technical-spec.md) | Pending user review |
 | 03 | Traceability matrix | [`docs/03-engineering/traceability-matrix.md`](03-engineering/traceability-matrix.md) | Complete — pending joint review |
 | 03 | Test strategy (82 planned test cases) | [`docs/03-engineering/test-strategy.md`](03-engineering/test-strategy.md) | Complete — pending joint review |
 | 03 | Implementation task plan (incl. Phase 06 release task T-32) | [`docs/03-engineering/tasks.md`](03-engineering/tasks.md) | Complete — pending joint review |
@@ -77,29 +78,25 @@
 
 **Goal:** decide the technology and produce a plan a developer (with AI) can build and a tester can verify.
 
-- **Stack (ADR-01 rev 3):** React (Vite) + **ASP.NET Core Web API (C#)** + **EF Core with SQLite** for the assignment
-  (Oracle-ready by provider change) — the organization's own stack (React, ASP.NET Core, EF Core, xUnit, Jenkins → IIS).
-  An earlier input said the back end was Node.js; it was corrected before any code was written. **.NET 8 is out of
-  support since 2026-11-10 → .NET 10 LTS recommended (TQ-12).** One process, no cloud services required.
-- **Map (ADR-02):** Leaflet with a configurable base map: OpenStreetMap for development and demo; **Esri basemaps can be
-  switched on by configuration** if an ArcGIS key is available (TQ-08).
-- **Business rules on the server:** real Saudi boundary polygon (ADR-03), nearby check ≤ 10 m with "Save anyway"
-  (ADR-04), every role check and BR-17/18 enforced by the API and tested with a full permission matrix (ADR-05, DR-17).
-- **Security:** server-side cookie sessions with a 30-minute idle timeout (not the organization's 7-day JWT, which cannot
-  end access at once on deactivation or after 30 idle minutes), CSRF protection, hashed passwords (PBKDF2, 210,000
-  iterations), security headers, uploads checked by content with photo location data (GPS) removed (ADR-05, ADR-06).
-- **Languages:** the prototype's Arabic/English texts reused; Arabic default; DD/MM/YYYY (ADR-07).
-- **Testing (ADR-08, test strategy):** unit + API tests (xUnit, real SQLite) are the main gate; a small browser smoke suite at phone and
-  desktop width in both languages; manual checks for browsers, layout, map and performance (incl. a volume check with 50 user accounts and
-  10,000 assets, NFR-05); bugs tracked as GitHub Issues.
-- **Delivery (ADR-09):** **reviewers download one zip** from a GitHub Release and double-click `GeoAssets.exe` (no .NET
-  or Node install; demo accounts in START-HERE.txt); **developers run one command** (`scripts/build.ps1 -Run`). An
-  automatic **clean-machine check** on a fresh Windows machine proves "runs from a clean setup" on every release. For the
-  organization: IIS on Windows, built by Jenkins with the documented steps; no Docker.
-- **Plan:** 28 Must tasks (≤ 2 h each) in 8 milestones, **≈ 25.0 h**, plus one Phase 06 release task (1.25 h) —
-  **above the 2-day budget** (TQ-10).
-- **Licences:** all free / open source; no LGPL or commercial component (ImageSharp avoided); map and boundary data need
-  attribution; Oracle provider terms only matter later (L-05).
+- **Context first** (`context.md`): the organization builds React + ASP.NET Core 8 + Oracle/EF Core + ArcGIS + xUnit +
+  Jenkins → IIS, no Docker. Unknowns are listed with a question each. **Note for the organization: .NET 8 has been out
+  of support since 2026-11-10** (checked at Microsoft's page).
+- **Decided by the user (D-46):** back end **.NET 10 LTS** (supported to 2028-11-14), ASP.NET Core, layered
+  **Controller → Service → Repository** (ADR-01); front end **React + TypeScript** (ADR-10); database **SQLite for
+  development/demo, Oracle for production, automated tests on both** (ADR-11); maps **ArcGIS Maps SDK** with a free
+  developer account for dev/demo, **production licence = TQ-13 for the BO**, Leaflet fallback behind one map module (ADR-02).
+- **Spatial:** Oracle's EF Core spatial package is a production release since April 2026 (checked); not needed now —
+  locations are two numeric columns and the boundary / 10 m checks run in the service layer, identical on both databases.
+- **Recommended, user to confirm:** cookie sessions with a 30-minute idle timeout instead of the organization's 7-day
+  JWT (which cannot meet DQ-06 / DQ-07) (ADR-05); images on disk with SkiaSharp, ImageSharp avoided for its licence
+  (ADR-06); testing on both databases + visual comparison (ADR-08).
+- **Four topology choices, separate:** one repository (ADR-12) · layered monolith (ADR-01) · one IIS site + Oracle
+  server (ADR-13) · works behind a proxy, internal-only until TQ-14 (ADR-14).
+- **Scalability** (technical-spec 11): 12 questions answered with current limits and the triggers for change.
+- **Plan:** the re-plan for the 2-day time box (D-45) is **Step 3, next** — the new decisions add effort (Oracle path
+  ≈ +3–4 h, repositories ≈ +0.5 h, visual check +0.25 h); scope options will go to the BO.
+- **Licences:** all free; proprietary terms only for the ArcGIS SDK (L-06) and Oracle's provider (L-05); no LGPL, no
+  commercial library.
 
 ## 5. Decisions needed
 
@@ -122,17 +119,20 @@ or until you answer.
 |---|---|---|---|
 | TQ-02 | Assets offshore, on piers or islands, or right on the border/coast? (Boundary check has no tolerance zone.) | Use the official boundary as is, no tolerance | BO |
 | TQ-03 | Role change takes effect at the user's **next request** (not only next login) — acceptable? | Yes, next request | BO |
-| TQ-04 | Which **production** base-map provider? (OSM public tiles have no SLA.) | OSM for dev/demo/pilot; organization chooses before go-live (configuration only) | BO |
+| TQ-04 | ~~Production base-map provider~~ | **Merged into TQ-13** | — |
 | TQ-05 | Add login **brute-force protection**? Risk: locking per username lets anyone lock out a real Admin. | Not implemented until confirmed; if yes: lock per **username + IP** (5 failures / 15 min) | BO |
 | TQ-06 | Remove spaces before/after usernames (create, edit, login)? | Yes | BO |
 | TQ-07 | Production **hosting** and who provides **HTTPS**? (Personal data, PDPL) | Organization's own IIS server in Saudi Arabia with its HTTPS certificate | BO |
-| TQ-08 | Is an **ArcGIS account / API key** (or the organization's per-user `esriToken` approach) available for this project? | Leaflet + OSM until a key or token exists; Esri basemap by configuration | BO |
+| TQ-08 | ~~ArcGIS key from the BO?~~ | **Answered** (D-44): not needed → see TQ-13 | — |
 | TQ-09 | ~~Which framework, language and database?~~ | **Answered** 2026-12-10: ASP.NET Core Web API, C#, Oracle / EF Core → ADR-01 rev 3 | — |
-| TQ-10 | **Plan length:** Must scope ≈ 25.0 h ≈ 3.1 days for implementation alone (+ 1.25 h release task), but the 2 days must cover implementation **and** testing | **No default — manager decides.** Recommendation: start the full plan, measure velocity after M0 + M1, then re-plan with the cut list | **M** |
-| TQ-11 | Should **Arabic search** ignore letter variants (أ/إ/آ/ا, ة/ه, ى/ي) and diacritics? ("أشجار" not found by "اشجار".) | Yes, for search only; stored names unchanged | BO |
-| **TQ-12** | **.NET 10 LTS instead of .NET 8?** .NET 8 has had no security fixes since 2026-11-10; .NET 10 is supported to 2028-11-14 and works with the Oracle EF Core provider | **.NET 10 LTS**; if the organization must stay on .NET 8, it accepts the risk in writing | **U (dev team) / M** |
+| TQ-10 | ~~Plan length~~ | **Answered** (D-45): time box kept (2 days for implementation + testing + delivery) → re-plan in Step 3 | — |
+| TQ-11 | ~~Arabic search variants~~ | **Answered** (D-43): yes → BR-23 | — |
+| TQ-12 | ~~.NET 10 instead of .NET 8~~ | **Decided** (D-46): .NET 10 LTS | — |
+| **TQ-13** | **Production map licence:** does the organization have ArcGIS Online / Enterprise that GeoAssets may use in production? If not: buy a Location Platform plan, or use another tile service? | Free developer account for dev/demo only; **no production default** | **BO** |
+| **TQ-14** | **Network:** must field staff reach GeoAssets from outside the office network? Is there a reverse proxy / WAF? May browsers reach Esri's cloud? | Internal network only; built to work behind a proxy | **BO / organization IT** |
+| **TQ-15** | **Oracle:** production version and edition; a test schema for CI or Oracle Database Free; Spatial licensed? | Oracle Database Free in CI; no spatial column | **Dev team** |
 
-(TQ-01 — install the .NET SDK (8, or 10 per TQ-12) and Node.js LTS on the development machine — is an environment task for the team.)
+(TQ-01 — install the .NET 10 SDK and Node.js LTS on the development machine — is an environment task for the team.)
 
 ### 5.3 Technical choices to confirm (P) and licence points (L)
 
@@ -150,11 +150,35 @@ or until you answer.
 | P-10 | New message MSG-40 "Page not found" / «الصفحة غير موجودة.» for unknown pages | Add to design.md 4.10 and both catalogs in Phase 04 | BO |
 | P-11 | ~~sharp / libvips (LGPL-3.0)~~ | **Withdrawn**: SkiaSharp (MIT) is used now | — |
 | P-12 | "5 MB" as an exact number | 5 × 1024 × 1024 = 5,242,880 bytes accepted; one byte more refused | BO |
+| P-13 | Reviewer package basemap | OpenStreetMap through the ArcGIS SDK (no personal Esri key in the zip) | **U** |
+| P-14 | Leaflet fallback | Built only if a trigger fires (ADR-02) | **U** |
+| P-15 | Oracle tests | Every push to `main` and every PR; nightly if > 10 min | **U** |
+| P-16 | Back-end projects | Api / Application / Data + two migration projects | **U** |
+| P-17 | Front-end state | No global state or data-fetching library | **U** |
+| P-18 | Topology | ADR-12 one repo · ADR-13 one IIS site · ADR-14 internal until TQ-14 | **U** |
+| P-19 | Scalability questions | The 12 points of the solution-design skill = the manager's questions? | **M** |
 | L-01 | ~~LGPL-3.0 libvips in sharp~~ | **Withdrawn** (no LGPL component left) | — |
 | L-02 | OpenStreetMap tiles: no SLA, attribution required | Dev/demo only; production provider per TQ-04 / TQ-08 | BO |
 | L-03 | Esri basemaps: Esri terms, pay-as-you-go after the free allowance | Only if TQ-08 = yes; organization owns the key | BO |
 | L-04 | Boundary data (geoBoundaries, ODbL 1.0): attribution | Attribution shown in the app and in the data README | BO |
-| L-05 | Oracle EF Core provider (only when moving to Oracle later): Oracle free-use terms, not an OSI licence | Confirm under the organization's existing Oracle agreement at that time | M |
+| L-05 | Oracle EF Core provider — **now used in production**: Oracle Free Distribution, Hosting, and Use Terms (free, not OSI) | Confirm under the organization's Oracle agreement | M |
+| L-06 | ArcGIS Maps SDK for JavaScript: Esri product terms (proprietary); "Powered by Esri" must stay visible | Accept with TQ-13 | BO |
+| L-07 | Oracle Database Free for CI: terms and limits **UNVERIFIED** | Confirm at T-02 or use an organization test schema (TQ-15) | U |
+
+### 5.4 Facts marked UNVERIFIED (must not drive a decision)
+
+| # | Fact | Why not verified | Where it matters | Closed by |
+|---|---|---|---|---|
+| UV-01 | Oracle Database Free limits, terms, official container image | oracle.com returned 403; registry failed (2026-12-13) | CI Oracle job (ADR-11, ADR-08) | T-02 / TQ-15 |
+| UV-02 | Whether Oracle `SDO_*` spatial functions need a separate licence on the organization's edition | Oracle page silent | Only for a later spatial column | TQ-15 |
+| UV-03 | Whether the free ArcGIS developer account may be used in production | Not stated on pages read; agreement PDF only partly readable | Not used in production (user decision) | TQ-13 |
+| UV-04 | ArcGIS SDK works with OSM tiles without any Esri account or key | Inferred, not stated | P-13 reviewer package | T-20 test run |
+| UV-05 | `@arcgis/core` npm licence field and version | npmjs.com returned 403 | Licence table L-06 | T-01 (`npm view`) |
+| UV-06 | CSP needs of ArcGIS SDK 5.x; self-hosting its assets | Install page returned empty | ADR-05 CSP, ADR-14 hosts | T-20 |
+| UV-07 | Map UI / basemap label language follows AR/EN | Not checked | ADR-07 | T-20 |
+| UV-08 | Oracle mapping of `double` and `DateOnly` | Not checked | technical-spec 4.3 | T-02 Oracle test run |
+| UV-09 | Vite does not type-check (separate `tsc`) | Not fetched | Build script | T-01 |
+| UV-10 | Built-in OpenAPI document in ASP.NET Core 10; next .NET LTS date | Not checked | Revisit triggers only | when the trigger fires |
 
 ## 6. After the review
 - The team records each answer in its document (TQ table, P table, approval sections) and in `WORKLOG.md`.

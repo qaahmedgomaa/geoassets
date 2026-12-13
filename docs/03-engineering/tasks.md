@@ -2,9 +2,10 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.5 |
+| Version | 0.6 |
 | Date | 2026-12-13 |
 | Inputs | `technical-spec.md` v0.4 · ADR-01 … ADR-09 (ADR-01 rev 3: ASP.NET Core) · `test-strategy.md` (TC IDs) · `traceability-matrix.md` |
+| Change (v0.6) | Batch 3: T-27 includes the visual comparison against the baselines (+0.25 h, D-52). **The full re-plan for D-46 (.NET 10, TypeScript, Oracle, ArcGIS SDK) and the 2-day time box (D-45) is Step 3 of Batch 3 — not done yet.** |
 | Change (v0.5) | Batch 1: CR-01 — autocannon load script removed from T-28 (no concurrent-users figure in the input; the small saving is kept for the Phase 03 re-plan against the BO's 2-day time box, D-45). CR-02 — camera capture moved to the Could task T-29 (F-11). Re-plan and the user's stack decisions (D-46) follow in the next Phase 03 batch. |
 | Change (v0.4) | Simple, reliable delivery (ADR-09 rev 4): build scripts in T-01, demo mode in T-28, new **Phase 06 task T-32** (reviewer package, GitHub Release, clean-machine check). Phase 04 Must ≈ **25.0 h**; with T-32 ≈ **26.25 h**. |
 | Change (v0.3) | Stack corrected to **React + ASP.NET Core Web API + EF Core / SQLite** (TQ-09 answer). Back-end tasks rewritten for .NET; front-end tasks unchanged; task IDs, covered IDs and tests kept. Estimate **≈ 24.5 h** (+1.5 h). |
@@ -85,7 +86,7 @@
 | ID | Task | Covers | Depends | Tests first | Done when | Est. |
 |---|---|---|---|---|---|---|
 | T-26 | **Security completion.** Complete the permission-matrix test for **every** registered endpoint × anonymous / Viewer / Admin / deactivated (fails if an endpoint is missing from the table); check that secrets are never logged; vulnerability gates (`dotnet list package --vulnerable`, `npm audit`) in CI. | NFR-07, NFR-08, BR-12, DR-17 | T-07, T-11, T-16, T-17, T-22, T-24 | TC-20 | Matrix test covers 100 % of endpoints and passes | 0.75 h |
-| T-27 | **E2E smoke suite.** Finish TC-60 … TC-65 (incl. stored XSS) on the **published** app, 4 projects (360 / 1366 × AR / EN), each failing on browser console errors or CSP violations; run in CI. | ADR-08, NFR-02, NFR-03, NFR-07 | T-25 | TC-60 … TC-65 | Smoke suite green locally and in CI | 1.25 h |
+| T-27 | **E2E smoke suite.** Finish TC-60 … TC-65 (incl. stored XSS) on the **published** app, 4 projects (360 / 1366 × AR / EN), each failing on browser console errors or CSP violations; run in CI. **Visual comparison against the approved baselines** (`docs/02-product-design/screens/`, design.md 10.2; user decision D-52): screenshots of the same views at 360 / 1366 × AR / EN; first run = human side-by-side review; map tiles and dates masked. | ADR-08, NFR-02, NFR-03, NFR-07, design.md 10.2 | T-25 | TC-60 … TC-65 | Smoke suite green locally and in CI; visual diffs reviewed by a person | 1.5 h (+0.25 h, D-52) |
 | T-28 | **Seeds, backup, publish and run notes.** **Demo mode** (`Demo:Enabled`: demo data on first run with an empty database only; start refused on a non-loopback address or under IIS; console banner); commands `seed-demo` (prototype-like data, demo mode only), `seed-10k` (10,000 active + 200 archived + 50 users), `backup` (SQLite online backup + images + keys); `dotnet publish` output started and checked once; `README.md` run steps (clean setup), IIS and Jenkins notes for Phase 06; first timing run with 10k (results noted for Phase 05). | NFR-05, NFR-06, Phase 06 gate | T-24, T-22 | TC-74 preparation, TC-91 | Clean clone → `build.ps1 -Run -Demo` works with demo data; demo guard test passes; published folder runs; 10k seed loads; timings with 10k noted | 1.5 h |
 
 ## Phase 06 — Release (planned now, done in Phase 06)

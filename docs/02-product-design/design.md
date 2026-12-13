@@ -851,8 +851,8 @@ screen/component, change, minor/major, approved by, decision D-NN, task, baselin
 - **Expected first difference:** the prototype is low-fidelity and uses system fonts; the first comparison of the
   built app against these baselines is a **human side-by-side review** (layout, order, texts, states). After the BO
   accepts the first build, its screenshots become the pixel baselines for later regressions (recorded as a DC).
-- **Open point for the user (Phase 03 plan):** visual comparison is not in `tasks.md` / `test-strategy.md` yet.
-  Proposal: add it to T-27 (E2E smoke, 4 projects 360/1366 × AR/EN) at about +0.25 h. Decision needed (time box, D-45).
+- **Decided (user, 2026-12-13, D-52):** visual comparison is added to T-27 (E2E smoke, 4 projects 360/1366 × AR/EN),
+  +0.25 h (tasks.md v0.6, ADR-08 rev 6).
 
 ---
 
@@ -875,6 +875,9 @@ Windows 11, system fonts), each in **Arabic and English** at **360 px and 1366 p
 | SCR-09 Asset not found · Access denied · Page not found | `SCR-09-asset-not-found` · `-access-denied` · `-page-not-found` | F-07, F-01 |
 | DLG-01 … DLG-07 | `DLG-01-nearby-warning` … `DLG-07-unsaved-changes` | F-06, F-04, F-03, F-02 |
 | Component gallery | `GALLERY-components` | all |
+
+**When (user decision, 2026-12-13, D-54):** the visual approval package goes to the BO **with the delivery** of
+Phases 01–03 for the joint review.
 
 **How the BO approves:** look at each screen in both languages (or open the prototype), then record "visual design
 approved" with comments in `decisions-log.md`. Comments become DC-NN items before Phase 04. Approved screenshots

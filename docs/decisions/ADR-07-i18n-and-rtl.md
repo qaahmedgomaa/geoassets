@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Status | **Accepted (pending joint Business Owner review)** |
-| Date | 2026-12-10 (revision 3 — front end unchanged; ASP.NET Core back end) |
+| Date | 2026-12-13 (revision 4 — TypeScript; ArcGIS map labels) |
 | Serves | NFR-02, NFR-03, NFR-04; Q-17, Q-19, Q-21; DQ-01; DR-12 (E-07); E-06; design.md 4.10, 5.3, 5.6b, 5.7 |
 | Related | ADR-01, ADR-02 |
 
@@ -13,6 +13,7 @@
 | 1 | 2026-12-10 | Front-end JSON catalogs from the prototype, plain JS `t()`. |
 | 2 | 2026-12-10 | React front end (ADR-01 rev 2): **react-i18next** with the prototype catalog reused unchanged (same keys, same `{n}` placeholders). |
 | 3 | 2026-12-10 | Back end changed to ASP.NET Core (ADR-01 rev 3). **Front-end decision unchanged** (react-i18next). Only the server-side Riyadh date moves to C# (`TimeZoneInfo` + `TimeProvider`). |
+| 4 | 2026-12-13 | Batch 3: front end in **TypeScript** (ADR-10) — message keys typed from `en.json` so a wrong key fails the type check; map engine is the **ArcGIS SDK** (ADR-02 rev 4): map UI language and basemap label language follow the UI language where the SDK / basemap supports it (**UNVERIFIED**, checked in T-20); otherwise labels are as in the basemap (consequence unchanged). Decision unchanged. |
 
 ## Context
 - Arabic (RTL) is the default; English (LTR) can be chosen at any time; the choice is remembered on the device

@@ -2,8 +2,8 @@
 
 | Item | Value |
 |---|---|
-| Status | **Accepted (pending joint Business Owner review)** |
-| Date | 2026-12-10 (revision 4 — ASP.NET Core stack, ADR-01 rev 3) |
+| Status | **Recommended — user decision to confirm (rev 5)**; rev 4 accepted with Step 2 (D-40); pending joint Business Owner review |
+| Date | 2026-12-13 (revision 5 — licences re-verified, 9 criteria, Oracle production; decision unchanged) |
 | Serves | REQ-AST-07, REQ-AST-04, REQ-MAP-04; BR-03; NFR-06, NFR-07, NFR-08; MSG-08, MSG-31 |
 | Related | ADR-01, ADR-05, ADR-09 |
 
@@ -14,6 +14,36 @@
 | 2 | 2026-12-10 | Node.js: `@fastify/multipart` limits, **sharp** validation, metadata removal, thumbnails. |
 | 3 | 2026-12-10 | LGPL-3.0 libvips in sharp's binaries flagged for licence review; fallback named. |
 | 4 | 2026-12-10 | **ASP.NET Core stack (ADR-01 rev 3).** Built-in multipart / request-size limits; **SkiaSharp (MIT; Skia BSD-3-Clause)** for validation, re-encoding and thumbnails. Licences of .NET image libraries compared; **ImageSharp not chosen** (Six Labors Split License). The libvips LGPL point (L-01) no longer applies. Storage and rules unchanged. |
+| 5 | 2026-12-13 | Batch 3: **licences re-verified at the source** (below); storage options re-checked now that production uses **Oracle** (BLOB option compared again); 9-criteria table; revisit triggers. Decision unchanged: files on disk + SkiaSharp. |
+
+## Licences verified (2026-12-13)
+| Library | Licence found | Source |
+|---|---|---|
+| SixLabors.ImageSharp | **Six Labors Split License 1.0** (June 2022): Apache-2.0 only if used in open-source / source-available software, as a transitive dependency, by a for-profit under **USD 1M** annual gross revenue, or by a non-profit/charity; **"all other scenarios"** → Six Labors Commercial License. Commercial plans from USD 799/year (Boutique) to 4,999/year (Enterprise); a licence key is needed to build. How a government body is classified is unclear → **not chosen** (needs legal review or a paid licence). | [ImageSharp LICENSE](https://github.com/SixLabors/ImageSharp/blob/main/LICENSE), [Six Labors pricing](https://sixlabors.com/pricing/) |
+| SkiaSharp | **MIT** (copyright Xamarin, Microsoft); no revenue clause, no copyleft | [SkiaSharp LICENSE.md](https://github.com/mono/SkiaSharp/blob/main/LICENSE.md) |
+| Skia (native engine inside SkiaSharp) | BSD-3-Clause | Checked 2026-12-10; re-checked at pinning (T-01) |
+| Magick.NET | Apache-2.0 + bundled native licences | Checked 2026-12-10 (not chosen) |
+
+## Options on the 9 criteria (rev 5)
+
+| Criterion | **A. Files on disk + SkiaSharp** | B. Oracle BLOB + SkiaSharp | C. Cloud object storage | D. Files on disk + ImageSharp |
+|---|---|---|---|---|
+| 1. Fit to Features (F-05, BR-03) | High | High | High | High |
+| 2. Organization's technologies | Files on IIS server (usual) | Oracle (theirs) | Not used (UNKNOWN) | — |
+| 3. Team skills | High | High | Low | High |
+| 4. Development and maintenance | Simple; folder in backups | DB grows (10,000 × up to 5 MB); same code must also work on SQLite | Account, keys | Simplest API |
+| 5. Security and performance | Served only through authenticated routes; fast file streaming | Image reads load the database | Network dependency | same as A |
+| 6. Scalability | One server: local folder; several servers: shared folder (ADR-13 trigger) | Shared by design | Best | same as A |
+| 7. Licence / cost | **MIT**, free | Free; Oracle storage | Paid; data residency (TQ-07) | **Commercial licence may be required** |
+| 8. Testing and delivery | Same on dev, demo, production | Two DB paths for large binaries | External service in tests | same as A |
+| 9. Product continuity | Microsoft-maintained SkiaSharp | — | — | Vendor licence terms may change |
+
+**Recommendation: A** (unchanged). **User decision:** *to confirm in this review*.
+
+## Revisit triggers
+- GeoAssets runs on more than one app server (ADR-13) → image folder on a shared path, or Oracle BLOB / object storage (new ADR).
+- More than one image per asset or large volumes (new BO rule) → storage review.
+- SkiaSharp native assets unavailable for the server OS → Magick.NET (licence review first).
 
 ## Context
 - One optional image per asset; JPG or PNG; max 5 MB (= 5,242,880 bytes, P-12); a new image replaces the old one;

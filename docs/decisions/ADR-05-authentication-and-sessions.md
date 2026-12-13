@@ -2,8 +2,8 @@
 
 | Item | Value |
 |---|---|
-| Status | **Accepted (pending joint Business Owner review)** |
-| Date | 2026-12-10 (revision 4 — ASP.NET Core stack, ADR-01 rev 3) |
+| Status | **Recommended — user decision to confirm (rev 5)**; rev 4 accepted by the user with Step 2 (2026-12-10, D-40); pending joint Business Owner review |
+| Date | 2026-12-13 (revision 5 — 9 criteria, .NET 10, organization's identity options; design unchanged) |
 | Serves | REQ-USR-01 … REQ-USR-05; BR-10, BR-12, BR-17, BR-18, BR-19, BR-22; NFR-07, NFR-08; DQ-06, DQ-07; DR-17 (E-02), E-04, E-08 |
 | Related | ADR-01, ADR-02 (CSP for the map), ADR-06, ADR-08, ADR-09, TQ-03, TQ-05, TQ-06 |
 
@@ -14,6 +14,33 @@
 | 2 | 2026-12-10 | Node.js / Fastify: official plugins for sessions, CSRF, headers; `crypto.scrypt`. CSP allows what the map needs (review note d). Lockout-DoS note (TQ-05, review note c). |
 | 3 | 2026-12-10 | Custom Knex session store named; scrypt N=2^16, r=8, p=2 with `maxmem` 128 MiB; CSRF token returned by login and `GET /api/auth/me`. |
 | 4 | 2026-12-10 | **ASP.NET Core stack (ADR-01 rev 3).** Built-in **cookie authentication with a server-side ticket store** (EF Core `Sessions` table), user re-checked on every request, 30-minute idle check on the server; built-in **antiforgery** (header `X-CSRF-TOKEN`); **ASP.NET Core Identity `PasswordHasher`** (PBKDF2-HMAC-SHA512, 210,000 iterations); own small security-headers middleware with the same CSP. **Why not the organization's 7-day JWT** added. Behaviour, rules and API unchanged. |
+| 5 | 2026-12-13 | Batch 3: options re-compared on the **9 criteria** with `context.md`; option E (organization identity provider / Active Directory) added — UNKNOWN whether one exists (Q-C2); runtime .NET 10 (ADR-01 rev 4); session store goes through a repository (`ISessionRepository`) so it runs on SQLite and Oracle (ADR-11); CSP for the map now follows ADR-02 rev 4 (ArcGIS SDK; exact needs UNVERIFIED until T-20); revisit triggers added. **Mechanism unchanged:** cookie + server-side ticket store. |
+
+## Options on the 9 criteria (rev 5)
+
+| Criterion | **A. Cookie auth + server-side ticket store** | B. Organization's JWT, 7-day tokens | C. Short JWT + refresh token + deny-list | E. Organization identity provider (AD / OpenID Connect) |
+|---|---|---|---|---|
+| 1. Fit to Features (F-01, F-02; DQ-06, DQ-07, BR-19) | **Meets all**: deactivation ends access at the next request; exact 30-min idle; logout revokes | **Fails DQ-06 and DQ-07** (token valid up to 7 days; fixed expiry, not idle) | Meets them only with server state (deny-list, refresh store) | Depends: BR-10 says the **Admin** creates accounts in GeoAssets; an external directory changes that rule (BO) |
+| 2. Organization's technologies | Medium: standard ASP.NET Core, not their pattern | **High** (Emana, DT-1) | Medium | UNKNOWN (Q-C2) |
+| 3. Team skills | High (built-in ASP.NET Core) | High | Medium | UNKNOWN |
+| 4. Development and maintenance | ~60 lines own code (ticket store, events) | Simple | Most code (refresh, rotation, revocation) | Integration work, external dependency |
+| 5. Security and performance | Token not readable by JavaScript (`HttpOnly`); CSRF protection needed (built in); one indexed lookup per request | Token often in `localStorage` (XSS can read it); no revocation | Better than B; more moving parts | Strong if available |
+| 6. Scalability | Sessions in the database → works with several app servers once on Oracle (ADR-13) | Stateless | Stateful (deny-list) | Good |
+| 7. Licence / cost | Free (built in, MIT) | Free | Free | Organization's |
+| 8. Testing and delivery | In-process API tests with `FakeTimeProvider` (idle) | Easy | More cases | Needs a test directory |
+| 9. Product continuity | Part of ASP.NET Core 10 LTS | same | same | Organization's |
+
+**Recommendation: A** (unchanged since rev 4). B is the organization's pattern but cannot meet two approved BO rules
+(DQ-06, DQ-07) — details in "Why not the organization's 7-day JWT" below. E is a revisit trigger, not an option now.
+
+**User decision:** *to confirm in this review* (rev 4 was accepted with Step 2, D-40).
+
+## Revisit triggers
+- The organization requires single sign-on or Active Directory for all apps (Q-C2) → new ADR; BR-10 change by the BO.
+- A shared API gateway requires bearer tokens → option C with a per-request user check; DQ-06 / DQ-07 kept.
+- TQ-05 answered "yes" → add lockout per username + IP (T-31).
+- More than one app server (ADR-13) → Data Protection keys must be shared between servers (key folder on a share or
+  in the database).
 
 ## Context
 - Login with username + password; no self-registration (BR-10). Two roles: Admin, Viewer.
@@ -139,6 +166,12 @@ and this **Content Security Policy**, built at start-up from the map settings (A
 | `connect-src` | `'self'` (+ Esri host if the Esri plugin fetches service metadata) | API calls |
 | `font-src` | `'self'` | Self-hosted Noto fonts (ADR-07) |
 | `object-src` / `base-uri` / `form-action` / `frame-ancestors` | `'none'` / `'self'` / `'self'` / `'none'` | Standard hardening |
+
+**Rev 5 note (map engine, ADR-02 rev 4):** the table above was written for Leaflet. With the ArcGIS Maps SDK the
+`img-src` / `connect-src` hosts become the configured Esri or organization ArcGIS hosts (or the OSM tile host in the
+demo), and the SDK may need `worker-src blob:` and other sources — **UNVERIFIED (ADR-02 E11)**. The exact CSP is fixed
+in T-20 after a test run; `script-src` stays `'self'` unless the user accepts an exception in writing (revisit trigger
+of ADR-02).
 
 The CSP applies to the built app served by ASP.NET Core; the Vite dev server is development only. An E2E smoke test
 fails on a CSP violation on the map screens (ADR-08).

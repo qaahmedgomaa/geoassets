@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Status | **Accepted (pending joint Business Owner review)** |
-| Date | 2026-12-10 (revision 4 — simple, reliable delivery: one-command build, reviewer package, clean-machine check) |
+| Date | 2026-12-13 (revision 5 — .NET 10, TypeScript, Oracle migration script; hosting options moved to ADR-13, network to ADR-14) |
 | Serves | Phase 06 gate "app runs from a clean setup"; NFR-01, NFR-07 (HTTPS), NFR-08; Q-11 (cost) |
 | Related | ADR-01, ADR-02, ADR-05, ADR-06, ADR-08, TQ-01, TQ-04, TQ-07, TQ-08, TQ-12 |
 
@@ -14,6 +14,7 @@
 | 2 | 2026-12-10 | Local run with Node.js LTS and npm scripts; container optional (Docker Engine / Podman, not Docker Desktop). |
 | 3 | 2026-12-10 | **ASP.NET Core stack (ADR-01 rev 3).** **Kestrel** locally; **IIS on Windows** with the ASP.NET Core Hosting Bundle for the organization; **Jenkins-compatible build steps** documented; **GitHub Actions** for this repository; **no Docker** (the organization does not use it). |
 | 4 | 2026-12-10 | **Simple, reliable delivery** (user request): one-command developer build/run (`scripts/build.ps1`, `scripts/build.sh`) that builds the React app into `wwwroot` (one process, one URL); **reviewer package** = self-contained single-folder `win-x64` publish, zipped with `START-HERE.txt`, built by GitHub Actions and attached to a **GitHub Release**; **demo mode** (demo data on first run only); **clean-machine check** on a fresh `windows-latest` runner = Phase 06 gate "runs from a clean setup". Local URL changed to `http://localhost:5000`. |
+| 5 | 2026-12-13 | Batch 3: **.NET 10 SDK / Hosting Bundle** (ADR-01 rev 4); build script adds `npm run typecheck` (ADR-10); CI produces the **Oracle idempotent migration script** as an artefact (ADR-11); the reviewer package stays **SQLite**, and uses the map setting of ADR-02 rev 4 (**P-13:** OSM via `WebTileLayer`, no personal Esri key in the zip — to confirm). The "Options — hosting for the organization" table and section 4 (IIS) are now **ADR-13 (deployment architecture)**; HTTPS, proxy and firewall points are **ADR-14 (network configuration)**. This ADR keeps: developer build/run, demo mode, reviewer package, clean-machine check, Jenkins steps, settings. |
 
 ## Context
 - Phase 06 requires the app to run from a clean setup, with documented steps.
@@ -54,7 +55,7 @@ Decision: **A for developers** (one command) and **C for reviewers** (download a
    - If PowerShell blocks scripts: `powershell -ExecutionPolicy Bypass -File scripts\build.ps1 -Run -Demo`.
    - CI calls `scripts/build.sh`, so the script is tested on every push and cannot silently break.
    - The individual steps behind the script (also used by Jenkins and for debugging):
-   - Pinned versions: `global.json` (.NET SDK per TQ-12) and `.nvmrc` (Node LTS).
+   - Pinned versions: `global.json` (.NET 10 SDK, TQ-12 decided) and `.nvmrc` (Node LTS).
    - `npm ci` — front-end and test-tool packages (exact versions from `package-lock.json`).
    - `npm run build` — Vite builds the React app into `src/GeoAssets.Api/wwwroot/`.
    - `dotnet run --project src/GeoAssets.Api -- setup` — creates the data folder and the SQLite database (EF Core
@@ -107,8 +108,9 @@ Decision: **A for developers** (one command) and **C for reviewers** (download a
      If another reverse proxy sits in front, `ForwardedHeaders` with known proxies only (real client IP for logs / TQ-05).
    - Settings per server via environment variables on the app pool or `appsettings.Production.json` outside Git;
      the Esri key (if TQ-08 = yes) as an environment variable.
-   - Moving to **Oracle** later (ADR-01): provider + connection string by configuration, Oracle migrations run as a
-     reviewed SQL script (`dotnet ef migrations script --idempotent`) by the organization's DBA.
+   - **Oracle in production** (ADR-11, rev 5): `Database:Provider = Oracle` + connection string from the app-pool
+     environment; the Oracle migration set's idempotent SQL script (CI artefact) is run by the organization's DBA
+     before the new version starts. *(Section 4 is superseded by ADR-13; kept for history.)*
 5. **Jenkins (organization) — documented steps, same as CI:**
    `dotnet restore` → `dotnet build -c Release` → `dotnet test` (unit + API, coverage) → `npm ci` → `npm run lint` →
    `npm run test:web` → `npm run build` → `npm run e2e` (optional on the build agent) → `dotnet publish` → archive the
