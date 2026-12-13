@@ -30,6 +30,14 @@ Collect, with sources (person, repository, document): existing technologies (fro
 auth, testing, CI/CD, hosting), team skills, infrastructure and network, licences already owned, procurement and
 cost limits, security/compliance and data residency, delivery constraints, time box. Unknown → ask the user.
 
+**Technology choices come from business questions, not from a previous project.** The organization's current
+technology is one input, never the reason on its own. `context.md` **always** ends with an **"Assumptions to confirm
+with the Business Owner"** table: assumption, status (**Open** / Confirmed), the decisions (ADRs) it affects, and
+what changes if it is wrong. Cover at least: who the users are (internal staff, government, public); the deployment
+environment; the database licence (and how cheap a later switch is); licences of domain services (e.g. maps); and
+front-end needs if the product may become public (e.g. SEO / server rendering). Open assumptions are listed in the
+plan's risks and asked before the decision they affect becomes hard to change.
+
 ### Step 1 — Technical decisions (ADRs)
 For each decision (stack, language, database, domain-specific technology such as maps, authentication, file
 storage, i18n, testing, repository/deployment): at least 3 options **including the organization's current
@@ -52,7 +60,8 @@ and what would make us revisit it. Revisions keep history ("Rev N: what changed 
 ### Step 3 — Traceability, test strategy, plan
 1. **Traceability per Feature**: `Feature → REQ/BR/AC → screens/flows → API → tasks → test cases`.
 2. **Test strategy** (follow the qa-testing skill): levels, tools, data, quality gates, Feature and system
-   acceptance.
+   acceptance. It **always** contains the **test-level matrix** (unit, integration, API, E2E — tool per level and
+   why, when each runs).
 3. **Plan for all remaining phases** (`plan.md`):
    - Estimation basis (method, assumptions, AI-assisted factor, ranges, past velocity if any).
    - Time for: environment setup, implementation, code review, testing, bug fixing and retest, release/delivery,
@@ -69,6 +78,9 @@ and what would make us revisit it. Revisions keep history ("Rev N: what changed 
 
 ## Quality checklist
 - [ ] `context.md` exists and every ADR uses it; the organization's technology is in every comparison.
+- [ ] `context.md` has the "Assumptions to confirm with the Business Owner" table (status, decisions affected);
+      no technology is chosen only because a previous project used it.
+- [ ] `test-strategy.md` has the test-level matrix (unit, integration, API, E2E; tool and why; when it runs).
 - [ ] Every factual claim has a source link and date, or is marked UNVERIFIED.
 - [ ] Architecture explained (not only named); four topology choices separate.
 - [ ] Scalability section answers growth, extension, limits and triggers.

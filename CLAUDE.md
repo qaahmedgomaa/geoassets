@@ -67,6 +67,12 @@ Rules:
 - Commits and PRs reference issues with **`Refs #N`**. **Never `Closes` / `Fixes` / `Resolves` for a bug or a
   Feature** (manager review 3): a bug goes Fixed → Retest and is closed by the tester only after the retest passes
   with evidence. A task may be closed by its reviewed PR when its definition of done is met.
+- **Bug evidence (user's requirement, D-78):** the Bug form has an optional "Screenshots / evidence" field. When the
+  AI files a bug with `gh`, it saves the screenshots (PNG, clear names) to `docs/evidence/bugs/BUG-NN/`, commits them
+  and embeds them in the issue body with a repository permalink (commit SHA) so they render; API bugs carry the
+  request and response (no secrets). Evidence is attached **whenever it exists**. Playwright keeps
+  `screenshot: 'only-on-failure'` and `trace: 'retain-on-failure'`. Retest comments include evidence (screenshot or
+  test output) whenever it exists.
 - **Measure during Phases 04–06** (manager review 3): actual vs estimate per task (minutes, from the first minute),
   defects found per phase, and AI usage % per session (from the Claude usage page) — in `WORKLOG.md` and the
   Project fields. No new documents for this.
@@ -86,6 +92,9 @@ Rules:
 - **Oracle status: "designed to allow Oracle", not "supported".** The design avoids SQLite-only features, but nothing
   runs or is tested on Oracle until **T-34** (Oracle migration set + CI job, after delivery, D-67) passes. Never write
   that GeoAssets supports or was tested on Oracle before that.
+- **Technology choices come from business questions, not a previous project** (second reviewer, D-77). Open business
+  assumptions behind the stack (users, deployment, database licence, map licence, public front end / SEO) are in
+  `docs/03-engineering/context.md` section 10 — ask the BO before they become hard to change.
 - BO decisions of 2026-12-13: Arabic search ignores letter variants and diacritics, stored data unchanged (TQ-11 =
   yes → BR-23); no ArcGIS key has to be provided by the BO (TQ-08); time box kept (TQ-10).
 

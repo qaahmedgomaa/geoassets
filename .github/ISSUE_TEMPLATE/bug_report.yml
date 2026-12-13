@@ -9,7 +9,7 @@ body:
         One issue per defect. **Never paste passwords, session cookies, CSRF tokens or API keys.**
         **Closing rule:** a fix references this bug with `Refs #N` — never `Closes` / `Fixes` / `Resolves`.
         After the fix the status is **Fixed → Retest**; the tester closes the bug only when the retest passes,
-        with evidence linked here. Otherwise it is **Reopened**.
+        with evidence (screenshot or test output) in the retest comment. Otherwise it is **Reopened**.
         Severity levels are defined in `docs/03-engineering/test-strategy.md` section 8.1.
   - type: input
     id: feature
@@ -75,8 +75,10 @@ body:
   - type: textarea
     id: evidence
     attributes:
-      label: Evidence
-      description: Screenshots, video, response body or log lines (remove any secrets).
+      label: Screenshots / evidence
+      description: >-
+        Drag screenshots or a short video here. For API bugs paste the request and response.
+        Remove any secrets (passwords, cookies, tokens, keys). Optional.
   - type: dropdown
     id: severity
     attributes:

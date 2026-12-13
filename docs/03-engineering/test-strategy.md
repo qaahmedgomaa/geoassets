@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.2 |
+| Version | 1.3 |
 | Date | 2026-12-13 |
 | Inputs | `requirements.md` v1.4 · `features.md` v1.0 · `design.md` v1.6 · `technical-spec.md` v1.2 · ADR-08 rev 7 · ADR-11 · `plan.md` v2.1 · qa-testing skill |
 | Status | **Complete — pending joint review** |
@@ -12,6 +12,7 @@
 | 0.1 | First version (Step 3). |
 | 0.2 | User review: XSS (TC-19, TC-65), boundary pairs for every limit (TC-87), security negatives (TC-88), Arabic search normalization (TC-89, TQ-11), load test with autocannon in TC-74; defects tracked as GitHub Issues (7.2). |
 | 0.3 | Stack corrected to ASP.NET Core (ADR-01 rev 3, ADR-08 rev 4): server unit + API tests with **xUnit + `WebApplicationFactory` on SQLite + coverlet**; front-end unit tests with Vitest; Playwright and autocannon unchanged. Tools, environments, CI and a few TC wordings updated (TC-03, TC-04, TC-13, TC-21, TC-26, TC-74). **All TC IDs, scope and gates unchanged.** |
+| **1.3** | **2026-12-13** | **Reviewer feedback (D-77) and bug-evidence rule (D-78):** new **2.1 test-level matrix** (unit, integration, API, E2E — tool, why, when it runs; why Playwright and not Cypress / Selenium here); 6.2 bug and retest evidence (`docs/evidence/bugs/BUG-NN/`); 11 Playwright settings `screenshot: 'only-on-failure'`, `trace: 'retain-on-failure'`. Scope, TC IDs and gates unchanged. |
 | **1.2** | **2026-12-13** | **Manager review 3 (D-70):** Plan A scope (v1.1) now written into every section (E2E 2 projects, TC-90 by hand, Oracle only in T-34); **Oracle wording:** tests run on SQLite in this delivery, Oracle is "designed for, not tested" until T-34; **result values** Passed / Failed / Blocked / Not run — a cut never makes a test Passed; Feature and system gates fail on a mandatory test Not run / Failed or a Must requirement not met; **bugs never closed by a commit or PR** (`Refs #N`, Fixed → Retest → Closed by the tester with evidence); actual time and AI usage recorded. |
 | 1.1 | 2026-12-13 | **Plan A scope (D-67):** E2E smoke on **2 projects** (360 px AR, 1366 px EN; the other two by hand in T-43); Oracle repository / API job **after delivery** (T-34) — tests stay provider-independent; TC-90 clean-machine check **by hand** on one other Windows PC; TC-85 not run (F-11 not built). Where sections 2, 9.2, 10 and 11 say otherwise, this row applies. |
 | **1.0** | **2026-12-13** | **Batch 4 (Step 3), following the qa-testing skill:** levels for SQLite **and Oracle**, service unit tests with mocks, visual comparison (D-52); new section 4 **test design rules**; 6.2 **evidence**; section 7 **quality gates** (task, Feature acceptance, Phase 05 entry/exit); bug lifecycle in 8.3; section 9 **system acceptance and release conditions**; TC catalogue moved to section 10, task IDs from `plan.md`; TC-18 / TC-82 follow D-61 (one map engine, no key in any package). Scope options that touch tests: plan.md 7 (O1, O3, O4, O5, O9, O10). |
@@ -43,6 +44,32 @@
 | **Volume** | All Features with the initial volume of NFR-05 (50 user accounts, 10,000 assets seeded) and NFR-06 timings measured on it (TC-74). No concurrent-users test: the input gives no such figure (CR-01) | `seed-10k`, Playwright timings | Phase 04 T-28 (first run), Phase 05 (measured) | Phase 05 exit (NFR-05 / NFR-06) |
 | **Static** | Lint, format, vulnerable dependencies | `dotnet format --verify-no-changes` + .NET analyzers (warnings as errors); ESLint (MIT); `dotnet list package --vulnerable --include-transitive`; `npm audit --omit=dev --audit-level=high` | CI | Task gate |
 | **Release** | Reviewer package on **another Windows PC** without .NET / Node (D-67 O5): download from the GitHub Release, unzip, start, smoke check (TC-90) | By hand, checklist TC-90 | Once per release | **Phase 06 gate** "runs from a clean setup" |
+
+### 2.1 Test-level matrix (summary of the table above, D-77)
+
+| Level | Proves | Tool | When it runs |
+|---|---|---|---|
+| **Unit** | Rules and services in isolation (mocked repositories); front-end pure logic | xUnit + NSubstitute; Vitest | Every push (local + CI job 1) |
+| **Integration** | Repository code on a real `GeoAssetsDbContext`: constraints, transactions | xUnit on **SQLite** (Oracle only from T-34) | Every push (CI job 1); Oracle job after delivery (T-34) |
+| **API** | Every endpoint in-process: status codes, MSG IDs, business rules, permissions, security headers | xUnit + `WebApplicationFactory` on SQLite | Every push (CI job 1) |
+| **E2E** | Main flows in the real browser on the published app (2 projects: 360 px AR, 1366 px EN) + visual comparison | Playwright Test | Every push (CI job 2); visual assertions after the BO accepts the screens |
+| Manual / volume / release | What tools cannot judge; NFR timings; clean machine | Checklists, `seed-10k`, TC-90 | Phase 05; once per release |
+
+**Why Playwright for E2E here, and not Cypress or Selenium** (official pages checked 2026-12-13):
+- **Playwright** runs Chromium, Firefox and WebKit from one runner ("Playwright can run tests on Chromium, WebKit
+  and Firefox browsers" — https://playwright.dev/docs/browsers), so the same tests can later cover the Safari
+  engine named in NFR-01. It has its own test runner, screenshot assertions (D-52 visual comparison) and a **trace
+  viewer** with log, network, console and DOM snapshot per step (https://playwright.dev/docs/trace-viewer-intro) —
+  the failure evidence of 6.2. Apache-2.0 (technical-decisions.md section 2). It is already used for the prototype
+  checks in Phase 02.
+- **Cypress:** "Chrome-family browsers (including Edge and Chrome for Testing) and Firefox, plus experimental WebKit"
+  (https://docs.cypress.io/app/guides/cross-browser-testing; "WebKit support is experimental" —
+  https://docs.cypress.io/app/references/launching-browsers). Safari-engine coverage would rest on an experimental feature.
+- **Selenium WebDriver** is "an umbrella project for a range of tools and libraries" (https://www.selenium.dev/documentation/):
+  it drives browsers but brings no test runner, screenshot comparison or trace viewer of its own, and waiting is
+  set up in the test code (implicit wait default `0`; explicit waits are "loops added to the code" —
+  https://www.selenium.dev/documentation/webdriver/waits/). More code to build and keep stable in a 2-day time box.
+- The choice is ADR-08 (user decision D-58); this list explains it and does not change it.
 
 **Coverage target** (reported by coverlet, not a hard gate): ≥ 85 % lines for `GeoAssets.Application` (rules and services);
 100 % of routes in the permission matrix (hard gate via TC-20).
@@ -118,11 +145,12 @@ Evidence is kept so that another person can check each result without re-running
 | Level | Evidence | Where |
 |---|---|---|
 | Unit, repository, API | CI run link + test report (TRX / JUnit) + coverage report (SQLite; Oracle from T-34) | CI artefacts; link in `docs/05-testing/results/automated.md` |
-| E2E, visual | Playwright HTML report; screenshots; traces on failure | CI artefacts; selected screenshots in `docs/05-testing/results/screenshots/` |
+| E2E, visual | Playwright HTML report; **screenshot and trace of every failing test** (section 11 settings) | CI artefacts; selected screenshots in `docs/05-testing/results/screenshots/` |
 | Manual TC | Checklist row: date, tester, build / commit, browser + version, device, width, language, role, result, notes; screenshot for each failed or visual check | `docs/05-testing/results/TC-NN.md` (one file per manual TC) |
 | Volume / performance | Data volume, device, CPU, browser, network, server setup, measured times | `docs/05-testing/results/TC-74-performance.md` |
 | Exploratory | Charter, time box, notes, bugs raised | `docs/05-testing/results/exploratory-F-NN.md` |
-| Bug | GitHub Issue (template), linked TC, fix commit, retest result | GitHub Issues; listed in the test report |
+| Bug | GitHub Issue (form field "Screenshots / evidence"), linked TC, fix commit, retest result. Screenshots (PNG, clear names) committed to `docs/evidence/bugs/BUG-NN/` and embedded in the issue body with a repository permalink so they render; API bugs: request + response. Attached **whenever evidence exists** (D-78) | GitHub Issues; `docs/evidence/bugs/`; listed in the test report |
+| Retest | Retest comment on the bug with evidence whenever it exists: screenshot of the fixed behaviour or test output (CI run link / passing test log) (D-78) | Bug issue comment; screenshots in `docs/evidence/bugs/BUG-NN/` |
 | Release | TC-90 checklist with console log and screenshots, SHA-256 | `docs/06-release/` |
 
 **Result values** (qa-testing): **Passed** · **Failed** · **Blocked** · **Not run**. A test not executed — for any
@@ -386,6 +414,19 @@ T-34 (after delivery) adds the **Oracle** repository + API job (Oracle Database 
 schema, TQ-15). The organization's Jenkins pipeline
 uses the same steps (ADR-09).
 A red pipeline blocks merging. Playwright traces and screenshots are kept as artefacts on failure.
+
+**Playwright settings (D-78), set when the config is created in T-27** (no `playwright.config.ts` exists yet —
+Phase 04 has not started):
+
+```ts
+use: {
+  screenshot: 'only-on-failure',   // every failing E2E test produces a screenshot
+  trace: 'retain-on-failure',      // and a trace (log, network, console, DOM per step)
+}
+```
+
+Both values are documented options (https://playwright.dev/docs/test-use-options, checked 2026-12-13). The
+screenshot or trace of a failure is what is attached to its bug (6.2).
 
 `release.yml` on a version tag `v*`: full suite → reviewer package (self-contained `win-x64` zip + START-HERE.txt +
 SHA-256) → GitHub Release asset; the clean-machine check TC-90 is then done by hand (D-67 O5).

@@ -27,6 +27,10 @@ and actual progress against the plan. The tracker is **used**, not only document
   `Fixes`, `Resolves`) for **bugs** or **Features**: a merge must not close them. A bug fix sets the bug to
   **Fixed → Retest**; the tester closes it only after the retest passes with evidence. A task may be closed by its
   reviewed pull request (`Closes #N`) only when its definition of done is met.
+- The Bug form has an optional **"Screenshots / evidence"** field (drag screenshots or a short video; for API bugs
+  paste the request and response). A bug filed from the command line gets the same: screenshots committed to the
+  project's per-bug evidence folder and embedded in the body with a repository permalink so they render (qa-testing,
+  "Bug evidence"). **Retest comments** include evidence (screenshot or test output) whenever it exists.
 
 ## Statuses
 - **Feature:** Backlog → Ready (requirements + design + plan approved) → In Progress → In Test → Done (accepted);
@@ -51,7 +55,8 @@ visual check against the approved design; regression of related Features passed;
   related Features, close again. History stays in the issue timeline.
 - Business change → Change Request with impact analysis (see business-analysis skill); affected Done Features
   are reopened.
-- Nothing is closed without evidence (test results, CI link, screenshots).
+- Nothing is closed without evidence (test results, CI link, screenshots). Evidence that exists is always attached
+  to the bug and to its retest comment — never only described.
 - A test that was not run is **Not run**, never Passed; a Feature with a mandatory test Not run or Failed, or a
   Must requirement not met, is **not Done** — whatever the time pressure.
 

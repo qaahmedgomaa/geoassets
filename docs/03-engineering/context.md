@@ -2,10 +2,10 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.1 |
+| Version | 1.2 |
 | Date | 2026-12-13 |
 | Purpose | What we know about the organization's technology, people, infrastructure and limits **before** any technology is compared. Every ADR uses this page (solution-design skill, rule 1). |
-| Status | **Complete — reviewed by the user (2026-12-13); pending joint review.** v1.1: TQ-13 … TQ-15 sent; Q-C1 still open. |
+| Status | **Complete — reviewed by the user (2026-12-13); pending joint review.** v1.1: TQ-13 … TQ-15 sent; Q-C1 still open. v1.2: section 10 "Assumptions to confirm with the BO" (reviewer feedback, D-77). |
 
 **How to read the "Source" column.** `DT-1` = answer of a back-end developer of the organization from the "Emana"
 repository, relayed by the user on 2026-12-10 (TQ-09, decisions-log D-41). `U-QA` = the user's own QA work on the
@@ -108,3 +108,21 @@ web page, link and date in the row. Anything without a source is marked **UNKNOW
 | **TQ-13** | Does the organization have **ArcGIS Online or ArcGIS Enterprise**, and may GeoAssets use it in **production** (or must it buy a Location Platform plan)? | **BO** | Free developer account for dev/demo only; production map licence open | ADR-02 — **Sent 2026-12-13, default applied (D-63)** |
 | **TQ-14** | **Network:** must field staff reach GeoAssets from outside the office network (mobile data)? Is there a reverse proxy / WAF? Can users' browsers reach Esri's cloud? | **BO** / organization IT | Internal + published through the organization's reverse proxy over HTTPS; browsers may reach Esri hosts | ADR-14, ADR-02 — **Sent 2026-12-13, default applied (D-63)** |
 | **TQ-15** | **Oracle:** production version (19c / 23ai / 26ai) and edition; is a test schema available for CI, or may CI use Oracle Database Free? Are Oracle Spatial functions licensed? | DT | Oracle Database Free in CI only; no spatial column used | ADR-11, ADR-08 — **Sent 2026-12-13, default applied (D-63)** |
+
+## 10. Assumptions to confirm with the BO (reviewer feedback, D-77)
+
+**Lesson (second reviewer, 2026-12-13):** technology choices must come from **business questions**, not from a
+previous project. The stack follows the organization's current technology (section 1, DT-1) because the
+organization's team will maintain it (Q-C4); the business assumptions below were never asked as such. They stay
+**Open** until the BO answers. The current choices stay in force meanwhile; an answer that differs triggers a
+review of the decisions in the last column.
+
+| ID | Assumption (current default) | Question for the BO | Status | Decisions it affects |
+|---|---|---|---|---|
+| AS-01 | **Users:** internal staff of a government organization only (50 accounts, NFR-05; local accounts, BR-10); no public users | Who uses GeoAssets — only the organization's staff, other government bodies, or the public? | **Open** | ADR-05 (accounts, sessions), ADR-14 (network exposure), ADR-10 (front end), NFR-05 scale |
+| AS-02 | **Deployment environment:** the organization's Windows servers with IIS, published through its reverse proxy (DT-1; TQ-14 default) | Where will GeoAssets run in production — organization servers, a government cloud, or another host? | **Open** (TQ-14 sent, default applied) | ADR-09, ADR-13, ADR-14 |
+| AS-03 | **Database licence:** Oracle in production, the organization's current database (DT-1); SQLite for dev/demo | Will production use the organization's existing Oracle licence, or may it use a free database such as PostgreSQL? | **Open** (TQ-15 asks the version only) | ADR-11, ADR-03/-04 (no spatial column), T-34. **EF Core keeps a switch cheap now:** the data access goes through EF Core with provider-independent code (ADR-11), so a provider change is a new provider package + migration set — cheap before go-live, costly after |
+| AS-04 | **Map licence:** free ArcGIS developer account for dev/demo only; production licence open | Does the organization have ArcGIS Online / Enterprise that GeoAssets may use in production, or must a plan be bought (or an open map engine used)? | **Open** (TQ-13 sent, default applied) | ADR-02 (ArcGIS vs Leaflet fallback, D-61) |
+| AS-05 | **Front end:** internal single-page React app behind login; no search-engine indexing needed | If GeoAssets (or a part of it) becomes **public**, must pages be found by search engines (SEO)? | **Open** | ADR-10. If yes: a server-rendering framework (e.g. Next.js for React, or SvelteKit) would be studied then — not built now (keep it simple, CLAUDE.md) |
+
+The answers go to `decisions-log.md`; an answer that differs from the default is a re-planning trigger (plan.md).

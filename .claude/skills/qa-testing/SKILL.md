@@ -15,10 +15,17 @@ ready to release. "No critical bugs" alone never means "complete".
 - Test case fields: ID, Feature, REQ/BR/AC, type (unit/API/E2E/manual), preconditions, data, steps, expected result,
   automation status.
 - Choose the lowest level that proves the rule (unit → API → E2E → manual).
+- **Test-level matrix — always, in every test strategy.** A short table with one row per level — **unit,
+  integration, API, E2E** (plus manual / visual where used): what the level proves, the **tool per level and why it
+  was chosen over the main alternatives** (facts verified at the official source), and **when it runs** (every push,
+  nightly, per phase, per release). A strategy without this matrix is not complete.
 
 ## Execution and evidence
 - Execute per Feature; record results in `docs/05-testing/results/` (or the tracker): TC, build/commit, environment,
   date, result, evidence (CI run link, screenshot, response), tester.
+- **Every failing automated UI test leaves evidence:** configure the E2E runner to keep a screenshot and a trace on
+  failure (e.g. Playwright `screenshot: 'only-on-failure'`, `trace: 'retain-on-failure'`), so the failure can be
+  attached to a bug without re-running it.
 - Visual checks: automated visual regression against approved baselines catches unintended changes in layout,
   spacing, colors and missing elements; a **human** reviews every difference and also checks what tools cannot judge:
   overall look and balance, readability, meaning of texts, real data, RTL feel, focus and motion behavior.
@@ -33,6 +40,15 @@ actual, evidence, severity (Critical / High / Medium / Low), priority. Lifecycle
 Fixed → Retest → Closed / Reopened. Every fixed bug gets a regression test at the lowest useful level.
 A fix references the bug with `Refs #N` — **never a closing keyword**; merging the fix sets the bug to Fixed →
 Retest, not Closed. Only the tester closes it, after the retest passes with evidence.
+
+**Bug evidence — attach it whenever it exists.**
+- UI bugs: screenshot(s) or a short video; API bugs: the request and the response (status, body). Never secrets
+  (passwords, cookies, tokens, keys).
+- When the AI files a bug from the command line: save the screenshots as PNG with clear names (e.g.
+  `01-steps-form-filled.png`, `02-actual-error.png`) in the project's per-bug evidence folder, commit them, and
+  embed them in the issue body with a **repository permalink** (commit SHA) so they render and never break.
+- **Retest comments** also carry evidence whenever it exists: a screenshot of the fixed behaviour or the test output
+  (CI run link or the passing test's log). A retest without evidence does not close the bug.
 
 ## Regression
 On every change: full automated suite in CI. Before closing a Feature: its tests + tests of related Features.
