@@ -2,4 +2,7 @@
   <ItemGroup>
     <ProjectReference Include="..\GeoAssets.Application\GeoAssets.Application.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+  </ItemGroup>
 </Project>
