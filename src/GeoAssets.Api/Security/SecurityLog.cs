@@ -16,4 +16,7 @@ public static partial class SecurityLog
 
     [LoggerMessage(EventId = 1004, Level = LogLevel.Information, Message = "Security: first Admin created, user {UserId} ({UsernameKey})")]
     public static partial void FirstAdminCreated(ILogger logger, int userId, string usernameKey);
+
+    [LoggerMessage(EventId = 1010, Level = LogLevel.Information, Message = "Security: user {TargetId} {Action} by {ActorId}")]
+    public static partial void UserChanged(ILogger logger, int targetId, string action, int actorId);
 }
