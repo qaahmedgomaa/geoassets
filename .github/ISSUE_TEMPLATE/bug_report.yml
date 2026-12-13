@@ -1,13 +1,26 @@
 name: Bug report
-description: Report a defect found in GeoAssets (see docs/03-engineering/test-strategy.md, section 7).
+description: Report a defect found in GeoAssets (see docs/03-engineering/test-strategy.md, section 8).
 title: "[Bug] "
-labels: ["bug", "needs-triage"]
+labels: ["type:bug", "bug", "needs-triage"]
 body:
   - type: markdown
     attributes:
       value: |
         One issue per defect. **Never paste passwords, session cookies, CSRF tokens or API keys.**
-        Severity levels are defined in `docs/03-engineering/test-strategy.md` section 7.1.
+        Severity levels are defined in `docs/03-engineering/test-strategy.md` section 8.1.
+  - type: input
+    id: feature
+    attributes:
+      label: Feature
+      description: The Feature (F-NN) the defect belongs to — link its issue.
+      placeholder: "F-02 (#2)"
+    validations:
+      required: true
+  - type: input
+    id: task
+    attributes:
+      label: Task (if known)
+      placeholder: "T-07 (#20)"
   - type: input
     id: related
     attributes:
@@ -78,3 +91,5 @@ body:
     attributes:
       label: Found by test case
       placeholder: "TC-32 or exploratory"
+    validations:
+      required: true

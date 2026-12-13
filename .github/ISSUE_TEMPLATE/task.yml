@@ -1,0 +1,52 @@
+name: Task
+description: A planned task (T-NN, at most 2 h) from docs/03-engineering/plan.md — a sub-issue of its Feature.
+title: "[T-NN] "
+labels: ["type:task"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Add this issue as a **sub-issue** of its Feature and set "blocked by" for its dependencies.
+        Definition of done: tests first and passing in CI, code reviewed by the user, design-system rules followed,
+        affected docs updated, actual time recorded.
+  - type: input
+    id: task_id
+    attributes:
+      label: Task ID
+      placeholder: "T-16"
+    validations:
+      required: true
+  - type: input
+    id: feature
+    attributes:
+      label: Feature
+      placeholder: "F-04 (or Cross-cutting)"
+    validations:
+      required: true
+  - type: textarea
+    id: work
+    attributes:
+      label: Work
+    validations:
+      required: true
+  - type: input
+    id: covers
+    attributes:
+      label: Covers (REQ / BR / NFR / DR)
+  - type: input
+    id: tests
+    attributes:
+      label: Tests first (TC IDs)
+    validations:
+      required: true
+  - type: input
+    id: depends
+    attributes:
+      label: Blocked by (task IDs)
+  - type: input
+    id: estimate
+    attributes:
+      label: Estimate (min) and planned day
+      placeholder: "25 min (AI 10 + human 15), D1"
+    validations:
+      required: true

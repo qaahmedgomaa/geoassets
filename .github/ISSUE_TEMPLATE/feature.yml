@@ -1,0 +1,53 @@
+name: Feature
+description: A unit of business value (F-NN) from docs/01-business-analysis/features.md.
+title: "[F-NN] "
+labels: ["type:feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One issue per Feature. Its tasks are **sub-issues**. Status flow (project-tracking skill):
+        Backlog → Ready → In Progress → In Test → Done (accepted); Blocked; Reopened.
+  - type: input
+    id: feature_id
+    attributes:
+      label: Feature ID
+      placeholder: "F-04"
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority (Business Owner's words)
+      options: ["Must", "Should", "Could"]
+    validations:
+      required: true
+  - type: textarea
+    id: value
+    attributes:
+      label: Goal / user value and roles
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Requirements, business rules, acceptance criteria, NFRs
+      description: REQ / BR / AC / NFR IDs (requirements.md, features.md).
+    validations:
+      required: true
+  - type: input
+    id: design
+    attributes:
+      label: Screens / dialogs / flows
+      placeholder: "SCR-06, DLG-01, FLOW-02"
+  - type: textarea
+    id: tests
+    attributes:
+      label: Test cases (checklist)
+      description: From traceability-matrix.md section 0. Feature is Done only when all pass with evidence.
+      placeholder: "- [ ] TC-38 A"
+  - type: input
+    id: sources
+    attributes:
+      label: Sources
+      placeholder: "input sentence, Q-NN, DQ-NN, D-NN"

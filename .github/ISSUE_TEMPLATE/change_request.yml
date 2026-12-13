@@ -1,0 +1,40 @@
+name: Change Request
+description: A change to approved scope (CR-NN) — see requirements.md section 12 (change management).
+title: "[CR-NN] "
+labels: ["type:cr"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Status flow: Proposed → Impact analysed → Approved / Rejected → Implemented → Verified.
+        Only the Business Owner approves. Affected Done Features are reopened.
+  - type: input
+    id: cr_id
+    attributes:
+      label: CR ID
+      placeholder: "CR-03"
+    validations:
+      required: true
+  - type: input
+    id: requested_by
+    attributes:
+      label: Requested by and date (source)
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Requested change and reason
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact analysis
+      description: Affected Features, REQ / BR, screens, tasks, tests; effort and time-box impact.
+    validations:
+      required: true
+  - type: input
+    id: decision
+    attributes:
+      label: Decision (who, when, decisions-log ID)
