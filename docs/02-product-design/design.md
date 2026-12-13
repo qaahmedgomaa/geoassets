@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.6 |
+| Version | 1.7 |
 | Date | 2026-12-13 |
 | Input | `docs/01-business-analysis/features.md` v1.0 (F-01 … F-11) and `requirements.md` v1.4 (v1.0 **Approved**, D-27; v1.4 pending BO confirmation in the joint review), `clarifications.md`, Business Owner answers to DQ-01 … DQ-10, `decisions-log.md` |
 | Outputs | This document (sections 0–11) · `design-system.md` (tokens, components C-01 … C-37, patterns) · `edge-cases.md` (edge-case matrix per Feature, DQ-11) · `review-findings.md` (DR-01 … DR-51) · clickable prototype `prototype/index.html` with component gallery (`#/gallery`) · visual baselines `screens/` (92 screenshots) · `tools/` (capture and check scripts) |
@@ -19,6 +19,7 @@
 | 1.4 | 2026-12-10 | Enhancement DR-19 (design decision, no business rule change): show/hide toggle on every password field (SCR-01, DLG-05). New UI guideline 5.6c; SCR-01 and DLG-05 updated; NFR-09 coverage updated. |
 | 1.4a | 2026-12-10 | Status changed to "Complete — pending joint review with Phases 01 and 03" after the Business Owner's voice message of 2026-12-10, 19:30 (see section 9). No content change. |
 | 1.5 | 2026-12-13 | CR-02 (manager review): taking the photo with the phone camera is **Could** (F-11), like "My location" (DQ-04); the Must image field is a file choice. The prototype keeps `capture="environment"` as a demonstration of the Could item. No other change. |
+| 1.7 | 2026-12-13 | **User's visual review (closing point 2 of review 3, D-72):** VR-01 → BUG-01 + DC-02 (date picker, 5.6b, C-07); VR-02 → DC-01 (toast, 4.x, 5.9, C-21); VR-03 camera input `accept="image/*"`, phone test route, decision pending (F-11 unchanged); VR-04 → BUG-02 (long text, C-09). DC register opened (10.1). 12 baselines re-captured (`screens/README.md`). |
 | 1.6 | 2026-12-13 | **Batch 2 (product-design skill, all steps).** New section 0 Feature map (Feature → screens/dialogs → flows → roles). Every screen and dialog lists its Features/REQ and the design-system components it uses. New `design-system.md` (tokens with contrast ratios, 37 components with all states, 8 patterns) and component gallery in the prototype. New `edge-cases.md` (matrix per Feature; new design question **DQ-11**, concurrent changes). Quality evaluation (Nielsen's 10 + WCAG 2.1 AA basics + automated checks): DR-20 … DR-51 in `review-findings.md`; small ones fixed in the prototype and here (e.g. amber text colour, control borders, keyboard row links, dialog focus, error linking, "Filters (n)", Edit/Delete at the bottom on phones). **F-11 (Could)** marked everywhere: "My location" and a separate "Take photo with camera" control. MSG-40 "Page not found" added (P-10, DR-51). New section 10 Design change control (DC-NN, visual regression + human review) and section 11 Visual approval package (screenshots AR/EN × 360/1366 px). The old 1.4 status-only row is renamed 1.4a (two rows had the same number). |
 
 Design principles (from the requirements):
@@ -387,7 +388,7 @@ The decisions are applied in the flows (section 2), screens (section 4) and prot
 - **Direction:** the whole page uses `dir="rtl"` in Arabic and `dir="ltr"` in English. Layout mirrors (menu, alignment, icons with direction such as arrows). See 5.7.
 - **Loading state:** a light placeholder ("Loading…" / «جارٍ التحميل…») in the content area; buttons that submit show a busy state and cannot be pressed twice.
 - **Error state:** if the server cannot be reached or returns an error, show MSG-28 with a "Try again" button. Data already typed in a form is kept.
-- **Success:** a short message (toast) that says what happened (DR-09). Always in the same place: top of the content area, just below the app header (5.9, DR-03). Closes by itself after ~4 s.
+- **Success:** a short message (toast) that says what happened (DR-09). Always in the same place: top of the content area, just below the app header, at the reading-start corner (5.9, DR-03, DC-01). Closes by itself after ~5 s or with ✕.
 - **Session end:** any request refused because the session ended (logout, timeout, deactivation) sends the user to SCR-01 with MSG-05. (DQ-06, DQ-07)
 - **Dates:** DD/MM/YYYY, Gregorian, Asia/Riyadh. (NFR-04)
 - **Messages** use the IDs of the message catalog in 4.10.
@@ -665,7 +666,7 @@ Button content (text and icon) is always centered vertically and horizontally, f
 
 ### 5.6b Dates (DR-12, NFR-04)
 - Every date is shown **and entered** as DD/MM/YYYY (Gregorian, Asia/Riyadh), in Arabic and in English. This includes date filter fields, not only displayed values.
-- Do not rely on the browser's own date field, because it shows the format of the device (often MM/DD/YYYY). Use a field that always shows DD/MM/YYYY; a calendar picker is allowed only if it also shows DD/MM/YYYY.
+- Do not rely on the browser's own date field for display, because it shows the format of the device (often MM/DD/YYYY). The field always shows DD/MM/YYYY; the browser's calendar is used **only as the picker** behind it (DC-02, VR-01): a click anywhere on the field, the calendar button, Alt+↓ or F4 opens it, and the chosen date is written as DD/MM/YYYY (C-07).
 - Date fields are left-to-right in both languages, with the placeholder "DD/MM/YYYY". A date that is not real (e.g. 31/02/2026) or not in this format shows MSG-39.
 
 ### 5.6c Password fields (DR-19)
@@ -689,10 +690,11 @@ Button content (text and icon) is always centered vertically and horizontally, f
 - Not used for reactivate user (DQ-08).
 
 ### 5.9 Success messages (toasts) (DR-03, DR-09)
-- **One position for all success messages:** at the top of the content area, just below the app header. The app header stays at the top when the page scrolls, and the toast stays just below it. A toast never covers the header, the menu or another control.
-- Same look for all: green background, white text, full width of the content area.
+- **One position for all success messages:** at the top of the content area, just below the app header. The app header stays at the top when the page scrolls, and the toast stays just below it. A toast never covers the header or the menu.
+- **Position (DC-01, VR-02):** at the **reading-start corner** of that area — right in Arabic, left in English. It floats over the page for a moment; it does not push the page down.
+- Same look for all: green background, white text, **compact — sized to the message** (max 420 px), with a close button ✕.
 - The text says what happened (MSG-10, MSG-12, MSG-30, MSG-33 … MSG-38); there is no generic "Saved".
-- It closes by itself after about 4 seconds and is announced to screen readers (`role="status"`).
+- It closes by itself after about **5 seconds** (paused while pointed at or focused) or with ✕, and is announced to screen readers once (`role="status"`, `aria-live="polite"`).
 - Errors are not toasts: field errors appear under the field, and other errors in a message box (5.6).
 
 ---
@@ -792,7 +794,7 @@ These are not design decisions. They are limits of the prototype or technical ch
 | E-04 | DQ-07 | Session timeout | Decide the inactivity timeout value and mechanism (ADR). |
 | E-05 | Q-11, NFR-10 | Map service and technology | Choose a map that covers Saudi Arabia, supports marker grouping (SCR-04) and fits licensing and cost (ADR). |
 | E-06 | 5.3 | Font | Choose the final Arabic + Latin font. |
-| E-07 | DR-12, 5.6b | Date fields | Use a date field or picker that always shows DD/MM/YYYY, whatever the device settings. |
+| E-07 | DR-12, 5.6b, DC-02 | Date fields | A text field that always shows DD/MM/YYYY, whatever the device settings, with a calendar picker behind it (C-07). |
 | E-08 | DQ-10 (DR-14), BR-22 | Username letter case | Compare usernames ignoring letter case on the server (uniqueness on create/edit, and login), e.g. with a case-insensitive unique index. Passwords stay case-sensitive. |
 
 ---
@@ -802,7 +804,7 @@ These are not design decisions. They are limits of the prototype or technical ch
 | Item | Value |
 |---|---|
 | Status | **Complete — pending joint review with Phases 01 and 03** (not yet Approved) |
-| Version | 1.6 |
+| Version | 1.7 |
 | Date | 2026-12-13 |
 | Approver (Business Owner) | |
 | Approval date | |
@@ -834,8 +836,12 @@ screen or text, or any change to an approved one, is a **design change** `DC-NN`
 | 5 Implement | Developer | Build from the updated design; update the visual baseline of the affected screens in the same pull request (`Refs #DC issue`). |
 | 6 Verify | Tester + human reviewer | Visual check (10.2) and the edge cases of the screen. Close the DC. |
 
-DC register: a table "Design changes" is added to this section when the first DC is raised (columns: DC-NN, date,
-screen/component, change, minor/major, approved by, decision D-NN, task, baseline updated).
+**Design changes (register)**
+
+| DC | Date | Screen / component | Change | Class | Requested / approved | Decision | Task · tracker | Baseline updated |
+|---|---|---|---|---|---|---|---|---|
+| DC-01 | 2026-12-13 | C-21 Toast (all success messages) | Full-width bar → compact toast at the reading-start corner, ~5 s, close button, persistent live region | Major (visible) | Requested by the user (visual review VR-02); **BO approval pending** (joint review) | D-72 | T-08 · [#56](https://github.com/qaahmedgomaa/geoassets/issues/56) | GALLERY ×4 |
+| DC-02 | 2026-12-13 | C-07 DateField (filters SCR-03, SCR-04) | Calendar picker added behind the DD/MM/YYYY text field (fix of BUG-01) | Major (visible) | Requested by the user (visual review VR-01); **BO approval pending** | D-72 | T-08, T-18, T-23 · [#55](https://github.com/qaahmedgomaa/geoassets/issues/55) | GALLERY ×4; SCR-03 list / empty, SCR-04 map / error at 1366 px (AR, EN) |
 
 ### 10.2 Visual regression and human review
 - **Baselines:** the approved screenshots in `screens/` (section 11). Name: `<SCR|DLG>-<nn>-<name>_<ar|en>_<360|1366>.png`.

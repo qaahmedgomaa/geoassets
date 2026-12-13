@@ -29,9 +29,9 @@
 | 01 | **Feature register F-01 … F-11** (v1.0) | [`docs/01-business-analysis/features.md`](01-business-analysis/features.md) | Pending joint review |
 | 01 | Requirements specification **v1.4** (by Feature; CR-01 … CR-03; change management §12) | [`docs/01-business-analysis/requirements.md`](01-business-analysis/requirements.md) | v1.0 **Approved** (2026-12-10); v1.1 … v1.4 changes pending BO confirmation |
 | 01 | Consultative proposals PRO-01 … PRO-18 (v1.0) | [`docs/01-business-analysis/proposals.md`](01-business-analysis/proposals.md) | For the BO — not in scope until accepted |
-| 02 | Product design **v1.6** (Feature map, flows, screens, messages, design-change control, visual approval package) | [`docs/02-product-design/design.md`](02-product-design/design.md) | Complete — pending joint review |
-| 02 | Design system v1.0 (tokens, C-01 … C-37, patterns) · edge-case matrix v1.0 | [`design-system.md`](02-product-design/design-system.md) · [`edge-cases.md`](02-product-design/edge-cases.md) | Complete — pending joint review |
-| 02 | **Visual approval package** — 23 views × AR / EN × 360 / 1366 px | [`docs/02-product-design/screens/`](02-product-design/screens/) | **Waiting for the human visual review (section 7) and BO approval** |
+| 02 | Product design **v1.7** (Feature map, flows, screens, messages, design-change control, visual approval package) | [`docs/02-product-design/design.md`](02-product-design/design.md) | Complete — pending joint review |
+| 02 | Design system v1.1 (tokens, C-01 … C-37, patterns) · edge-case matrix v1.0 | [`design-system.md`](02-product-design/design-system.md) · [`edge-cases.md`](02-product-design/edge-cases.md) | Complete — pending joint review |
+| 02 | **Visual approval package** — 23 views × AR / EN × 360 / 1366 px | [`docs/02-product-design/screens/`](02-product-design/screens/) | Visual review 1 done by the user: [findings VR-01 … VR-04](reviews/visual-review-01-2026-12-13.md) in Retest; then BO approval |
 | 02 | Clickable prototype + component gallery (`#/gallery`) | [`docs/02-product-design/prototype/index.html`](02-product-design/prototype/index.html) | Demo logins: `admin` / `admin1234`, `viewer` / `viewer1234` |
 | 02 | Design review findings DR-01 … DR-51 (incl. Nielsen + WCAG 2.1 AA evaluation) | [`docs/02-product-design/review-findings.md`](02-product-design/review-findings.md) | Fixed, or deferred and linked to tasks (B5, GitHub); DR-11 for the BO |
 | 02 | Automated prototype test report | [`docs/02-product-design/prototype-test-report.md`](02-product-design/prototype-test-report.md) | Retest passed |
@@ -143,7 +143,7 @@ or until you answer.
 | # | Decision | Where | Proposed default | Who |
 |---|---|---|---|---|
 | A-1 | Approve **Phase 01** (features v1.0, requirements v1.4: confirm the v1.1 … v1.4 changes incl. CR-01 … CR-03) | requirements.md §11 | Approve | BO |
-| A-2 | Approve **Phase 02** (design v1.6, design system, prototype, review findings) **incl. the visual approval** after the human visual review (section 7) | design.md §9, §11 | Approve | BO |
+| A-2 | Approve **Phase 02** (design v1.7, design system v1.1 incl. DC-01 / DC-02, prototype, review findings) **incl. the visual approval** after the human visual review (section 7) | design.md §9, §11 | Approve | BO |
 | A-3 | Approve **Phase 03** (context, ADRs, spec v1.2, traceability v1.0, test strategy v1.2, plan v2.1, tracking) | technical-decisions.md | Approve, with the answers below | BO / M |
 | A-4 | **DR-10:** asset number not shown on the Add form, read-only on Edit (requirements v1.2) | requirements.md v1.2 | Accept | BO |
 | A-5 | **DR-11:** asset name has no minimum length (1 character accepted) | design.md §9 | Accept (rule BR-13 unchanged) | BO |
@@ -234,6 +234,10 @@ Automated checks do not replace this review: the design and the user experience 
 2. Component gallery: same file, add **`#/gallery`** to the address (works without logging in) — every design-system
    component in every state, in the current language and direction.
 3. Mobile width: browser developer tools → device toolbar → 360 px wide; desktop: 1366 px.
+   **Real phone** (camera, touch, real fonts): on this PC run `node docs/02-product-design/tools/serve-prototype.js`
+   (Node.js only; allow it on **Private** networks when Windows asks), then on the phone, on the same Wi-Fi, open the
+   printed `http://<PC-IP>:8080/` address. Ctrl+C stops it. Over plain http "My location" reports "not available"
+   (browsers need HTTPS for location) — expected; the camera input works.
 4. Screenshots (the future baselines): [`02-product-design/screens/`](02-product-design/screens/) — 23 views (SCR-01 …
    SCR-09 incl. states, DLG-01 … DLG-07, gallery) × AR / EN × 360 / 1366 px = 92 images; how they were made:
    `screens/README.md`.
@@ -253,6 +257,9 @@ Automated checks do not replace this review: the design and the user experience 
 | V-09 | Gallery: every component state is consistent with the screens (same buttons, fields, badges) |
 | V-10 | F-11 controls carry the "Could" tag and can be removed without changing the screen |
 | V-11 | Overall look: balanced, consistent spacing and sizes, comfortable on a phone |
+
+**Result of visual review 1 (2026-12-13):** [VR-01 … VR-04](reviews/visual-review-01-2026-12-13.md) — tracker
+#55 … #58, all **Retest**; the user closes them after the re-check.
 
 **Record the result:** each finding as a DR-NN row in
 [`review-findings.md`](02-product-design/review-findings.md) (Enhancement / Defect, severity); then the **visual approval**

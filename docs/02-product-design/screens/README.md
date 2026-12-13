@@ -10,3 +10,11 @@
 - The dark bar at the top is the prototype's demo control bar; dashed "Could · F-11" tags are prototype annotations.
   Neither is part of the product.
 - **Status:** pending visual approval by the Business Owner (joint review).
+- **Re-captured 2026-12-13 (user's visual review, D-72) — 12 files only**, chosen by comparing captures of the old and
+  the new prototype on the same machine: `GALLERY-components_{ar,en}_{360,1366}` (C-07, C-21), and at 1366 px
+  `SCR-03-asset-list`, `SCR-03-empty-state`, `SCR-04-asset-map`, `SCR-04-map-error` (`_ar`, `_en`) — the date filters
+  now show the calendar button (DC-01, DC-02, BUG-01). The other 80 baselines are unchanged.
+- **Note for visual regression (Phase 04/05):** a fresh capture of the *unchanged* prototype on the same machine differs
+  slightly from the committed baselines in every image (rendering noise, e.g. anti-aliasing and the dialog backdrop).
+  Comparisons therefore need a tolerance and masks (design.md 10.2); never compare old baselines with a new machine
+  without a human look.

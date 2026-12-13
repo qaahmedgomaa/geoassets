@@ -2,11 +2,12 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.0 |
+| Version | 1.1 |
 | Date | 2026-12-13 |
 | Inputs | `features.md` v1.0 · `requirements.md` v1.4 · `design.md` v1.6 (screens, flows, message catalog MSG-01 … MSG-40) · `decisions-log.md` (DQ-01 … DQ-10) |
 | Prototype | `prototype/index.html` — the CSS variables are these tokens (same names); each component has one prototype class. Component gallery: open the prototype and press **Component gallery** (or `#/gallery`). |
 | Status | **Complete — pending joint review** (Phases 01–03, D-38). Not Approved. |
+| Changes | **1.1 (2026-12-13, user's visual review, D-72):** C-07 DateField gets a calendar picker (DC-02, BUG-01 / VR-01); C-09 TextArea never grows wider than its column (BUG-02 / VR-04); C-21 Toast is compact, at the reading-start corner, ~5 s, with a close button (DC-01 / VR-02). |
 
 **Rules of use.** Every screen is built **only** from the components and patterns below (design.md section 4 lists
 them per screen). A new component, variant or state is a **design change** (`DC-NN`, design.md section 10): it is
@@ -241,11 +242,19 @@ C-28 ErrorState · C-29 MessagePage — **Navigation and overlays** C-30 TopBar 
 - **Features:** F-01 (SCR-01), F-02 (DLG-05).
 
 ### C-07 DateField
-- **Purpose:** enter a date as DD/MM/YYYY in both languages (design 5.6b, DR-12). **Class:** `input[dir=ltr][inputmode=numeric]`.
+- **Purpose:** enter a date as DD/MM/YYYY in both languages (design 5.6b, DR-12). **Class:** `.datefield` =
+  `input[type=text][dir=ltr][inputmode=numeric]` + calendar button `.date-btn` + the browser's date input `.date-native`
+  under the field (invisible, not focusable) that supplies the calendar (**DC-02**, VR-01).
+- **Anatomy:** text field (typed DD/MM/YYYY) · calendar button at the field's end (the field is LTR in both languages,
+  so the button is on the right). The field itself always shows DD/MM/YYYY, whatever the device settings.
 - **States:** empty (placeholder "DD/MM/YYYY") · filled · focus · error (MSG-39 not a real date; MSG-15 "from" after
-  "to" — only the wrong field(s) are marked, DR-25) · disabled · loading n/a.
-- **Keyboard / SR:** numeric keyboard on phones; error linked to the field. A calendar picker may be added only if it
-  shows DD/MM/YYYY (DC needed).
+  "to" — only the wrong field(s) are marked, DR-25) · disabled (button disabled too) · loading n/a.
+- **Behaviour:** a click **anywhere on the field** or on the calendar button opens the calendar (pre-set to the typed
+  date if valid); the chosen date is written into the field as DD/MM/YYYY. Typing still works.
+- **Keyboard / SR:** Tab reaches the field and then the button (Enter / Space opens); in the field **Alt+↓** or **F4**
+  opens the calendar (`aria-keyshortcuts`); numeric keyboard on phones; button labelled "Open calendar" / «فتح التقويم»;
+  error linked to the field. The calendar pop-up is the browser's own (Gregorian); its language follows the browser.
+  Phase 04 may replace it with a component library calendar only through a new DC.
 - **RTL/LTR:** always LTR inside, aligned to the start of the form.
 - **Features:** F-07, F-08 (filters).
 
@@ -261,6 +270,8 @@ C-28 ErrorState · C-29 MessagePage — **Navigation and overlays** C-30 TopBar 
 - **Purpose:** multi-line notes; the counter shows "n / max". **Class:** `textarea` + `.hint#ncount`.
 - **Variants:** notes (max 1,000); the CharCounter alone is also used under Asset name (max 100, DR-26).
 - **States:** empty ("0 / 1000") · long text (wraps) · focus · error (MSG-02 with limit) · disabled · loading n/a.
+- **Long text without spaces** (URL, codes, Arabic without spaces) wraps inside the field; the field is never wider
+  than its column: resize **vertical only**, `max-width: 100%` (BUG-02 / VR-04). Same rule for every input and select.
 - **Content:** counter counts characters as the user sees them (Phase 03: code points).
 - **Features:** F-04.
 
@@ -345,8 +356,16 @@ C-28 ErrorState · C-29 MessagePage — **Navigation and overlays** C-30 TopBar 
 - **Features:** F-07, F-08.
 
 ### C-21 Toast
-- **Purpose:** confirm a success. Rules design 5.9 (DR-03, DR-09). **Class:** `.toast`, `role="status"`.
-- **States:** shown (≈ 4 s) · long text (wraps). Hover, focus, disabled n/a. Errors are **never** toasts.
+- **Purpose:** confirm a success. Rules design 5.9 (DR-03, DR-09, **DC-01** / VR-02). **Class:** `.toast` inside one
+  persistent host `#toast-host` (`role="status"`, `aria-live="polite"`, `aria-atomic="true"`) outside the re-rendered
+  page, so each message is announced once.
+- **Anatomy:** message text · close button ✕ (labelled "Close message" / «إغلاق الرسالة», 32 px target inside the toast).
+- **Size and place:** compact, **sized to the message** (max 420 px, and never wider than the screen − 32 px); top of
+  the content area just below the sticky header, at the **reading-start corner** — right in Arabic, left in English.
+  It floats (does not push the page down).
+- **States:** shown · long text (wraps) · close button hover / focus. Closes by itself after **~5 s**; the timer pauses
+  while the pointer is over it or focus is inside it; ✕ closes at once. Disabled n/a. Errors are **never** toasts.
+- **Used by:** add / edit / delete asset (MSG-10, -30, -12), categories (MSG-33 … -35), users (MSG-36 … -38, MSG-30).
 - **Features:** all with saves (F-02, F-03, F-04, F-05).
 
 ### C-22 Banner
