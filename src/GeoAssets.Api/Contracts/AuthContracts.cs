@@ -15,3 +15,7 @@ public sealed record UserListItem(int Id, string FullName, string Username, stri
 public sealed record CreateUserRequest(string? FullName, string? Username, string? Password, string? Role);
 
 public sealed record UpdateUserRequest(string? FullName, string? Username, string? Role, string? NewPassword);
+
+public sealed record CategoryDto(int Id, string NameAr, string NameEn);
+
+public sealed record CategoryRequest(string? NameAr, string? NameEn);

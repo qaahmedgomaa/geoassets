@@ -46,6 +46,8 @@ builder.Services.AddScoped<ICounterRepository, CounterRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<UserService>();
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddScoped<CategoryService>();
 builder.Services.AddGeoAssetsAuth(builder.Configuration, dataDir);
 
 builder.Services.AddControllers(o =>

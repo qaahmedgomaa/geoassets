@@ -32,4 +32,7 @@ public static class TextRules
         return username.Trim().Normalize(NormalizationForm.FormKC).ToLower(CultureInfo.InvariantCulture);
 #pragma warning restore CA1308
     }
+
+    /// <summary>Category name key for uniqueness per language (BR-15): same rule as usernames ("trees" = "Trees").</summary>
+    public static string NameKey(string name) => UsernameKey(name);
 }
