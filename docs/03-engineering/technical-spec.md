@@ -510,7 +510,7 @@ All 27 REQs map to endpoints (traceability-matrix.md keeps the full table; uncha
 | Input | DTOs refuse unknown fields; validators return MSG IDs; EF Core LINQ only; `LIKE` escaped | ADR-05 |
 | Uploads | Request limits (5,242,880 bytes); format by content; 40 MP before decoding; re-encode (EXIF/GPS removed); random names; GUID upload IDs | ADR-06 |
 | Output | React escaping; no `dangerouslySetInnerHTML`; popups with text only | ADR-05 |
-| Headers | HSTS (HTTPS on), `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: same-origin`, `Permissions-Policy`; **CSP** built from the map settings — ArcGIS SDK needs UNVERIFIED (ADR-02 E11), fixed in T-20 | ADR-05, ADR-02 |
+| Headers | HSTS (HTTPS on), `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: same-origin`, `Permissions-Policy`; **CSP** built from the map settings; fixed in T-20 (D-81): `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob: <tile host>; connect-src 'self' <tile host>; worker-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'` — `'wasm-unsafe-eval'` is the only exception (ArcGIS SDK, ADR-02 E11) | ADR-05, ADR-02 |
 | Transport / network | HTTPS only; known proxies only for forwarded headers; server makes no outbound calls | ADR-14 |
 | Secrets | No secret in Git; user-secrets (dev), app-pool environment (server): Oracle connection string, Esri key | ADR-09 |
 | Supply chain | Supported runtime (.NET 10 LTS); lockfiles; vulnerability checks in CI; licences checked at pinning | ADR-01, ADR-08 |
@@ -749,7 +749,7 @@ map engine, a second deployment package, an audit trail, API versioning.
 | R-05 | **2-day time box exceeded** — Oracle path (+3–4 h), ArcGIS SDK learning, TypeScript setup, repositories (+0.5 h) | Late delivery | **Step 3 re-plan with scope options for the BO** (D-45); cut list |
 | R-06 | ArcGIS SDK heavy on low-end phones (WebGL2, memory, E7) | NFR-06 missed on mobile | Lazy map module; measured in Phase 05; Leaflet fallback trigger |
 | R-07 | Two Admins edit the same asset | Earlier change lost | DQ-11 default sent to the BO (last save wins) |
-| R-08 | CSP blocks or weakens because of SDK needs (E11) | Blank map or weaker CSP | Checked in T-20 before CSP is fixed; exception only with user approval |
+| R-08 | CSP blocks or weakens because of SDK needs (E11) | Blank map or weaker CSP | Checked in T-20 before CSP is fixed; exception only with user approval. **T-20 result (D-81): one exception, `'wasm-unsafe-eval'`, approved by the user; any further exception → ask** |
 | R-09 | Data loss (SQLite demo file; production images folder) | Data loss | Backup command; production: Oracle backup + `DataDir` together |
 | R-10 | Organization's stack differs from the plan | Rework | Happened once (TQ-09), handled before code; context.md lists remaining unknowns |
 | R-11 | No login lockout until TQ-05 | Password guessing | Slow hashing; failures logged; lockout ready to add |

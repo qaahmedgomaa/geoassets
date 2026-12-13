@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | **Decided by the user (2026-12-13, D-46, D-61)** — conditional; engine confirmed by a check in the **first** implementation task; production licence TQ-13 (Sent); approved in the joint approval, 2026-12-13 (D-80) |
+| Status | **Decided by the user (2026-12-13, D-46, D-61)** — engine **confirmed: ArcGIS** by the T-20 check (D-81, CSP exception `wasm-unsafe-eval` only); production licence TQ-13 (Sent); approved in the joint approval, 2026-12-13 (D-80) |
 | Date | 2026-12-13 (revision 4) |
 | Decided by | User (technical decision), 2026-12-13 |
 | Serves | F-08, F-04 (location picker), F-11 ("My location", Could); REQ-MAP-01 … REQ-MAP-06, REQ-AST-04; NFR-01, NFR-03, NFR-04, NFR-06, NFR-10; Q-11; DQ-04; DR-18 (E-03) |
@@ -11,6 +11,7 @@
 ## Revision history
 | Rev | Date | Change |
 |---|---|---|
+| **6** | **2026-12-13** | **T-20 check done; user decision D-81: engine = ArcGIS Maps SDK 5.2.13.** E9 verified (OSM `WebTileLayer` renders without any key, headless Chromium); E10 verified (licence = Esri Master License Agreement, from the package's `LICENSE.md`); E11 verified: the SDK needs **`script-src 'wasm-unsafe-eval'`** (WebAssembly only) — **the only CSP exception, approved by the user**; SDK assets self-hosted under `/arcgis/assets` (no Esri CDN in the CSP). Any further CSP exception → ask the user. |
 | 1 | 2026-12-10 | Leaflet + markercluster, OSM tiles, configurable URL. |
 | 2 | 2026-12-10 | Organization uses ArcGIS. ArcGIS Maps SDK vs Leaflet compared; Leaflet chosen, Esri basemaps by configuration; TQ-08 added. |
 | 3 | 2026-12-10 | Setting names for ASP.NET Core; `esriToken` per user noted (TQ-09). Decision unchanged. |
@@ -36,9 +37,9 @@
 | E6 | Attribution: "Attribution is required when your app uses Esri basemaps, data, or services"; keep the required "**Powered by Esri**" attribution; "You cannot remove required Esri attribution while continuing to use Esri resources." Shown by default at the bottom of the map. | [Licensing and attribution](https://location.arcgis.com/help/licensing-and-attribution/), [SDK attribution](https://developers.arcgis.com/javascript/latest/attribution/) |
 | E7 | **SDK 5.2** browsers: Chrome 154+, Edge 154+, Firefox 159+ (153 ESR), Safari 26+, iOS Safari 26+. "Only **WebGL2**-enabled, 64-bit browsers are supported." "Desktop browsers — at least **8 GB** system memory." npm peer packages `@arcgis/core ^5.2`, `@esri/calcite-components ^5.2`. | [System requirements](https://developers.arcgis.com/javascript/latest/system-requirements/) |
 | E8 | `WebTileLayer` "provides a simple way to add **non-ArcGIS Server map tiles** as a layer" (URL template; OpenStreetMap example; `OpenStreetMapLayer` is a subclass). Cross-domain tiles need CORS. | [WebTileLayer](https://developers.arcgis.com/javascript/latest/references/core/layers/WebTileLayer/) |
-| E9 | That WebTileLayer with OSM tiles works **without any Esri account or key** | **UNVERIFIED** (inferred: no page says an account is needed for non-Esri tiles) → checked in T-20 by running without a key |
-| E10 | `@arcgis/core` npm licence field and current version on npm | **UNVERIFIED** (npmjs.com returned 403) |
-| E11 | CSP needs of SDK 5.x (workers, `blob:`, WebAssembly, any `unsafe-eval`), and whether SDK assets can be self-hosted instead of loaded from Esri's CDN | **UNVERIFIED** → checked in T-20 before the CSP is fixed (ADR-05) |
+| E9 | That WebTileLayer with OSM tiles works **without any Esri account or key** | **Verified in T-20 (2026-12-13):** SDK 5.2.13 rendered OSM tiles over Saudi Arabia in headless Chromium with no key and no Esri request; attribution "© OpenStreetMap contributors · Powered by Esri" shown (`tests/e2e/map-check/`) |
+| E10 | `@arcgis/core` npm licence field and current version on npm | **Verified 2026-12-13 (`npm view`, package `LICENSE.md`):** version 5.2.13; licence field "SEE LICENSE IN LICENSE.md": "licensed for use under the Esri Master License Agreement (MLA)… You may redistribute and use this code without modification, provided you adhere to the terms of the MLA and include this copyright notice". Dependencies include `@esri/calcite-components` and `@amcharts/amcharts5` (bundled only if used) |
+| E11 | CSP needs of SDK 5.x (workers, `blob:`, WebAssembly, any `unsafe-eval`), and whether SDK assets can be self-hosted instead of loaded from Esri's CDN | **Verified in T-20 (2026-12-13)** with a strict CSP: without `'wasm-unsafe-eval'` the view fails ("WebAssembly is not supported. Check the application's Content Security Policy"); with it the map works. Still blocked, no visible effect: one eval probe (`script-src`) and two inline `style` attributes (`style-src-attr`). No `'unsafe-eval'`, no `'unsafe-inline'`. Workers need `worker-src 'self' blob:`. Assets self-hosted via `esriConfig.assetsPath` |
 | E12 | Leaflet: BSD-2-Clause | [Leaflet LICENSE](https://github.com/Leaflet/Leaflet/blob/main/LICENSE) |
 | E13 | OpenStreetMap tiles: best-effort, **no SLA**, attribution required (checked 2026-12-10) | [OSM tile policy](https://operations.osmfoundation.org/policies/tiles/) |
 

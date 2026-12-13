@@ -19,12 +19,18 @@ export default defineConfig({
     { name: '1366-en', use: { ...devices['Desktop Chrome'], viewport: { width: 1366, height: 768 }, locale: 'en-US' } },
   ],
   // Started by the build script (`build.ps1 -Run` / `build.sh --run`) or reused if already running.
-  webServer: {
+  webServer: [{
     command: process.platform === 'win32'
-      ? 'powershell -NoProfile -File ../../scripts/build.ps1 -Run -SkipBuild'
+      ? 'powershell -NoProfile -ExecutionPolicy Bypass -File ../../scripts/build.ps1 -Run -SkipBuild'
       : 'bash ../../scripts/build.sh --run --skip-build',
     url: `${baseURL}/api/health`,
     reuseExistingServer: true,
     timeout: 120_000,
-  },
+  }, {
+    // T-20 map check page (ArcGIS + OSM, no key) under the approved CSP (D-81).
+    command: 'npx vite build --config map-check/vite.config.ts && node map-check/serve.mjs',
+    url: 'http://localhost:5099/',
+    reuseExistingServer: true,
+    timeout: 300_000,
+  }],
 });
