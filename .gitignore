@@ -17,3 +17,4 @@ tests/e2e/playwright-report/
 coverage/
 # Runtime data (technical-spec section 3)
 data/
+tests/e2e/map-check/dist/

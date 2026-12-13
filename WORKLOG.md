@@ -3,9 +3,9 @@
 ## Resume point (kept current — updated at the end of every task)
 | Item | Value |
 |---|---|
-| Updated | 2026-12-13 19:01 |
-| Current task | **T-20** (#15) — In Progress since 18:58: `@arcgis/core` 5.2.13 installed in `web`; checking OSM tiles without a key (E9), CSP needs (E11), licence (E10: Esri MLA, from the package's LICENSE.md) |
-| Next step | Build `web/src/map/` (AssetMap interface, basemap config + TC-18 unit test, ArcGIS implementation), run a headless check page under a strict CSP, record the engine in ADR-02; then T-02 |
+| Updated | 2026-12-13 19:12 |
+| Current task | **T-20** (#15) — In Progress since 18:58, **waiting for the user's CSP decision**. Check done: ArcGIS SDK 5.2.13 + OSM `WebTileLayer` renders **without any key** in headless Chromium (E9 holds); SDK assets self-hosted (`/arcgis/assets`, no Esri CDN); the map **needs `script-src 'wasm-unsafe-eval'`**; 1 eval probe + 2 inline `style` attributes are blocked with no visible effect. `web/src/map/` (types, basemap + TC-18: 7 passed, ArcGisAssetMap), check page `tests/e2e/map-check/` |
+| Next step | After the decision: record E9/E10/E11 and the engine in ADR-02; copy SDK assets into `wwwroot` at build; add the map-check render test to CI (headless); then T-02 |
 | Plan order to Checkpoint 1 | T-00 ✔ → T-01 ✔ (both In Review) → T-20 → T-02 → T-03 → T-04 → T-05 → T-06 → T-07 → T-11 → T-13 → **C1 report** |
 | Tool notes | `dotnet` is in `C:\Program Files\dotnet` (add to PATH in Git Bash); board fields set with `gh project item-edit` (Status "In Progress" / "In Review"; Done only after the user's review) |
 
