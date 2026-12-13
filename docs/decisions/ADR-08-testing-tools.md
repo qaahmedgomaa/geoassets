@@ -13,6 +13,7 @@
 | 1 | 2026-12-10 | pytest + Playwright for Python; E2E for all main flows at 4 widths. |
 | 2 | 2026-12-10 | Vitest (unit + API via Fastify `inject()`) and Playwright Test. **Review note (b):** unit + API tests with the full permission matrix are the main gate; E2E is a smoke set at 360 / 1366 px in AR and EN. |
 | 3 | 2026-12-10 | XSS (TC-19, TC-65), boundary pairs (TC-87), security negatives (TC-88), Arabic search (TC-89), autocannon load test (TC-74); GitHub Issues for defects. |
+| 5 | 2026-12-13 | autocannon load test removed (CR-01, NFR-05 corrected). Stack points superseded by the user's decision D-46 (tests on SQLite **and** Oracle) — full revision in the next batch. |
 | 4 | 2026-12-10 | **ASP.NET Core stack (ADR-01 rev 3).** Server unit + API tests: **xUnit + `WebApplicationFactory`** on **SQLite** (not EF Core InMemory) + **coverlet**; `FakeTimeProvider` for the idle timeout. Front-end unit tests stay **Vitest**; E2E stays **Playwright Test**; autocannon kept for the load test; **Postman** optional. Gate, scope and TC IDs unchanged. |
 
 ## Context
@@ -59,9 +60,9 @@ Runs against the **published app** (`dotnet publish` output with the built React
 and EN (LTR).** Smoke tests TC-60 … TC-65 (login/logout, add with nearby warning, search and filter in list and map,
 delete, Viewer restrictions, stored XSS). Each fails on a browser console error or CSP violation. Chromium in CI.
 
-### Load test — autocannon (unchanged)
-`npm run load`: 50 concurrent connections, each with its own logged-in session cookie, on the list, map and dashboard
-APIs with 10,000 assets (TC-74).
+### Volume check (rev 5, CR-01)
+No load test with concurrent connections: the input gives an initial volume (50 user accounts, 10,000 assets), not a
+number of simultaneous users. TC-74 checks all views with the seeded volume and measures the NFR-06 timings.
 
 ### Optional — Postman
 A small **Postman collection** (`tests/postman/`) for exploratory API checks with the installed Postman CLI, in the
@@ -96,6 +97,6 @@ organization's usual format (TC-84). **Not part of the gate.**
 | Vitest, jsdom, @testing-library/react | Front-end unit tests | MIT |
 | @playwright/test | E2E smoke | Apache-2.0 |
 | ESLint, eslint-plugin-react-hooks | Front-end lint | MIT |
-| autocannon (dev only) | Load test (TC-74) | MIT |
+
 | Postman CLI (optional, manual) | Exploratory API checks | Postman terms (free tier) |
 | GitHub Actions / GitHub Issues | CI / defect tracking | Service terms |

@@ -2,9 +2,10 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.4 |
-| Date | 2026-12-10 |
-| Inputs | `requirements.md` v1.3 · `design.md` v1.4 · `technical-spec.md` v0.4 · `tasks.md` v0.4 · `test-strategy.md` v0.4 |
+| Version | 0.5 |
+| Date | 2026-12-13 |
+| Inputs | `requirements.md` v1.4 · `design.md` v1.4 · `technical-spec.md` v0.4 · `tasks.md` v0.4 · `test-strategy.md` v0.4 |
+| Change (v0.5) | Batch 1: new BR-23 row; NFR-05 = initial volume (CR-01); REQ-AST-07 AC5 → T-29 / TC-85 (CR-02, Could); TQ-11 answered. Feature view per F-NN: `features.md`. |
 | Change (v0.4) | Delivery rows added in section 4 (build script, demo mode, reviewer package / clean-machine gate): T-01, T-28, T-32; TC-90, TC-91. |
 | Change (v0.3) | Stack corrected to ASP.NET Core (ADR-01 rev 3): implementation wording in BR-03 (SkiaSharp) and BR-16 (NetTopologySuite). **No row, task or test ID changed**; traceability check re-run on 2026-12-10. |
 | Status | **Complete — pending joint review** |
@@ -28,7 +29,7 @@ smoke · **M** manual · **R** release check).
 | REQ-AST-04 | Asset details | SCR-05, SCR-09 (MSG-16) | `GET /assets/:id`, `/image`, `/thumbnail` | T-16, T-17, T-19, T-20 | TC-46 A, TC-63 E |
 | REQ-AST-05 | Edit asset | SCR-05, SCR-06 | `PUT /assets/:id` | T-16, T-21 | TC-40 A, TC-43 A, TC-44 A, TC-64 E, TC-78 M |
 | REQ-AST-06 | Delete (archive) asset | SCR-05, DLG-02 | `DELETE /assets/:id` | T-16, T-19 | TC-45 A, TC-63 E |
-| REQ-AST-07 | Asset image | SCR-06, SCR-05 | `POST /uploads/images`, `POST/PUT /assets` (`imageUploadId`, `removeImage`), `GET /assets/:id/image` | T-17, T-21 | TC-13 U, TC-47 A, TC-78 M, TC-87 A, TC-88 A |
+| REQ-AST-07 | Asset image | SCR-06, SCR-05 | `POST /uploads/images`, `POST/PUT /assets` (`imageUploadId`, `removeImage`), `GET /assets/:id/image` | T-17, T-21, T-29 (AC5, Could) | TC-13 U, TC-47 A, TC-78 M, TC-87 A, TC-88 A, TC-85 M (AC5) |
 | REQ-AST-08 | Search assets | SCR-03, SCR-04 | `GET /assets?q`, `GET /map/assets?q` | T-15, T-18, T-22 | TC-12 U, TC-49 A, TC-51 A, TC-62 E, TC-88 A, TC-89 U |
 | REQ-AST-09 | Filter assets | SCR-03, SCR-04 | `GET /assets`, `GET /map/assets` (`categoryId`, `status`, `from`, `to`) | T-15, T-18, T-22 | TC-11 U, TC-50 A, TC-62 E |
 | REQ-CAT-01 | View categories | SCR-07 | `GET /categories` | T-11, T-12 | TC-35 A, TC-64 E, TC-77 M |
@@ -71,6 +72,7 @@ smoke · **M** manual · **R** release check).
 | BR-20 | Asset names may repeat | SCR-06, SCR-03 | No uniqueness check | T-16, T-18 | TC-38 A, TC-49 A |
 | BR-21 | Nearby on add and on location/category change; active only; excludes self | DLG-01 | Change detection + `id <> self` | T-14, T-16 | TC-08 U, TC-09 U, TC-43 A |
 | BR-22 | Usernames case-insensitive, passwords case-sensitive | SCR-01, DLG-05 | `username_key` unique; exact password | T-02, T-04, T-06, T-07 | TC-01 U, TC-03 U, TC-17 U, TC-22 A, TC-23 A, TC-30 A, TC-31 A, TC-60 E |
+| BR-23 | Arabic search ignores letter variants and diacritics; stored data unchanged | SCR-03, SCR-04 | `name_key` normalization (spec 2.4, 3.5); `GET /assets?q`, `GET /map/assets?q` | T-15 | TC-89 U, TC-49 A |
 
 ## 3. Non-functional requirements (10)
 
@@ -80,7 +82,7 @@ smoke · **M** manual · **R** release check).
 | NFR-02 | AR (default) + EN, RTL / LTR | All | ADR-07, 6.2 | T-08, T-25, T-27 | TC-14 U, TC-60 E (all smoke in AR and EN), TC-72 M |
 | NFR-03 | Desktop and mobile, 360 – 1920 px | All | 6.2 | T-08, T-25, T-27 | TC-60 … TC-64 E (360 / 1366), TC-71 M |
 | NFR-04 | Saudi context: map view, Gregorian DD/MM/YYYY, Asia/Riyadh | SCR-04, all dates | 6.2, 6.3, ADR-07 | T-15, T-20, T-22, T-25 | TC-10 U, TC-11 U, TC-72 M, TC-75 M |
-| NFR-05 | 50 users, 10,000 assets | SCR-03, SCR-04 | 6.1 | T-22, T-28 | TC-74 M |
+| NFR-05 | Initial volume: 50 user accounts, 10,000 assets | SCR-03, SCR-04, SCR-02 | 6.1 | T-22, T-28 | TC-74 M |
 | NFR-06 | Performance targets (3 s / 2 s) | SCR-02, SCR-03, SCR-04 | 6.1 (paging, indexes, gzip, clustering, lazy map) | T-18, T-22, T-24, T-28 | TC-51 A (payload), TC-74 M |
 | NFR-07 | Security: login, server-side roles and BR-17/18, hashing, HTTPS, upload checks | All | Section 5 | T-03, T-04, T-05, T-06, T-17, T-26 | TC-03 U, TC-04 U, TC-20 A, TC-21 A, TC-25 A, TC-26 A, TC-28 A, TC-29 A, TC-47 A, TC-54 A, TC-81 M, TC-84 M (optional Postman), TC-19 U, TC-65 E, TC-88 A |
 | NFR-08 | Data protection: nothing public, minimal personal data | All | 2.1, 5, 7.1 | T-02, T-17, T-26 | TC-13 U (EXIF/GPS removed), TC-20 A, TC-53 A, TC-81 M |
@@ -104,7 +106,7 @@ smoke · **M** manual · **R** release check).
 | DQ-05 / DQ-09 | Unsaved changes, no categories | design SCR-06 | T-21 | TC-78 M |
 | P-10 | MSG-40 "Page not found" | spec 1.4 | T-08 | TC-14 U, TC-83 M |
 | TQ-05 | Login lockout per username + IP (only if confirmed) | spec 5.1 | T-31 | TC-86 A |
-| TQ-11 | Arabic search normalization (default: yes, search only) | spec 2.4, 3.5 | T-15 | TC-89 U |
+| TQ-11 | Arabic search normalization — **answered yes** (BO, 2026-12-13) → BR-23 | spec 2.4, 3.5 | T-15 | TC-89 U |
 | P-12 | 5 MB = 5,242,880 bytes | spec 3.1 | T-17 | TC-87 A |
 | Spec 5.7 | Stored XSS protection (React escaping, `textContent` popups, i18n without HTML) | spec 5.7 | T-08, T-23, T-27 | TC-19 U, TC-65 E |
 | ADR-09 | One-command build / run (`scripts/build.ps1`, `build.sh`), one URL | ADR-09 rev 4, spec 8.2 | T-01 | CI builds through `build.sh`; T-01 "done when"; TC-90 R |

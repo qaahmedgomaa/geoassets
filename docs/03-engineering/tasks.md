@@ -2,9 +2,10 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.4 |
-| Date | 2026-12-10 |
+| Version | 0.5 |
+| Date | 2026-12-13 |
 | Inputs | `technical-spec.md` v0.4 · ADR-01 … ADR-09 (ADR-01 rev 3: ASP.NET Core) · `test-strategy.md` (TC IDs) · `traceability-matrix.md` |
+| Change (v0.5) | Batch 1: CR-01 — autocannon load script removed from T-28 (no concurrent-users figure in the input; the small saving is kept for the Phase 03 re-plan against the BO's 2-day time box, D-45). CR-02 — camera capture moved to the Could task T-29 (F-11). Re-plan and the user's stack decisions (D-46) follow in the next Phase 03 batch. |
 | Change (v0.4) | Simple, reliable delivery (ADR-09 rev 4): build scripts in T-01, demo mode in T-28, new **Phase 06 task T-32** (reviewer package, GitHub Release, clean-machine check). Phase 04 Must ≈ **25.0 h**; with T-32 ≈ **26.25 h**. |
 | Change (v0.3) | Stack corrected to **React + ASP.NET Core Web API + EF Core / SQLite** (TQ-09 answer). Back-end tasks rewritten for .NET; front-end tasks unchanged; task IDs, covered IDs and tests kept. Estimate **≈ 24.5 h** (+1.5 h). |
 | Status | **Complete — pending joint review.** Phase 04 starts only after Phases 01, 02 and 03 are all **Approved** (CLAUDE.md). |
@@ -85,7 +86,7 @@
 |---|---|---|---|---|---|---|
 | T-26 | **Security completion.** Complete the permission-matrix test for **every** registered endpoint × anonymous / Viewer / Admin / deactivated (fails if an endpoint is missing from the table); check that secrets are never logged; vulnerability gates (`dotnet list package --vulnerable`, `npm audit`) in CI. | NFR-07, NFR-08, BR-12, DR-17 | T-07, T-11, T-16, T-17, T-22, T-24 | TC-20 | Matrix test covers 100 % of endpoints and passes | 0.75 h |
 | T-27 | **E2E smoke suite.** Finish TC-60 … TC-65 (incl. stored XSS) on the **published** app, 4 projects (360 / 1366 × AR / EN), each failing on browser console errors or CSP violations; run in CI. | ADR-08, NFR-02, NFR-03, NFR-07 | T-25 | TC-60 … TC-65 | Smoke suite green locally and in CI | 1.25 h |
-| T-28 | **Seeds, backup, publish and run notes.** **Demo mode** (`Demo:Enabled`: demo data on first run with an empty database only; start refused on a non-loopback address or under IIS; console banner); commands `seed-demo` (prototype-like data, demo mode only), `seed-10k` (10,000 active + 200 archived + 50 users), `backup` (SQLite online backup + images + keys); **`npm run load` with autocannon (MIT): 50 concurrent logged-in sessions on `/api/assets`, `/api/map/assets`, `/api/dashboard`** (spec 6.1, TC-74); `dotnet publish` output started and checked once; `README.md` run steps (clean setup), IIS and Jenkins notes for Phase 06; first timing and load run with 10k (results noted for Phase 05). | NFR-05, NFR-06, Phase 06 gate | T-24, T-22 | TC-74 preparation, TC-91 | Clean clone → `build.ps1 -Run -Demo` works with demo data; demo guard test passes; published folder runs; 10k seed loads; load run has 0 errors; numbers noted | 1.5 h |
+| T-28 | **Seeds, backup, publish and run notes.** **Demo mode** (`Demo:Enabled`: demo data on first run with an empty database only; start refused on a non-loopback address or under IIS; console banner); commands `seed-demo` (prototype-like data, demo mode only), `seed-10k` (10,000 active + 200 archived + 50 users), `backup` (SQLite online backup + images + keys); `dotnet publish` output started and checked once; `README.md` run steps (clean setup), IIS and Jenkins notes for Phase 06; first timing run with 10k (results noted for Phase 05). | NFR-05, NFR-06, Phase 06 gate | T-24, T-22 | TC-74 preparation, TC-91 | Clean clone → `build.ps1 -Run -Demo` works with demo data; demo guard test passes; published folder runs; 10k seed loads; timings with 10k noted | 1.5 h |
 
 ## Phase 06 — Release (planned now, done in Phase 06)
 
@@ -97,7 +98,7 @@
 
 | ID | Task | Priority / condition | Covers | Depends | Tests first | Est. |
 |---|---|---|---|---|---|---|
-| T-29 | "My location" button (geolocation, MSG-32) | **Could** (REQ-MAP-01 AC3, DQ-04) | REQ-MAP-01 AC3 | T-21 | TC-85 checklist | 0.5 h |
+| T-29 | **Field-capture helpers (F-11, Could):** "My location" button (geolocation, MSG-32) and camera capture on phones (`capture="environment"` on the image input) | **Could** (REQ-MAP-01 AC3, DQ-04; REQ-AST-07 AC5, CR-02) | REQ-MAP-01 AC3, REQ-AST-07 AC5 | T-21 | TC-85 checklist | 0.5 h |
 | T-30 | Esri basemap switch verified with a real key (`MAP_PROVIDER=esri`), CSP and attribution checked | **Only if TQ-08 = yes** (key provided) | NFR-10, ADR-02 | T-22 | TC-82, TC-29 (esri) | 0.5 h |
 | T-31 | Login lockout per **username + IP** (5 failures / 15 min, MSG-03), client IP from the trusted proxy | **Only if TQ-05 is confirmed** | NFR-07, TQ-05 | T-06 | TC-86 | 1.0 h |
 
@@ -149,7 +150,7 @@
 ### What to cut first if time runs out (in this order)
 | # | Cut | Effect | Who must agree |
 |---|---|---|---|
-| 1 | T-29 "My location" | Could item, not delivered | — (Could) |
+| 1 | T-29 "My location" + camera capture (F-11) | Could item, not delivered | — (Could) |
 | 2 | T-30, T-31 | Only needed if TQ-08 / TQ-05 say so | — |
 | 2a | T-32 clean-machine job only (keep the release zip) | The "clean setup" gate falls back to a manual run on another PC | User / manager |
 | 3 | E2E smoke on 2 projects instead of 4 (360 AR + 1366 EN) | Less automated RTL/width coverage; the other two become manual in Phase 05 | User / manager |

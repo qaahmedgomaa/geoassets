@@ -47,3 +47,12 @@
 |---|---|---|---|
 | A-10 Performance | Page load ≤ 3 s, search/filter ≤ 2 s with 10,000 assets | (9) الأداء: الأرقام المذكورة معتمدة كمستهدفات للأداء، على أن يتم التحقق منها في ظروف اختبار مناسبة وموثقة، وليس باعتبارها ضمانًا مطلقًا بغض النظر عن بيئة التشغيل أو سرعة الاتصال بالإنترنت. | Answered |
 | A-09 Browsers | Latest Chrome, Edge, Safari, Firefox | (10) المتصفحات: معتمد، والمقصود آخر الإصدارات المستقرة. | Answered |
+
+## Round 3 — 2026-12-13 (after the manager's review and the BO decision on TQ-11)
+
+The BO decided TQ-11 = yes on 2026-12-13 (decisions-log D-43 → BR-23): search ignores Arabic letter variants and
+diacritics; stored data is unchanged. One detail is not covered by that decision:
+
+| ID | Area | Question | Why it matters | Proposed default | Answer (Business Owner) | Status |
+|---|---|---|---|---|---|---|
+| Q-23 | Search (BR-23) | Should search also ignore the Arabic **tatweel / kashida** (ـ), so "شـــجرة" is found by "شجرة"? | Names copied from documents often contain tatweel; it is a stretching mark, not a letter | Yes — ignore it in search only; stored data unchanged | | Open |

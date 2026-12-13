@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.5 |
+| Version | 0.6 |
 | Date | 2026-12-10 |
 | Inputs | `requirements.md` v1.3 (Approved) · `design.md` v1.4 (Complete — pending joint review) · `technical-decisions.md` v0.8 and ADR-01 … ADR-09 (ADR-01 rev 3) · prototype |
 | Status | **Complete — pending joint review.** Reviewed by the user on 2026-12-10 and accepted with fixes (v0.2). The Business Owner reviews Phases 01–03 together. |
@@ -15,6 +15,7 @@
 | 0.2 | 2026-12-10 | User review fixes: session store named (custom Knex store, 2.2, 5.1); scrypt parameters N=2^16, r=8, p=2 with explicit `maxmem` 128 MiB and memory per concurrent login (5.2, ADR-05); unknown routes show new **MSG-40** "Page not found" instead of MSG-16 (1.4, 7.2, P-10); libvips LGPL note for the joint review (P-11). |
 | 0.3 | 2026-12-10 | Step 3 review: Arabic search normalization for `name_key` and `q` (TQ-11 default, 2.4, 3.5); 5 MB defined as 5,242,880 bytes (P-12); XSS, boundary-pair, security-negative and load tests added in `test-strategy.md`. |
 | 0.4 | 2026-12-10 | **Stack corrected to ASP.NET Core (TQ-09 answer, ADR-01 rev 3).** Rewritten for .NET: architecture and folder structure (1.1, 1.3), data model as EF Core entities (2), sessions with a ticket store (2.2, 5.1), passwords (5.2), security implementation (5.3–5.7), logging (7.1), configuration and environments (8), risks (9: R-01, R-10 updated; R-15 … R-17 new), review points (P-11 withdrawn). **Unchanged:** business rules, API paths and payloads, error envelope, MSG IDs, check order, screens, NFR approach and test cases. |
+| 0.6 | 2026-12-13 | Batch 1: CR-01 (6.1 NFR-05 row = initial volume; `tests/load/` removed), CR-02 (BR-03 UI: camera capture Could). BR-23 = TQ-11 answered yes (2.4, 3.5 unchanged; tatweel per Q-23 default). |
 | 0.5 | 2026-12-10 | Simple, reliable delivery (ADR-09 rev 4): `scripts/build.ps1` / `build.sh`, one URL `http://localhost:5000`; `Demo:Enabled` with first-run seed and loopback guard (8.1, 8.3); reviewer package and clean-machine check (8.2); risks R-18, R-19. |
 
 Conventions: IDs as in the requirements (REQ, BR, NFR), design (SCR, DLG, MSG, FLOW, DQ, DR, E) and decisions (ADR, TQ).
@@ -152,7 +153,6 @@ tests/
   GeoAssets.ApiTests/       xUnit + WebApplicationFactory: one class per controller + PermissionMatrixTests
   web/                      Vitest: i18n parity, dates, basemap config, XSS rendering
   e2e/                      Playwright smoke specs (ADR-08) + helpers
-  load/                     autocannon script (TC-74)
   postman/                  optional collection (TC-84)
   fixtures/                 images (valid JPG with GPS EXIF, EXIF-rotated JPG, PNG, GIF, PDF renamed .jpg, 6 MB JPG, pixel bomb)
 data/                       runtime data folder (git-ignored): geoassets.db (+ -wal, -shm), images/, tmp/, keys/, logs/
@@ -454,7 +454,7 @@ Server = source of truth. UI checks exist only for quick feedback and are never 
 |---|---|---|---|---|---|
 | BR-01 | Asset number system-generated, unique, not editable | `counters` in create transaction; DTO refuses `assetNumber` | unique `asset_number` | Not shown on Add; read-only on Edit (DR-10) | unit + API |
 | BR-02 | Status one of three | DTO enum check | check constraint | select with 3 values | API |
-| BR-03 | ≤ 1 image, JPG/PNG, ≤ 5 MB | multipart limit, SkiaSharp format/pixels, replace/remove logic | `image_key`, `image_type` check | pre-check type/size; camera or file (REQ-AST-07 AC5: `accept="image/jpeg,image/png"`) | unit + API |
+| BR-03 | ≤ 1 image, JPG/PNG, ≤ 5 MB | multipart limit, SkiaSharp format/pixels, replace/remove logic | `image_key`, `image_type` check | pre-check type/size; file choice `accept="image/jpeg,image/png"`; camera capture = Could (REQ-AST-07 AC5, T-29) | unit + API |
 | BR-04 | Delete = archive; archived hidden everywhere | every query filters `is_archived = false`; `GET /assets/:id` 404 for archived; nearby ignores archived | `is_archived` + partial index | no archive screen | API |
 | BR-05 | No view/restore of archived assets | no route exists | — | no screen | API (route absent) |
 | BR-06 | Only current status | update in place, no history | no history table | — | API |
@@ -588,7 +588,7 @@ through authenticated routes with `nosniff` and the stored content type.
 | Map ≤ 3 s | One compact request for all matching markers (~10 k × ~80 bytes, **gzip / Brotli** via the built-in response compression middleware (only on map and list JSON, which carry no secrets — BREACH)); Leaflet.markercluster with `chunkedLoading`; map module lazy-loaded | ≤ 500 ms |
 | Dashboard ≤ 3 s | Three aggregate queries on indexed columns | ≤ 200 ms |
 | Search / filter ≤ 2 s | `name_key LIKE` over ≤ 10 k rows + indexed filters; debounced input (300 ms) | ≤ 300 ms |
-| 50 users online (NFR-05) | One ASP.NET Core process (one IIS worker), `DbContext` per request (pooled), SQLite WAL (many readers, one writer); writes are rare | — |
+| Initial volume (NFR-05): 50 user accounts, 10,000 assets | `seed-10k`; NFR-06 targets are measured with this data. One ASP.NET Core process, `DbContext` per request, SQLite WAL. No concurrent-users target exists (CR-01) | — |
 
 **Measurement (Phase 05):** `dotnet run --project src/GeoAssets.Api -- seed-10k` creates 10,000 active assets spread over Saudi cities (all categories and
 statuses, plus some archived ones and 50 users). Timings are taken in the browser (Playwright `performance` entries:

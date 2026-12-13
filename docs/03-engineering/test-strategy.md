@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.4 |
+| Version | 0.5 |
 | Date | 2026-12-10 |
 | Inputs | `requirements.md` v1.3 · `design.md` v1.4 · `technical-spec.md` v0.4 · ADR-08 rev 4 (testing tools) · `tasks.md` |
 | Status | **Complete — pending joint review** |
@@ -12,6 +12,7 @@
 | 0.1 | First version (Step 3). |
 | 0.2 | User review: XSS (TC-19, TC-65), boundary pairs for every limit (TC-87), security negatives (TC-88), Arabic search normalization (TC-89, TQ-11), load test with autocannon in TC-74; defects tracked as GitHub Issues (7.2). |
 | 0.3 | Stack corrected to ASP.NET Core (ADR-01 rev 3, ADR-08 rev 4): server unit + API tests with **xUnit + `WebApplicationFactory` on SQLite + coverlet**; front-end unit tests with Vitest; Playwright and autocannon unchanged. Tools, environments, CI and a few TC wordings updated (TC-03, TC-04, TC-13, TC-21, TC-26, TC-74). **All TC IDs, scope and gates unchanged.** |
+| 0.5 | Batch 1 (2026-12-13): CR-01 — load test with concurrent connections removed (no source); "Load" level → "Volume"; TC-74 rewritten. CR-02 — camera capture is Could: moved from TC-78 to TC-85 (F-11). TC-89 now covers BR-23. |
 | 0.4 | Simple, reliable delivery (ADR-09 rev 4): **TC-90** clean-machine check of the reviewer package (Phase 06 gate), **TC-91** demo-mode guard; release level added to section 2; CI section 9 extended. |
 
 ---
@@ -31,7 +32,7 @@
 | **API** | Every endpoint in-process through **`WebApplicationFactory`** on a fresh **SQLite** file per test class (not EF Core InMemory, which ignores constraints and transactions): status codes, envelopes, MSG IDs, business rules, security headers, CSRF, sessions, and the **full permission matrix** | xUnit + Microsoft.AspNetCore.Mvc.Testing (MIT) | Local + CI, every push | **Phase 04 gate** |
 | **E2E smoke** | Smoke flows on the published app, **4 projects: 360 / 1366 px × AR / EN**; fail on console errors or CSP violations | Playwright Test (Apache-2.0), Chromium | Local + CI, every push | Phase 04 gate (smoke) |
 | **Manual** | Browsers, all widths, RTL review, keyboard, map behaviour, screen flows, performance with 10,000 assets, usability, data protection review | Checklists below; browsers; optional Postman collection (`tests/postman/`, the organization's usual format) for exploratory API checks (not a gate) | Phase 05 | Phase 05 exit |
-| **Load** | 50 concurrent users on the list, map and dashboard APIs with 10,000 assets (TC-74) | autocannon (MIT), `npm run load` | Phase 04 T-28 (first run), Phase 05 (measured) | Phase 05 exit (NFR-05 / NFR-06) |
+| **Volume** | All Features with the initial volume of NFR-05 (50 user accounts, 10,000 assets seeded) and NFR-06 timings measured on it (TC-74). No concurrent-users test: the input gives no such figure (CR-01) | `seed-10k`, Playwright timings | Phase 04 T-28 (first run), Phase 05 (measured) | Phase 05 exit (NFR-05 / NFR-06) |
 | **Static** | Lint, format, vulnerable dependencies | `dotnet format --verify-no-changes` + .NET analyzers (warnings as errors); ESLint (MIT); `dotnet list package --vulnerable --include-transitive`; `npm audit --omit=dev --audit-level=high` | CI | Phase 04 gate |
 | **Release** | Reviewer package on a fresh `windows-latest` runner: download from the GitHub Release, unzip, start, smoke check (TC-90) | PowerShell in `release.yml` | On every version tag | **Phase 06 gate** "runs from a clean setup" |
 
@@ -44,7 +45,7 @@
 |---|---|---|
 | Permissions, BR-17 / BR-18, deactivation, timeout, CSRF | ✅ API (TC-20 … TC-34) | Spot check in browser |
 | Business rules (nearby, boundary, archive, uniqueness, numbers, dates) | ✅ Unit + API | — |
-| Image validation and metadata removal | ✅ Unit + API (fixtures) | Camera upload on a phone (TC-78) |
+| Image validation and metadata removal | ✅ Unit + API (fixtures) | Camera capture on a phone — Could (TC-85) |
 | Main flows in the browser | ✅ E2E smoke (TC-60 … TC-64) | Remaining flows (TC-76 … TC-79) |
 | RTL / LTR, widths 360 / 768 / 1366 / 1920, long text | Partly (smoke at 360 / 1366, AR / EN) | ✅ TC-71, TC-72 |
 | Browsers Chrome, Edge, Safari, Firefox (NFR-01) | Chromium only | ✅ TC-70 |
@@ -181,7 +182,7 @@ Type: **U** unit · **A** API · **E** E2E smoke · **M** manual (Phase 05). Tas
 | TC-17 | Schema constraints: unique `username_key`, `name_ar_key`, `name_en_key`, `asset_number`; status check; FK RESTRICT on category | BR-01, BR-02, BR-11, BR-15, BR-22 | T-02 |
 | TC-18 | Basemap config: `osm` → tile layer with URL + attribution; `esri` → Esri static layer with style + key; unknown → error | NFR-10, ADR-02 | T-20 |
 | TC-19 | i18n does not render HTML: `t('MSG-11', {number, name: '<img src=x onerror=alert(1)>'})` and MSG-20 / MSG-25 with the same payload, rendered in a React component, produce **text**, no `<img>` element; no `Trans` / HTML in catalog values | NFR-07 (XSS) | T-08 |
-| TC-89 | Arabic search normalization (TQ-11 default): key("أشجار") = key("اشجار"); إ / آ / ٱ → ا; ة → ه ("حديقة" found by "حديقه"); ى → ي ("مبنى" by "مبني"); diacritics and tatweel ignored ("شَجَرَة", "شـــجرة"); Latin case-insensitive; stored `name` unchanged; API search finds "أشجار" with "اشجار" | REQ-AST-08, TQ-11 | T-15 |
+| TC-89 | Arabic search normalization (BR-23, TQ-11 = yes; tatweel per Q-23 default): key("أشجار") = key("اشجار"); إ / آ / ٱ → ا; ة → ه ("حديقة" found by "حديقه"); ى → ي ("مبنى" by "مبني"); diacritics and tatweel ignored ("شَجَرَة", "شـــجرة"); Latin case-insensitive; stored `name` unchanged; API search finds "أشجار" with "اشجار" | REQ-AST-08, TQ-11 | T-15 |
 
 ### 8.2 API
 
@@ -245,18 +246,18 @@ Type: **U** unit · **A** API · **E** E2E smoke · **M** manual (Phase 05). Tas
 | TC-71 | Widths 360 / 400 / 768 / 1366 / 1920: no horizontal scroll; long text wraps (100-char name, 1,000-char note); touch targets | NFR-03, DR-01, DR-02 | T-25 |
 | TC-72 | Every screen in AR and EN: direction, no untranslated text, statuses and categories in the language, dates DD/MM/YYYY, Western digits, user text shown as entered | NFR-02, NFR-04, Q-17 | T-25 |
 | TC-73 | Keyboard: location picker (arrows, +/−, "Set location here"), dialogs (focus, `Esc`), password toggle | DR-18, NFR-09, DR-19 | T-20 |
-| TC-74 | Performance with 10,000 assets (`seed:10k`): browser timings for list first page, map, dashboard ≤ 3 s and search / filter ≤ 2 s; **load test with autocannon (MIT, `npm run load`): 50 concurrent connections, each with its own logged-in session cookie, for 60 s on `GET /api/assets`, `GET /api/map/assets` and `GET /api/dashboard`** — record requests/s, p50 / p95 / p99 latency and errors (must be 0) — conditions documented (NFR-06) | NFR-05, NFR-06, REQ-AST-03 AC2, REQ-MAP-02 AC2 | T-28 |
+| TC-74 | Volume and performance with the initial volume (`seed-10k`: 10,000 active assets + 200 archived, 50 user accounts): every list, map and dashboard view works with this data; browser timings for list first page, map, dashboard ≤ 3 s and search / filter ≤ 2 s — conditions documented (NFR-06). *(v0.5: concurrent-connections load test removed, CR-01.)* | NFR-05, NFR-06, REQ-AST-03 AC2, REQ-MAP-02 AC2 | T-28 |
 | TC-75 | Map: initial view Saudi Arabia; marker colour **and** shape per status; legend above the map; clusters when zoomed out; popup content and thumbnail | REQ-MAP-02, REQ-MAP-03, REQ-MAP-04, NFR-04 | T-23 |
 | TC-76 | Users screen: create / edit / deactivate (confirm) / reactivate (no confirm); own row limits; messages MSG-21 … MSG-25, toasts | REQ-USR-03 … 05, BR-17, DQ-08 | T-10 |
 | TC-77 | Categories screen: add / rename / delete, MSG-18 / MSG-19, Viewer read-only | REQ-CAT-01 … 04 | T-12 |
-| TC-78 | Asset form: field errors and focus, counters, phone camera upload, image preview / remove, MSG-06 from server next to the map, DLG-07 unsaved changes (leave and language switch), no categories → MSG-27, map error → MSG-29 | REQ-AST-01, -05, -07 AC5, DQ-05, DQ-09, DR-15 | T-21 |
+| TC-78 | Asset form: field errors and focus, counters, image file choice on a phone, image preview / remove, MSG-06 from server next to the map, DLG-07 unsaved changes (leave and language switch), no categories → MSG-27, map error → MSG-29 | REQ-AST-01, -05, -07, DQ-05, DQ-09, DR-15 | T-21 |
 | TC-79 | Dashboard look: cards, bars, long labels wrap, not clickable | REQ-DSH-01 … 03, DQ-03, DR-01 | T-24 |
 | TC-80 | Usability: list, map, dashboard, add asset reachable in one click from the menu; every error says what to do | NFR-09 | Phase 05 |
 | TC-81 | Data protection: no page or API data without login; DB holds only full name, username, role, active flag and a password **hash**; logs contain no passwords, cookies or keys; HTTPS settings documented | NFR-07, NFR-08 | T-26 |
 | TC-82 | Map licence: attribution always visible; provider switch by configuration (OSM ↔ Esri if a key exists) | NFR-10, ADR-02 | T-30 |
 | TC-83 | Unknown front-end route → "Page not found" (MSG-40), not "Asset not found" | P-10 | T-08 |
 | TC-84 | Exploratory API checks with the Postman collection `tests/postman/` and the Postman CLI (optional; the organization's usual tool) | NFR-07 | Phase 05 |
-| TC-85 | "My location" (Could): marker placed at device position; refused permission → MSG-32 | REQ-MAP-01 AC3 | T-29 |
+| TC-85 | Field-capture helpers, F-11 (**Could**): (a) "My location": marker placed at device position; refused permission → MSG-32, map picking still works; (b) camera capture on a phone opens the camera and the photo is validated like a file (BR-03) | REQ-MAP-01 AC3, REQ-AST-07 AC5 | T-29 |
 | TC-86 | **API test, only if TQ-05 is confirmed** — login lockout per username + IP: 5 failures → locked from that IP only; other IP not affected; same MSG-03 | NFR-07, TQ-05 | T-31 |
 
 ### 8.5 Release (Phase 06 gate)

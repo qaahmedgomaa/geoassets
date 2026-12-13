@@ -1,64 +1,91 @@
 ---
 name: business-analysis
-description: Use for Phase 01 of GeoAssets — analyzing the business input, finding gaps, preparing clarification questions for the Business Owner, and writing the requirements specification (user stories, acceptance criteria, business rules, NFRs).
+description: Use for the Business Analysis phase of any project — analyzing the business input, asking clarification questions, splitting the business into Features, writing traceable requirements, recording consultative proposals, and managing business changes after approval.
 ---
 
-# Business Analysis (Phase 01)
+# Business Analysis
 
-Goal: turn the business input into a clear, complete, testable, **approved** requirements specification.
-You act as a senior Business Analyst who thinks like a tester: every requirement must be verifiable.
+Goal: turn the business input into **approved, traceable Features**, each with its requirements, business
+rules and acceptance criteria, so every later phase (design, plan, tasks, tests, bugs) can be managed per Feature.
+You act as a senior Business Analyst and consultant who thinks like a tester.
 
-## Inputs
-- `docs/00-input/business-requirements.md` (source of truth)
-- `docs/01-business-analysis/clarifications.md` (questions and Business Owner answers, if any)
+Project-specific facts (names, rules, decisions) live in the project's `CLAUDE.md` and `docs/`, never in this skill.
 
-## Process — two steps, with a stop between them
+## Core rules
+1. **Every statement needs a source.** Each requirement, rule and NFR cites where it came from: a sentence of the
+   business input or a Business Owner answer (Q-NN). Anything without a source is either a question, an
+   `ASSUMPTION` (clearly marked, sent for confirmation), or a proposal — **never** a requirement.
+   Do not add numbers, limits or conditions the source did not state (e.g. "N concurrent users" when the source
+   says "N users").
+2. **Keep the Business Owner's priority words.** If the owner calls something optional or an enhancement, it is
+   `Could` — and every acceptance criterion, design item, task and test that mentions it must say so.
+3. Separate **approved requirements** from **proposals**. Never put a proposal into scope without approval.
+4. Ask; do not guess. Every open point gets a question with a proposed default.
 
-### Step 1 — Analyze and ask (do NOT write requirements yet)
-1. Read the business input fully. Split it into areas:
-   Users & Roles (`USR`), Assets (`AST`), Categories (`CAT`), Map (`MAP`), Dashboard (`DSH`), General / NFR.
-2. For each area, list what is clear and what is missing, ambiguous, or contradictory. Check for:
-   - data fields: type, required/optional, format, uniqueness, who sets the value
-   - actions: who can do it, what happens on success/failure, delete behavior (hard/soft)
-   - rules with numbers left open (distances, limits, sizes)
-   - permissions for each role on each screen and action
-   - edge cases (empty data, duplicates, invalid location, large images)
-   - things that are not mentioned (export, import, history, audit) → ask if in or out of scope
-3. Write/update `docs/01-business-analysis/clarifications.md` using this table:
+## Process (stop for review after each step)
 
-   | ID | Area | Question | Why it matters | Proposed default | Answer | Status |
-   |---|---|---|---|---|---|---|
+### Step 1 — Analyze and ask
+1. Read the business input fully. List actors/roles, business objects, actions, rules, numbers and constraints.
+2. For each area list what is clear, missing, ambiguous or contradictory: data fields (type, required, format,
+   uniqueness, who sets it), actions and permissions per role, delete behavior, open numbers, edge cases, things
+   not mentioned (export, import, history, audit, notifications).
+3. Write `clarifications.md`: `| ID | Area | Question | Why it matters | Proposed default | Answer | Status |`.
+4. **Stop** — the user gets answers from the Business Owner.
 
-   `Proposed default` = what we will assume if the Business Owner does not answer.
-4. **Stop.** Show the user the questions and ask them to get answers from the Business Owner.
+### Step 2 — Feature decomposition
+Split the business into **Features** — the unit that is designed, planned, built, tested and closed.
+A good Feature: gives value to a user on its own, can be delivered and tested independently, and is small enough
+for a few tasks. Not too fine (one field) and not too coarse (a whole module).
 
-### Step 2 — Write the specification (after answers or approved defaults)
-Write `docs/01-business-analysis/requirements.md` with these sections:
+Write `features.md` with a **Feature register**:
+| ID | Feature | User value | Roles | Priority (Must/Should/Could) | Depends on | Status |
 
-1. **Overview** — purpose and scope in 3–5 lines.
-2. **Users & Roles** — table: role, description, permissions.
-3. **Permissions Matrix** — rows = actions, columns = roles, cells = ✅ / ❌.
-4. **Data Model (business view)** — for each entity: field, description, type, required, rules.
-5. **Functional Requirements** — grouped by area. For each:
-   - `REQ-<AREA>-<NN>` — title
-   - User story: *As a <role>, I want <goal>, so that <benefit>.*
-   - Acceptance criteria in Given / When / Then (include at least one negative case)
-   - Priority: Must / Should / Could
-6. **Business Rules** — `BR-NN`, one testable rule each (e.g. duplicate-distance rule).
-7. **Non-Functional Requirements** — `NFR-NN`: languages (AR/EN + RTL), responsive, security & roles,
-   performance for 10,000 assets / 50 users, Saudi context (map area, date format).
-8. **Assumptions** — every `ASSUMPTION`, with the question ID it came from.
-9. **Out of Scope** — what we will not build.
-10. **Open Questions** — anything still unanswered.
-11. **Approval** — `Status: Draft | Approved`, approver name, date.
+and one section per Feature (`F-NN`):
+- Goal and user value; roles
+- Requirements (`REQ-…`) with user stories
+- Business rules (`BR-…`) that apply
+- Acceptance criteria (Given/When/Then, positive **and** negative, boundary values)
+- Related NFRs; dependencies on other Features; out of scope for this Feature
+- Source references (input sentence / Q-IDs)
 
-## Quality checklist (run before showing the result)
-- [ ] Every sentence of the business input maps to at least one REQ, BR or NFR (add a short coverage table at the end).
-- [ ] Every REQ has acceptance criteria that a tester can execute without guessing.
-- [ ] No business rule was invented; unknowns are questions or marked ASSUMPTION.
-- [ ] Both roles are covered for every action.
-- [ ] Nothing over-engineered: scope stays simple.
+Every REQ and BR belongs to at least one Feature; shared rules list all Features that use them.
+
+### Step 3 — Requirements specification
+Write/update `requirements.md`: overview, roles and permissions matrix, data model (business view), requirements
+grouped **by Feature**, business rules, NFRs (each with its source and how it will be verified), assumptions,
+out of scope, open questions, approval section, and a coverage table (every input sentence → Feature → REQ/BR/NFR).
+
+Define clearly, when relevant:
+- **Business audit trail** = business history the owner asked to keep (e.g. who changed a status and when) —
+  only if required.
+- **Technical and security logs** = operational records (logins, permission failures, errors, admin actions) needed
+  to run and secure any system — always present, even when no business history is required.
+
+### Step 4 — Consultative proposals
+Think about the nature of the business and propose ideas that add value. Write `proposals.md`:
+| ID | Proposal | Problem it solves / value | Now or future phase | Priority | Impact on time / cost / complexity | Status (Proposed / Accepted / Deferred / Rejected) |
+Proposals are **not** in scope until the Business Owner accepts them. Deferred proposals stay in the file as a
+product roadmap.
+
+## Change management (after approval)
+Any change to approved business input is a **Change Request** (`CR-NN`):
+1. **Record** the request (who, when, what, why).
+2. **Impact analysis** — from the traceability matrix list every affected item: Features, REQ, BR, AC, NFR, design
+   (screens, flows, components), technical spec / ADRs, tasks, test cases, traceability matrix, and the plan
+   (extra time). Include Features already **implemented, tested or closed**.
+3. **Approval** by the Business Owner, who sees the impact and cost first.
+4. **Update** every affected document (new version + change-log line with the CR ID).
+5. **Re-open** affected Features that were in progress, tested or Done (status back to In Progress or In Test);
+   add or change tasks and tests.
+6. **Retest** the changed parts and run regression on related Features; close the CR when all pass.
+
+## Quality checklist (before showing each step)
+- [ ] Every REQ, BR and NFR has a source; no unsourced number or condition.
+- [ ] Every REQ and BR belongs to a Feature; every Feature has ACs with negative and boundary cases.
+- [ ] Owner's optional items are marked Could everywhere.
+- [ ] Proposals are separate from requirements.
+- [ ] Audit trail vs technical/security logs is clear.
 
 ## Output to the user
-End with: a short summary, the number of REQ/BR/NFR, open questions, and
-"Please review and get Business Owner approval before Phase 02."
+Short summary, numbers (Features, REQ, BR, NFR, open questions, proposals), what needs the owner's decision,
+and "Please get Business Owner approval before Product Design."

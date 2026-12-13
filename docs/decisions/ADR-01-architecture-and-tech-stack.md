@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | **Accepted (pending joint Business Owner review)** — revision 3 proposed; .NET version open (TQ-12) |
+| Status | **Accepted (pending joint Business Owner review)** — revision 3 proposed. **Superseded on stack points by the user's decision of 2026-12-13 (decisions-log D-46: .NET 10 LTS, React + TypeScript, SQLite for dev/demo and Oracle for production with tests on both); revision 4 follows in the next batch.** |
 | Date | 2026-12-10 (revision 3 — corrected input: the organization's back end is ASP.NET Core, not Node.js) |
 | Serves | All REQs; NFR-01, NFR-03, NFR-05, NFR-06, NFR-07, NFR-08; DR-17 |
 | Related | ADR-02 (map), ADR-03 … ADR-09, TQ-01, TQ-09 (answered), TQ-12 (new) |
@@ -114,8 +114,7 @@ more complex test databases, and a harder "runs from a clean setup" check for re
 - SQLite keeps the 2-day build and the clean-setup check simple; EF Core keeps the Oracle path open.
 
 ## Consequences
-- Development machine needs the **.NET SDK** (version per TQ-12) **and Node.js LTS** (React build, Vitest, Playwright,
-  autocannon) — TQ-01.
+- Development machine needs the **.NET SDK** (version per TQ-12) **and Node.js LTS** (React build, Vitest, Playwright) — TQ-01.
 - Every Node-specific item of rev 2 is replaced (ADR-03, ADR-05, ADR-06, ADR-08, ADR-09, technical spec, task plan).
   Business rules, API paths, MSG IDs and test case IDs are unchanged.
 - Estimate rises by about 1.5 h (≈ 24.5 h, `tasks.md`); TQ-10 stays open for the manager.
@@ -133,4 +132,4 @@ more complex test databases, and a harder "runs from a clean setup" check for re
 | Oracle.EntityFrameworkCore (**later, not used now**) | Oracle provider | Oracle Free Distribution, Hosting, and Use Terms (not OSI) — L-05 |
 | React, React DOM, React Router | UI, routing | MIT |
 | Vite, @vitejs/plugin-react | Front-end dev server and build | MIT |
-| Node.js LTS (build-time and test tools only) | React build, Vitest, Playwright, autocannon | MIT |
+| Node.js LTS (build-time and test tools only) | React build, Vitest, Playwright | MIT |

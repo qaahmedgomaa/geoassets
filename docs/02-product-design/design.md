@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.4 |
+| Version | 1.5 |
 | Date | 2026-12-10 |
 | Input | `docs/01-business-analysis/requirements.md` v1.3 (**Approved**; the v1.2 change from DR-10 is confirmed in this review; v1.3 = Business Owner decision DQ-10), `clarifications.md`, Business Owner answers to DQ-01 … DQ-09 (2026-12-10) |
 | Outputs | This document (sections 1–7) and the clickable prototype `docs/02-product-design/prototype/index.html` |
@@ -17,6 +17,7 @@
 | 1.2 | 2026-12-10 | Automated test run (`prototype-test-report.md`): findings DR-12 … DR-18 added to `review-findings.md`. Fixed: DR-12 (dates entered and shown as DD/MM/YYYY, rule 5.6b, MSG-39), DR-15 (map error state on all three maps), DR-16 (demo quick login restores demo users). DR-13, DR-17, DR-18 recorded as inputs for Phase 03 (new section 8). DR-14 raised as design question DQ-10 (open). Approval moved to section 9. |
 | 1.3 | 2026-12-10 | Business Owner answered DQ-10: usernames are case-insensitive, passwords case-sensitive (new BR-22 in requirements.md v1.3). Applied to FLOW-01, FLOW-07, SCR-01, SCR-08, DLG-05, the prototype and E-08. DR-14 resolved. |
 | 1.4 | 2026-12-10 | Enhancement DR-19 (design decision, no business rule change): show/hide toggle on every password field (SCR-01, DLG-05). New UI guideline 5.6c; SCR-01 and DLG-05 updated; NFR-09 coverage updated. |
+| 1.5 | 2026-12-13 | CR-02 (manager review): taking the photo with the phone camera is **Could** (F-11), like "My location" (DQ-04); the Must image field is a file choice. The prototype keeps `capture="environment"` as a demonstration of the Could item. No other change. |
 | 1.4 | 2026-12-10 | Status changed to "Complete — pending joint review with Phases 01 and 03" after the Business Owner's voice message of 2026-12-10, 19:30 (see section 9). No content change. |
 
 Design principles (from the requirements):
@@ -461,7 +462,7 @@ The decisions are applied in the flows (section 2), screens (section 4) and prot
 | Status | select: Good / Needs maintenance / Out of service | Yes | BR-02 | MSG-01 |
 | Location | map: tap to place, drag to move | Yes | Inside Saudi Arabia (BR-16). **No manual coordinate entry** (DQ-04). Coordinates are shown read-only. | MSG-07, MSG-06 |
 | "My location" button | button on the map | — | **Optional enhancement (Could)** (DQ-04, REQ-MAP-01 AC3). If location access is refused or unavailable: MSG-32. | MSG-32 |
-| Image | file / camera | No | One image; JPG or PNG; ≤ 5 MB; new image replaces old; "Remove" deletes it (BR-03) | MSG-08 |
+| Image | file (camera capture: **Could**, F-11, CR-02) | No | One image; JPG or PNG; ≤ 5 MB; new image replaces old; "Remove" deletes it (BR-03) | MSG-08 |
 | Notes | multi-line text + counter "n / 1000" | No | ≤ 1,000 characters | MSG-02 |
 
 - **Actions:** Save; Cancel (back to SCR-05 on edit, or to SCR-03 on add).
@@ -745,7 +746,7 @@ These are not design decisions. They are limits of the prototype or technical ch
 | Item | Value |
 |---|---|
 | Status | **Complete — pending joint review with Phases 01 and 03** (not yet Approved) |
-| Version | 1.4 |
+| Version | 1.5 |
 | Date | 2026-12-10 |
 | Approver (Business Owner) | |
 | Approval date | |

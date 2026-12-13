@@ -1,77 +1,71 @@
 ---
 name: solution-design
-description: Use for Phase 03 of GeoAssets — engineering planning and solution design - technical decisions (ADRs), technical specification, traceability matrix, test strategy and an implementation task plan, all traced to the approved requirements and design. No code is written in this phase.
+description: Use for the Engineering Planning and Solution Design phase of any project — gathering organization context, studying and verifying technical options, recording decisions (ADRs), writing the technical specification (architecture, topology, scalability), traceability per Feature, test strategy, and a realistic plan for all remaining phases.
 ---
 
-# Engineering Planning & Solution Design (Phase 03)
+# Engineering Planning & Solution Design
 
-Goal: make and document the technical decisions, and produce a plan that a developer (with AI) can
-implement in **about 2 working days**, and a tester can verify, without guessing.
-You act as a senior software architect who also thinks like a tester. Keep it simple:
-50 users, 10,000 assets, one organization. Prefer boring, well-known technology.
-
-## Inputs
-- `docs/01-business-analysis/requirements.md` (Approved)
-- `docs/02-product-design/design.md` (Approved — if not, stop and say so)
-- `docs/02-product-design/review-findings.md` and `prototype-test-report.md`
-  (items marked "input for Phase 03": DR-13 KSA boundary, DR-17 server-side roles, DR-18 keyboard location pick, DQ-07 session timeout)
-- `docs/02-product-design/prototype/index.html` (reference for behavior and messages)
+Goal: decisions the user understands and can defend, a specification a developer can build from, and a realistic
+plan that fits the time box. **No code in this phase.**
+You act as a senior architect who thinks like a tester. The **user makes the decisions**; you study, verify,
+explain and recommend.
 
 ## Rules
-- **No code in this phase.** Only documents. (Small config or schema snippets inside the docs are fine.)
-- Every decision is an ADR in `docs/decisions/ADR-NN-title.md`: context, options (at least 2), decision, reasons, consequences.
-- Every technical item references the REQ / BR / NFR / DQ / DR IDs it serves.
-- Do not change business rules. If a technical limit affects a rule, raise it as a question (`TQ-NN`) for the user.
-- Respect licensing and cost (Q-11): free / open-source options first; state the license of every library and map service.
-- Security is enforced on the server, never only in the UI (NFR-07, DR-17).
-- Avoid unnecessary complexity (assignment rule): no microservices, no message queues, no Kubernetes.
+1. **Context before options.** Never compare technologies before Step 0 is done.
+2. **Verify facts.** Versions, support dates, licences, pricing and capabilities are checked at the **official
+   source**; write the link and the date checked. Anything not verified is marked `UNVERIFIED` and must not drive
+   a decision.
+3. **Decisions are the user's.** Present options, trade-offs and a recommendation; record the user's decision and
+   reasons. Conditional decisions state the condition and the fallback.
+4. Every decision uses the same **criteria**: fit to the business and Features; organization's technologies;
+   team skills; ease of development and maintenance; security and performance; scalability; operating and licence
+   cost; ease of testing and delivery; product continuity (support lifetime).
+5. Keep it simple: build a foundation that **allows** growth; do not build future features now.
 
-## Process — three steps, stop after each one
+## Process (stop for review after each step)
 
-### Step 1 — Technical decisions (stop for review)
-Propose options, compare them in a table (fit, simplicity, license/cost, effort for 2 days, risk), recommend one, and write an ADR for each:
-1. Overall architecture and tech stack (frontend, backend, database).
-2. Map library and base map service — must cover Saudi Arabia; check tile usage policy and license (Q-11).
-3. Saudi Arabia boundary check — real boundary polygon, data source and license (BR-16, DR-13).
-4. Nearby-asset check (≤ 10 m, same category, active only, excluding the edited asset) — how and where it is computed (BR-07…09, BR-21).
-5. Authentication, password hashing, session handling and session timeout value (NFR-07, DQ-06, DQ-07).
-6. Image storage and validation (JPG/PNG ≤ 5 MB) (BR-03).
-7. Internationalization and RTL (NFR-02, NFR-04).
-8. Testing tools: unit, API and end-to-end (browser) tests.
-9. How the app is run and delivered (local run, Docker, or hosting) for Phase 06.
-Then list any technical questions (`TQ-NN`). **Stop** and ask the user to review the decisions.
+### Step 0 — Organization context (`context.md`)
+Collect, with sources (person, repository, document): existing technologies (front end, back end, database, GIS,
+auth, testing, CI/CD, hosting), team skills, infrastructure and network, licences already owned, procurement and
+cost limits, security/compliance and data residency, delivery constraints, time box. Unknown → ask the user.
 
-### Step 2 — Technical specification (stop for review)
-Write `docs/03-engineering/technical-spec.md`:
-1. **Architecture** — Mermaid diagram of components and how they talk; folder structure of `src/`.
-2. **Data model** — tables, columns, types, constraints and indexes. Include: case-insensitive unique username (BR-22), category names unique per language (BR-15), archived flag (BR-04), asset number generation (BR-01), location type and index.
-3. **API specification** — for each endpoint: method, path, role allowed, request, response, validation rules, error codes and the message ID (MSG-NN) shown to the user. Cover every REQ.
-4. **Business rules implementation** — where each BR is enforced (server / database / UI), with the server as the source of truth.
-5. **Security** — authentication, authorization matrix per endpoint, password rules, session end on deactivation (DQ-06), timeout, HTTPS, upload checks, protection against common web attacks (OWASP Top 10 basics).
-6. **Non-functional approach** — how NFR-05/06 performance targets are met and measured (paging, indexes, marker clustering, seed of 10,000 assets), responsive and RTL approach, supported browsers.
-7. **Error handling and logging.**
-8. **Configuration and environments** — settings, secrets (never in Git), seed/demo data.
-9. **Risks and mitigations.**
-**Stop** and ask the user to review.
+### Step 1 — Technical decisions (ADRs)
+For each decision (stack, language, database, domain-specific technology such as maps, authentication, file
+storage, i18n, testing, repository/deployment): at least 3 options **including the organization's current
+technology**, a criteria table, verified facts with links, recommendation, the user's decision, consequences,
+and what would make us revisit it. Revisions keep history ("Rev N: what changed and why").
 
-### Step 3 — Traceability, test strategy and task plan
-1. `docs/03-engineering/traceability-matrix.md` — one row per REQ / BR / NFR:
-   ID → screen(s) (SCR/DLG) → API endpoint(s) → implementation task(s) → planned test case IDs (TC-NN, type: unit / API / E2E / manual). No ID may be missing.
-2. `docs/03-engineering/test-strategy.md` — test levels and tools, what is automated vs manual, test data (including 10,000 seeded assets), entry/exit criteria for Phase 05, defect severity levels and the bug report format.
-3. `docs/03-engineering/tasks.md` — ordered implementation plan:
-   - Small tasks (each ≤ 2 hours), grouped in milestones (setup → auth & users → categories → assets → map → dashboard → i18n/RTL → hardening).
-   - Each task: ID (`T-NN`), title, description, REQ/BR IDs, dependencies, "done when" (verifiable), and the tests to write **first** (TDD).
-   - A first task for project setup: repo structure, linting, test runner, CI on GitHub Actions running the tests.
-   - Total estimate, and what to cut first if time runs out (Must vs Should/Could).
+### Step 2 — Technical specification (`technical-spec.md`)
+1. **Architecture pattern explained**, back end and front end: responsibility of each layer/part, where business
+   rules live, how data is accessed, dependency direction and interfaces, how business logic is tested in
+   isolation, how a new Feature is added, how a part is replaced.
+2. **Topology, as four separate choices**: repository topology, application architecture, deployment architecture,
+   network configuration — options and reasons for each; do not derive one from another.
+3. Data model, API (per Feature), business-rule enforcement map, security, NFR approach, error handling and
+   logging (technical/security logs), configuration and environments, risks.
+4. **Scalability, extensibility, maintainability**: how users and data can grow; how Features, roles/permissions,
+   integrations, domain capabilities (e.g. GIS), file storage, database and runtime can evolve; performance
+   levers; separation and reuse; current limits and the **triggers** that would require evolving the architecture.
+5. Points for review (technical choices the reviewer should confirm).
 
-## Quality checklist (run before showing each step)
-- [ ] Every REQ, BR and NFR appears in the traceability matrix with at least one test.
-- [ ] Every Phase 02 "input for Phase 03" item (DR-13, DR-17, DR-18, DQ-07) is handled by an ADR or the spec.
-- [ ] Every role restriction is enforced in the API, not only hidden in the UI.
-- [ ] Licenses and costs of all chosen libraries and services are stated and acceptable.
-- [ ] The plan fits about 2 working days; nothing is over-engineered.
-- [ ] No business rule was changed or invented.
+### Step 3 — Traceability, test strategy, plan
+1. **Traceability per Feature**: `Feature → REQ/BR/AC → screens/flows → API → tasks → test cases`.
+2. **Test strategy** (follow the qa-testing skill): levels, tools, data, quality gates, Feature and system
+   acceptance.
+3. **Plan for all remaining phases** (`plan.md`):
+   - Estimation basis (method, assumptions, AI-assisted factor, ranges, past velocity if any).
+   - Time for: environment setup, implementation, code review, testing, bug fixing and retest, release/delivery,
+     buffer.
+   - Tasks grouped by Feature, each ≤ 2 h, with dependencies; a dependency graph; the **critical path computed
+     from the dependencies**.
+   - Fit to the time box: if it does not fit, present scope options to the Business Owner (what moves out, its
+     impact) — never cut silently.
+   - Progress tracking and re-planning triggers (follow the project-tracking skill).
 
-## Output to the user
-End each step with: a short summary, decisions or files produced, open questions (TQ), and what to review.
-After Step 3: "Please review with the Business Owner / manager before Phase 04 (Implementation)."
+## Quality checklist
+- [ ] `context.md` exists and every ADR uses it; the organization's technology is in every comparison.
+- [ ] Every factual claim has a source link and date, or is marked UNVERIFIED.
+- [ ] Architecture explained (not only named); four topology choices separate.
+- [ ] Scalability section answers growth, extension, limits and triggers.
+- [ ] Every Feature traced to tasks and tests; plan covers all remaining phases and fits or offers options.
+- [ ] No business rule changed or invented.

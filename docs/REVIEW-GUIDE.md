@@ -89,8 +89,8 @@
   iterations), security headers, uploads checked by content with photo location data (GPS) removed (ADR-05, ADR-06).
 - **Languages:** the prototype's Arabic/English texts reused; Arabic default; DD/MM/YYYY (ADR-07).
 - **Testing (ADR-08, test strategy):** unit + API tests (xUnit, real SQLite) are the main gate; a small browser smoke suite at phone and
-  desktop width in both languages; manual checks for browsers, layout, map and performance (incl. a load test with 50
-  concurrent users on 10,000 assets); bugs tracked as GitHub Issues.
+  desktop width in both languages; manual checks for browsers, layout, map and performance (incl. a volume check with 50 user accounts and
+  10,000 assets, NFR-05); bugs tracked as GitHub Issues.
 - **Delivery (ADR-09):** **reviewers download one zip** from a GitHub Release and double-click `GeoAssets.exe` (no .NET
   or Node install; demo accounts in START-HERE.txt); **developers run one command** (`scripts/build.ps1 -Run`). An
   automatic **clean-machine check** on a fresh Windows machine proves "runs from a clean setup" on every release. For the

@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | **Accepted (pending joint Business Owner review)** — default until TQ-08 is answered |
+| Status | **Accepted (pending joint Business Owner review)** — **superseded by the user's decision of 2026-12-13 (decisions-log D-46): ArcGIS Maps SDK for JavaScript with a free developer account for dev/demo, production licence = question for the BO, Leaflet as fallback behind the map module; TQ-08 answered (D-44). Revision 4 follows in the next batch.** |
 | Date | 2026-12-10 (revision 3 — settings names for the ASP.NET Core back end; decision unchanged) |
 | Serves | REQ-MAP-01 … REQ-MAP-06, REQ-AST-04; NFR-04, NFR-05, NFR-06, NFR-10; Q-11; DQ-04; DR-18 (E-03); E-05 |
 | Related | ADR-01 (stack), ADR-03 (boundary), ADR-05 (CSP), TQ-04, TQ-08 |
