@@ -1,0 +1,462 @@
+[
+ {
+  "file": "SCR-01-login_ar_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-02-dashboard_ar_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-03-asset-list_ar_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-04-asset-map_ar_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-05-asset-details_ar_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-06-asset-form-add_ar_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-06-asset-form-edit_ar_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-06-asset-form-errors_ar_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-07-categories_ar_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-08-users_ar_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-09-asset-not-found_ar_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-09-access-denied_ar_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-09-page-not-found_ar_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-03-empty-state_ar_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-04-map-error_ar_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-01-nearby-warning_ar_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-02-delete-asset_ar_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-03-category-form_ar_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-04-delete-category_ar_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-05-user-form_ar_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-06-deactivate-user_ar_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-07-unsaved-changes_ar_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "GALLERY-components_ar_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-01-login_ar_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-02-dashboard_ar_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-03-asset-list_ar_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-04-asset-map_ar_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-05-asset-details_ar_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-06-asset-form-add_ar_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-06-asset-form-edit_ar_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-06-asset-form-errors_ar_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-07-categories_ar_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-08-users_ar_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-09-asset-not-found_ar_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-09-access-denied_ar_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-09-page-not-found_ar_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-03-empty-state_ar_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-04-map-error_ar_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-01-nearby-warning_ar_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-02-delete-asset_ar_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-03-category-form_ar_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-04-delete-category_ar_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-05-user-form_ar_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-06-deactivate-user_ar_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-07-unsaved-changes_ar_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "GALLERY-components_ar_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-01-login_en_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-02-dashboard_en_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-03-asset-list_en_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-04-asset-map_en_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-05-asset-details_en_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-06-asset-form-add_en_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-06-asset-form-edit_en_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-06-asset-form-errors_en_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-07-categories_en_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-08-users_en_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-09-asset-not-found_en_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-09-access-denied_en_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-09-page-not-found_en_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-03-empty-state_en_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-04-map-error_en_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-01-nearby-warning_en_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-02-delete-asset_en_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-03-category-form_en_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-04-delete-category_en_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-05-user-form_en_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-06-deactivate-user_en_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-07-unsaved-changes_en_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "GALLERY-components_en_360.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-01-login_en_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-02-dashboard_en_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-03-asset-list_en_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-04-asset-map_en_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-05-asset-details_en_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-06-asset-form-add_en_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-06-asset-form-edit_en_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-06-asset-form-errors_en_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-07-categories_en_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-08-users_en_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-09-asset-not-found_en_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-09-access-denied_en_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-09-page-not-found_en_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-03-empty-state_en_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "SCR-04-map-error_en_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-01-nearby-warning_en_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-02-delete-asset_en_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-03-category-form_en_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-04-delete-category_en_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-05-user-form_en_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-06-deactivate-user_en_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "DLG-07-unsaved-changes_en_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ },
+ {
+  "file": "GALLERY-components_en_1366.png",
+  "overflowPx": 0,
+  "errors": 0
+ }
+]

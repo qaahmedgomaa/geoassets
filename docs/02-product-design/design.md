@@ -2,10 +2,10 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.5 |
-| Date | 2026-12-10 |
-| Input | `docs/01-business-analysis/requirements.md` v1.3 (**Approved**; the v1.2 change from DR-10 is confirmed in this review; v1.3 = Business Owner decision DQ-10), `clarifications.md`, Business Owner answers to DQ-01 … DQ-09 (2026-12-10) |
-| Outputs | This document (sections 1–7) and the clickable prototype `docs/02-product-design/prototype/index.html` |
+| Version | 1.6 |
+| Date | 2026-12-13 |
+| Input | `docs/01-business-analysis/features.md` v1.0 (F-01 … F-11) and `requirements.md` v1.4 (v1.0 **Approved**, D-27; v1.4 pending BO confirmation in the joint review), `clarifications.md`, Business Owner answers to DQ-01 … DQ-10, `decisions-log.md` |
+| Outputs | This document (sections 0–11) · `design-system.md` (tokens, components C-01 … C-37, patterns) · `edge-cases.md` (edge-case matrix per Feature, DQ-11) · `review-findings.md` (DR-01 … DR-51) · clickable prototype `prototype/index.html` with component gallery (`#/gallery`) · visual baselines `screens/` (92 screenshots) · `tools/` (capture and check scripts) |
 | Status | **Complete — pending joint review with Phases 01 and 03** (not Approved; see section 9) |
 
 ### Version history
@@ -17,8 +17,9 @@
 | 1.2 | 2026-12-10 | Automated test run (`prototype-test-report.md`): findings DR-12 … DR-18 added to `review-findings.md`. Fixed: DR-12 (dates entered and shown as DD/MM/YYYY, rule 5.6b, MSG-39), DR-15 (map error state on all three maps), DR-16 (demo quick login restores demo users). DR-13, DR-17, DR-18 recorded as inputs for Phase 03 (new section 8). DR-14 raised as design question DQ-10 (open). Approval moved to section 9. |
 | 1.3 | 2026-12-10 | Business Owner answered DQ-10: usernames are case-insensitive, passwords case-sensitive (new BR-22 in requirements.md v1.3). Applied to FLOW-01, FLOW-07, SCR-01, SCR-08, DLG-05, the prototype and E-08. DR-14 resolved. |
 | 1.4 | 2026-12-10 | Enhancement DR-19 (design decision, no business rule change): show/hide toggle on every password field (SCR-01, DLG-05). New UI guideline 5.6c; SCR-01 and DLG-05 updated; NFR-09 coverage updated. |
+| 1.4a | 2026-12-10 | Status changed to "Complete — pending joint review with Phases 01 and 03" after the Business Owner's voice message of 2026-12-10, 19:30 (see section 9). No content change. |
 | 1.5 | 2026-12-13 | CR-02 (manager review): taking the photo with the phone camera is **Could** (F-11), like "My location" (DQ-04); the Must image field is a file choice. The prototype keeps `capture="environment"` as a demonstration of the Could item. No other change. |
-| 1.4 | 2026-12-10 | Status changed to "Complete — pending joint review with Phases 01 and 03" after the Business Owner's voice message of 2026-12-10, 19:30 (see section 9). No content change. |
+| 1.6 | 2026-12-13 | **Batch 2 (product-design skill, all steps).** New section 0 Feature map (Feature → screens/dialogs → flows → roles). Every screen and dialog lists its Features/REQ and the design-system components it uses. New `design-system.md` (tokens with contrast ratios, 37 components with all states, 8 patterns) and component gallery in the prototype. New `edge-cases.md` (matrix per Feature; new design question **DQ-11**, concurrent changes). Quality evaluation (Nielsen's 10 + WCAG 2.1 AA basics + automated checks): DR-20 … DR-51 in `review-findings.md`; small ones fixed in the prototype and here (e.g. amber text colour, control borders, keyboard row links, dialog focus, error linking, "Filters (n)", Edit/Delete at the bottom on phones). **F-11 (Could)** marked everywhere: "My location" and a separate "Take photo with camera" control. MSG-40 "Page not found" added (P-10, DR-51). New section 10 Design change control (DC-NN, visual regression + human review) and section 11 Visual approval package (screenshots AR/EN × 360/1366 px). The old 1.4 status-only row is renamed 1.4a (two rows had the same number). |
 
 Design principles (from the requirements):
 - Simple internal tool for 50 users. Few screens, one main menu. (NFR-09)
@@ -26,6 +27,32 @@ Design principles (from the requirements):
 - Mobile first: every screen works at 360 px width and up to 1920 px. (NFR-03)
 - The Viewer never sees an action they cannot perform. The server also refuses it. (BR-12, NFR-07)
 - No technology choices here (framework, map library). That is Phase 03. (NFR-10)
+- Screens are built **only** from the design system (`design-system.md`, components C-01 … C-37, patterns P-*).
+
+---
+
+## 0. Feature map
+
+Every Feature of `features.md` and where the design delivers it. F-10 applies to every screen. **F-11 is Could**
+(optional enhancement, DQ-04, CR-02): its controls are marked in the prototype with the CouldTag (C-24) and can be
+left out without changing any other screen.
+
+| Feature | Priority | Screens / dialogs | User flows | Roles | Main components |
+|---|---|---|---|---|---|
+| F-01 Sign-in and session | Must | SCR-01; app frame (Log out); SCR-09 (MSG-17, MSG-40) | FLOW-01 | Admin, Viewer (anonymous: SCR-01 only) | C-05, C-06, C-22, C-29, C-30 |
+| F-02 User management | Must | SCR-08; DLG-05, DLG-06 | FLOW-07 | Admin (Viewer → MSG-17) | C-13, C-17/C-18, C-32, C-06, C-10 |
+| F-03 Asset categories | Must | SCR-07; DLG-03, DLG-04 | FLOW-06 | Admin manages; Viewer views | C-17/C-18, C-32, C-27 |
+| F-04 Asset records (add, edit, archive) | Must | SCR-06 (add/edit), SCR-05 (Edit/Delete), menu and SCR-03/04 "Add asset"; DLG-02, DLG-07 | FLOW-02, FLOW-03, FLOW-04 | Admin | C-05, C-08, C-09, C-10, C-37, C-32 |
+| F-05 Asset photo | Must (camera: Could → F-11) | SCR-06 image field; SCR-05 photo; SCR-04 popup thumbnail | FLOW-02, FLOW-03 | Admin manages; all view | C-11, C-36 |
+| F-06 Nearby-asset warning | Must | DLG-01 (from SCR-06) | FLOW-02, FLOW-03 | Admin | C-32 (warning), C-17 |
+| F-07 List, details, search, filters | Must | SCR-03, SCR-05, SCR-09 (MSG-16) | FLOW-05 | Admin, Viewer | C-04, C-17/C-18, C-19, C-20, C-27 |
+| F-08 Interactive map view | Must | SCR-04 (popup, legend); shared filters with SCR-03 | FLOW-05 | Admin, Viewer (no actions in popup) | C-33, C-34, C-35, C-36, C-20 |
+| F-09 Dashboard | Must | SCR-02 | (landing after FLOW-01) | Admin, Viewer | C-15, C-16, C-12 |
+| F-10 Bilingual, Saudi context | Must | All screens incl. SCR-01 | FLOW-08 | Everyone | C-03, C-07, all (RTL/LTR) |
+| F-11 Field-capture helpers | **Could** | SCR-06: "My location" button (REQ-MAP-01 AC3) and "Take photo with camera" (REQ-AST-07 AC5) | FLOW-02, FLOW-03 (optional steps) | Admin | C-37 (My location), C-11 (camera), C-22 warning (MSG-32) |
+
+Check: 11 / 11 Features have at least one screen and one flow (F-09 is reached by FLOW-01's landing step; it has no
+other flow because it has no actions, DQ-03).
 
 ---
 
@@ -33,29 +60,29 @@ Design principles (from the requirements):
 
 ### 1.1 Screens
 
-| ID | Screen (EN) | الشاشة (AR) | Purpose | Admin | Viewer | Covers |
-|---|---|---|---|---|---|---|
-| SCR-01 | Login | تسجيل الدخول | Log in; choose language before login | ✅ | ✅ | REQ-USR-01, NFR-02 |
-| SCR-02 | Dashboard (home) | لوحة المؤشرات | Total, by category, by status | ✅ | ✅ | REQ-DSH-01 … 03 |
-| SCR-03 | Assets — List view | الأصول — قائمة | Paged list with search and filters | ✅ | ✅ | REQ-AST-03, -08, -09 |
-| SCR-04 | Assets — Map view | الأصول — خريطة | Same search and filters, markers by status, legend, popup | ✅ | ✅ | REQ-MAP-02 … 05 |
-| SCR-05 | Asset details | تفاصيل الأصل | All data of one asset, small map, image | ✅ | ✅ (read-only) | REQ-AST-04 |
-| SCR-06 | Asset form (Add / Edit) | نموذج الأصل (إضافة / تعديل) | Enter data, pick location on map, image | ✅ | ❌ | REQ-AST-01, -02, -05, -07, REQ-MAP-01, -06 |
-| SCR-07 | Categories | التصنيفات | List; Admin adds, renames, deletes | ✅ | ✅ (read-only) | REQ-CAT-01 … 04 |
-| SCR-08 | Users | المستخدمون | List; create, edit, deactivate / reactivate | ✅ | ❌ | REQ-USR-03 … 05 |
-| SCR-09 | Message pages | صفحات الرسائل | "Asset not found", "Access denied" | ✅ | ✅ | REQ-AST-04 AC3, BR-12, NFR-07 |
+| ID | Screen (EN) | الشاشة (AR) | Purpose | Admin | Viewer | Features | Covers |
+|---|---|---|---|---|---|---|---|
+| SCR-01 | Login | تسجيل الدخول | Log in; choose language before login | ✅ | ✅ | F-01, F-10 | REQ-USR-01, NFR-02 |
+| SCR-02 | Dashboard (home) | لوحة المؤشرات | Total, by category, by status | ✅ | ✅ | F-09 | REQ-DSH-01 … 03 |
+| SCR-03 | Assets — List view | الأصول — قائمة | Paged list with search and filters | ✅ | ✅ | F-07 (F-04 entry) | REQ-AST-03, -08, -09 |
+| SCR-04 | Assets — Map view | الأصول — خريطة | Same search and filters, markers by status, legend, popup | ✅ | ✅ | F-08, F-05 (thumbnail) | REQ-MAP-02 … 05 |
+| SCR-05 | Asset details | تفاصيل الأصل | All data of one asset, small map, image | ✅ | ✅ (read-only) | F-07, F-05, F-04 (Edit/Delete) | REQ-AST-04 |
+| SCR-06 | Asset form (Add / Edit) | نموذج الأصل (إضافة / تعديل) | Enter data, pick location on map, image | ✅ | ❌ | F-04, F-05, F-06, F-11 (Could) | REQ-AST-01, -02, -05, -07, REQ-MAP-01, -06 |
+| SCR-07 | Categories | التصنيفات | List; Admin adds, renames, deletes | ✅ | ✅ (read-only) | F-03 | REQ-CAT-01 … 04 |
+| SCR-08 | Users | المستخدمون | List; create, edit, deactivate / reactivate | ✅ | ❌ | F-02 | REQ-USR-03 … 05 |
+| SCR-09 | Message pages | صفحات الرسائل | "Asset not found", "Access denied", "Page not found" | ✅ | ✅ | F-01, F-07 | REQ-AST-04 AC3, BR-12, NFR-07, P-10 |
 
 Dialogs (open on top of a screen, no own URL):
 
-| ID | Dialog | Opened from | Covers |
-|---|---|---|---|
-| DLG-01 | Nearby assets warning — "Save anyway" / "Cancel" | SCR-06 on save | REQ-MAP-06, BR-07 … 09, BR-21 |
-| DLG-02 | Delete (archive) asset — confirm | SCR-05 | REQ-AST-06 |
-| DLG-03 | Category form (add / rename) | SCR-07 | REQ-CAT-02, -03, BR-15 |
-| DLG-04 | Delete category — confirm | SCR-07 | REQ-CAT-04, BR-11 |
-| DLG-05 | User form (create / edit / reset password) | SCR-08 | REQ-USR-03, -04, BR-17 |
-| DLG-06 | Deactivate user — confirm | SCR-08 | REQ-USR-05, BR-17, BR-18, DQ-08 |
-| DLG-07 | Discard unsaved changes — confirm | SCR-06 (leave or switch language) | DQ-05 |
+| ID | Dialog | Opened from | Features | Covers |
+|---|---|---|---|---|
+| DLG-01 | Nearby assets warning — "Save anyway" / "Cancel" | SCR-06 on save | F-06 | REQ-MAP-06, BR-07 … 09, BR-21 |
+| DLG-02 | Delete (archive) asset — confirm | SCR-05 | F-04 | REQ-AST-06 |
+| DLG-03 | Category form (add / rename) | SCR-07 | F-03 | REQ-CAT-02, -03, BR-15 |
+| DLG-04 | Delete category — confirm | SCR-07 | F-03 | REQ-CAT-04, BR-11 |
+| DLG-05 | User form (create / edit / reset password) | SCR-08 | F-02 | REQ-USR-03, -04, BR-17 |
+| DLG-06 | Deactivate user — confirm | SCR-08 | F-02 | REQ-USR-05, BR-17, BR-18, DQ-08 |
+| DLG-07 | Discard unsaved changes — confirm | SCR-06 (leave or switch language) | F-04, F-10 | DQ-05 |
 
 Design notes:
 - SCR-03 and SCR-04 are **one Assets screen with two views** (List | Map). Search and filters are shared, so the list and the map always show the same set of assets. (REQ-MAP-05 AC1, Q-10)
@@ -162,8 +189,8 @@ flowchart TD
     K -->|"❌ No"| NC["'Add a category first' + link to SCR-07 Categories"]
     K -->|"Yes"| F["SCR-06 empty form; no asset number or date yet (assigned on save)"]
     F --> I["Enter name, category, status, notes (optional)"]
-    I --> LOC["Tap map to place marker / drag it. Optional: 'My location' (GPS). No manual coordinates."]
-    LOC --> IMG{"Add image? (optional)"}
+    I --> LOC["Tap map to place marker / drag it. Could (F-11): 'My location' (GPS). No manual coordinates."]
+    LOC --> IMG{"Add image? (optional field; choose a file — camera capture is Could, F-11)"}
     IMG -->|"Yes"| UP{"JPG/PNG and ≤ 5 MB?"}
     UP -->|"❌ No"| EI["Error under image field; file not kept"] --> IMG
     UP -->|"Yes"| PRE["Preview shown"] --> SV
@@ -364,6 +391,8 @@ The decisions are applied in the flows (section 2), screens (section 4) and prot
 - **Session end:** any request refused because the session ended (logout, timeout, deactivation) sends the user to SCR-01 with MSG-05. (DQ-06, DQ-07)
 - **Dates:** DD/MM/YYYY, Gregorian, Asia/Riyadh. (NFR-04)
 - **Messages** use the IDs of the message catalog in 4.10.
+- **Components:** every screen is built from `design-system.md`. Common to all screens (not repeated below): C-25 SkipLink, C-30 TopBar, C-31 SideNav / Drawer, C-03 LanguageSwitch, C-21 Toast, C-22 Banner, C-26 LoadingState, C-28 ErrorState. Each screen has its own page title "<screen> — GeoAssets" (DR-32).
+- **Edge cases** per Feature: `edge-cases.md`.
 
 ### SCR-01 — Login
 - **Purpose:** authenticate the user. (REQ-USR-01)
@@ -380,7 +409,8 @@ The decisions are applied in the flows (section 2), screens (section 4) and prot
 - **Actions:** Log in; switch language. No "Sign up" and no "Forgot password" (BR-10, out of scope).
 - **States:** default · field errors · wrong credentials (MSG-03, fields not cleared except password) · inactive account (MSG-04) · session ended (MSG-05 shown on arrival) · busy while checking.
 - **Language:** last choice on this device; Arabic on first use. (DQ-01, Q-21)
-- **Covers:** REQ-USR-01, REQ-USR-02 AC1–AC2, BR-10, BR-19, BR-22, NFR-02.
+- **Features / REQ:** F-01, F-10 — REQ-USR-01, REQ-USR-02 AC1–AC2, BR-10, BR-19, BR-22, NFR-02.
+- **Components:** C-14 Card, C-03 LanguageSwitch, C-05 TextField, C-06 PasswordField (+ C-02), C-23 FieldError, C-22 Banner (error MSG-03/04; info MSG-05), C-01 Button primary (busy).
 
 ### SCR-02 — Dashboard (home)
 - **Purpose:** show simple indicators of active assets. (REQ-DSH-01 … 03)
@@ -391,7 +421,8 @@ The decisions are applied in the flows (section 2), screens (section 4) and prot
 - **Row layout (DR-01):** each bar row has three columns: label · count · bar. The label column may shrink, and long labels (e.g. "Needs maintenance", long category names) wrap onto a second line. They never overlap the count, which has its own column.
 - **States:** loading · error (MSG-28) · no assets: total 0, all status rows 0, categories listed with 0 (REQ-DSH-01 AC2, REQ-DSH-02 AC2) · no categories: "By category" shows "—".
 - **Rules:** archived assets are not counted (BR-04); status counts and category counts each add up to the total.
-- **Covers:** REQ-DSH-01, REQ-DSH-02, REQ-DSH-03.
+- **Features / REQ:** F-09 — REQ-DSH-01, REQ-DSH-02, REQ-DSH-03.
+- **Components:** C-15 StatCard, C-14 Card, C-16 BarRow, C-12 StatusBadge, C-26 / C-28.
 
 ### SCR-03 — Assets: List view
 - **Purpose:** browse, search and filter active assets. (REQ-AST-03, -08, -09)
@@ -414,7 +445,10 @@ The decisions are applied in the flows (section 2), screens (section 4) and prot
 - **Actions:** open a row/card → SCR-05 (all); "Add asset" → SCR-06 (Admin only); switch to Map view (filters kept).
 - **States:** loading · error (MSG-28) · **empty** (no active assets): MSG-13, plus "Add asset" button for Admin only · **no results**: MSG-14 with "Clear filters" · filter validation error (MSG-15).
 - **Rules:** only active assets (BR-04). Several assets may have the same name; all are shown (BR-20).
-- **Covers:** REQ-AST-03, REQ-AST-08, REQ-AST-09, REQ-AST-01 (entry), REQ-MAP-05 (shared set).
+- **Filters on phones (DR-35):** when the filter panel is closed, the button reads "Filters (n)" with the number of active filters.
+- **Keyboard (DR-23):** each table row has a link on the asset number (cards: on the name); Enter opens SCR-05.
+- **Features / REQ:** F-07 (F-04 entry: "Add asset") — REQ-AST-03, REQ-AST-08, REQ-AST-09, REQ-AST-01 (entry), REQ-MAP-05 (shared set).
+- **Components:** C-04 SegmentedControl, C-20 FilterBar (C-05 search, C-08, C-07, C-01), C-17 DataTable (≥ 600 px) / C-18 ListCard (< 600 px), C-12 StatusBadge, C-19 Pager, C-27 EmptyState (MSG-13, MSG-14), C-22 (MSG-15, MSG-39), C-01 "Add asset" (Admin).
 
 ### SCR-04 — Assets: Map view
 - **Purpose:** see active assets on a map, by status. (REQ-MAP-02 … 05)
@@ -434,22 +468,24 @@ The decisions are applied in the flows (section 2), screens (section 4) and prot
 
 - **Actions:** tap marker → popup; "View details" → SCR-05; switch to List view; Admin: "Add asset".
 - **States:** loading · map could not load: MSG-29 with "Try again" and a link to the List view (DR-15) · empty: map of Saudi Arabia with MSG-13 overlay · no results: no markers + MSG-14 overlay with "Clear filters".
-- **Covers:** REQ-MAP-02, REQ-MAP-03, REQ-MAP-04, REQ-MAP-05, NFR-04, NFR-06.
+- **Features / REQ:** F-08 (F-05 thumbnail) — REQ-MAP-02, REQ-MAP-03, REQ-MAP-04, REQ-MAP-05, NFR-04, NFR-06.
+- **Components:** C-04, C-20, C-35 MapLegend, C-33 MapView, C-34 MapMarker (+ cluster), C-36 MapPopup, C-27 (overlay), C-33 error state.
 
 ### SCR-05 — Asset details
 - **Purpose:** show all data of one active asset. (REQ-AST-04)
 - **Roles:** Admin (with actions), Viewer (read-only).
-- **Layout — mobile:** title (name) + status badge; image (or "No image" placeholder, MSG-31) full width; data list (label / value); small map with the asset marker; Admin buttons "Edit" and "Delete" at the bottom.
+- **Layout — mobile:** title (name) + status badge; image (or "No image" placeholder, MSG-31) full width; data list (label / value); small map with the asset marker; Admin buttons "Edit" and "Delete" at the bottom (prototype fixed, DR-37).
   **Desktop:** two columns: data on one side, image and small map on the other. Admin buttons in the title row. A "Back to assets" link (keeps the previous search/filters).
 - **Data shown:** asset number · name · category · status · location (small map; coordinates shown as read-only text) · image · notes (or "—") · registration date.
 - **Actions:** Admin: Edit → SCR-06; Delete → DLG-02. Viewer: none (buttons not shown).
 - **States:** loading · error (MSG-28) · not found / archived → SCR-09 MSG-16 (REQ-AST-04 AC3) · no image → placeholder (REQ-AST-04 AC2) · small map could not load → MSG-29 with "Try again" in place of the small map; all other data is still shown (DR-07, DR-15) · after delete → SCR-03 with MSG-12.
-- **Covers:** REQ-AST-04, REQ-AST-05 (entry), REQ-AST-06 (entry).
+- **Features / REQ:** F-07, F-05, F-04 (Edit/Delete entry) — REQ-AST-04, REQ-AST-05 (entry), REQ-AST-06 (entry).
+- **Components:** C-01 link "Back to assets", C-12, C-01 secondary "Edit" + danger "Delete" (Admin), C-14 Card (data list), C-11 photo (display, `alt` "Photo of {name}"), C-33 MapView small, C-29 (MSG-16).
 
 ### SCR-06 — Asset form (Add / Edit)
 - **Purpose:** register a new asset or change an existing one. (REQ-AST-01, -02, -05, -07, REQ-MAP-01, -06)
 - **Roles:** Admin only. Viewer → SCR-09 "Access denied".
-- **Layout — mobile:** one column: read-only info (asset number, registration date — **Edit only**, DR-10); name; category; status; location map (full width, ~300 px high) with the read-only coordinates under it; image (button "Take or choose photo", preview, "Remove"); notes with character counter; buttons "Save" (primary) and "Cancel" at the bottom.
+- **Layout — mobile:** one column: read-only info (asset number, registration date — **Edit only**, DR-10); name with counter "n / 100" (DR-26); category; status; notes with character counter; location map (full width, ~300 px high) with the read-only coordinates under it and the **"My location" button (Could, F-11)**; image (button **"Choose photo"** — Must; button **"Take photo with camera" — Could, F-11**; preview, "Remove"); buttons "Save" (primary) and "Cancel" at the bottom.
   **Desktop:** two columns: fields on one side, location map and image on the other; buttons in the bottom row.
 - **Fields:**
 
@@ -461,14 +497,16 @@ The decisions are applied in the flows (section 2), screens (section 4) and prot
 | Category | select (names in current language) | Yes | Exactly one (BR-13) | MSG-01 |
 | Status | select: Good / Needs maintenance / Out of service | Yes | BR-02 | MSG-01 |
 | Location | map: tap to place, drag to move | Yes | Inside Saudi Arabia (BR-16). **No manual coordinate entry** (DQ-04). Coordinates are shown read-only. | MSG-07, MSG-06 |
-| "My location" button | button on the map | — | **Optional enhancement (Could)** (DQ-04, REQ-MAP-01 AC3). If location access is refused or unavailable: MSG-32. | MSG-32 |
-| Image | file (camera capture: **Could**, F-11, CR-02) | No | One image; JPG or PNG; ≤ 5 MB; new image replaces old; "Remove" deletes it (BR-03) | MSG-08 |
+| "My location" button | button under the map, label "My location" (no "(optional)" in the user text, DR-40) | — | **Could — F-11** (DQ-04, REQ-MAP-01 AC3). If location access is refused or unavailable: MSG-32 (warning banner). | MSG-32 |
+| Image | "Choose photo" (file) — Must, F-05 | No | One image; JPG or PNG; ≤ 5 MB; new image replaces old; "Remove" deletes it (BR-03). Hint "JPG or PNG, max 5 MB" from the catalog (DR-43) | MSG-08 |
+| "Take photo with camera" button | camera capture — **Could** (F-11, REQ-AST-07 AC5, CR-02) | — | Same checks as a chosen file (BR-03). Separate control so it can be left out (DR-40) | MSG-08 |
 | Notes | multi-line text + counter "n / 1000" | No | ≤ 1,000 characters | MSG-02 |
 
 - **Actions:** Save; Cancel (back to SCR-05 on edit, or to SCR-03 on add).
 - **Save sequence:** (1) field validation → (2) location inside Saudi Arabia → (3) nearby check when adding, or when editing with a changed location or category (BR-21) → DLG-01 if needed → (4) save, go to SCR-05 with **MSG-10 "Asset added" (add)** or **MSG-30 "Changes saved" (edit)** (DR-09).
 - **States:** loading (edit) · field errors (all shown at once, focus on the first) · image error · busy while saving · server error (MSG-28, data kept) · **no categories** (add): instead of the form, MSG-27 with a link to SCR-07 (DQ-09) · unsaved changes on leave or language switch → DLG-07 (DQ-05) · location map could not load → MSG-29 with "Try again" in place of the map; the asset cannot be saved without a location (DR-07, DR-15).
-- **Covers:** REQ-AST-01, REQ-AST-02, REQ-AST-05, REQ-AST-07, REQ-MAP-01, REQ-MAP-06.
+- **Features / REQ:** F-04, F-05, F-06 (DLG-01), **F-11 (Could)** — REQ-AST-01, REQ-AST-02, REQ-AST-05, REQ-AST-07 (AC5 Could), REQ-MAP-01 (AC3 Could), REQ-MAP-06.
+- **Components:** C-10 ReadOnlyField, C-05 TextField + C-09 CharCounter, C-08 SelectField ×2, C-09 TextArea, C-37 LocationPicker (C-33 picker, "My location" Could), C-11 ImageField (camera variant Could), C-23 FieldError, C-01 Save (busy) / Cancel, C-27 (MSG-27), C-32 (DLG-01, DLG-07).
 
 ### SCR-07 — Categories
 - **Purpose:** see and manage categories. (REQ-CAT-01 … 04)
@@ -478,7 +516,8 @@ The decisions are applied in the flows (section 2), screens (section 4) and prot
 - **Actions:** Admin: Add → DLG-03; Rename → DLG-03 filled; Delete → DLG-04. Viewer: none.
 - **Success messages (DR-09):** add → MSG-33 "Category added" · rename → MSG-34 "Category renamed" · delete → MSG-35 "Category deleted".
 - **States:** loading · error (MSG-28) · empty: "No categories yet." (Admin also sees "Add category").
-- **Covers:** REQ-CAT-01, REQ-CAT-02, REQ-CAT-03, REQ-CAT-04.
+- **Features / REQ:** F-03 — REQ-CAT-01, REQ-CAT-02, REQ-CAT-03, REQ-CAT-04.
+- **Components:** C-01 "Add category", C-17 DataTable / C-18 ListCard, C-01 Rename (secondary) / Delete (danger), C-27, C-22 (MSG-19), C-32 (DLG-03, DLG-04).
 
 ### SCR-08 — Users
 - **Purpose:** manage user accounts. (REQ-USR-03 … 05)
@@ -488,13 +527,17 @@ The decisions are applied in the flows (section 2), screens (section 4) and prot
 - **Actions:** Create → DLG-05; Edit → DLG-05; Deactivate (other users, active) → DLG-06; Reactivate (inactive) → immediate, no confirmation (DQ-08). **No delete** (BR-19). On the Admin's own row: no Deactivate action; in DLG-05 the role is read-only (BR-17). Usernames are shown as entered; duplicates are checked ignoring letter case (BR-22).
 - **Success messages (DR-09):** create → MSG-36 "User created" · edit → MSG-30 "Changes saved" · deactivate → MSG-37 "User deactivated" · reactivate → MSG-38 "User reactivated".
 - **States:** loading · error (MSG-28) · refused change (MSG-23, MSG-24).
-- **Covers:** REQ-USR-03, REQ-USR-04, REQ-USR-05.
+- **Features / REQ:** F-02 — REQ-USR-03, REQ-USR-04, REQ-USR-05.
+- **Components:** C-01 "Create user", C-17 / C-18, **C-13 UserStatusBadge** (DR-27), C-01 Edit / Deactivate (danger) / Reactivate, C-32 (DLG-05, DLG-06), C-22 (MSG-23, MSG-24).
 
 ### SCR-09 — Message pages
 | Page | When | Content | Action |
 |---|---|---|---|
 | Asset not found | URL of an archived or unknown asset (REQ-AST-04 AC3) | MSG-16 | "Back to assets" |
 | Access denied | Viewer opens an Admin-only URL (BR-12, NFR-07) | MSG-17 | "Back to dashboard" |
+| Page not found | Unknown URL (P-10, D-40; added to the design by DR-51) | MSG-40 | "Back to dashboard" |
+
+- **Features / REQ:** F-01 (BR-12), F-07 (REQ-AST-04 AC3). **Components:** C-29 MessagePage (C-14 + C-01).
 
 ### 4.9 Dialogs
 
@@ -509,6 +552,7 @@ The decisions are applied in the flows (section 2), screens (section 4) and prot
 | DLG-07 | "Unsaved changes" | MSG-26 | "Discard" · "Stay" (default focus) | DQ-05 |
 
 Dialogs on mobile open full-width from the bottom; on desktop centered, max width 480 px. `Esc` and the "Cancel"/"Stay" button close them without changes.
+All dialogs are **C-32 Dialog**: DLG-02, DLG-04, DLG-06, DLG-07 = *confirm* variant; DLG-03, DLG-05 = *form* variant (C-05, C-06, C-08, C-10, C-23, C-22); DLG-01 = *warning* variant with C-17 DataTable (nearby list). Focus starts on the safe button or first field, stays inside, and returns to the opener (DR-41).
 
 ### 4.10 Message catalog (AR + EN)
 
@@ -553,6 +597,7 @@ Dialogs on mobile open full-width from the bottom; on desktop centered, max widt
 | MSG-37 | User deactivated. | تم إيقاف المستخدم. |
 | MSG-38 | User reactivated. | تمت إعادة تفعيل المستخدم. |
 | MSG-39 | Enter a valid date as DD/MM/YYYY. | أدخل تاريخًا صحيحًا بصيغة يوم/شهر/سنة (DD/MM/YYYY). |
+| MSG-40 | Page not found. | الصفحة غير موجودة. |
 
 Rule (DR-09): every success message says what happened. MSG-30 "Changes saved" is used only for edits (asset edit, user edit).
 
@@ -560,12 +605,16 @@ Rule (DR-09): every success message says what happened. MSG-30 "Changes saved" i
 
 ## 5. UI Guidelines
 
+Since v1.6 the exact values (tokens), components and patterns live in **`design-system.md`**; this section keeps the
+rules in short form. If the two differ, `design-system.md` wins and this section is corrected.
+
 ### 5.1 Colors
 | Use | Color | Notes |
 |---|---|---|
 | Primary (buttons, links, active menu) | `#1F5F8B` (blue) | White text on it (contrast ≥ 4.5:1) |
 | Danger (Delete, Deactivate) | `#B3261E` | Only for destructive actions |
 | Text | `#1C1C1C`; secondary `#5F6368` | |
+| Input / select / text area borders | `#80868B` (`color-border-control`) | ≥ 3:1 (DR-21); `#D0D4DA` only for decorative dividers |
 | Background / surface | `#F5F6F8` page; `#FFFFFF` cards | |
 | Borders | `#D0D4DA` | |
 | Error text and field border | `#B3261E` | Always with an icon and text, not color only |
@@ -575,7 +624,7 @@ Rule (DR-09): every success message says what happened. MSG-30 "Changes saved" i
 | Status | AR | Color | Shape (second cue) | Badge |
 |---|---|---|---|---|
 | Good | بحالة جيدة | Green `#2E7D32` | ● circle | green circle + label |
-| Needs maintenance | يحتاج إلى صيانة | Amber `#B26A00` | ▲ triangle | amber triangle + label |
+| Needs maintenance | يحتاج إلى صيانة | Amber `#B26A00` (shape); text `#8A5300` (DR-20, 4.5:1) | ▲ triangle | amber triangle + label |
 | Out of service | خارج الخدمة | Red `#C62828` | ■ square | red square + label |
 
 The same color + shape + text label is used for map markers, the legend, badges in the list and the dashboard. A status is never shown by color alone.
@@ -683,6 +732,10 @@ Button content (text and icon) is always centered vertically and horizontally, f
 
 All 27 REQs are covered.
 
+### 6.1a Features (F-01 … F-11)
+See section 0 (Feature map). All 11 Features have screens and flows; every AC is reflected in a screen behaviour
+(section 4) or an edge case (`edge-cases.md`). F-11 is Could and is isolated in two controls of SCR-06.
+
 ### 6.2 Non-functional requirements
 | NFR | Where in the design |
 |---|---|
@@ -714,6 +767,9 @@ BR-01, BR-14 (read-only fields, SCR-06) · BR-02, BR-06 (status select) · BR-03
   - **Simulate deactivation:** your account is deactivated by another Admin; the next action ends the session (DQ-06). Logging in again as that same user is refused; any other demo login (Admin / Viewer buttons, or the login form as another user) resets the simulation and clears its banner (DR-08).
   - **Admin / Viewer quick login** always restores that demo user (active, original role), even after it was deactivated or changed (DR-16).
   - **Reset demo data.**
+  - **Component gallery** (`#/gallery`, also without logging in): every design-system component in every state, the tokens, in the current language and direction. Built with the same CSS classes as the screens.
+- **F-11 (Could) controls** — "My location" and "Take photo with camera" — carry a dashed **CouldTag** "Optional enhancement (Could) · F-11". The tag is a prototype annotation, never part of the product (C-24).
+- **Tools** (`docs/02-product-design/tools/`, need Playwright for Node on the machine, not a project dependency): `capture-screens.js` makes the visual baselines in `screens/`; `check-prototype.js` runs the 234 accessibility and functional checks (`check-report.json`).
 - **Demo logins:** `admin` / `admin1234` (Admin), `viewer` / `viewer1234` (Viewer), `khalid` / `khalid1234` (inactive — login refused).
 - **Map:** a grey box stands for the map. The dashed rectangle is a rough stand-in for the borders of Saudi Arabia; clicking outside it gives MSG-06. A demo button places the marker 6 m from an existing asset to show the nearby warning (DLG-01).
 - **States to try:** empty list, no results, date filter error, form validation errors, image too large or wrong type, location outside Saudi Arabia, nearby warning, delete confirmation, category in use (Public benches: linked only to an archived asset), own account limits, unsaved changes, session end after deactivation, access denied (Viewer opening `#users`), asset not found.
@@ -746,8 +802,8 @@ These are not design decisions. They are limits of the prototype or technical ch
 | Item | Value |
 |---|---|
 | Status | **Complete — pending joint review with Phases 01 and 03** (not yet Approved) |
-| Version | 1.5 |
-| Date | 2026-12-10 |
+| Version | 1.6 |
+| Date | 2026-12-13 |
 | Approver (Business Owner) | |
 | Approval date | |
 | Comments | |
@@ -755,7 +811,72 @@ These are not design decisions. They are limits of the prototype or technical ch
 Note: on 2026-12-10 the Business Owner answered and approved design questions DQ-01 … DQ-09.
 Design review on 2026-12-10: findings DR-01 … DR-10, DR-12, DR-15, DR-16 are fixed; DR-13, DR-17, DR-18 are inputs for Phase 03 (section 8) (see `review-findings.md`).
 DQ-10 (from DR-14) was answered by the Business Owner on 2026-12-10: usernames are case-insensitive, passwords case-sensitive (BR-22, requirements.md v1.3). No design question is open.
+**Batch 2 (2026-12-13):** design system, edge-case matrix, quality evaluation (DR-20 … DR-51) and the visual approval package (section 11) were added. **Open for the BO:** DQ-11 (concurrent changes, `edge-cases.md`), DR-11 (below), Q-23 (tatweel, Phase 01), and the **visual approval** of the screenshots in `screens/`.
 **Observation for the Business Owner (DR-11):** the asset name has no minimum length; one character is accepted (approved rule Q-13 / BR-13: required, max 100). Please confirm this is acceptable.
 
 Originally, Phase 02 was to be approved on its own after the Business Owner reviewed these final outputs (this document, `review-findings.md` and the prototype). The approval also confirms the small requirements change in `requirements.md` v1.2 (DR-10).
 **Business Owner decision (voice message, 2026-12-10, 19:30):** continue to Phase 03 now. The Business Owner will not approve phase by phase. After Phase 03 he will review Business Analysis, Product Design and the Plan together in the repository, before Implementation (Phase 04) starts. This document is therefore complete but **not Approved**; its approval is part of that joint review.
+
+---
+
+## 10. Design change control during implementation (DC-NN)
+
+Implementation never invents UI (CLAUDE.md, implementation skill). Any needed new component, variant, state,
+screen or text, or any change to an approved one, is a **design change** `DC-NN`.
+
+### 10.1 Process
+| Step | Who | What |
+|---|---|---|
+| 1 Raise | Developer (or tester) | Open a GitHub issue "Design change" (Change Request form, type `design`) with: DC-NN, screen/component, why (task, bug or finding), before → after, Features/REQ affected, screenshot or sketch. Link the task (`blocked by`). |
+| 2 Classify | User (developer) + AI | **Minor** — inside the approved design, no visible change for the user (e.g. a token value within contrast rules, a missing state that follows an existing pattern). **Major** — new component/variant, new or changed text, layout change, anything that changes behaviour or a business rule. A business-rule change is a **Change Request** (CR-NN, requirements.md section 12), not a DC. |
+| 3 Design first | AI / designer | Update `design-system.md` and/or this document and the prototype **before** code; add the component state to the gallery. |
+| 4 Approve | Minor: user (developer). Major: **BO** (visual change) | Record in `decisions-log.md` (D-NN, type D) with the DC-NN. |
+| 5 Implement | Developer | Build from the updated design; update the visual baseline of the affected screens in the same pull request (`Refs #DC issue`). |
+| 6 Verify | Tester + human reviewer | Visual check (10.2) and the edge cases of the screen. Close the DC. |
+
+DC register: a table "Design changes" is added to this section when the first DC is raised (columns: DC-NN, date,
+screen/component, change, minor/major, approved by, decision D-NN, task, baseline updated).
+
+### 10.2 Visual regression and human review
+- **Baselines:** the approved screenshots in `screens/` (section 11). Name: `<SCR|DLG>-<nn>-<name>_<ar|en>_<360|1366>.png`.
+  The same views, sizes and languages are captured from the built app in Phase 04/05.
+- **Tool role:** an automated screenshot comparison (e.g. Playwright's screenshot assertion — the tool and its
+  place in CI are a Phase 03 decision, see the open point below) shows **that** something changed and where (diff
+  image). It never decides if the change is right.
+- **Human role:** a person reviews every diff and decides: **expected** (from an approved DC → update the baseline in
+  the same pull request), **defect** (→ BUG-NN linked to the screen, Feature and REQ), or **noise** (font
+  anti-aliasing, map tiles, dates → mask the area). The person also checks what tools cannot judge: aesthetics,
+  readability of real Arabic and English content, meaning of messages, motion and focus behaviour, and the map.
+- **Masked areas:** live map tiles, dates of "today", demo photos.
+- **Expected first difference:** the prototype is low-fidelity and uses system fonts; the first comparison of the
+  built app against these baselines is a **human side-by-side review** (layout, order, texts, states). After the BO
+  accepts the first build, its screenshots become the pixel baselines for later regressions (recorded as a DC).
+- **Open point for the user (Phase 03 plan):** visual comparison is not in `tasks.md` / `test-strategy.md` yet.
+  Proposal: add it to T-27 (E2E smoke, 4 projects 360/1366 × AR/EN) at about +0.25 h. Decision needed (time box, D-45).
+
+---
+
+## 11. Visual approval package
+
+Location: `docs/02-product-design/screens/` — **92 PNG screenshots** of the prototype (2026-12-13, Chromium 156,
+Windows 11, system fonts), each in **Arabic and English** at **360 px and 1366 px** (full page). Made with
+`tools/capture-screens.js`; `capture-report.json` confirms no horizontal scrolling and no script errors in any of them.
+
+| View | File prefix | Features |
+|---|---|---|
+| SCR-01 Login | `SCR-01-login` | F-01, F-10 |
+| SCR-02 Dashboard | `SCR-02-dashboard` | F-09 |
+| SCR-03 Asset list · empty state | `SCR-03-asset-list` · `SCR-03-empty-state` | F-07 |
+| SCR-04 Map with popup · map error | `SCR-04-asset-map` · `SCR-04-map-error` | F-08 |
+| SCR-05 Asset details | `SCR-05-asset-details` | F-07, F-05 |
+| SCR-06 Asset form add · edit · validation errors | `SCR-06-asset-form-add` · `-edit` · `-errors` | F-04, F-05, F-11 (Could tags) |
+| SCR-07 Categories | `SCR-07-categories` | F-03 |
+| SCR-08 Users | `SCR-08-users` | F-02 |
+| SCR-09 Asset not found · Access denied · Page not found | `SCR-09-asset-not-found` · `-access-denied` · `-page-not-found` | F-07, F-01 |
+| DLG-01 … DLG-07 | `DLG-01-nearby-warning` … `DLG-07-unsaved-changes` | F-06, F-04, F-03, F-02 |
+| Component gallery | `GALLERY-components` | all |
+
+**How the BO approves:** look at each screen in both languages (or open the prototype), then record "visual design
+approved" with comments in `decisions-log.md`. Comments become DC-NN items before Phase 04. Approved screenshots
+are the visual baselines of section 10.2. The grey prototype control bar at the top of each screenshot is not part of
+the product.

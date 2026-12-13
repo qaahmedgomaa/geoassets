@@ -2,8 +2,8 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.0 |
-| Date | 2026-12-13 |
+| Version | 1.1 |
+| Date | 2026-12-13 (v1.1: Batch 2, D-50 … D-51) |
 | Purpose | One place for every **business, design and scope decision and every approval**: who, when, what, where it is applied. Technical decisions are ADRs in `docs/decisions/`; this log only points to them. |
 | Sources | `clarifications.md` (Q-01 … Q-22, A-09, A-10), `design.md` section 3 (DQ-01 … DQ-10) and section 9, `requirements.md` section 11, `technical-decisions.md` section 4 (TQ), `WORKLOG.md`, messages relayed by the user |
 
@@ -67,6 +67,8 @@ Type: **B** business rule / scope · **D** design · **P** priority · **A** app
 | D-47 | 2026-12-13 | M (via U) | B | Correct NFR-05 to "50 user accounts and 10,000 assets as initial volume"; remove the unsourced "50 users online at the same time" everywhere (incl. the load test). | Manager review, summarized by the user | CR-01, requirements.md v1.4 |
 | D-48 | 2026-12-13 | M (via U) | P | Camera capture (REQ-AST-07 AC5) and GPS "My location" (REQ-MAP-01 AC3) are **Could** (optional enhancements) everywhere. | Manager review, summarized by the user; GPS already Could by DQ-04 | CR-02, Feature F-11 |
 | D-49 | 2026-12-13 | M (via U) | B | Requirements organized by Feature; consultative proposals kept separately; change-request process defined; audit trail vs technical/security logs defined. | Manager review, summarized by the user | features.md, requirements.md v1.4, proposals.md |
+| D-50 | 2026-12-13 | U | PL / D | Batch 2 requested: update Phase 02 per the product-design skill — Feature map, design system with component gallery, edge-case matrix, heuristic + WCAG evaluation, design change control (DC-NN), visual approval package (AR/EN × 360/1366 px). **Design outputs are proposals until approved** (joint review). | User message, 2026-12-13 | design.md v1.6, design-system.md v1.0, edge-cases.md, review-findings.md DR-20 … DR-51, prototype, screens/ |
+| D-51 | 2026-12-13 | U (Phase 03 decision D-40) | D | MSG-40 "Page not found" (P-10), accepted in Phase 03, is now part of the design catalog and SCR-09 (DR-51). No new decision; consistency only. | D-40, technical-spec P-10 | design.md 4.10, SCR-09; prototype |
 
 ## 2. Approvals — current state
 
@@ -74,7 +76,8 @@ Type: **B** business rule / scope · **D** design · **P** priority · **A** app
 |---|---|---|---|
 | Phase 01 — requirements.md | Approved v1.0 (D-27); v1.1 (DQ-04) and v1.3 (DQ-10) are BO decisions | BO, 2026-12-10 | v1.2 (DR-10) and **v1.4 (CR-01, CR-02, CR-03, features, Could marks)** — BO confirmation in the joint review |
 | Phase 01 — features.md, proposals.md | New (v1.0) | — | Joint review (BO) |
-| Phase 02 — design.md, prototype | Complete — pending joint review | — | Joint review (BO); DR-11 observation |
+| Phase 02 — design.md v1.6, design-system.md, edge-cases.md, prototype + gallery | Complete — pending joint review | — | Joint review (BO): **visual approval** of `screens/` (design.md 11); **DQ-11** concurrent changes (edge-cases.md); DR-11 observation; confirm the design enhancements DR-26 (name counter), DR-27 (user status badge), DR-31 (reduced motion), DR-35 ("Filters (n)"), DR-40 (separate camera control for F-11) |
+| Phase 03 plan — visual comparison | Proposed | — | **User decision:** add screenshot comparison against the baselines to T-27 (≈ +0.25 h) — design.md 10.2; DR-50 tests for UI error/busy states into T-27 / Phase 05 |
 | Phase 03 — ADRs, spec, plan | Complete — pending joint review; ADR revisions for D-46 pending | — | User review of ADR revisions; manager review; joint review |
 | Change requests CR-01 … CR-03 | See requirements.md section 12 | CR-03: BO (D-43) | CR-01, CR-02: BO confirmation |
 

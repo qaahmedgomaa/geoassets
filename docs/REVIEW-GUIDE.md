@@ -62,7 +62,8 @@
   FLOW-08) with error paths.
 - **Screen specifications:** layout for mobile and desktop, fields and validation, states (loading, empty, no results,
   errors), and the requirement IDs each screen covers (27/27 REQ covered).
-- **Message catalog:** MSG-01 … MSG-39 in Arabic and English (MSG-40 "Page not found" is added in Phase 04, see P-10).
+- **Message catalog:** MSG-01 … MSG-40 in Arabic and English (MSG-40 "Page not found", P-10, added to the design in v1.6 / DR-51).
+- **Design system and quality (Batch 2):** `design-system.md` (tokens, C-01 … C-37, patterns), component gallery in the prototype (`#/gallery`), `edge-cases.md` (DQ-11 open), `review-findings.md` DR-20 … DR-51, visual approval package `screens/` (design.md 10–11).
 - **UI rules:** status by colour **and** shape, RTL/LTR rules, long-text wrapping, DD/MM/YYYY dates, toasts, dialogs,
   show/hide password.
 - **Design questions:** DQ-01 … DQ-10, all answered by the BO (e.g. language remembered per device, 20 assets per page

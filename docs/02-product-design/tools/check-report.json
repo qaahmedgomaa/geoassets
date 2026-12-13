@@ -1,0 +1,1411 @@
+{
+ "date": "2026-12-13",
+ "total": 234,
+ "failed": 0,
+ "results": [
+  {
+   "id": "A1",
+   "check": "Login labels, names, contrast (ar/320)",
+   "pass": true,
+   "detail": "{\"unlabeled\":[],\"unnamed\":[],\"noAlt\":[],\"lowContrast\":[],\"smallTargets\":[]}"
+  },
+  {
+   "id": "A2",
+   "check": "lang/dir on <html> (ar/320)",
+   "pass": true,
+   "detail": "ar/rtl"
+  },
+  {
+   "id": "A3",
+   "check": "#/dashboard labels + accessible names + alt (ar/320)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/dashboard text contrast ≥ 4.5:1 / 3:1 large (ar/320)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/dashboard no horizontal scroll (ar/320)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/assets/list labels + accessible names + alt (ar/320)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/assets/list text contrast ≥ 4.5:1 / 3:1 large (ar/320)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/assets/list no horizontal scroll (ar/320)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/assets/map labels + accessible names + alt (ar/320)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/assets/map text contrast ≥ 4.5:1 / 3:1 large (ar/320)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/assets/map no horizontal scroll (ar/320)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/asset/3 labels + accessible names + alt (ar/320)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/asset/3 text contrast ≥ 4.5:1 / 3:1 large (ar/320)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/asset/3 no horizontal scroll (ar/320)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/new labels + accessible names + alt (ar/320)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/new text contrast ≥ 4.5:1 / 3:1 large (ar/320)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/new no horizontal scroll (ar/320)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/edit/1 labels + accessible names + alt (ar/320)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/edit/1 text contrast ≥ 4.5:1 / 3:1 large (ar/320)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/edit/1 no horizontal scroll (ar/320)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/categories labels + accessible names + alt (ar/320)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/categories text contrast ≥ 4.5:1 / 3:1 large (ar/320)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/categories no horizontal scroll (ar/320)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/users labels + accessible names + alt (ar/320)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/users text contrast ≥ 4.5:1 / 3:1 large (ar/320)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/users no horizontal scroll (ar/320)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/asset/999 labels + accessible names + alt (ar/320)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/asset/999 text contrast ≥ 4.5:1 / 3:1 large (ar/320)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/asset/999 no horizontal scroll (ar/320)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/no-such-page labels + accessible names + alt (ar/320)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/no-such-page text contrast ≥ 4.5:1 / 3:1 large (ar/320)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/no-such-page no horizontal scroll (ar/320)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A7",
+   "check": "Each screen has its own page title (ar/320)",
+   "pass": true,
+   "detail": "لوحة المؤشرات — GeoAssets | قائمة الأصول — GeoAssets | الخريطة — GeoAssets | عمود إنارة – حي النخيل — GeoAssets | إضافة أصل — GeoAssets | تعديل الأصل — GeoAssets | التصنيفات — GeoAssets | المستخدمون — GeoAssets | الأصل غير موجود. — GeoAssets | الصفحة غير موجودة. — GeoAssets"
+  },
+  {
+   "id": "A1",
+   "check": "Login labels, names, contrast (ar/360)",
+   "pass": true,
+   "detail": "{\"unlabeled\":[],\"unnamed\":[],\"noAlt\":[],\"lowContrast\":[],\"smallTargets\":[]}"
+  },
+  {
+   "id": "A2",
+   "check": "lang/dir on <html> (ar/360)",
+   "pass": true,
+   "detail": "ar/rtl"
+  },
+  {
+   "id": "A3",
+   "check": "#/dashboard labels + accessible names + alt (ar/360)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/dashboard text contrast ≥ 4.5:1 / 3:1 large (ar/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/dashboard no horizontal scroll (ar/360)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A6",
+   "check": "#/dashboard touch targets ≥ 44 px high (ar/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A3",
+   "check": "#/assets/list labels + accessible names + alt (ar/360)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/assets/list text contrast ≥ 4.5:1 / 3:1 large (ar/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/assets/list no horizontal scroll (ar/360)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A6",
+   "check": "#/assets/list touch targets ≥ 44 px high (ar/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A3",
+   "check": "#/assets/map labels + accessible names + alt (ar/360)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/assets/map text contrast ≥ 4.5:1 / 3:1 large (ar/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/assets/map no horizontal scroll (ar/360)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A6",
+   "check": "#/assets/map touch targets ≥ 44 px high (ar/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A3",
+   "check": "#/asset/3 labels + accessible names + alt (ar/360)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/asset/3 text contrast ≥ 4.5:1 / 3:1 large (ar/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/asset/3 no horizontal scroll (ar/360)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A6",
+   "check": "#/asset/3 touch targets ≥ 44 px high (ar/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A3",
+   "check": "#/new labels + accessible names + alt (ar/360)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/new text contrast ≥ 4.5:1 / 3:1 large (ar/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/new no horizontal scroll (ar/360)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A6",
+   "check": "#/new touch targets ≥ 44 px high (ar/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A3",
+   "check": "#/edit/1 labels + accessible names + alt (ar/360)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/edit/1 text contrast ≥ 4.5:1 / 3:1 large (ar/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/edit/1 no horizontal scroll (ar/360)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A6",
+   "check": "#/edit/1 touch targets ≥ 44 px high (ar/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A3",
+   "check": "#/categories labels + accessible names + alt (ar/360)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/categories text contrast ≥ 4.5:1 / 3:1 large (ar/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/categories no horizontal scroll (ar/360)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A6",
+   "check": "#/categories touch targets ≥ 44 px high (ar/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A3",
+   "check": "#/users labels + accessible names + alt (ar/360)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/users text contrast ≥ 4.5:1 / 3:1 large (ar/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/users no horizontal scroll (ar/360)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A6",
+   "check": "#/users touch targets ≥ 44 px high (ar/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A3",
+   "check": "#/asset/999 labels + accessible names + alt (ar/360)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/asset/999 text contrast ≥ 4.5:1 / 3:1 large (ar/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/asset/999 no horizontal scroll (ar/360)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A6",
+   "check": "#/asset/999 touch targets ≥ 44 px high (ar/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A3",
+   "check": "#/no-such-page labels + accessible names + alt (ar/360)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/no-such-page text contrast ≥ 4.5:1 / 3:1 large (ar/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/no-such-page no horizontal scroll (ar/360)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A6",
+   "check": "#/no-such-page touch targets ≥ 44 px high (ar/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A7",
+   "check": "Each screen has its own page title (ar/360)",
+   "pass": true,
+   "detail": "لوحة المؤشرات — GeoAssets | قائمة الأصول — GeoAssets | الخريطة — GeoAssets | عمود إنارة – حي النخيل — GeoAssets | إضافة أصل — GeoAssets | تعديل الأصل — GeoAssets | التصنيفات — GeoAssets | المستخدمون — GeoAssets | الأصل غير موجود. — GeoAssets | الصفحة غير موجودة. — GeoAssets"
+  },
+  {
+   "id": "A1",
+   "check": "Login labels, names, contrast (ar/1366)",
+   "pass": true,
+   "detail": "{\"unlabeled\":[],\"unnamed\":[],\"noAlt\":[],\"lowContrast\":[],\"smallTargets\":[]}"
+  },
+  {
+   "id": "A2",
+   "check": "lang/dir on <html> (ar/1366)",
+   "pass": true,
+   "detail": "ar/rtl"
+  },
+  {
+   "id": "A3",
+   "check": "#/dashboard labels + accessible names + alt (ar/1366)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/dashboard text contrast ≥ 4.5:1 / 3:1 large (ar/1366)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/dashboard no horizontal scroll (ar/1366)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/assets/list labels + accessible names + alt (ar/1366)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/assets/list text contrast ≥ 4.5:1 / 3:1 large (ar/1366)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/assets/list no horizontal scroll (ar/1366)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/assets/map labels + accessible names + alt (ar/1366)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/assets/map text contrast ≥ 4.5:1 / 3:1 large (ar/1366)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/assets/map no horizontal scroll (ar/1366)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/asset/3 labels + accessible names + alt (ar/1366)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/asset/3 text contrast ≥ 4.5:1 / 3:1 large (ar/1366)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/asset/3 no horizontal scroll (ar/1366)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/new labels + accessible names + alt (ar/1366)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/new text contrast ≥ 4.5:1 / 3:1 large (ar/1366)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/new no horizontal scroll (ar/1366)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/edit/1 labels + accessible names + alt (ar/1366)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/edit/1 text contrast ≥ 4.5:1 / 3:1 large (ar/1366)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/edit/1 no horizontal scroll (ar/1366)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/categories labels + accessible names + alt (ar/1366)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/categories text contrast ≥ 4.5:1 / 3:1 large (ar/1366)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/categories no horizontal scroll (ar/1366)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/users labels + accessible names + alt (ar/1366)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/users text contrast ≥ 4.5:1 / 3:1 large (ar/1366)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/users no horizontal scroll (ar/1366)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/asset/999 labels + accessible names + alt (ar/1366)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/asset/999 text contrast ≥ 4.5:1 / 3:1 large (ar/1366)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/asset/999 no horizontal scroll (ar/1366)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/no-such-page labels + accessible names + alt (ar/1366)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/no-such-page text contrast ≥ 4.5:1 / 3:1 large (ar/1366)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/no-such-page no horizontal scroll (ar/1366)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A7",
+   "check": "Each screen has its own page title (ar/1366)",
+   "pass": true,
+   "detail": "لوحة المؤشرات — GeoAssets | قائمة الأصول — GeoAssets | الخريطة — GeoAssets | عمود إنارة – حي النخيل — GeoAssets | إضافة أصل — GeoAssets | تعديل الأصل — GeoAssets | التصنيفات — GeoAssets | المستخدمون — GeoAssets | الأصل غير موجود. — GeoAssets | الصفحة غير موجودة. — GeoAssets"
+  },
+  {
+   "id": "K1",
+   "check": "Asset list row opens by keyboard (Enter on the row link) (ar)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "K2",
+   "check": "Delete dialog: focus starts on the safe button (ar)",
+   "pass": true,
+   "detail": "إلغاء"
+  },
+  {
+   "id": "K3",
+   "check": "Dialog keeps Tab focus inside (ar)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "K4",
+   "check": "Esc closes the dialog and focus returns to the opener (ar)",
+   "pass": true,
+   "detail": "A.askDelete(1)"
+  },
+  {
+   "id": "K5",
+   "check": "Form errors: focus on first wrong field, aria-invalid, error linked (ar)",
+   "pass": true,
+   "detail": "fn,true,true"
+  },
+  {
+   "id": "K6",
+   "check": "F-11 controls carry the Could tag (ar)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "G1",
+   "check": "Gallery shows 37 catalog components (ar)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "E1",
+   "check": "No script errors (ar/1366)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A1",
+   "check": "Login labels, names, contrast (en/320)",
+   "pass": true,
+   "detail": "{\"unlabeled\":[],\"unnamed\":[],\"noAlt\":[],\"lowContrast\":[],\"smallTargets\":[]}"
+  },
+  {
+   "id": "A2",
+   "check": "lang/dir on <html> (en/320)",
+   "pass": true,
+   "detail": "en/ltr"
+  },
+  {
+   "id": "A3",
+   "check": "#/dashboard labels + accessible names + alt (en/320)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/dashboard text contrast ≥ 4.5:1 / 3:1 large (en/320)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/dashboard no horizontal scroll (en/320)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/assets/list labels + accessible names + alt (en/320)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/assets/list text contrast ≥ 4.5:1 / 3:1 large (en/320)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/assets/list no horizontal scroll (en/320)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/assets/map labels + accessible names + alt (en/320)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/assets/map text contrast ≥ 4.5:1 / 3:1 large (en/320)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/assets/map no horizontal scroll (en/320)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/asset/3 labels + accessible names + alt (en/320)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/asset/3 text contrast ≥ 4.5:1 / 3:1 large (en/320)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/asset/3 no horizontal scroll (en/320)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/new labels + accessible names + alt (en/320)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/new text contrast ≥ 4.5:1 / 3:1 large (en/320)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/new no horizontal scroll (en/320)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/edit/1 labels + accessible names + alt (en/320)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/edit/1 text contrast ≥ 4.5:1 / 3:1 large (en/320)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/edit/1 no horizontal scroll (en/320)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/categories labels + accessible names + alt (en/320)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/categories text contrast ≥ 4.5:1 / 3:1 large (en/320)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/categories no horizontal scroll (en/320)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/users labels + accessible names + alt (en/320)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/users text contrast ≥ 4.5:1 / 3:1 large (en/320)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/users no horizontal scroll (en/320)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/asset/999 labels + accessible names + alt (en/320)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/asset/999 text contrast ≥ 4.5:1 / 3:1 large (en/320)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/asset/999 no horizontal scroll (en/320)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/no-such-page labels + accessible names + alt (en/320)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/no-such-page text contrast ≥ 4.5:1 / 3:1 large (en/320)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/no-such-page no horizontal scroll (en/320)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A7",
+   "check": "Each screen has its own page title (en/320)",
+   "pass": true,
+   "detail": "Dashboard — GeoAssets | Asset list — GeoAssets | Map — GeoAssets | عمود إنارة – حي النخيل — GeoAssets | Add asset — GeoAssets | Edit asset — GeoAssets | Categories — GeoAssets | Users — GeoAssets | Asset not found. — GeoAssets | Page not found. — GeoAssets"
+  },
+  {
+   "id": "A1",
+   "check": "Login labels, names, contrast (en/360)",
+   "pass": true,
+   "detail": "{\"unlabeled\":[],\"unnamed\":[],\"noAlt\":[],\"lowContrast\":[],\"smallTargets\":[]}"
+  },
+  {
+   "id": "A2",
+   "check": "lang/dir on <html> (en/360)",
+   "pass": true,
+   "detail": "en/ltr"
+  },
+  {
+   "id": "A3",
+   "check": "#/dashboard labels + accessible names + alt (en/360)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/dashboard text contrast ≥ 4.5:1 / 3:1 large (en/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/dashboard no horizontal scroll (en/360)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A6",
+   "check": "#/dashboard touch targets ≥ 44 px high (en/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A3",
+   "check": "#/assets/list labels + accessible names + alt (en/360)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/assets/list text contrast ≥ 4.5:1 / 3:1 large (en/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/assets/list no horizontal scroll (en/360)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A6",
+   "check": "#/assets/list touch targets ≥ 44 px high (en/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A3",
+   "check": "#/assets/map labels + accessible names + alt (en/360)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/assets/map text contrast ≥ 4.5:1 / 3:1 large (en/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/assets/map no horizontal scroll (en/360)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A6",
+   "check": "#/assets/map touch targets ≥ 44 px high (en/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A3",
+   "check": "#/asset/3 labels + accessible names + alt (en/360)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/asset/3 text contrast ≥ 4.5:1 / 3:1 large (en/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/asset/3 no horizontal scroll (en/360)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A6",
+   "check": "#/asset/3 touch targets ≥ 44 px high (en/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A3",
+   "check": "#/new labels + accessible names + alt (en/360)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/new text contrast ≥ 4.5:1 / 3:1 large (en/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/new no horizontal scroll (en/360)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A6",
+   "check": "#/new touch targets ≥ 44 px high (en/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A3",
+   "check": "#/edit/1 labels + accessible names + alt (en/360)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/edit/1 text contrast ≥ 4.5:1 / 3:1 large (en/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/edit/1 no horizontal scroll (en/360)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A6",
+   "check": "#/edit/1 touch targets ≥ 44 px high (en/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A3",
+   "check": "#/categories labels + accessible names + alt (en/360)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/categories text contrast ≥ 4.5:1 / 3:1 large (en/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/categories no horizontal scroll (en/360)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A6",
+   "check": "#/categories touch targets ≥ 44 px high (en/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A3",
+   "check": "#/users labels + accessible names + alt (en/360)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/users text contrast ≥ 4.5:1 / 3:1 large (en/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/users no horizontal scroll (en/360)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A6",
+   "check": "#/users touch targets ≥ 44 px high (en/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A3",
+   "check": "#/asset/999 labels + accessible names + alt (en/360)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/asset/999 text contrast ≥ 4.5:1 / 3:1 large (en/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/asset/999 no horizontal scroll (en/360)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A6",
+   "check": "#/asset/999 touch targets ≥ 44 px high (en/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A3",
+   "check": "#/no-such-page labels + accessible names + alt (en/360)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/no-such-page text contrast ≥ 4.5:1 / 3:1 large (en/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/no-such-page no horizontal scroll (en/360)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A6",
+   "check": "#/no-such-page touch targets ≥ 44 px high (en/360)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A7",
+   "check": "Each screen has its own page title (en/360)",
+   "pass": true,
+   "detail": "Dashboard — GeoAssets | Asset list — GeoAssets | Map — GeoAssets | عمود إنارة – حي النخيل — GeoAssets | Add asset — GeoAssets | Edit asset — GeoAssets | Categories — GeoAssets | Users — GeoAssets | Asset not found. — GeoAssets | Page not found. — GeoAssets"
+  },
+  {
+   "id": "A1",
+   "check": "Login labels, names, contrast (en/1366)",
+   "pass": true,
+   "detail": "{\"unlabeled\":[],\"unnamed\":[],\"noAlt\":[],\"lowContrast\":[],\"smallTargets\":[]}"
+  },
+  {
+   "id": "A2",
+   "check": "lang/dir on <html> (en/1366)",
+   "pass": true,
+   "detail": "en/ltr"
+  },
+  {
+   "id": "A3",
+   "check": "#/dashboard labels + accessible names + alt (en/1366)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/dashboard text contrast ≥ 4.5:1 / 3:1 large (en/1366)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/dashboard no horizontal scroll (en/1366)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/assets/list labels + accessible names + alt (en/1366)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/assets/list text contrast ≥ 4.5:1 / 3:1 large (en/1366)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/assets/list no horizontal scroll (en/1366)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/assets/map labels + accessible names + alt (en/1366)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/assets/map text contrast ≥ 4.5:1 / 3:1 large (en/1366)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/assets/map no horizontal scroll (en/1366)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/asset/3 labels + accessible names + alt (en/1366)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/asset/3 text contrast ≥ 4.5:1 / 3:1 large (en/1366)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/asset/3 no horizontal scroll (en/1366)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/new labels + accessible names + alt (en/1366)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/new text contrast ≥ 4.5:1 / 3:1 large (en/1366)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/new no horizontal scroll (en/1366)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/edit/1 labels + accessible names + alt (en/1366)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/edit/1 text contrast ≥ 4.5:1 / 3:1 large (en/1366)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/edit/1 no horizontal scroll (en/1366)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/categories labels + accessible names + alt (en/1366)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/categories text contrast ≥ 4.5:1 / 3:1 large (en/1366)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/categories no horizontal scroll (en/1366)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/users labels + accessible names + alt (en/1366)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/users text contrast ≥ 4.5:1 / 3:1 large (en/1366)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/users no horizontal scroll (en/1366)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/asset/999 labels + accessible names + alt (en/1366)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/asset/999 text contrast ≥ 4.5:1 / 3:1 large (en/1366)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/asset/999 no horizontal scroll (en/1366)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A3",
+   "check": "#/no-such-page labels + accessible names + alt (en/1366)",
+   "pass": true,
+   "detail": "{\"u\":[],\"n\":[],\"i\":[]}"
+  },
+  {
+   "id": "A4",
+   "check": "#/no-such-page text contrast ≥ 4.5:1 / 3:1 large (en/1366)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "A5",
+   "check": "#/no-such-page no horizontal scroll (en/1366)",
+   "pass": true,
+   "detail": "0px"
+  },
+  {
+   "id": "A7",
+   "check": "Each screen has its own page title (en/1366)",
+   "pass": true,
+   "detail": "Dashboard — GeoAssets | Asset list — GeoAssets | Map — GeoAssets | عمود إنارة – حي النخيل — GeoAssets | Add asset — GeoAssets | Edit asset — GeoAssets | Categories — GeoAssets | Users — GeoAssets | Asset not found. — GeoAssets | Page not found. — GeoAssets"
+  },
+  {
+   "id": "K1",
+   "check": "Asset list row opens by keyboard (Enter on the row link) (en)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "K2",
+   "check": "Delete dialog: focus starts on the safe button (en)",
+   "pass": true,
+   "detail": "Cancel"
+  },
+  {
+   "id": "K3",
+   "check": "Dialog keeps Tab focus inside (en)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "K4",
+   "check": "Esc closes the dialog and focus returns to the opener (en)",
+   "pass": true,
+   "detail": "A.askDelete(1)"
+  },
+  {
+   "id": "K5",
+   "check": "Form errors: focus on first wrong field, aria-invalid, error linked (en)",
+   "pass": true,
+   "detail": "fn,true,true"
+  },
+  {
+   "id": "K6",
+   "check": "F-11 controls carry the Could tag (en)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "G1",
+   "check": "Gallery shows 37 catalog components (en)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "E1",
+   "check": "No script errors (en/1366)",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}
