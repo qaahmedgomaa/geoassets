@@ -3,10 +3,10 @@
 ## Resume point (kept current — updated at the end of every task)
 | Item | Value |
 |---|---|
-| Updated | 2026-12-13 19:55 |
-| Current task | **T-05** (#19) — implemented and pushed (bf2fe8f), CI run 49143249900 pending; then record Actual (19:43 → 19:52 = 9 min) and set In Review |
-| Next step | **T-06** (#20) auth endpoints (login / logout / me, first Admin via `dotnet run -- setup`, security log): TC-22 … TC-25, TC-53; then T-07, T-11, T-13 → Checkpoint 1 report |
-| Plan order to Checkpoint 1 | T-00 ✔ → T-01 ✔ → T-20 ✔ → T-02 ✔ → T-03 ✔ → T-04 ✔ (all In Review) → T-20 → T-02 → T-03 → T-04 → T-05 → T-06 → T-07 → T-11 → T-13 → **C1 report** |
+| Updated | 2026-12-13 20:28 |
+| Current task | **Checkpoint 1 reached** (plan.md §6): T-00, T-01, T-20, T-02 … T-07, T-11, T-13 all In Review, CI green. Waiting for the user's review and the C1 decision |
+| Next step | After the user's go: next task in plan order after T-13 (plan.md §4, Day 1 afternoon). Open: TQ-02 (boundary at coast / piers) for the BO; user's review of 11 In Review tasks |
+| Plan order to Checkpoint 1 | T-00 ✔ → T-01 ✔ → T-20 ✔ → T-02 ✔ → T-03 ✔ → T-04 ✔ → T-05 ✔ → T-06 ✔ → T-07 ✔ → T-11 ✔ → T-13 ✔ (all In Review) → C1 report → T-20 → T-02 → T-03 → T-04 → T-05 → T-06 → T-07 → T-11 → T-13 → **C1 report** |
 | Tool notes | `dotnet` is in `C:\Program Files\dotnet` (add to PATH in Git Bash); board fields set with `gh project item-edit` (Status "In Progress" / "In Review"; Done only after the user's review) |
 
 ## Log
@@ -67,3 +67,8 @@ Total active time on 2026-12-10: about 5h 15m (plus waiting for Business Owner r
 | 2026-12-13 19:26–19:40 | 04 Implementation | T-03 · est 15 / act 14 min · bugs found: 0. Error envelope, security headers + CSP from map settings, Origin check, Serilog; TC-29, TC-54, TC-28 (Origin). TC-29 text aligned with D-81. | 14 min | — |
 | 2026-12-13 19:40–19:43 | 04 Implementation | T-04 · est 10 / act 3 min · bugs found: 0. Text rules, limits, password hasher (210,000 iterations); TC-01 … TC-03. | 3 min | — |
 | 2026-12-13 19:43–19:52 | 04 Implementation | T-05 · est 30 / act 9 min · bugs found: 0. DbTicketStore, cookie auth, idle check, role reload, start-up role check, CSRF filter; TC-04, TC-21, TC-26, TC-28. ADR-05 implementation notes. | 9 min | Built-in `AutoValidateAntiforgeryToken` needs MVC view services → own `CsrfFilter` over the same `IAntiforgery` service (same rules). |
+| 2026-12-13 19:54–20:04 | 04 Implementation | T-06 · est 25 / act 10 min · bugs found: 0. Login / logout / me / config, `setup` command (checked by hand), security log; TC-22 … TC-25, TC-53. | 10 min | Session fixation caught by TC-25 before commit → separate login cookie handler. |
+| 2026-12-13 20:06–20:10 | 04 Implementation | T-07 · est 20 / act 4 min · bugs found: 0. Users API, BR-17 / BR-18 in one IMMEDIATE transaction; TC-15, TC-27, TC-30 … TC-34 incl. concurrent deactivation. | 4 min | — |
+| 2026-12-13 20:11–20:15 | 04 Implementation | T-11 · est 10 / act 4 min · bugs found: 0. Categories API; TC-35 … TC-37. TC-36 "asset details" part → T-16. | 4 min | — |
+| 2026-12-13 20:16–20:21 | 04 Implementation | T-13 · est 10 / act 5 min · bugs found: 0. NtsBoundary + geoBoundaries SAU ADM0 (ODbL); TC-05, TC-06. | 5 min | First Jeddah test point was 70 m in the sea (polygon follows the coastline) → R-04 / TQ-02 note in ADR-03. |
+| 2026-12-13 20:28 | 04 Implementation | **Checkpoint 1.** 11 / 11 tasks In Review; actual 102 min task time (107 min wall clock 18:34 → 20:21) vs 240 planned. Tests: 117 .NET + 8 Vitest + 6 E2E passed, 0 failed; not run yet: TC-36 asset-details part and Amman API test (T-16). Bugs open: 0. | — | Usage at C1: asked from the user. |
