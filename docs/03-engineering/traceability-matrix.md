@@ -2,16 +2,38 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.5 |
+| Version | 1.0 |
 | Date | 2026-12-13 |
-| Inputs | `requirements.md` v1.4 · `design.md` v1.4 · `technical-spec.md` v0.4 · `tasks.md` v0.4 · `test-strategy.md` v0.4 |
+| Inputs | `features.md` v1.0 · `requirements.md` v1.4 · `design.md` v1.4 · `technical-spec.md` v1.1 · **`plan.md` v1.0** · `test-strategy.md` v1.0 |
+| Change (v1.0) | Batch 4: **section 0 — traceability per Feature** (Feature → REQ / BR / NFR → screens and flows → API → tasks → tests → Feature gate); task IDs follow `plan.md` (new T-33 location picker, T-34 Oracle, Phase 05/06 tasks T-35 … T-43); REQ-MAP-01 and DR-18 now trace to T-33. |
 | Change (v0.5) | Batch 1: new BR-23 row; NFR-05 = initial volume (CR-01); REQ-AST-07 AC5 → T-29 / TC-85 (CR-02, Could); TQ-11 answered. Feature view per F-NN: `features.md`. |
 | Change (v0.4) | Delivery rows added in section 4 (build script, demo mode, reviewer package / clean-machine gate): T-01, T-28, T-32; TC-90, TC-91. |
 | Change (v0.3) | Stack corrected to ASP.NET Core (ADR-01 rev 3): implementation wording in BR-03 (SkiaSharp) and BR-16 (NetTopologySuite). **No row, task or test ID changed**; traceability check re-run on 2026-12-10. |
 | Status | **Complete — pending joint review** |
 
-Columns: requirement → screen(s) / dialog(s) (design.md) → API endpoint(s) (technical-spec.md 3, all under `/api`) →
-implementation task(s) (`tasks.md`) → planned test cases (`test-strategy.md` 8; type **U** unit · **A** API · **E** E2E
+## 0. Traceability per Feature
+
+One row per Feature. Tasks and tests are collected from the REQ, BR and NFR rows below (by script, 2026-12-13), so
+this view and the detailed rows cannot disagree. Foundation tasks T-00, T-01, T-34 and the Phase 05/06 tasks serve every
+Feature and are not repeated per row. The **Feature gate** is defined in `test-strategy.md` section 7.2.
+
+| Feature | REQ (ACs in `requirements.md`) | BR | NFR | Screens / flows | API (`/api`) | Tasks (plan.md) | Tests | Feature gate |
+|---|---|---|---|---|---|---|---|---|
+| **F-01** Sign-in and session | REQ-USR-01, REQ-USR-02 | BR-10, BR-19, BR-22 | NFR-07, NFR-08, NFR-02 | SCR-01; app frame; SCR-09 · FLOW-01 | `POST /auth/login`, `GET /auth/me`, `POST /auth/logout` | T-02, T-03, T-04, T-05, T-06, T-07, T-09 | TC-01 U, TC-03 U, TC-17 U, TC-20 A, TC-22 A, TC-23 A, TC-24 A, TC-25 A, TC-27 A, TC-30 A, TC-31 A, TC-33 A, TC-60 E | 13 TCs passed with evidence; ACs verified; no open Critical/High |
+| **F-02** User management | REQ-USR-03, REQ-USR-04, REQ-USR-05 | BR-10, BR-12, BR-17, BR-18, BR-19, BR-22 | NFR-07, NFR-08 | SCR-08; DLG-05, DLG-06 · FLOW-07 | `GET /users`, `POST /users`, `PATCH /users/:id`, `POST /users/:id/deactivate`, `/reactivate` | T-02, T-04, T-05, T-06, T-07, T-09, T-10, T-26 | TC-01 U, TC-03 U, TC-15 U, TC-17 U, TC-20 A, TC-21 A, TC-22 A, TC-23 A, TC-24 A, TC-27 A, TC-30 A, TC-31 A, TC-32 A, TC-33 A, TC-34 A, TC-60 E, TC-64 E, TC-76 M, TC-87 A | 19 TCs passed with evidence; ACs verified; no open Critical/High |
+| **F-03** Asset categories | REQ-CAT-01, REQ-CAT-02, REQ-CAT-03, REQ-CAT-04 | BR-11, BR-12, BR-15 | NFR-02, NFR-07 | SCR-07; DLG-03, DLG-04 · FLOW-06 | `GET /categories`, `POST /categories`, `PUT /categories/:id`, `DELETE /categories/:id` | T-02, T-05, T-11, T-12, T-26 | TC-17 U, TC-20 A, TC-21 A, TC-35 A, TC-36 A, TC-37 A, TC-64 E, TC-77 M, TC-87 A | 9 TCs passed with evidence; ACs verified; no open Critical/High |
+| **F-04** Asset records | REQ-AST-01, REQ-AST-02, REQ-AST-05, REQ-AST-06, REQ-MAP-01 | BR-01, BR-02, BR-04, BR-05, BR-06, BR-12, BR-13, BR-14, BR-16, BR-20, BR-21 | NFR-03, NFR-04, NFR-07, NFR-09 | SCR-06, SCR-05; DLG-02, DLG-07 · FLOW-02, 03, 04 | `POST /assets`, `POST /uploads/images`, `PUT /assets/:id`, `DELETE /assets/:id`, `POST/PUT /assets` | T-02, T-04, T-05, T-13, T-14, T-15, T-16, T-18, T-19, T-20, T-21, T-22, T-24, T-26, T-33 | TC-02 U, TC-05 U, TC-06 U, TC-08 U, TC-09 U, TC-10 U, TC-12 U, TC-16 U, TC-17 U, TC-20 A, TC-21 A, TC-38 A, TC-39 A, TC-40 A, TC-41 A, TC-43 A, TC-44 A, TC-45 A, TC-48 A, TC-49 A, TC-51 A, TC-52 A, TC-61 E, TC-63 E, TC-64 E, TC-73 M, TC-78 M, TC-87 A | 28 TCs passed with evidence; ACs verified; no open Critical/High |
+| **F-05** Asset photo | REQ-AST-07 | BR-03, BR-12 | NFR-07, NFR-08 | SCR-06 image field; SCR-05; SCR-04 popup · FLOW-02, 03 | `POST /uploads/images`, `POST/PUT /assets`, `GET /assets/:id/image` | T-05, T-17, T-21, T-26 | TC-13 U, TC-20 A, TC-21 A, TC-47 A, TC-64 E, TC-78 M, TC-87 A, TC-88 A | 8 TCs passed with evidence; ACs verified; no open Critical/High |
+| **F-06** Nearby-asset warning | REQ-MAP-06 | BR-04, BR-07, BR-08, BR-09, BR-21 | NFR-07, NFR-06 | DLG-01 · FLOW-02, 03 | `POST/PUT /assets` | T-14, T-16, T-18, T-21, T-22, T-24 | TC-07 U, TC-08 U, TC-09 U, TC-12 U, TC-42 A, TC-43 A, TC-45 A, TC-48 A, TC-49 A, TC-51 A, TC-52 A, TC-61 E, TC-63 E | 13 TCs passed with evidence; ACs verified; no open Critical/High |
+| **F-07** List, details, search, filters | REQ-AST-03, REQ-AST-04, REQ-AST-08, REQ-AST-09 | BR-02, BR-04, BR-14, BR-20, BR-23 | NFR-04, NFR-05, NFR-06 | SCR-03, SCR-05, SCR-09 · FLOW-05 | `GET /assets?page`, `GET /assets/:id`, `/image`, `/thumbnail`, `GET /assets?q`, `GET /map/assets?q`, `GET /assets`, `GET /map/assets` | T-02, T-14, T-15, T-16, T-17, T-18, T-19, T-20, T-22, T-24 | TC-08 U, TC-10 U, TC-11 U, TC-12 U, TC-17 U, TC-38 A, TC-39 A, TC-40 A, TC-45 A, TC-46 A, TC-48 A, TC-49 A, TC-50 A, TC-51 A, TC-52 A, TC-62 E, TC-63 E, TC-74 M, TC-88 A, TC-89 U | 20 TCs passed with evidence; ACs verified; no open Critical/High |
+| **F-08** Interactive map | REQ-MAP-02, REQ-MAP-03, REQ-MAP-04, REQ-MAP-05 | BR-02, BR-04, BR-12, BR-23 | NFR-04, NFR-06, NFR-10 | SCR-04 · FLOW-05 | `GET /map/assets`, `GET /assets/:id/thumbnail` | T-02, T-05, T-14, T-15, T-16, T-18, T-20, T-22, T-23, T-24, T-26 | TC-08 U, TC-12 U, TC-17 U, TC-20 A, TC-21 A, TC-39 A, TC-45 A, TC-48 A, TC-49 A, TC-51 A, TC-52 A, TC-62 E, TC-63 E, TC-64 E, TC-74 M, TC-75 M, TC-89 U | 17 TCs passed with evidence; ACs verified; no open Critical/High |
+| **F-09** Dashboard | REQ-DSH-01, REQ-DSH-02, REQ-DSH-03 | BR-02, BR-04 | NFR-06 | SCR-02 · FLOW-01 landing | `GET /dashboard` | T-02, T-14, T-16, T-18, T-22, T-24 | TC-08 U, TC-12 U, TC-17 U, TC-39 A, TC-45 A, TC-48 A, TC-49 A, TC-51 A, TC-52 A, TC-63 E, TC-79 M | 11 TCs passed with evidence; ACs verified; no open Critical/High |
+| **F-10** Bilingual, Saudi context | — (delivers NFR-02, NFR-04) | — | NFR-02, NFR-03, NFR-04, NFR-09 | All screens · FLOW-08 | — (no own endpoint; applies to all) | T-08, T-15, T-20, T-22, T-25, T-27 | TC-10 U, TC-11 U, TC-14 U, TC-60 E, TC-64 E, TC-71 M, TC-72 M, TC-73 M, TC-75 M, TC-80 M | 10 TCs passed with evidence; ACs verified; no open Critical/High |
+| **F-11** Field-capture helpers (**Could**) | REQ-AST-07 AC5, REQ-MAP-01 AC3 | BR-03, BR-16 (still apply) | NFR-03 | SCR-06 (My location, camera) · FLOW-02, 03 optional steps | none new | T-29 | TC-85 M | Only if built (option O2) |
+
+
+Columns of sections 1–4: requirement → screen(s) / dialog(s) (design.md) → API endpoint(s) (technical-spec.md 3, all under `/api`) →
+implementation task(s) (`plan.md`) → planned test cases (`test-strategy.md` 8; type **U** unit · **A** API · **E** E2E
 smoke · **M** manual · **R** release check).
 
 ## 1. Functional requirements (27)
@@ -36,7 +58,7 @@ smoke · **M** manual · **R** release check).
 | REQ-CAT-02 | Add category | SCR-07, DLG-03 | `POST /categories` | T-11, T-12 | TC-35 A, TC-77 M, TC-87 A |
 | REQ-CAT-03 | Edit category | SCR-07, DLG-03 | `PUT /categories/:id` | T-11, T-12 | TC-36 A, TC-77 M |
 | REQ-CAT-04 | Delete category | SCR-07, DLG-04 | `DELETE /categories/:id` | T-11, T-12 | TC-37 A, TC-77 M |
-| REQ-MAP-01 | Pick location | SCR-06 (LocationPicker) | `POST/PUT /assets` (lat/lng, MSG-06, MSG-07) | T-13, T-16, T-20, T-21, T-29 (AC3, Could) | TC-05 U, TC-06 U, TC-41 A, TC-61 E, TC-73 M, TC-85 M |
+| REQ-MAP-01 | Pick location | SCR-06 (LocationPicker) | `POST/PUT /assets` (lat/lng, MSG-06, MSG-07) | T-13, T-16, T-20, T-33, T-21, T-29 (AC3, Could) | TC-05 U, TC-06 U, TC-41 A, TC-61 E, TC-73 M, TC-85 M |
 | REQ-MAP-02 | Show all assets on map | SCR-04 | `GET /map/assets` | T-22 | TC-51 A, TC-74 M, TC-75 M |
 | REQ-MAP-03 | Distinguish by status | SCR-04 (markers, legend) | `GET /map/assets` (`s`) | T-22, T-23 | TC-51 A, TC-75 M |
 | REQ-MAP-04 | Asset data on selection | SCR-04 (popup) | `GET /map/assets`, `GET /assets/:id/thumbnail` | T-23 | TC-64 E, TC-75 M |
@@ -95,7 +117,7 @@ smoke · **M** manual · **R** release check).
 |---|---|---|---|---|
 | DR-13 / E-01 | Real Saudi boundary, server | ADR-03, spec 3.5 | T-13, T-16 | TC-06 U, TC-41 A |
 | DR-17 / E-02 | Server-side permissions, API tests | ADR-05, spec 5.3 | T-05, T-26 | TC-20 A, TC-21 A |
-| DR-18 / E-03 | Keyboard location picking | ADR-02, spec 6.3 | T-20 | TC-73 M |
+| DR-18 / E-03 | Keyboard location picking | ADR-02, spec 6.3 | T-33 | TC-73 M |
 | DQ-07 / E-04 | Session timeout 30 min | ADR-05, spec 5.1 | T-05 | TC-26 A |
 | DQ-06 | Session ends after deactivation | spec 5.1 | T-05, T-07 | TC-27 A |
 | E-05 | Map technology | ADR-02 | T-20, T-22 | TC-18 U, TC-75 M |
@@ -111,6 +133,8 @@ smoke · **M** manual · **R** release check).
 | Spec 5.7 | Stored XSS protection (React escaping, `textContent` popups, i18n without HTML) | spec 5.7 | T-08, T-23, T-27 | TC-19 U, TC-65 E |
 | ADR-09 | One-command build / run (`scripts/build.ps1`, `build.sh`), one URL | ADR-09 rev 4, spec 8.2 | T-01 | CI builds through `build.sh`; T-01 "done when"; TC-90 R |
 | ADR-09 | Demo mode: first-run seed, loopback / IIS guard | ADR-09, spec 8.1, 8.3 | T-28 | TC-91 A |
+| ADR-11 / D-46 | Tests on both databases: Oracle migration set, CI Oracle job (scope option O1, plan.md 7) | ADR-11, ADR-08 | T-34 | All repository + API TCs on Oracle (test-strategy 2) |
+| D-61 | Map engine check first; one engine; no key in any package | ADR-02 rev 5 | T-20, T-32 | TC-82 M, TC-90 R |
 | Phase 06 gate | Runs from a clean setup: reviewer package (self-contained `win-x64` zip, GitHub Release) and clean-machine check | ADR-09, spec 8.2 | T-32 | TC-90 R |
 
 ## 5. Completeness check
@@ -120,4 +144,5 @@ smoke · **M** manual · **R** release check).
 | Every REQ has screen, API, task and at least one test | ✅ 27 / 27 |
 | Every BR has enforcement, task and at least one automated test | ✅ 22 / 22 |
 | Every NFR has an approach, task and at least one test | ✅ 10 / 10 |
-| Every TC listed here exists in `test-strategy.md` 8, and every task exists in `tasks.md` | ✅ checked by script on 2026-12-10 |
+| Every TC listed here exists in `test-strategy.md` 10, and every task exists in `plan.md` | ✅ checked by script on 2026-12-13 |
+| Every Must Feature has REQ/NFR, screen, task and at least one test (section 0) | ✅ 10 / 10; F-11 (Could) → T-29, TC-85 |

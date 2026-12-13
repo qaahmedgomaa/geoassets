@@ -26,12 +26,12 @@
 | 02 | Design review findings DR-01 … DR-19 | [`docs/02-product-design/review-findings.md`](02-product-design/review-findings.md) | All fixed or handed to Phase 03, except DR-11 (BO observation) |
 | 02 | Automated prototype test report | [`docs/02-product-design/prototype-test-report.md`](02-product-design/prototype-test-report.md) | Retest passed |
 | 03 | **Organization context** (Step 0) | [`docs/03-engineering/context.md`](03-engineering/context.md) | Reviewed by the user; Q-C1 still open |
-| 03 | Technical decisions summary, licences, TQs (v0.11) | [`docs/03-engineering/technical-decisions.md`](03-engineering/technical-decisions.md) | Pending user review, then joint review |
+| 03 | Technical decisions summary, licences, TQs (v0.12) | [`docs/03-engineering/technical-decisions.md`](03-engineering/technical-decisions.md) | Decisions recorded, then joint review |
 | 03 | Architecture decision records **ADR-01 … ADR-14** | [`docs/decisions/`](decisions/) | **All technical decisions made by the user** (D-46, D-58 … D-61); pending joint BO review |
 | 03 | Technical specification **v1.1** (architecture explained, four topology choices, API per Feature, scalability) | [`docs/03-engineering/technical-spec.md`](03-engineering/technical-spec.md) | Reviewed by the user (D-58 … D-62); pending joint review |
-| 03 | Traceability matrix | [`docs/03-engineering/traceability-matrix.md`](03-engineering/traceability-matrix.md) | Complete — pending joint review |
-| 03 | Test strategy (82 planned test cases) | [`docs/03-engineering/test-strategy.md`](03-engineering/test-strategy.md) | Complete — pending joint review |
-| 03 | Implementation task plan (incl. Phase 06 release task T-32) | [`docs/03-engineering/tasks.md`](03-engineering/tasks.md) | Complete — pending joint review |
+| 03 | Traceability matrix **v1.0** (section 0: one row per Feature) | [`docs/03-engineering/traceability-matrix.md`](03-engineering/traceability-matrix.md) | Complete — pending joint review |
+| 03 | Test strategy **v1.0** (levels on both databases, design rules, evidence, task / Feature / system / release gates, bug lifecycle, 83 planned TCs) | [`docs/03-engineering/test-strategy.md`](03-engineering/test-strategy.md) | Complete — pending joint review |
+| 03 | **Plan for Phases 04–06 v1.0** (estimation basis, time per activity, tasks by Feature, dependency graph, computed critical path, day plan, **scope options for the BO**) — `tasks.md` is now a pointer | [`docs/03-engineering/plan.md`](03-engineering/plan.md) | Complete — **does not fit the time box; BO decision TQ-16** |
 | — | Work log (what was done, time, problems) | [`WORKLOG.md`](../WORKLOG.md) | Updated after each session |
 | — | Working method and lifecycle rules | [`CLAUDE.md`](../CLAUDE.md), `.claude/skills/` | — |
 
@@ -96,8 +96,14 @@
   reverse proxy (ADR-14).
 - **Scalability** (technical-spec 11): the manager's 12 questions answered — how the design achieves each, the current
   limit and the trigger to evolve; initial volume is not the lifetime maximum; nothing over-engineered.
-- **Plan:** the re-plan for the 2-day time box (D-45) is **Step 3, next** — the new decisions add effort (Oracle path
-  ≈ +3–4 h, repositories ≈ +0.5 h, visual check +0.25 h); scope options will go to the BO.
+- **Plan (`plan.md`, Batch 4):** 44 tasks (each ≤ 2 h) for Phases 04–06, three-point estimates, computed critical path.
+  **Total ≈ 52 h ≈ 6.5 working days for one developer** (implementation 31.5 h, review 3.2 h, testing 5.3 h, bug fixing
+  4 h, release 2.8 h, buffer 4.7 h). **Critical path 22.25 h — longer than the 16 h time box even with unlimited
+  people.** Options O1 … O10 keep every Must Feature but save only ≈ 6 h. **The BO must choose (TQ-16):** D1 more time
+  (recommended, ≈ 5.7–6.2 days), D2 a second developer (≈ 3 days), or D3 fewer Must Features by Change Request.
+- **Test strategy v1.0:** task gate, Feature gate (all TCs passed with evidence, ACs verified, no open Critical/High,
+  BO accepts), system acceptance (all Must Features Done, NFRs under documented conditions, known issues listed) and
+  release conditions (no API key in the package, clean-machine check).
 - **Licences:** all free; proprietary terms only for the ArcGIS SDK (L-06) and Oracle's provider (L-05); no LGPL, no
   commercial library.
 
@@ -134,6 +140,7 @@ or until you answer.
 | **TQ-13** | **Production map licence:** does the organization have ArcGIS Online / Enterprise that GeoAssets may use in production? If not: buy a Location Platform plan, or use another tile service? | Free developer account for dev/demo only; **no production default** | **BO** — **Sent (D-63), default applied** |
 | **TQ-14** | **Network:** must field staff reach GeoAssets from outside the office network? Is there a reverse proxy / WAF? May browsers reach Esri's cloud? | Internal network only; built to work behind a proxy | **BO / organization IT** — **Sent (D-63), default applied** |
 | **TQ-15** | **Oracle:** production version and edition; a test schema for CI or Oracle Database Free; Spatial licensed? | Oracle Database Free in CI; no spatial column | **Dev team** — **Sent (D-63), default applied** |
+| **TQ-16** | **Time box:** the Must scope needs ≈ 5.7–6.5 working days for one developer (≈ 3 for two). Choose D1 more time, D2 a second developer, or D3 fewer Must Features by Change Request; and which options O1 … O10 to apply (plan.md 7) | S1 order, no options applied; re-plan at checkpoint C1 | **BO** |
 
 (TQ-01 — install the .NET 10 SDK and Node.js LTS on the development machine — is an environment task for the team.)
 
