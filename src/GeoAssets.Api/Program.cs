@@ -1,7 +1,10 @@
 // GeoAssets API host: one process serves the API (/api/*) and the built React app (wwwroot) — ADR-01, ADR-13.
+using System.Text.Json.Serialization;
 using GeoAssets.Api.Errors;
 using GeoAssets.Api.Middleware;
 using GeoAssets.Api.Security;
+using GeoAssets.Data;
+using Microsoft.EntityFrameworkCore;
 using Serilog;
 using Serilog.Events;
 using Serilog.Formatting.Compact;
@@ -26,9 +29,26 @@ var map = builder.Configuration.GetSection(MapSettings.Section).Get<MapSettings>
 map.Validate(); // unknown map settings stop the app (TC-18)
 builder.Services.Configure<MapSettings>(builder.Configuration.GetSection(MapSettings.Section));
 
-builder.Services.AddControllers();
+// Database: SQLite for development/demo (ADR-11); Oracle only after T-34.
+var connection = (builder.Configuration.GetConnectionString("GeoAssets") ?? "Data Source={DataDir}/geoassets.db")
+    .Replace("{DataDir}", dataDir, StringComparison.Ordinal);
+builder.Services.AddDbContext<GeoAssetsDbContext>(o => o.UseGeoAssetsSqlite(connection));
+
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddGeoAssetsAuth(builder.Configuration, dataDir);
+
+builder.Services.AddControllers(o =>
+    {
+        o.Filters.Add<CsrfFilter>(); // every POST/PUT/PATCH/DELETE (ADR-05)
+    })
+    .AddJsonOptions(o => o.JsonSerializerOptions.UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow); // no mass assignment
 
 var app = builder.Build();
+
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    await scope.ServiceProvider.GetRequiredService<GeoAssetsDbContext>().Database.MigrateAsync(); // SQLite (dev/demo)
+}
 
 app.UseMiddleware<SecurityHeadersMiddleware>();
 app.UseMiddleware<ErrorHandlingMiddleware>();
@@ -36,11 +56,16 @@ app.UseSerilogRequestLogging();
 app.UseDefaultFiles();
 app.UseStaticFiles();
 app.UseMiddleware<OriginCheckMiddleware>();
+app.UseAuthentication();
+app.UseAuthorization();
 app.MapControllers();
 
 // Unknown /api/* paths → 404 envelope; every other path returns the SPA so client-side routes work (spec 1.5).
-app.MapFallback("/api/{**path}", (HttpContext ctx) => ErrorEnvelope.WriteAsync(ctx, StatusCodes.Status404NotFound, ErrorEnvelope.NotFound()));
-app.MapFallbackToFile("index.html");
+app.MapFallback("/api/{**path}", (HttpContext ctx) => ErrorEnvelope.WriteAsync(ctx, StatusCodes.Status404NotFound, ErrorEnvelope.NotFound()))
+    .AllowAnonymous();
+app.MapFallbackToFile("index.html").AllowAnonymous();
+
+EndpointRoleCheck.Verify(((IEndpointRouteBuilder)app).DataSources.SelectMany(d => d.Endpoints)); // TC-21
 
 await app.RunAsync();
 

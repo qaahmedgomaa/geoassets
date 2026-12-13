@@ -111,6 +111,17 @@ per-request check.
   DPAPI, so sessions survive restarts and IIS app-pool recycles. The keys folder is never committed.
 - **Idle timeout value** is one setting (`Session:IdleTimeoutMinutes`, default 30).
 
+### Implementation notes (T-05, 2026-12-13) — decision unchanged
+- **Idle check location:** the exact 30-minute idle check runs in `DbTicketStore.RetrieveAsync` (called on every
+  authenticated request): idle > 30 min or expired → row deleted, no ticket → 401 `MSG-05`; otherwise `LastSeenUtc = now`.
+  `OnValidatePrincipal` reloads the user (inactive → 401 and all sessions removed, DQ-06; role from the database, TQ-03).
+  Same behaviour as described above; proven by TC-04 / TC-26 with `FakeTimeProvider`.
+- **CSRF filter:** the built-in `IAntiforgery` service validates `X-CSRF-TOKEN`, called by a small global filter
+  (`CsrfFilter`) instead of `AutoValidateAntiforgeryToken` (that filter needs the MVC view services). Same rules:
+  every POST / PUT / PATCH / DELETE, `[IgnoreAntiforgeryToken]` only on login, failure → 403 `csrf` envelope (TC-28).
+- **CSP:** the table above is superseded by technical-spec 7 / ADR-02 rev 6 (D-81): `style-src 'self'` (no
+  `'unsafe-inline'`), `script-src 'self' 'wasm-unsafe-eval'`.
+
 ### CSRF — built-in antiforgery
 - `AddAntiforgery(o => o.HeaderName = "X-CSRF-TOKEN")`; a global `AutoValidateAntiforgeryToken` filter checks every
   POST / PUT / PATCH / DELETE; `POST /api/auth/login` is marked `[IgnoreAntiforgeryToken]` (protected by the Origin

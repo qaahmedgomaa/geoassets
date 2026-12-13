@@ -2,6 +2,7 @@
   <ItemGroup>
     <ProjectReference Include="..\GeoAssets.Application\GeoAssets.Application.csproj" />
     <ProjectReference Include="..\GeoAssets.Data\GeoAssets.Data.csproj" />
+    <ProjectReference Include="..\GeoAssets.Migrations.Sqlite\GeoAssets.Migrations.Sqlite.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Serilog.AspNetCore" />

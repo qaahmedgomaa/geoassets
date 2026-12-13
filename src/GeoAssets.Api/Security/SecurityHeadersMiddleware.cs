@@ -40,7 +40,7 @@ public sealed class SecurityHeadersMiddleware
             h.XContentTypeOptions = "nosniff";
             h.XFrameOptions = "DENY";
             h["Referrer-Policy"] = "same-origin";
-            h["Permissions-Policy"] = "camera=(), microphone=(), geolocation=(), payment=(), usb=()";
+            h["Permissions-Policy"] = "geolocation=(self), camera=(), microphone=()"; // ADR-05
             h.ContentSecurityPolicy = _csp;
             if (context.Request.Path.StartsWithSegments("/api", StringComparison.OrdinalIgnoreCase))
             {
