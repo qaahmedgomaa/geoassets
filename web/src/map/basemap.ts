@@ -1,8 +1,8 @@
 // Basemap settings (ADR-02, D-61, NFR-10). Comes from GET /api/config (T-08); never contains an API key in a package.
 export interface MapSettings {
-  basemap: string;          // 'osm' (demo default, P-13) or 'tiles' (organization tile service, by configuration)
-  tileUrl?: string;         // required when basemap = 'tiles'; template with {level}, {col}, {row}
-  attribution?: string;     // required when basemap = 'tiles'
+  basemap: string;          // 'osm' (demo default, P-13) or 'custom' (organization tile service, by configuration)
+  tileUrl?: string;         // required when basemap = 'custom'; template with {level}, {col}, {row}
+  attribution?: string;     // required when basemap = 'custom'
 }
 
 export interface TileBasemap {
@@ -20,7 +20,7 @@ export function resolveBasemap(settings: MapSettings): TileBasemap {
   switch (settings.basemap) {
     case 'osm':
       return { urlTemplate: OSM_TILE_URL, attribution: OSM_ATTRIBUTION };
-    case 'tiles': {
+    case 'custom': {
       const { tileUrl, attribution } = settings;
       if (!tileUrl?.startsWith('https://') || !tileUrl.includes('{level}')) {
         throw new MapConfigError('Map:TileUrl must be an https URL template with {level}, {col} and {row}');

@@ -3,4 +3,8 @@
     <ProjectReference Include="..\GeoAssets.Application\GeoAssets.Application.csproj" />
     <ProjectReference Include="..\GeoAssets.Data\GeoAssets.Data.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Serilog.AspNetCore" />
+    <PackageReference Include="Serilog.Sinks.File" />
+  </ItemGroup>
 </Project>

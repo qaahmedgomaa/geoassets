@@ -11,16 +11,16 @@ describe('resolveBasemap (TC-18)', () => {
   });
 
   test('an organization tile service comes only from configuration', () => {
-    const b = resolveBasemap({ basemap: 'tiles', tileUrl: 'https://gis.example.org/tiles/{level}/{row}/{col}', attribution: 'Org GIS' });
+    const b = resolveBasemap({ basemap: 'custom', tileUrl: 'https://gis.example.org/tiles/{level}/{row}/{col}', attribution: 'Org GIS' });
     expect(b).toEqual({ urlTemplate: 'https://gis.example.org/tiles/{level}/{row}/{col}', attribution: 'Org GIS' });
   });
 
   test.each([
     [{ basemap: 'esri-streets' }],
     [{ basemap: '' }],
-    [{ basemap: 'tiles', attribution: 'x' }],
-    [{ basemap: 'tiles', tileUrl: 'http://insecure/{level}/{col}/{row}', attribution: 'x' }],
-    [{ basemap: 'tiles', tileUrl: 'https://a/{level}/{col}/{row}', attribution: ' ' }],
+    [{ basemap: 'custom', attribution: 'x' }],
+    [{ basemap: 'custom', tileUrl: 'http://insecure/{level}/{col}/{row}', attribution: 'x' }],
+    [{ basemap: 'custom', tileUrl: 'https://a/{level}/{col}/{row}', attribution: ' ' }],
   ])('invalid settings %j are an error', (settings) => {
     expect(() => resolveBasemap(settings)).toThrow(MapConfigError);
   });
