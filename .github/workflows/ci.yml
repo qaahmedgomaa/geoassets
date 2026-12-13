@@ -1,0 +1,65 @@
+# CI (test-strategy section 11, ADR-08/09). Two jobs in this delivery: (1) build + tests on SQLite + front end;
+# (2) E2E smoke on the published app. The Oracle job is added in T-34 (after delivery).
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Build, lint, test, publish
+        run: bash scripts/build.sh
+      - name: Vulnerable NuGet packages (fails on any)
+        run: |
+          dotnet list GeoAssets.sln package --vulnerable --include-transitive | tee out/vulnerable.txt
+          ! grep -q "has the following vulnerable packages" out/vulnerable.txt
+      - name: npm audit (production dependencies, high and above)
+        run: npm audit --omit=dev --audit-level=high
+      - name: Test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: out/test-results
+          if-no-files-found: ignore
+  e2e:
+    runs-on: ubuntu-latest
+    needs: build-test
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Build and publish (tests ran in build-test)
+        run: bash scripts/build.sh --skip-tests
+      - name: Install Chromium for Playwright
+        run: npx --workspace tests/e2e playwright install --with-deps chromium
+      - name: E2E smoke (360 px AR, 1366 px EN)
+        run: npm test --workspace tests/e2e
+        env:
+          CI: 'true'
+      - name: Playwright report, screenshots and traces of failures (D-78)
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-evidence
+          path: |
+            tests/e2e/playwright-report
+            tests/e2e/test-results

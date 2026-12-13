@@ -1,5 +1,16 @@
 # Work Log
 
+## Resume point (kept current — updated at the end of every task)
+| Item | Value |
+|---|---|
+| Updated | 2026-12-13 18:55 |
+| Current task | **T-01** (#14) — In Progress since 18:42: solution + projects scaffolded (`GeoAssets.sln`, `global.json` SDK 10.0.405, `Directory.Build.props`, `Directory.Packages.props`); not yet committed |
+| Next step | Write the health API test (tests first), `Program.cs` + SPA fallback, `web/` (Vite + React + TS 6.0.3, ESLint, Vitest), `tests/e2e` (Playwright, D-78 settings), `scripts/build.ps1` / `build.sh`, `.github/workflows/ci.yml`; then T-20 |
+| Plan order to Checkpoint 1 | T-00 ✔ (In Review) → T-01 → T-20 → T-02 → T-03 → T-04 → T-05 → T-06 → T-07 → T-11 → T-13 → **C1 report** |
+| Tool notes | `dotnet` is in `C:\Program Files\dotnet` (add to PATH in Git Bash); board fields set with `gh project item-edit` (Status "In Progress" / "In Review"; Done only after the user's review) |
+
+## Log
+
 | Date | Phase | What I did | Time | Problems / Notes |
 |---|---|---|---|---|
 | 2026-12-09 | — | Received assignment description and manager voice notes | | Business input was not attached |

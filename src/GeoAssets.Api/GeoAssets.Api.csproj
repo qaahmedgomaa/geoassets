@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\GeoAssets.Application\GeoAssets.Application.csproj" />
+    <ProjectReference Include="..\GeoAssets.Data\GeoAssets.Data.csproj" />
+  </ItemGroup>
+</Project>

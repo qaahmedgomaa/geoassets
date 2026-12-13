@@ -1,0 +1,19 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+# Node
+node_modules/
+# Build output
+out/
+src/GeoAssets.Api/wwwroot/
+web/dist/
+# Tests
+test-results/
+playwright-report/
+tests/e2e/test-results/
+tests/e2e/playwright-report/
+coverage/
+# Runtime data (technical-spec section 3)
+data/

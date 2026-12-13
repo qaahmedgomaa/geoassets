@@ -1,0 +1,20 @@
+import { expect, test } from '@playwright/test';
+
+// T-01 (Refs #14): the published app serves the SPA on a client route and the API on /api.
+// Fails on any console error (test-strategy 10.3).
+test('built app loads the login route without console errors', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('pageerror', (e) => errors.push(e.message));
+
+  const response = await page.goto('/login');
+  expect(response?.status()).toBe(200);
+  await expect(page.getByTestId('app-root')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('health endpoint answers', async ({ request }) => {
+  const res = await request.get('/api/health');
+  expect(res.status()).toBe(200);
+  expect(await res.json()).toEqual({ status: 'ok' });
+});

@@ -1,0 +1,6 @@
+{
+  "name": "geoassets",
+  "private": true,
+  "workspaces": ["web", "tests/e2e"],
+  "engines": { "node": ">=22.12.0" }
+}
