@@ -385,6 +385,7 @@ never accepted from the client.
 | HTTP | `type` | When | Shown |
 |---|---|---|---|
 | 400 | `validation` | field rule failed | per field (MSG-01, -02, -06, -07, -08, -15, -18, -21, -22, -39) |
+| 400 | `validation` | body cannot be read (malformed JSON, unknown field, no body) — no parser text (BUG-01) | field `body`, MSG-28 |
 | 401 | `auth` | not logged in, timed out, deactivated (DQ-06, DQ-07) | SCR-01 + MSG-05 |
 | 401 | `login` | wrong credentials / inactive (login only) | MSG-03 / MSG-04 |
 | 403 | `forbidden` | role not allowed | SCR-09 MSG-17 |

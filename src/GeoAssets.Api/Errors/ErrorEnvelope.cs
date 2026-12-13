@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Microsoft.AspNetCore.Mvc;
 
 namespace GeoAssets.Api.Errors;
 
@@ -19,4 +20,8 @@ public static class ErrorEnvelope
     public static object NotFound(string? code = null) => code is null ? new { type = "not_found" } : new { type = "not_found", code };
 
     public static object Csrf() => new { type = "csrf", code = "MSG-28" };
+
+    /// <summary>400 for a body the API cannot read (malformed JSON, unknown field, no body) — no details (BUG-01).</summary>
+    public static BadRequestObjectResult InvalidBody() =>
+        new(new { error = new { type = "validation", fields = new[] { new { field = "body", code = "MSG-28" } } } });
 }

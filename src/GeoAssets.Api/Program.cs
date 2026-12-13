@@ -2,6 +2,7 @@
 using System.Text.Json.Serialization;
 using GeoAssets.Api;
 using GeoAssets.Api.Errors;
+using Microsoft.AspNetCore.Mvc;
 using GeoAssets.Api.Middleware;
 using GeoAssets.Api.Security;
 using GeoAssets.Application.Abstractions;
@@ -61,6 +62,9 @@ builder.Services.AddControllers(o =>
         o.JsonSerializerOptions.UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow; // no mass assignment
         o.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
     });
+// Invalid request body (malformed JSON, unknown field, missing body) → error envelope, no parser text or type names
+// (technical-spec 5.1 check order step 4; BUG-01 #60).
+builder.Services.Configure<ApiBehaviorOptions>(o => o.InvalidModelStateResponseFactory = _ => ErrorEnvelope.InvalidBody());
 
 var app = builder.Build();
 

@@ -13,6 +13,8 @@ public sealed class ApiSession : IDisposable
 
     public HttpClient Client => _client;
 
+    public string CsrfToken => _csrf;
+
     public static async Task<ApiSession> LoginAsync(ApiFactory f, string username, string password)
     {
         ArgumentNullException.ThrowIfNull(f);
@@ -37,6 +39,13 @@ public sealed class ApiSession : IDisposable
     {
         using var req = new HttpRequestMessage(method, path);
         if (body is not null) req.Content = JsonContent.Create(body);
+        req.Headers.Add("X-CSRF-TOKEN", _csrf);
+        return await _client.SendAsync(req);
+    }
+
+    public async Task<HttpResponseMessage> SendRawAsync(HttpMethod method, string path, HttpContent content)
+    {
+        using var req = new HttpRequestMessage(method, path) { Content = content };
         req.Headers.Add("X-CSRF-TOKEN", _csrf);
         return await _client.SendAsync(req);
     }
