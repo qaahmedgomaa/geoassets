@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | **Decided by the user (2026-12-13, D-60)** — one package / one process for this delivery and the demo; production may deploy the SPA and the API separately (documented below) |
+| Status | **Decided by the user (2026-12-13, D-60)** — one package / one process for this delivery and the demo; production may deploy the SPA and the API separately (documented below); approved in the joint approval, 2026-12-13 (D-80). |
 | Date | 2026-12-13 (revision 1) |
 | Serves | NFR-05, NFR-06, NFR-07, NFR-08; Phase 06 |
 | Related | `context.md`; ADR-01, ADR-11 (Oracle), ADR-06 (image files), ADR-05 (sessions, Data Protection keys), ADR-09 (build, reviewer package), ADR-12 (repository — separate choice), ADR-14 (network — separate choice); TQ-07, Q-C5 |

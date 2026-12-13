@@ -5,7 +5,7 @@
 | Version | 1.5 |
 | Date | 2026-12-13 |
 | Sources | `docs/00-input/business-requirements.md`, `docs/01-business-analysis/clarifications.md` (Q-01 … Q-22, A-09, A-10); `docs/02-product-design/design.md` DQ-04 (v1.1), DQ-10 (v1.3); `docs/decisions-log.md` D-43, D-47 … D-49 (v1.4); `features.md` v1.0 |
-| Status | **Approved** v1.0 — Business Owner, 2026-12-10 (see section 11). **v1.4 changes (CR-01 … CR-03) pending BO confirmation in the joint review.** |
+| Status | **Approved** v1.0 — Business Owner, 2026-12-10 (see section 11). **v1.2 … v1.5 changes (DR-10, CR-01 … CR-04) approved** — Manager (Business Owner of this assignment), 2026-12-13 (D-80). |
 
 ### Version history
 | Version | Date | Change |

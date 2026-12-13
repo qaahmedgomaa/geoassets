@@ -5,7 +5,7 @@
 | Version | 1.2 |
 | Date | 2026-12-13 |
 | Inputs | `requirements.md` v1.4 · `features.md` v1.0 · `design.md` v1.6, `design-system.md` v1.0, `edge-cases.md` · `context.md` v1.1 · ADR-01 … ADR-14 · prototype |
-| Status | **Complete — reviewed by the user (2026-12-13, D-58 … D-62); pending joint review.** |
+| Status | **Complete — reviewed by the user (2026-12-13, D-58 … D-62); approved** — Manager (Business Owner of this assignment), 2026-12-13 (D-80). |
 | Stack | **.NET 10 LTS** · ASP.NET Core Web API (C#) · EF Core 10 with **SQLite (dev/demo, tested)**; **Oracle = production target, designed for but not tested until T-34** · **React + TypeScript** (Vite) · **ArcGIS Maps SDK for JavaScript** behind one map module (Leaflet fallback) — ADR-01, ADR-10, ADR-11, ADR-02 |
 
 ## Change log

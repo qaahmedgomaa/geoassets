@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | **Accepted (pending joint Business Owner review)** |
+| Status | **Accepted — approved in the joint approval, 2026-12-13 (D-80)** |
 | Date | 2026-12-13 (revision 4 — TypeScript; ArcGIS map labels) |
 | Serves | NFR-02, NFR-03, NFR-04; Q-17, Q-19, Q-21; DQ-01; DR-12 (E-07); E-06; design.md 4.10, 5.3, 5.6b, 5.7 |
 | Related | ADR-01, ADR-02 |

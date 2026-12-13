@@ -6,7 +6,7 @@
 | Date | 2026-12-13 |
 | Inputs | `features.md` v1.0 · `requirements.md` v1.4 · `design.md` v1.6 (screens, flows, message catalog MSG-01 … MSG-40) · `decisions-log.md` (DQ-01 … DQ-10) |
 | Prototype | `prototype/index.html` — the CSS variables are these tokens (same names); each component has one prototype class. Component gallery: open the prototype and press **Component gallery** (or `#/gallery`). |
-| Status | **Complete — pending joint review** (Phases 01–03, D-38). Not Approved. |
+| Status | **Approved** — Manager (Business Owner of this assignment), 2026-12-13 (decisions-log D-80). Includes the visual approval. |
 | Changes | **1.1 (2026-12-13, user's visual review, D-72):** C-07 DateField gets a calendar picker (DC-02, BUG-01 / VR-01); C-09 TextArea never grows wider than its column (BUG-02 / VR-04); C-21 Toast is compact, ~5 s, with a close button (DC-01 / VR-02); **position changed to top center by DC-03** (user decision, D-73). |
 
 **Rules of use.** Every screen is built **only** from the components and patterns below (design.md section 4 lists

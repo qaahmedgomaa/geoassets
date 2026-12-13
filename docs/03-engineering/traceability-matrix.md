@@ -9,7 +9,7 @@
 | Change (v0.5) | Batch 1: new BR-23 row; NFR-05 = initial volume (CR-01); REQ-AST-07 AC5 → T-29 / TC-85 (CR-02, Could); TQ-11 answered. Feature view per F-NN: `features.md`. |
 | Change (v0.4) | Delivery rows added in section 4 (build script, demo mode, reviewer package / clean-machine gate): T-01, T-28, T-32; TC-90, TC-91. |
 | Change (v0.3) | Stack corrected to ASP.NET Core (ADR-01 rev 3): implementation wording in BR-03 (SkiaSharp) and BR-16 (NetTopologySuite). **No row, task or test ID changed**; traceability check re-run on 2026-12-10. |
-| Status | **Complete — pending joint review** |
+| Status | **Approved** — Manager (Business Owner of this assignment), 2026-12-13 (decisions-log D-80). |
 
 ## 0. Traceability per Feature
 

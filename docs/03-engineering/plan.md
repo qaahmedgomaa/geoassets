@@ -6,7 +6,7 @@
 | Date | 2026-12-13 |
 | Inputs | `features.md` v1.0 · `requirements.md` v1.4 · `technical-spec.md` v1.2 · ADR-01 … ADR-14 · `test-strategy.md` v1.2 · `traceability-matrix.md` v1.0 · `WORKLOG.md` · decisions D-45, D-52 … D-70 |
 | Replaces | `tasks.md` (pointer) and plan v1.0 (Git history) |
-| Status | **Complete — pending joint review.** **Plan A is the target** for the fixed 2-day box with all Must Features (buffer 50 min + ≈ 110 min of pre-ordered cuts). Actual time is measured from the first minute; quality is never lowered to meet it (D-70). |
+| Status | **Approved** — Manager (Business Owner of this assignment), 2026-12-13 (decisions-log D-80). **Plan A is the target** for the fixed 2-day box with all Must Features (buffer 50 min + ≈ 110 min of pre-ordered cuts). Actual time is measured from the first minute; quality is never lowered to meet it (D-70). |
 | Time box (BO, D-45, D-64) | **Implementation + testing + bug fixing + delivery in 2 working days.** The BO keeps it (D-66). |
 
 ## Change log

@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | **Decided by the user (2026-12-13, D-46, D-61)** — conditional; engine confirmed by a check in the **first** implementation task; production licence TQ-13 (Sent); pending joint Business Owner review |
+| Status | **Decided by the user (2026-12-13, D-46, D-61)** — conditional; engine confirmed by a check in the **first** implementation task; production licence TQ-13 (Sent); approved in the joint approval, 2026-12-13 (D-80) |
 | Date | 2026-12-13 (revision 4) |
 | Decided by | User (technical decision), 2026-12-13 |
 | Serves | F-08, F-04 (location picker), F-11 ("My location", Could); REQ-MAP-01 … REQ-MAP-06, REQ-AST-04; NFR-01, NFR-03, NFR-04, NFR-06, NFR-10; Q-11; DQ-04; DR-18 (E-03) |

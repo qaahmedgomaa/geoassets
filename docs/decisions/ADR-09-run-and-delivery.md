@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | **Accepted (pending joint Business Owner review)** |
+| Status | **Accepted — approved in the joint approval, 2026-12-13 (D-80)** |
 | Date | 2026-12-13 (revision 6 — clean-machine check by hand for this delivery; Oracle only after T-34) |
 | Serves | Phase 06 gate "app runs from a clean setup"; NFR-01, NFR-07 (HTTPS), NFR-08; Q-11 (cost) |
 | Related | ADR-01, ADR-02, ADR-05, ADR-06, ADR-08, TQ-01, TQ-04, TQ-07, TQ-08, TQ-12 |

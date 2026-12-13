@@ -5,7 +5,7 @@
 | Version | 1.0 |
 | Date | 2026-12-13 |
 | Inputs | `features.md` v1.0, `requirements.md` v1.4 (ACs), `design.md` v1.6, `design-system.md` v1.0, `technical-spec.md` (R-07, P-08, P-10), `test-strategy.md` (TC IDs) |
-| Status | **Complete — pending joint review** |
+| Status | **Approved** — Manager (Business Owner of this assignment), 2026-12-13 (decisions-log D-80). |
 
 How to read: every row is one unusual situation and the behaviour the design gives it. **Covered by** names the
 screen/component that shows the behaviour and the planned test case (TC, `test-strategy.md`) or the prototype check

@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | **Decided by the user (2026-12-13, D-59)** — one repository |
+| Status | **Decided by the user (2026-12-13, D-59)** — one repository; approved in the joint approval, 2026-12-13 (D-80). |
 | Date | 2026-12-13 (revision 1) |
 | Serves | Phase 04 (one CI, one definition of done), Phase 06 (one release), project tracking (Issues reference commits) |
 | Related | `context.md` (Q-C3); ADR-01, ADR-10, ADR-11, ADR-13 (deployment — a separate choice), ADR-09 |

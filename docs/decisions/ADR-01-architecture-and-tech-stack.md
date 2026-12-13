@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | **Decided by the user (2026-12-13, D-46) — pending joint Business Owner review** |
+| Status | **Decided by the user (2026-12-13, D-46) — approved in the joint approval, 2026-12-13 (D-80)** |
 | Date | 2026-12-13 (revision 4) |
 | Decided by | User (technical decision), 2026-12-13 |
 | Serves | All REQs; NFR-05, NFR-06, NFR-07, NFR-08; DR-17 |

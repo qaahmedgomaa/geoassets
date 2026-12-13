@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | **Decided by the user (2026-12-13, D-60)** — one domain, API under `/api`, behind the organization's HTTPS reverse proxy; TQ-14 sent to the BO (who may reach it from where) |
+| Status | **Decided by the user (2026-12-13, D-60)** — one domain, API under `/api`, behind the organization's HTTPS reverse proxy; TQ-14 sent to the BO (who may reach it from where); approved in the joint approval, 2026-12-13 (D-80). |
 | Date | 2026-12-13 (revision 1) |
 | Serves | NFR-03 (mobile use), NFR-07 (HTTPS, server-side security), NFR-08 (no public data); F-08 map; F-11 (Could) |
 | Related | `context.md`; ADR-02 (map hosts), ADR-05 (cookies, CSP, forwarded headers), ADR-13 (deployment — separate choice); TQ-05, TQ-07, TQ-14 |

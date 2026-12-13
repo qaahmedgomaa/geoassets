@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | **Decided by the user (2026-12-13, D-46) — pending joint Business Owner review** |
+| Status | **Decided by the user (2026-12-13, D-46) — approved in the joint approval, 2026-12-13 (D-80)** |
 | Date | 2026-12-13 (revision 1; the front-end part of ADR-01 rev 3 moved here) |
 | Decided by | User (technical decision), 2026-12-13 |
 | Serves | All screens SCR-01 … SCR-09, DLG-01 … DLG-07; NFR-01, NFR-02, NFR-03, NFR-09 |

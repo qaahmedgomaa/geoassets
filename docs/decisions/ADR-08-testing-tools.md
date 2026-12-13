@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | **Decided by the user (2026-12-13, D-58)**; parts earlier: tests on both databases (D-46; Oracle run deferred to T-34 by D-67), visual comparison (D-52); scope of some tests is a BO option in plan.md (time box) — pending joint Business Owner review |
+| Status | **Decided by the user (2026-12-13, D-58)**; parts earlier: tests on both databases (D-46; Oracle run deferred to T-34 by D-67), visual comparison (D-52); scope of some tests is a BO option in plan.md (time box) — approved in the joint approval, 2026-12-13 (D-80) |
 | Date | 2026-12-13 (revision 6) |
 | Serves | Phase 04 gate "all tests pass in CI", Phase 05; DR-17, DR-50; NFR-01 … NFR-07; all REQ/BR (traceability-matrix.md) |
 | Related | `context.md`; ADR-01, ADR-10, ADR-11, ADR-02, ADR-05, ADR-09; design.md 10.2 |

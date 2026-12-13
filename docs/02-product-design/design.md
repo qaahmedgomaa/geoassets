@@ -6,7 +6,7 @@
 | Date | 2026-12-13 |
 | Input | `docs/01-business-analysis/features.md` v1.0 (F-01 … F-11) and `requirements.md` v1.4 (v1.0 **Approved**, D-27; v1.4 pending BO confirmation in the joint review), `clarifications.md`, Business Owner answers to DQ-01 … DQ-10, `decisions-log.md` |
 | Outputs | This document (sections 0–11) · `design-system.md` (tokens, components C-01 … C-37, patterns) · `edge-cases.md` (edge-case matrix per Feature, DQ-11) · `review-findings.md` (DR-01 … DR-51) · clickable prototype `prototype/index.html` with component gallery (`#/gallery`) · visual baselines `screens/` (92 screenshots) · `tools/` (capture and check scripts) |
-| Status | **Complete — pending joint review with Phases 01 and 03** (not Approved; see section 9) |
+| Status | **Approved** — Manager (Business Owner of this assignment), 2026-12-13 (decisions-log D-80). Includes the visual approval. |
 
 ### Version history
 | Version | Date | Change |
@@ -803,7 +803,7 @@ These are not design decisions. They are limits of the prototype or technical ch
 
 | Item | Value |
 |---|---|
-| Status | **Complete — pending joint review with Phases 01 and 03** (not yet Approved) |
+| Status | **Approved** — Manager (Business Owner of this assignment), 2026-12-13 (decisions-log D-80). |
 | Version | 1.7 |
 | Date | 2026-12-13 |
 | Approver (Business Owner) | |

@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | **Decided by the user (2026-12-13, D-46; Oracle work deferred to T-34 by D-67)** — pending joint Business Owner review |
+| Status | **Decided by the user (2026-12-13, D-46; Oracle work deferred to T-34 by D-67)** — approved in the joint approval, 2026-12-13 (D-80) |
 | Date | 2026-12-13 (revision 1; the database part of ADR-01 rev 3 moved here) |
 | Decided by | User (technical decision), 2026-12-13 |
 | Serves | NFR-05, NFR-06, NFR-07, NFR-08; BR-01, BR-04, BR-11, BR-15, BR-16, BR-18, BR-21, BR-22, BR-23 |

@@ -5,7 +5,7 @@
 | Version | 1.3 |
 | Date | 2026-12-13 |
 | Inputs | `requirements.md` v1.4 · `features.md` v1.0 · `design.md` v1.6 · `technical-spec.md` v1.2 · ADR-08 rev 7 · ADR-11 · `plan.md` v2.1 · qa-testing skill |
-| Status | **Complete — pending joint review** |
+| Status | **Approved** — Manager (Business Owner of this assignment), 2026-12-13 (decisions-log D-80). |
 
 | Version | Change |
 |---|---|

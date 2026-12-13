@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | **Decided by the user (2026-12-13, D-58)** — pending joint Business Owner review |
+| Status | **Decided by the user (2026-12-13, D-58)** — approved in the joint approval, 2026-12-13 (D-80) |
 | Date | 2026-12-13 (revision 5 — 9 criteria, .NET 10, organization's identity options; design unchanged) |
 | Serves | REQ-USR-01 … REQ-USR-05; BR-10, BR-12, BR-17, BR-18, BR-19, BR-22; NFR-07, NFR-08; DQ-06, DQ-07; DR-17 (E-02), E-04, E-08 |
 | Related | ADR-01, ADR-02 (CSP for the map), ADR-06, ADR-08, ADR-09, TQ-03, TQ-05, TQ-06 |

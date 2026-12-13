@@ -5,7 +5,7 @@
 | Version | 1.1 |
 | Date | 2026-12-13 |
 | Sources | `docs/00-input/business-requirements.md`; `clarifications.md` (Q-01 … Q-23); `design.md` DQ-01 … DQ-10; `decisions-log.md`; `requirements.md` v1.4 |
-| Status | **New — pending BO review** (joint review of Phases 01–03). v1.1 (2026-12-13): F-11 Deferred (D-75). |
+| Status | **Approved** — Manager (Business Owner of this assignment), 2026-12-13 (decisions-log D-80). v1.1 (2026-12-13): F-11 Deferred (D-75). |
 
 A **Feature** is the unit that is designed, planned, built, tested and closed. Each Feature is tracked as one GitHub
 issue; its tasks are sub-issues (CLAUDE.md, project-tracking). Requirement and AC texts live in `requirements.md`

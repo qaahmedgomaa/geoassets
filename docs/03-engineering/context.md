@@ -5,7 +5,7 @@
 | Version | 1.2 |
 | Date | 2026-12-13 |
 | Purpose | What we know about the organization's technology, people, infrastructure and limits **before** any technology is compared. Every ADR uses this page (solution-design skill, rule 1). |
-| Status | **Complete — reviewed by the user (2026-12-13); pending joint review.** v1.1: TQ-13 … TQ-15 sent; Q-C1 still open. v1.2: section 10 "Assumptions to confirm with the BO" (reviewer feedback, D-77). |
+| Status | **Complete — reviewed by the user (2026-12-13); approved** — Manager (Business Owner of this assignment), 2026-12-13 (D-80). v1.1: TQ-13 … TQ-15 sent; Q-C1 still open. v1.2: section 10 "Assumptions to confirm with the BO" (reviewer feedback, D-77). |
 
 **How to read the "Source" column.** `DT-1` = answer of a back-end developer of the organization from the "Emana"
 repository, relayed by the user on 2026-12-10 (TQ-09, decisions-log D-41). `U-QA` = the user's own QA work on the
