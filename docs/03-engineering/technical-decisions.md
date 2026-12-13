@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.12 |
+| Version | 0.13 |
 | Date | 2026-12-13 |
 | Inputs | `requirements.md` v1.4 · `features.md` v1.0 · `design.md` v1.6 · `context.md` v1.0 · organization's stack (TQ-09, DT-1) · user decisions D-46 |
 | Status | **Complete — pending user review (Batch 3), then joint review.** User decisions D-46 recorded in ADR-01 rev 4, ADR-02 rev 4, ADR-10, ADR-11; ADR-05/06/08 to confirm; ADR-12/13/14 need a user decision. |
@@ -24,6 +24,7 @@ recorded in `design.md` section 9 and in `CLAUDE.md`: Phases 01–03 are reviewe
 | 0.10 | 2026-12-13 | Batch 1: TQ-08, TQ-10, TQ-11 answered by the BO; TQ-12 decided by the user (D-43 … D-46, `decisions-log.md`). autocannon removed (CR-01). **The user's stack decisions D-46 (.NET 10, React + TypeScript, SQLite + Oracle with tests on both, ArcGIS Maps SDK + Leaflet fallback) supersede ADR-01 / ADR-02 / ADR-08 / ADR-09 on those points; the ADR revisions follow in the next batch.** |
 | 0.11 | 2026-12-13 | **Batch 3 (Steps 0–2).** New `context.md`. ADRs on the **9 criteria** with verified facts: ADR-01 rev 4 (back end .NET 10 LTS, Controller → Service → Repository), **ADR-10** front end React + TypeScript, **ADR-11** database SQLite + Oracle with tests on both (Oracle EF Core spatial now production — checked), ADR-02 rev 4 ArcGIS SDK conditional + Leaflet fallback, ADR-05 rev 5, ADR-06 rev 5, ADR-08 rev 6, ADR-03/04/07/09 revision notes, **ADR-12** repository topology, **ADR-13** deployment architecture, **ADR-14** network configuration. Licence table re-checked; L-05 active, L-06, L-07 new. TQ-01 updated; TQ-04 merged into **TQ-13**; new **TQ-14**, **TQ-15**. |
 | 0.12 | 2026-12-13 | User decisions D-58 … D-63: ADR-05/06/08 confirmed; ADR-12 one repository; ADR-13 one package (SPA/API split possible in production); ADR-14 one domain + `/api` behind the HTTPS reverse proxy; ADR-02 engine by the T-20 check, one engine only, no key in packages; TQ-13/14/15 **Sent**. Q-C1 still unanswered. |
+| 0.13 | 2026-12-13 | Manager review 3 (D-70): Oracle wording — designed for Oracle, tested only in T-34; TQ-16 closed (D-66). |
 | 0.9 | 2026-12-10 | **Simple, reliable delivery** (user request): ADR-09 rev 4 — `scripts/build.ps1` / `build.sh` (one command, one URL `http://localhost:5000`); reviewer package = self-contained single-folder `win-x64` zip with START-HERE.txt, built by GitHub Actions and attached to a GitHub Release; demo mode with loopback guard; clean-machine check on a fresh `windows-latest` runner = Phase 06 gate. Estimate: Phase 04 ≈ 25.0 h, + Phase 06 T-32 1.25 h. |
 
 ---
@@ -39,18 +40,18 @@ Organization context: [`context.md`](context.md).
 |---|---|---|---|---|
 | [ADR-01](../decisions/ADR-01-architecture-and-tech-stack.md) rev 4 | Back-end platform + application architecture | **.NET 10 LTS**, ASP.NET Core Web API (controllers), C#, EF Core 10; layered monolith **Controller → Service → Repository** | **Decided — user, D-46** | All REQs, NFR-05/06/07 |
 | [ADR-10](../decisions/ADR-10-front-end.md) rev 1 | Front end | **React + TypeScript** (Vite, strict), feature folders, design-system components, no state library | **Decided — user, D-46** | SCR/DLG, NFR-01/02/03/09 |
-| [ADR-11](../decisions/ADR-11-database.md) rev 1 | Database | **SQLite dev/demo, Oracle production, tests on both**; two migration sets; location as two numeric columns (Oracle spatial available, not needed now) | **Decided — user, D-46** | NFR-05/06, BR-01/11/15/18/22 |
-| [ADR-02](../decisions/ADR-02-map-library-and-base-map.md) rev 4 | Maps | **ArcGIS Maps SDK for JavaScript**, conditional: free developer account for dev/demo; production licence = **TQ-13**; **Leaflet fallback** behind one map module | **Decided — user, D-46 + D-61** (engine confirmed by the T-20 check; one engine only; no key in packages) | F-08, REQ-MAP-*, NFR-10 |
+| [ADR-11](../decisions/ADR-11-database.md) rev 2 | Database | **SQLite dev/demo; Oracle = production target — designed for, not tested until T-34 (D-67, D-70)**; two migration sets; location as two numeric columns (Oracle spatial available, not needed now) | **Decided — user, D-46** | NFR-05/06, BR-01/11/15/18/22 |
+| [ADR-02](../decisions/ADR-02-map-library-and-base-map.md) rev 5 | Maps | **ArcGIS Maps SDK for JavaScript**, conditional: free developer account for dev/demo; production licence = **TQ-13**; **Leaflet fallback** behind one map module | **Decided — user, D-46 + D-61** (engine confirmed by the T-20 check; one engine only; no key in packages) | F-08, REQ-MAP-*, NFR-10 |
 | [ADR-03](../decisions/ADR-03-saudi-arabia-boundary-check.md) rev 4 | Saudi boundary | geoBoundaries SAU ADM0, NTS in memory, server only | Accepted (unchanged) | BR-16 |
 | [ADR-04](../decisions/ADR-04-nearby-asset-check.md) rev 4 | Nearby check | Repository bounding box + haversine in the service; 409 + confirm | Accepted (unchanged) | BR-07/08/09/21 |
 | [ADR-05](../decisions/ADR-05-authentication-and-sessions.md) rev 5 | Authentication | Cookie + server-side ticket store, 30-min idle, antiforgery, PBKDF2 210k — **not the organization's 7-day JWT** (fails DQ-06/07) | **Decided — user, D-58** | F-01, F-02, NFR-07 |
 | [ADR-06](../decisions/ADR-06-image-storage-and-validation.md) rev 5 | Images | Files on disk + SkiaSharp (MIT); **ImageSharp not used** (Split License) | **Decided — user, D-58** | F-05, BR-03 |
 | [ADR-07](../decisions/ADR-07-i18n-and-rtl.md) rev 4 | i18n, RTL, dates | react-i18next, prototype catalog, typed keys | Accepted (unchanged) | F-10 |
-| [ADR-08](../decisions/ADR-08-testing-tools.md) rev 6 | Testing tools | xUnit + NSubstitute (mocked services), repository + API tests on **SQLite and Oracle**, Vitest, Playwright smoke + **visual comparison** (T-27) | **Decided — user, D-58** (with D-46, D-52) | Phase 04/05 gates |
-| [ADR-09](../decisions/ADR-09-run-and-delivery.md) rev 5 | Build, demo, reviewer package | One-command build; self-contained zip; clean-machine check | Accepted (unchanged) | Phase 06 |
+| [ADR-08](../decisions/ADR-08-testing-tools.md) rev 7 | Testing tools | xUnit + NSubstitute (mocked services), repository + API tests on **SQLite** (Oracle only in T-34), Vitest, Playwright smoke + **visual comparison** (T-27) | **Decided — user, D-58** (with D-46, D-52) | Phase 04/05 gates |
+| [ADR-09](../decisions/ADR-09-run-and-delivery.md) rev 6 | Build, demo, reviewer package | One-command build; self-contained zip; clean-machine check | Accepted (unchanged) | Phase 06 |
 | [ADR-12](../decisions/ADR-12-repository-topology.md) rev 1 | Repository topology | **One repository** | **Decided — user, D-59** | — |
-| [ADR-13](../decisions/ADR-13-deployment-architecture.md) rev 1 | Deployment architecture | **One package / one process** for this delivery and demo; production may deploy SPA and API separately on one domain | **Decided — user, D-60** | NFR-05/07 |
-| [ADR-14](../decisions/ADR-14-network-configuration.md) rev 1 | Network configuration | **One domain, API under `/api`, behind the organization's HTTPS reverse proxy**; no server outbound | **Decided — user, D-60** | NFR-03/07/08 |
+| [ADR-13](../decisions/ADR-13-deployment-architecture.md) rev 2 | Deployment architecture | **One package / one process** for this delivery and demo; production may deploy SPA and API separately on one domain | **Decided — user, D-60** | NFR-05/07 |
+| [ADR-14](../decisions/ADR-14-network-configuration.md) rev 2 | Network configuration | **One domain, API under `/api`, behind the organization's HTTPS reverse proxy**; no server outbound | **Decided — user, D-60** | NFR-03/07/08 |
 
 Each ADR contains the option comparison table, decision, reasons, consequences, revision history and its own
 library/licence table.

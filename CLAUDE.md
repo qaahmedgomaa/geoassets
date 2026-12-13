@@ -62,8 +62,14 @@ Rules:
   Change Request; labels `type:*`, `severity:*`, `priority:*` (`.github/labels.md`).
 - Each Feature (`F-NN`, `docs/01-business-analysis/features.md`) is one issue; its tasks (`T-NN`) are **sub-issues**;
   dependencies as "blocked by". Bugs link Feature, task, test case and REQ/BR.
-- One **GitHub Project** (board + table) with fields Status, Type, Feature, Priority, Severity, Estimate (h),
-  Actual (h), Planned day. Commits and PRs reference issues (`Refs #N`, `Closes #N`).
+- One **GitHub Project** (board + table) with fields Status, Item type ("Type" is reserved by GitHub), Feature,
+  Priority, Severity, Estimate (min), Actual (min), Planned day, Found in phase, AI usage (%).
+- Commits and PRs reference issues with **`Refs #N`**. **Never `Closes` / `Fixes` / `Resolves` for a bug or a
+  Feature** (manager review 3): a bug goes Fixed → Retest and is closed by the tester only after the retest passes
+  with evidence. A task may be closed by its reviewed PR when its definition of done is met.
+- **Measure during Phases 04–06** (manager review 3): actual vs estimate per task (minutes, from the first minute),
+  defects found per phase, and AI usage % per session (from the Claude usage page) — in `WORKLOG.md` and the
+  Project fields. No new documents for this.
 - Statuses and definitions of done: see the `project-tracking` skill.
 - The GitHub CLI `gh` is installed and authenticated (2026-12-13). Issues, sub-issues, dependencies and the Project
   "GeoAssets" (https://github.com/users/qaahmedgomaa/projects/1) are created by `scripts/tracking/create-issues.ps1`.
@@ -73,11 +79,13 @@ Rules:
   in the input.
 - Saudi Arabia only; Arabic default, English available; Gregorian dates DD/MM/YYYY, Asia/Riyadh.
 - Business decisions and approvals: `docs/decisions-log.md` (Q-01 … Q-22, DQ-01 … DQ-10, TQ answers, approvals).
-- **User's technical decisions of 2026-12-13 (to be recorded as ADR revisions in Phase 03):** back end **.NET 10
-  LTS**; front end **React + TypeScript**; database **SQLite for development/demo and Oracle for production, tests on
-  both**; maps **ArcGIS Maps SDK for JavaScript** with a free developer account for development/demo, the production
-  licence is a question for the BO, **fallback Leaflet behind the map module**. Until the ADRs are revised, the current
-  ADR texts are superseded on these points.
+- **User's technical decisions (D-46, recorded in ADR-01, -02, -10, -11; later D-58 … D-61, D-67):** back end **.NET 10
+  LTS**; front end **React + TypeScript**; database **SQLite for development/demo; Oracle is the production target**;
+  maps **ArcGIS Maps SDK for JavaScript**, confirmed by the first map task (T-20) or else Leaflet — one engine only,
+  never an API key in a distributed package.
+- **Oracle status: "designed to allow Oracle", not "supported".** The design avoids SQLite-only features, but nothing
+  runs or is tested on Oracle until **T-34** (Oracle migration set + CI job, after delivery, D-67) passes. Never write
+  that GeoAssets supports or was tested on Oracle before that.
 - BO decisions of 2026-12-13: Arabic search ignores letter variants and diacritics, stored data unchanged (TQ-11 =
   yes → BR-23); no ArcGIS key has to be provided by the BO (TQ-08); time box kept (TQ-10).
 

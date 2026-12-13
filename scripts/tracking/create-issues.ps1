@@ -739,8 +739,9 @@ $selects = [ordered]@{
   'Priority'    = @('Must','Should','Could','P1','P2','P3')
   'Severity'    = @('Critical','High','Medium','Low')
   'Planned day' = @('D1','D2','After delivery','Not planned')
+  'Found in phase' = @('04 Implementation','05 Testing & QA','06 Release','After release')   # bugs: defects per phase
 }
-$numbers = @('Estimate (min)','Actual (min)')
+$numbers = @('Estimate (min)','Actual (min)','AI usage (%)')   # measured during Phases 04-06 (manager review 3)
 function Get-Fields { return (Invoke-Gh @('project','field-list',$pnum,'--owner',$Owner,'--format','json','--limit','50') | ConvertFrom-Json).fields }
 $fields = Get-Fields
 foreach ($name in $selects.Keys) {

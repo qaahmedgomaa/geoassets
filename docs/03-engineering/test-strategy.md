@@ -2,9 +2,9 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.0 |
+| Version | 1.2 |
 | Date | 2026-12-13 |
-| Inputs | `requirements.md` v1.4 · `features.md` v1.0 · `design.md` v1.4 · `technical-spec.md` v1.1 · ADR-08 rev 6 · ADR-11 · `plan.md` v1.0 · qa-testing skill |
+| Inputs | `requirements.md` v1.4 · `features.md` v1.0 · `design.md` v1.6 · `technical-spec.md` v1.2 · ADR-08 rev 7 · ADR-11 · `plan.md` v2.1 · qa-testing skill |
 | Status | **Complete — pending joint review** |
 
 | Version | Change |
@@ -12,7 +12,8 @@
 | 0.1 | First version (Step 3). |
 | 0.2 | User review: XSS (TC-19, TC-65), boundary pairs for every limit (TC-87), security negatives (TC-88), Arabic search normalization (TC-89, TQ-11), load test with autocannon in TC-74; defects tracked as GitHub Issues (7.2). |
 | 0.3 | Stack corrected to ASP.NET Core (ADR-01 rev 3, ADR-08 rev 4): server unit + API tests with **xUnit + `WebApplicationFactory` on SQLite + coverlet**; front-end unit tests with Vitest; Playwright and autocannon unchanged. Tools, environments, CI and a few TC wordings updated (TC-03, TC-04, TC-13, TC-21, TC-26, TC-74). **All TC IDs, scope and gates unchanged.** |
-| **1.1** | **2026-12-13** | **Plan A scope (D-67):** E2E smoke on **2 projects** (360 px AR, 1366 px EN; the other two by hand in T-43); Oracle repository / API job **after delivery** (T-34) — tests stay provider-independent; TC-90 clean-machine check **by hand** on one other Windows PC; TC-85 not run (F-11 not built). Where sections 2, 9.2, 10 and 11 say otherwise, this row applies. |
+| **1.2** | **2026-12-13** | **Manager review 3 (D-70):** Plan A scope (v1.1) now written into every section (E2E 2 projects, TC-90 by hand, Oracle only in T-34); **Oracle wording:** tests run on SQLite in this delivery, Oracle is "designed for, not tested" until T-34; **result values** Passed / Failed / Blocked / Not run — a cut never makes a test Passed; Feature and system gates fail on a mandatory test Not run / Failed or a Must requirement not met; **bugs never closed by a commit or PR** (`Refs #N`, Fixed → Retest → Closed by the tester with evidence); actual time and AI usage recorded. |
+| 1.1 | 2026-12-13 | **Plan A scope (D-67):** E2E smoke on **2 projects** (360 px AR, 1366 px EN; the other two by hand in T-43); Oracle repository / API job **after delivery** (T-34) — tests stay provider-independent; TC-90 clean-machine check **by hand** on one other Windows PC; TC-85 not run (F-11 not built). Where sections 2, 9.2, 10 and 11 say otherwise, this row applies. |
 | **1.0** | **2026-12-13** | **Batch 4 (Step 3), following the qa-testing skill:** levels for SQLite **and Oracle**, service unit tests with mocks, visual comparison (D-52); new section 4 **test design rules**; 6.2 **evidence**; section 7 **quality gates** (task, Feature acceptance, Phase 05 entry/exit); bug lifecycle in 8.3; section 9 **system acceptance and release conditions**; TC catalogue moved to section 10, task IDs from `plan.md`; TC-18 / TC-82 follow D-61 (one map engine, no key in any package). Scope options that touch tests: plan.md 7 (O1, O3, O4, O5, O9, O10). |
 | 0.5 | Batch 1 (2026-12-13): CR-01 — load test with concurrent connections removed (no source); "Load" level → "Volume"; TC-74 rewritten. CR-02 — camera capture is Could: moved from TC-78 to TC-85 (F-11). TC-89 now covers BR-23. |
 | 0.4 | Simple, reliable delivery (ADR-09 rev 4): **TC-90** clean-machine check of the reviewer package (Phase 06 gate), **TC-91** demo-mode guard; release level added to section 2; CI section 9 extended. |
@@ -33,15 +34,15 @@
 | Level | What | Tool (licence) | Where it runs | Gate |
 |---|---|---|---|---|
 | **Unit — server** | Rules and **services with mocked repositories / ports**: text keys, lengths, passwords, ticket store, boundary, nearby, BR-17/18, BR-21 change detection, dates, filters, images | xUnit (Apache-2.0) + **NSubstitute (BSD-3-Clause)** + coverlet (MIT) + `FakeTimeProvider` (MIT) | Local + CI, every push | **Task gate** |
-| **Repository** | Queries and constraints on a real `GeoAssetsDbContext`: unique / FK / check, counter and last-Admin transactions, empty string → NULL | xUnit | **SQLite** every push; **Oracle** in CI job 2 (ADR-11, D-46) | **Task gate** |
+| **Repository** | Queries and constraints on a real `GeoAssetsDbContext`: unique / FK / check, counter and last-Admin transactions, empty string → NULL | xUnit | **SQLite** every push; **Oracle only in T-34** (after delivery, D-67) | **Task gate** |
 | **Unit — front end** | Catalog parity, DD/MM/YYYY parsing, basemap config, i18n renders no HTML | Vitest (MIT) + jsdom + Testing Library (MIT) | Local + CI, every push | **Phase 04 gate** |
-| **API** | Every endpoint in-process through **`WebApplicationFactory`** on a fresh **SQLite** file per test class **and on Oracle** (same classes, `TEST_DB_PROVIDER`, fresh schema per class) (not EF Core InMemory, which ignores constraints and transactions): status codes, envelopes, MSG IDs, business rules, security headers, CSRF, sessions, and the **full permission matrix** | xUnit + Microsoft.AspNetCore.Mvc.Testing (MIT) | Local + CI, every push (Oracle: CI job 2) | **Task gate** |
-| **E2E smoke** | Smoke flows on the published app, **4 projects: 360 / 1366 px × AR / EN**; fail on console errors or CSP violations | Playwright Test (Apache-2.0), Chromium | Local + CI job 3, every push | Task gate for T-27; Feature gate |
-| **Visual comparison** (D-52) | Same views as `docs/02-product-design/screens/`; **first run = human side-by-side review** against the prototype baselines; after the BO accepts the screens, Playwright screenshot assertions guard against regressions | Playwright screenshot assertion | CI job 3 after acceptance; human review in Phase 05 (TC-81a) | Feature gate (F-10) |
+| **API** | Every endpoint in-process through **`WebApplicationFactory`** on a fresh **SQLite** file per test class (the same classes run on Oracle in T-34, `TEST_DB_PROVIDER`) (not EF Core InMemory, which ignores constraints and transactions): status codes, envelopes, MSG IDs, business rules, security headers, CSRF, sessions, and the **full permission matrix** | xUnit + Microsoft.AspNetCore.Mvc.Testing (MIT) | Local + CI, every push | **Task gate** |
+| **E2E smoke** | Smoke flows on the published app, **2 projects: 360 px AR and 1366 px EN** (D-67 O4; 360 EN and 1366 AR are checked by hand in T-43); fail on console errors or CSP violations | Playwright Test (Apache-2.0), Chromium | Local + CI, every push | Task gate for T-27; Feature gate |
+| **Visual comparison** (D-52) | Same views as `docs/02-product-design/screens/`; **first run = human side-by-side review** against the prototype baselines; after the BO accepts the screens, Playwright screenshot assertions guard against regressions | Playwright screenshot assertion | CI after acceptance; human review in Phase 05 (TC-81a) | Feature gate (F-10) |
 | **Manual** | Browsers, all widths, RTL review, keyboard, map behaviour, screen flows, performance with 10,000 assets, usability, data protection review | Checklists below; browsers; optional Postman collection (`tests/postman/`, the organization's usual format) for exploratory API checks (not a gate) | Phase 05 | Phase 05 exit |
 | **Volume** | All Features with the initial volume of NFR-05 (50 user accounts, 10,000 assets seeded) and NFR-06 timings measured on it (TC-74). No concurrent-users test: the input gives no such figure (CR-01) | `seed-10k`, Playwright timings | Phase 04 T-28 (first run), Phase 05 (measured) | Phase 05 exit (NFR-05 / NFR-06) |
 | **Static** | Lint, format, vulnerable dependencies | `dotnet format --verify-no-changes` + .NET analyzers (warnings as errors); ESLint (MIT); `dotnet list package --vulnerable --include-transitive`; `npm audit --omit=dev --audit-level=high` | CI | Task gate |
-| **Release** | Reviewer package on a fresh `windows-latest` runner: download from the GitHub Release, unzip, start, smoke check (TC-90) | PowerShell in `release.yml` | On every version tag | **Phase 06 gate** "runs from a clean setup" |
+| **Release** | Reviewer package on **another Windows PC** without .NET / Node (D-67 O5): download from the GitHub Release, unzip, start, smoke check (TC-90) | By hand, checklist TC-90 | Once per release | **Phase 06 gate** "runs from a clean setup" |
 
 **Coverage target** (reported by coverlet, not a hard gate): ≥ 85 % lines for `GeoAssets.Application` (rules and services);
 100 % of routes in the permission matrix (hard gate via TC-20).
@@ -59,7 +60,7 @@
 | Map look: clustering, markers, legend, popup, attribution | API data only | ✅ TC-75, TC-82 |
 | Keyboard location picking (DR-18) | — | ✅ TC-73 |
 | Performance NFR-05 / NFR-06 | Server timing in T-28 (informative) | ✅ TC-74 under documented conditions |
-| Production database (Oracle) | ✅ repository + API suites in CI job 2 (option O1 may move it, plan.md 7) | Volume check once on Oracle (TC-74) |
+| Production database (Oracle) | **Not in this delivery** — repository + API suites on Oracle in T-34 (after delivery, D-67). Until then reported as "designed for Oracle, not tested" | — |
 | Look of the screens vs approved design | ✅ screenshot assertion after acceptance | ✅ first human review (TC-81a) |
 
 ## 4. Test design rules (qa-testing)
@@ -71,7 +72,7 @@
 | Lowest useful level | A rule is proved in a service unit test with mocks; the database behaviour in a repository test; the HTTP contract in an API test; only main flows in E2E |
 | Tests first | In each task, the listed TCs are written before the code and fail first (implementation skill) |
 | One test, one reason to fail | Clear Arrange / Act / Assert; no shared state between test classes; fixed clock (`FakeTimeProvider`) and fixed seeds |
-| Independent of the database provider | Repository and API tests run unchanged on SQLite and Oracle |
+| Independent of the database provider | Repository and API tests use no SQLite-only feature, so T-34 can run them unchanged on Oracle |
 | Stable selectors | E2E uses roles and labels (accessible names), not CSS paths; this also tests accessibility |
 | No secrets in tests | Test users and passwords exist only in seeds that refuse the `Production` environment; no API key anywhere (D-61) |
 | Regression | Every fixed bug gets a test (section 12) |
@@ -106,9 +107,9 @@ Demo and test passwords are never used in production (`seed-demo` refuses the `P
   recorded as a gap).
 - **Performance:** documented with the results: data volume, device and CPU, browser version, network (e.g. local and
   throttled "Fast 4G"), server setup (NFR-06).
-- **Oracle:** CI job 2 against Oracle Database Free as a service container or an organization test schema (TQ-15, default
-  Oracle Database Free; image and limits UNVERIFIED, ADR-11 F9). If none is reachable, the job is reported **blocked**,
-  never silently skipped.
+- **Oracle (T-34, after delivery):** a CI job against Oracle Database Free as a service container or an organization
+  test schema (TQ-15; image and limits UNVERIFIED, ADR-11 F9). If none is reachable, the job is reported **blocked**,
+  never silently skipped. **No Oracle result exists before T-34.**
 
 ### 6.2 Evidence (qa-testing)
 
@@ -116,13 +117,20 @@ Evidence is kept so that another person can check each result without re-running
 
 | Level | Evidence | Where |
 |---|---|---|
-| Unit, repository, API | CI run link + test report (TRX / JUnit) + coverage report, per provider | CI artefacts; link in `docs/05-testing/results/automated.md` |
+| Unit, repository, API | CI run link + test report (TRX / JUnit) + coverage report (SQLite; Oracle from T-34) | CI artefacts; link in `docs/05-testing/results/automated.md` |
 | E2E, visual | Playwright HTML report; screenshots; traces on failure | CI artefacts; selected screenshots in `docs/05-testing/results/screenshots/` |
 | Manual TC | Checklist row: date, tester, build / commit, browser + version, device, width, language, role, result, notes; screenshot for each failed or visual check | `docs/05-testing/results/TC-NN.md` (one file per manual TC) |
 | Volume / performance | Data volume, device, CPU, browser, network, server setup, measured times | `docs/05-testing/results/TC-74-performance.md` |
 | Exploratory | Charter, time box, notes, bugs raised | `docs/05-testing/results/exploratory-F-NN.md` |
 | Bug | GitHub Issue (template), linked TC, fix commit, retest result | GitHub Issues; listed in the test report |
-| Release | TC-90 console log, SHA-256 | `release.yml` artefacts; `docs/06-release/` |
+| Release | TC-90 checklist with console log and screenshots, SHA-256 | `docs/06-release/` |
+
+**Result values** (qa-testing): **Passed** · **Failed** · **Blocked** · **Not run**. A test not executed — for any
+reason, including a scope or time cut (plan.md 7) — is recorded **Not run**, never Passed. A cut may only **move** a
+test (automated → manual) or mark it Not run with the owner's agreement. Only verified results are recorded.
+
+**Time and cost** (manager review 3): actual minutes per task and AI usage % per session are recorded in
+`WORKLOG.md` and the Project fields; bugs carry "Found in phase".
 
 No evidence may show passwords, session cookies or API keys.
 
@@ -131,14 +139,17 @@ No evidence may show passwords, session cookies or API keys.
 ### 7.1 Task gate (definition of done, project-tracking)
 1. The task's TCs exist, were written first and pass; no other test is red.
 2. CI green: format, analyzers (warnings as errors), `tsc --noEmit`, ESLint, unit, repository and API on SQLite,
-   Oracle job (unless BO option O1), E2E smoke, vulnerability gates.
-3. Code reviewed by the user; commit references the issue (`Refs #N` / `Closes #N`).
-4. Documents changed by the task are updated (spec, traceability, messages); actual hours recorded.
+   E2E smoke, vulnerability gates. (The Oracle job joins this gate from T-34 on.)
+3. Code reviewed by the user; commits reference the issue with `Refs #N` (a task may be closed by its reviewed PR;
+   **never a closing keyword for a bug or a Feature**).
+4. Documents changed by the task are updated (spec, traceability, messages); actual minutes and AI usage recorded.
 
 ### 7.2 Feature gate — Feature acceptance
 A Feature moves **In Test → Done** only when:
 1. All its tasks pass the task gate.
-2. **All its TCs** (traceability-matrix section 0) **passed with evidence** (6.2), including the manual ones.
+2. **All its mandatory TCs** (traceability-matrix section 0) **Passed with evidence** (6.2), including the manual ones.
+   A mandatory TC that is **Not run, Blocked or Failed** keeps the Feature **In Test** — also when a time cut moved
+   it (plan.md 7). Every **Must requirement** of the Feature is met.
 3. Every acceptance criterion of its REQs is verified (checked list in `docs/05-testing/feature-acceptance.md`).
 4. **No open Critical or High bug** linked to the Feature.
 5. The **Business Owner accepts** the Feature (recorded in `docs/decisions-log.md`). The AI never marks it Done.
@@ -219,9 +230,9 @@ Priority, status and fix reference are handled with labels, the issue state and 
 | New | Reported with the template | Tester |
 | Confirmed | Reproduced; severity and priority set | Tester + BO / manager (priority) |
 | In Progress | Being fixed | Developer |
-| Fixed | Fix committed with `Refs #N` (not `Closes`: the issue stays open until the retest), regression test added | Developer |
+| Fixed | Fix committed with `Refs #N` — **never** `Closes` / `Fixes` / `Resolves`, so neither the commit nor the merged PR closes the bug; regression test added; status set to **Retest** when the build with the fix is available | Developer |
 | Retest | Retest on the build that contains the fix | Tester |
-| Closed | Retest passed; evidence linked | Tester |
+| Closed | Retest **passed** on a build that contains the fix; evidence linked in the issue; closed **by hand by the tester** | Tester |
 | Reopened | Retest failed or the bug came back | Tester → In Progress |
 
 Bugs are linked to the Feature, the task, the TC and the REQ / BR (CLAUDE.md). A bug in a Done Feature reopens the
@@ -230,7 +241,8 @@ Feature to In Test until it is closed.
 ## 9. System acceptance and release conditions
 
 ### 9.1 System acceptance gate (end of Phase 05)
-1. **All Must Features Done** (7.2): F-01 … F-10. F-11 (Could) Done only if built.
+1. **All Must Features Done** (7.2): F-01 … F-10 — no mandatory test Not run or Failed, no Must requirement unmet.
+   F-11 (Could) is not built in Plan A; its TC-85 is Not run and does not block acceptance.
 2. **NFR checks under documented conditions:** NFR-01 browsers (TC-70), NFR-02 / NFR-03 / NFR-04 (TC-71, TC-72,
    TC-75), NFR-05 / NFR-06 with 10,000 assets (TC-74), NFR-07 / NFR-08 (TC-20 matrix, TC-81), NFR-09 (TC-80),
    NFR-10 (TC-82). Conditions written with the results (6.2).
@@ -243,13 +255,14 @@ Feature to In Test until it is closed.
 
 ### 9.2 Release conditions (release skill, Phase 06)
 1. System acceptance (9.1) recorded.
-2. Release build from a tag `v1.0.0`; full automated suite green on that commit (both databases unless option O1).
+2. Release build from a tag `v1.0.0`; full automated suite green on that commit (SQLite). Release notes say:
+   **"Oracle: designed for, not yet tested (T-34)"**.
 3. Reviewer package built by `release.yml`, **contains no API key** (D-61), SHA-256 published.
-4. **TC-90 passed:** the package runs on a clean machine (CI job or by hand, option O5).
+4. **TC-90 Passed:** the package runs on a clean machine (by hand on another Windows PC, D-67 O5), with evidence.
 5. Regression on the release build: automated suite + manual checklists TC-70 … TC-83 (shortened to the items changed
    since their last pass, if the BO agrees).
-6. Release notes: install / run, IIS and reverse proxy (ADR-13, ADR-14), SPA/API split option, Oracle migration
-   script (ADR-11), backup / restore, licences and attributions, known issues.
+6. Release notes: install / run, IIS and reverse proxy (ADR-13, ADR-14), SPA/API split option, Oracle status and T-34
+   (ADR-11), backup / restore, licences and attributions, known issues, tests Not run with the reason.
 7. Release checklist of the release skill completed; final project report.
 
 ## 10. Planned test cases (TC catalogue)
@@ -324,7 +337,7 @@ Type: **U** unit · **A** API · **E** E2E smoke · **M** manual (Phase 05). Tas
 | TC-91 | **Demo-mode guard:** `Demo:Enabled = true` with `Urls` on `0.0.0.0` or a host name → start-up fails with a clear message; with `localhost` → starts; first start on an empty database loads the demo set; second start does **not** re-seed or change data; `seed-demo` refused when demo mode is off | NFR-07, NFR-08, ADR-09 | T-28 |
 | TC-88 | **Security negatives:** search `' OR 1=1 --`, `%`, `_` and `"` → 200 with only literal matches (no extra rows, no 500); `imageUploadId` `../../etc/passwd`, `..%2F..%2Fdata%2Fgeoassets.db`, a non-UUID or unknown UUID → 400 MSG-08, no file read outside `data/tmp`; unknown asset ID → 404 MSG-16; unknown user / category ID → 404; non-numeric or negative IDs → 400 / 404 without stack trace | NFR-07, REQ-AST-08 | T-16, T-17 |
 
-### 10.3 E2E smoke (each runs in 4 projects: 360 px AR, 360 px EN, 1366 px AR, 1366 px EN; each fails on console errors or CSP violations)
+### 10.3 E2E smoke (each runs in 2 projects: 360 px AR and 1366 px EN, D-67 O4 — 360 EN and 1366 AR by hand in T-43; each fails on console errors or CSP violations)
 
 | TC | Title | Covers | Task |
 |---|---|---|---|
@@ -362,19 +375,20 @@ Type: **U** unit · **A** API · **E** E2E smoke · **M** manual (Phase 05). Tas
 
 | TC | Title | Covers | Task |
 |---|---|---|---|
-| TC-90 | **Clean-machine check** (job in `release.yml`, fresh `windows-latest` runner, no checkout): download `GeoAssets-<version>-win-x64.zip` from the GitHub Release, verify SHA-256, unzip, start `GeoAssets.exe` with no `dotnet` / `node` on PATH and an empty `DOTNET_ROOT`; `/api/health` 200 `{"status":"ok"}` within 60 s; `/login` 200 with the app root and its script file 200; demo `admin` and `viewer` log in (200, correct role) and `/api/auth/me` with the cookie 200; console log kept as artefact | Phase 06 gate "runs from a clean setup", NFR-01, ADR-09 | T-32 |
+| TC-90 | **Clean-machine check** (by hand on another Windows PC without .NET / Node, D-67 O5; a `release.yml` job is the later option): download `GeoAssets-<version>-win-x64.zip` from the GitHub Release, verify SHA-256, unzip, start `GeoAssets.exe` with no `dotnet` / `node` on PATH and an empty `DOTNET_ROOT`; `/api/health` 200 `{"status":"ok"}` within 60 s; `/login` 200 with the app root and its script file 200; demo `admin` and `viewer` log in (200, correct role) and `/api/auth/me` with the cookie 200; console log and screenshots kept as evidence | Phase 06 gate "runs from a clean setup", NFR-01, ADR-09 | T-32 |
 
 ## 11. Continuous integration
 GitHub Actions `ci.yml` on every push and pull request to `main` (build steps through `scripts/build.sh`): `dotnet restore` → `dotnet format --verify-no-changes` →
 `dotnet build` → `dotnet test` (unit + API, coverlet report) → `npm ci` → ESLint → Vitest → `npm run build` →
-`dotnet publish` → Playwright smoke (4 projects, Chromium) and visual assertions (after acceptance) → `dotnet list package --vulnerable --include-transitive` +
-`npm audit --omit=dev --audit-level=high`. **Three jobs** (ADR-08): (1) build + SQLite unit / repository / API + front end; (2) **Oracle** repository + API suite
-(Oracle Database Free container or organization schema, TQ-15); (3) E2E + visual. The organization's Jenkins pipeline
+`dotnet publish` → Playwright smoke (2 projects, Chromium) and visual assertions (after acceptance) → `dotnet list package --vulnerable --include-transitive` +
+`npm audit --omit=dev --audit-level=high`. **Two jobs in this delivery** (ADR-08): (1) build + SQLite unit / repository / API + front end; (2) E2E + visual.
+T-34 (after delivery) adds the **Oracle** repository + API job (Oracle Database Free container or organization
+schema, TQ-15). The organization's Jenkins pipeline
 uses the same steps (ADR-09).
 A red pipeline blocks merging. Playwright traces and screenshots are kept as artefacts on failure.
 
 `release.yml` on a version tag `v*`: full suite → reviewer package (self-contained `win-x64` zip + START-HERE.txt +
-SHA-256) → GitHub Release asset → clean-machine check TC-90 on a fresh `windows-latest` runner.
+SHA-256) → GitHub Release asset; the clean-machine check TC-90 is then done by hand (D-67 O5).
 
 ## 12. Regression
 Every fixed defect gets a test at the lowest level that can show it (unit → API → E2E), referenced in the bug report.

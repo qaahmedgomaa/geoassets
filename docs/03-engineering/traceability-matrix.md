@@ -4,7 +4,7 @@
 |---|---|
 | Version | 1.0 |
 | Date | 2026-12-13 |
-| Inputs | `features.md` v1.0 · `requirements.md` v1.4 · `design.md` v1.4 · `technical-spec.md` v1.1 · **`plan.md` v1.0** · `test-strategy.md` v1.0 |
+| Inputs | `features.md` v1.0 · `requirements.md` v1.4 · `design.md` v1.6 · `technical-spec.md` v1.2 · **`plan.md` v2.1** · `test-strategy.md` v1.2 |
 | Change (v1.0) | Batch 4: **section 0 — traceability per Feature** (Feature → REQ / BR / NFR → screens and flows → API → tasks → tests → Feature gate); task IDs follow `plan.md` (new T-33 location picker, T-34 Oracle, Phase 05/06 tasks T-35 … T-43); REQ-MAP-01 and DR-18 now trace to T-33. |
 | Change (v0.5) | Batch 1: new BR-23 row; NFR-05 = initial volume (CR-01); REQ-AST-07 AC5 → T-29 / TC-85 (CR-02, Could); TQ-11 answered. Feature view per F-NN: `features.md`. |
 | Change (v0.4) | Delivery rows added in section 4 (build script, demo mode, reviewer package / clean-machine gate): T-01, T-28, T-32; TC-90, TC-91. |
@@ -133,7 +133,7 @@ smoke · **M** manual · **R** release check).
 | Spec 5.7 | Stored XSS protection (React escaping, `textContent` popups, i18n without HTML) | spec 5.7 | T-08, T-23, T-27 | TC-19 U, TC-65 E |
 | ADR-09 | One-command build / run (`scripts/build.ps1`, `build.sh`), one URL | ADR-09 rev 4, spec 8.2 | T-01 | CI builds through `build.sh`; T-01 "done when"; TC-90 R |
 | ADR-09 | Demo mode: first-run seed, loopback / IIS guard | ADR-09, spec 8.1, 8.3 | T-28 | TC-91 A |
-| ADR-11 / D-46 | Tests on both databases: Oracle migration set, CI Oracle job (scope option O1, plan.md 7) | ADR-11, ADR-08 | T-34 | All repository + API TCs on Oracle (test-strategy 2) |
+| ADR-11 / D-46, D-67, D-70 | Oracle migration set + CI Oracle job — **after delivery (T-34)**; until it passes Oracle is designed for, not tested | ADR-11, ADR-08 | T-34 | All repository + API TCs on Oracle (test-strategy 2) |
 | D-61 | Map engine check first; one engine; no key in any package | ADR-02 rev 5 | T-20, T-32 | TC-82 M, TC-90 R |
 | Phase 06 gate | Runs from a clean setup: reviewer package (self-contained `win-x64` zip, GitHub Release) and clean-machine check | ADR-09, spec 8.2 | T-32 | TC-90 R |
 

@@ -14,7 +14,8 @@ explain and recommend.
 1. **Context before options.** Never compare technologies before Step 0 is done.
 2. **Verify facts.** Versions, support dates, licences, pricing and capabilities are checked at the **official
    source**; write the link and the date checked. Anything not verified is marked `UNVERIFIED` and must not drive
-   a decision.
+   a decision. Keep **"designed to allow X"** apart from **"implemented and tested on X"**: never record an
+   untested compatibility as a proven capability.
 3. **Decisions are the user's.** Present options, trade-offs and a recommendation; record the user's decision and
    reasons. Conditional decisions state the condition and the fallback.
 4. Every decision uses the same **criteria**: fit to the business and Features; organization's technologies;
@@ -59,7 +60,11 @@ and what would make us revisit it. Revisions keep history ("Rev N: what changed 
    - Tasks grouped by Feature, each ≤ 2 h, with dependencies; a dependency graph; the **critical path computed
      from the dependencies**.
    - Fit to the time box: if it does not fit, present scope options to the Business Owner (what moves out, its
-     impact) — never cut silently.
+     impact) — never cut silently. **Options never change a quality gate:** a cut moves a test to manual or marks it
+     Not run (never Passed); a Feature with a mandatory test not run or failed, or a Must requirement not met, is
+     not Done.
+   - The plan is a **target**: actual time is recorded from the first minute and compared at each checkpoint;
+     quality is never lowered and unverified results are never recorded to meet it.
    - Progress tracking and re-planning triggers (follow the project-tracking skill).
 
 ## Quality checklist

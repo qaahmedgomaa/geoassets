@@ -23,7 +23,10 @@ and actual progress against the plan. The tracker is **used**, not only document
   relationship, or "Blocked by #N" in the body plus the Blocked status.
 - One **GitHub Project** (board + table) with fields: Status, Type, Feature, Priority, Severity, Estimate (h),
   Actual (h), Planned day.
-- Commits and pull requests reference the issue (`Refs #N`, `Closes #N`).
+- Commits and pull requests reference the issue with **`Refs #N`**. **Never use closing keywords** (`Closes`,
+  `Fixes`, `Resolves`) for **bugs** or **Features**: a merge must not close them. A bug fix sets the bug to
+  **Fixed → Retest**; the tester closes it only after the retest passes with evidence. A task may be closed by its
+  reviewed pull request (`Closes #N`) only when its definition of done is met.
 
 ## Statuses
 - **Feature:** Backlog → Ready (requirements + design + plan approved) → In Progress → In Test → Done (accepted);
@@ -49,12 +52,27 @@ visual check against the approved design; regression of related Features passed;
 - Business change → Change Request with impact analysis (see business-analysis skill); affected Done Features
   are reopened.
 - Nothing is closed without evidence (test results, CI link, screenshots).
+- A test that was not run is **Not run**, never Passed; a Feature with a mandatory test Not run or Failed, or a
+  Must requirement not met, is **not Done** — whatever the time pressure.
 
 ## Progress against plan
-- Update status and actual hours when a task changes state; daily line in `WORKLOG.md`.
-- Planned vs actual per day and per Feature (Project table / insights chart).
+- The approved plan is the **target**. Record **actual time from the first minute** of the phase (start and end
+  per task); update status and actuals when a task changes state; daily line in `WORKLOG.md`.
+- Planned vs actual per day and per Feature (Project table / insights chart), compared at every checkpoint.
 - Re-plan triggers: a milestone is late by more than 20 % or the critical path slips → apply the scope options
   approved in the plan, or ask the owner.
+- **Never lower quality or record an unverified result to meet the time.** A late plan is reported, not hidden.
+
+## Measuring the effect of the method
+Record, in the tracker fields and the work log, so the method's effect on quality, time and cost is visible:
+
+| Measure | Where | When |
+|---|---|---|
+| Estimate vs actual per task (minutes) | Task fields Estimate / Actual; work log | When the task is Done |
+| Defects found per phase (and which gate found them) | Bug field "Found in phase"; work log | When the bug is Confirmed |
+| Cost: AI usage per session (e.g. % of the plan's usage limit, read from the provider's usage page) | Work log; task field when one task fills a session | End of each session |
+
+No extra documents are created for this; the tracker and the work log are enough.
 
 ## History
 Git history for documents and code; ADRs for technical decisions; `decisions-log.md` for business/design decisions

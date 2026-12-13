@@ -1,8 +1,8 @@
-# ADR-11 — Database: SQLite for development/demo, Oracle for production, tests on both
+# ADR-11 — Database: SQLite for development/demo; Oracle as the production target (tested only in T-34)
 
 | Item | Value |
 |---|---|
-| Status | **Decided by the user (2026-12-13, D-46) — pending joint Business Owner review** |
+| Status | **Decided by the user (2026-12-13, D-46; Oracle work deferred to T-34 by D-67)** — pending joint Business Owner review |
 | Date | 2026-12-13 (revision 1; the database part of ADR-01 rev 3 moved here) |
 | Decided by | User (technical decision), 2026-12-13 |
 | Serves | NFR-05, NFR-06, NFR-07, NFR-08; BR-01, BR-04, BR-11, BR-15, BR-16, BR-18, BR-21, BR-22, BR-23 |
@@ -13,6 +13,14 @@
 |---|---|---|
 | — | 2026-12-10 | (in ADR-01 rev 3) SQLite for the assignment; Oracle later "by provider change"; Oracle NTS spatial package noted as "preview". |
 | **1** | **2026-12-13** | Own ADR. **User decision D-46: SQLite for development/demo, Oracle for production, automated tests on both.** Studied on 9 criteria plus volume, concurrency, spatial support, integrity, maintenance, licences, dev/test setup, backup/restore and team skills. **Correction:** Oracle's EF Core spatial package (`Oracle.EntityFrameworkCore.NetTopologySuite`) is **no longer preview** — first production release 10.23.26200, April 2026 (checked today). Decision on spatial storage made with this fact (below). Oracle migrations are now **part of the build**, not "later". |
+| **2** | **2026-12-13** | **D-67 / D-70:** the Oracle migration set and the Oracle test run move to **T-34** (after delivery, before go-live). Status wording: "designed to allow Oracle" until T-34 passes; "implemented and tested on Oracle" only after. |
+
+> **Oracle status (manager review 3, D-70): designed to allow Oracle — NOT yet implemented or tested on Oracle.**
+> The design avoids SQLite-only features and keeps every query provider-independent. The Oracle migration set and the
+> Oracle test run are task **T-34** (after delivery, D-67). Until T-34 passes, no document, release note or report may
+> say that GeoAssets supports, runs on or was tested on Oracle. Statements below about Oracle describe the **design and
+> the plan**, not a proven capability.
+
 
 ## Context (from `context.md`)
 - The organization runs **Oracle** with **EF Core migrations** (DT-1); version and edition UNKNOWN (TQ-15).
@@ -53,8 +61,8 @@
   more than one IIS server (ADR-13).
 - Business transactions that must not interleave (asset number counter BR-01, last active Admin BR-18) use the
   **same code on both**: an `UPDATE … SET value = value + 1` on the counter row and a locking read inside one transaction.
-  On SQLite the write lock serializes them; on Oracle the row lock does. Both paths are covered by the tests on both
-  databases (TC-32, TC-17).
+  On SQLite the write lock serializes them; on Oracle the row lock is designed to do the same. The SQLite path is
+  tested in this delivery (TC-32, TC-17); the Oracle path is tested only in T-34.
 
 ### Spatial support — how locations are stored and checked
 - Oracle supports spatial types through EF Core + NTS in production (F4). SQLite needs SpatiaLite, a native library that
@@ -63,7 +71,7 @@
   **10 m distance within one category** among ≤ 10,000 rows (ADR-04). None needs a spatial index.
 - **Decision for this version:** store the location as **two numeric columns** (`latitude`, `longitude`, WGS 84,
   6 decimals) on **both** databases. The boundary check uses **NetTopologySuite in memory** (ADR-03); the nearby check
-  uses an **indexed bounding-box query + exact haversine** in C# (ADR-04). Same code, same results on SQLite and Oracle;
+  uses an **indexed bounding-box query + exact haversine** in C# (ADR-04). Same code on both; results proven on SQLite now and on Oracle in T-34;
   no SpatiaLite, no `SDO_GEOMETRY`, no dependency on F5.
 - **Prepared path** (revisit triggers): add a `location` geometry column (`SDO_GEOMETRY` via the Oracle NTS package) on
   Oracle when spatial queries are needed (area search, large radius search, joins with the organization's GIS layers).
@@ -75,7 +83,8 @@
   **normalized key columns** (`username_key`, `name_*_key`, `name_key`) with plain unique indexes; Oracle treats an
   empty string as NULL (well-known Oracle behaviour; **guarded anyway**: optional text is stored as NULL when empty);
   SQLite filtered index → normal composite index on Oracle; identifiers ≤ 30 characters.
-- Tests on both databases prove these points (TC-17 uniqueness, TC-32 concurrency, BR-11 delete refusal).
+- These points are proven on Oracle only when T-34 runs the same tests there (TC-17 uniqueness, TC-32 concurrency,
+  BR-11 delete refusal); until then they are design intentions.
 
 ### Maintenance
 - SQLite: one file + WAL; `backup` command; no server to patch. Dev/demo only.
@@ -92,13 +101,13 @@
 
 ### Development and test setup
 - **Developers and reviewers:** SQLite — nothing to install (ADR-09).
-- **CI (GitHub Actions):** job 1 runs unit + API tests on **SQLite** on every push; job 2 runs the **same repository and
-  API tests on Oracle** against an Oracle database:
+- **CI (GitHub Actions):** in this delivery, unit + repository + API tests run on **SQLite** on every push. **T-34 (after
+  delivery)** adds the job that runs the **same repository and API tests on Oracle**:
   - default: **Oracle Database Free** as a CI service container on the Linux runner (Docker exists on GitHub's runners;
     the organization's "no Docker" applies to its servers). Image name and limits UNVERIFIED (F9) → confirmed at T-02.
   - alternative: a test schema on the organization's Oracle server, if it can be reached from CI (TQ-15).
-- If no Oracle database can be reached by the end of T-02, the Oracle job is marked **blocked** (not silently skipped)
-  and the gap is reported to the user — Phase 04's gate needs it (ADR-08).
+- If no Oracle database can be reached in T-34, the Oracle job is marked **blocked** (not silently skipped) and go-live
+  on Oracle waits for it.
 
 ### Backup and restore
 - SQLite (demo): `backup` command (SQLite online backup) + `images/` + `keys/`; restore = stop app, copy back.
@@ -126,12 +135,13 @@
 ## Decision
 **User decision (2026-12-13, D-46): Option A.**
 - **EF Core 10**, one `GeoAssetsDbContext`; provider chosen by configuration `Database:Provider = Sqlite | Oracle`.
-- **Two migration assemblies:** `GeoAssets.Migrations.Sqlite` and `GeoAssets.Migrations.Oracle` (F7). Every model change
-  adds a migration to both; CI checks that neither has pending model changes.
+- **Two migration assemblies:** `GeoAssets.Migrations.Sqlite` now; `GeoAssets.Migrations.Oracle` is created in T-34 (F7).
+  From T-34 on, every model change adds a migration to both and CI checks that neither has pending model changes.
 - SQLite: applied automatically at start (dev/demo). Oracle: **never automatically** — the idempotent SQL script is
   generated in CI as a build artefact for the DBA.
 - **Locations:** two numeric columns, checks in the service layer (above). No spatial column in this version.
-- **Tests:** all repository and API tests run on both providers (ADR-08).
+- **Tests:** all repository and API tests are written provider-independent; they run on SQLite in this delivery and
+  on Oracle from T-34 (ADR-08).
 
 ### Reasons (user)
 1. Production on the organization's own database (Oracle), which its team operates.

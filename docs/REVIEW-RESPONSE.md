@@ -3,9 +3,9 @@
 | Item | Value |
 |---|---|
 | Date | 2026-12-13 |
-| Reviews (original text) | **R1** — [review-01-2026-12-10.md](reviews/review-01-2026-12-10.md) · **R2** — [review-02-2026-12-13.md](reviews/review-02-2026-12-13.md) |
-| Status | Every comment answered. All outputs wait for the joint review of Phases 01–03; **Phase 04 has not started** |
-| Tracking | [GitHub Issues](https://github.com/qaahmedgomaa/geoassets/issues) · Project board: see [README](../README.md) |
+| Reviews (original text) | **R1** — [review-01-2026-12-10.md](reviews/review-01-2026-12-10.md) · **R2** — [review-02-2026-12-13.md](reviews/review-02-2026-12-13.md) · **R3** — [review-03-2026-12-13.md](reviews/review-03-2026-12-13.md) |
+| Status | Every comment of reviews 1–3 answered. Waiting for the human visual review and the explicit approval of Phases 01–03; **Phase 04 has not started** |
+| Tracking | [GitHub Issues](https://github.com/qaahmedgomaa/geoassets/issues) · [Project board](https://github.com/users/qaahmedgomaa/projects/1) |
 
 **Numbering.** `R1 1.3` = Review 1, section 1 ("أولًا"), item 3 — the manager's own section order and item numbers.
 Where he wrote bullets or paragraphs without numbers, they are lettered in his order (`R1 5.a`, `R2 4.p1`).
@@ -249,6 +249,23 @@ Where he wrote bullets or paragraphs without numbers, they are lettered in his o
 
 ---
 
+## Review 3 — 2026-12-13 (closing points 1–7)
+
+The review lists no business scope change and asks for no new function; none was added.
+
+| # | What the comment asked | What I understood | What changed | Where | Status |
+|---|---|---|---|---|---|
+| R3 1 | Document consistency: REVIEW-GUIDE and every old reference match the latest versions, numbers and approval statuses | One sweep over all documents, not only the guide | REVIEW-GUIDE rewritten to current versions (requirements v1.4, design v1.6, spec v1.2, test strategy v1.2, plan v2.1, technical-decisions v0.13), counts (11 Features, 27 REQ, 23 BR, Q-01 … Q-23, DR-01 … DR-51, 83 TCs), statuses and stack; stale references fixed in ADR-08/-09/-11, ADR table revisions, traceability and test-strategy inputs, design 10.2, review-findings B5, labels, README; old stack names stay only in dated history rows | [REVIEW-GUIDE], ADRs, [technical-decisions] | Done |
+| R3 2 | Final prototype for visual review and approval; automated tests do not replace human approval | The visual review is mine (human); then the BO approves | Visual-review package: how to open the prototype and the gallery (`#/gallery`), the 92 screenshots (23 views × AR / EN × 360 / 1366 px), checklist V-01 … V-11, where to record findings and the approval (D-71) | [REVIEW-GUIDE] §7 | Open — my visual review, then BO approval |
+| R3 3 | A bug is never closed automatically by a fix or a merged PR; link the fix, retest, verify, then close | No closing keywords for bugs; closed only by the tester after a passed retest | **Skills fixed at the cause:** project-tracking (commit rule), implementation ("Fixing a bug", "Never"), qa-testing (bugs); CLAUDE.md; bug form (closing rule + "Found in phase"); test-strategy 7.1 and 8.3; README | `.claude/skills/`, [CLAUDE.md], bug form, [test-strategy] §8.3 | Done |
+| R3 4 | Time-reduction options consistent with the Feature, test and delivery gates; a mandatory test not run or failed is not passed; an unmet mandatory requirement is not complete | A cut can move work, never relax a gate | Result values Passed / Failed / Blocked / **Not run**; Feature gate and system acceptance fail on a mandatory test Not run / Failed or an unmet Must requirement; every cut in plan.md §7 rechecked — the "Edge / Firefox smoke only" cut removed (it left NFR-01 unverified); cuts now 110 min; **skills fixed:** qa-testing (result values, gates), solution-design (options never change a gate), project-tracking (rules) | [plan] §7, [test-strategy] §6.2, §7.2, §9.1 | Done |
+| R3 5 | Separate "designed to allow Oracle" from "Oracle implemented and tested"; never record untested compatibility as proven | Wording everywhere + a rule for the future | Oracle status note in ADR-11 (rev 2) and CLAUDE.md; all current claims of "tests on both / tested on Oracle" changed to "SQLite now, Oracle in T-34" (ADR-03, -04, -08, -09, -11, spec v1.2, test strategy, traceability, technical-decisions, plan, REVIEW-GUIDE); release notes must say "Oracle: designed for, not yet tested"; **skill fixed:** solution-design rule 2, qa-testing (claims only for what was tested), implementation ("Never") | [ADR-11], [spec], [test-strategy] §9.2 | Done |
+| R3 6 | Keep the 2-day plan as the target; measure actual time from the start and compare at the checkpoints; never lower quality or record unverified results to meet the time | Target, not promise | plan v2.1 §6: actual time from the first minute, comparison at C1 / C2 / C3, overrun reported, a "never, to meet the time" list; **skills fixed:** project-tracking (progress against plan), solution-design (plan as target) | [plan] §6 | Done |
+| R3 7 | Prove real use of the GitHub tracker, method and skills during implementation, and measure their effect on quality, time and cost; no new documents without need | Measures in the tracker and the work log only | Project fields **"Found in phase"** and **"AI usage (%)"** added (with Estimate / Actual (min)); WORKLOG line format for Phases 04–06 (estimate vs actual, bugs found, Claude usage % from the usage page); summed per phase in the final report T-42; **skill fixed:** project-tracking "Measuring the effect of the method"; no new document | [plan] §8, board, [CLAUDE.md] | Done — measuring starts with Phase 04 |
+| R3 p1 | Phases approved explicitly after the closing points and the visual review, before implementation | Gate | Phase 04 not started; approvals A-1 … A-3 in REVIEW-GUIDE §5.1 | [REVIEW-GUIDE] §5.1 | Open — BO approval |
+
+---
+
 ## Lessons → skill changes
 
 | Mistake (where it happened) | Lesson | Skill fixed (rule) |
@@ -266,6 +283,11 @@ Where he wrote bullets or paragraphs without numbers, they are lettered in his o
 | Tracking documented, not used (R1 4, R2 7.p1) | The tracker is used, not only documented | **project-tracking** — goal and GitHub implementation; applied with `scripts/tracking/create-issues.ps1` |
 | "No Critical bugs" used as the only gate (R1 6.2) | Gates for task, Feature, system, release | **qa-testing** — quality gates and acceptance |
 | AI decisions taken without my study (R2 1) | The user decides after discussion and verification | CLAUDE.md "Review and decision rules for the AI" rules 1–2, 7 |
+| Bug-closing keyword allowed by the tracking rule (`Closes #N`) (R3 3) | A merge must never close a bug | **project-tracking** (commit rule), **implementation** ("Fixing a bug"), **qa-testing** (bugs); CLAUDE.md; bug form |
+| Time cuts that could leave a mandatory check unverified (R3 4) | Cuts move work; gates never change; Not run ≠ Passed | **qa-testing** (result values, gates), **solution-design** (Step 3 options), **project-tracking** (rules) |
+| "Tests on both databases" written before any Oracle test existed (R3 5) | Designed-for ≠ tested-on | **solution-design** rule 2, **qa-testing** gates note, **implementation** "Never" |
+| Plan treated as a promise; no measurement of the method (R3 6, 7) | Plan = target; measure actual time, defects, cost | **project-tracking** "Progress against plan" and "Measuring the effect of the method"; **solution-design** Step 3 |
+| Summary documents left behind newer versions (R3 1) | Sweep all references when a document changes | Applied in this batch; checked by script (versions, links) |
 
 [features.md]: 01-business-analysis/features.md
 [requirements.md]: 01-business-analysis/requirements.md
@@ -286,6 +308,7 @@ Where he wrote bullets or paragraphs without numbers, they are lettered in his o
 [ADR-11]: decisions/ADR-11-database.md
 [ADR-12]: decisions/ADR-12-repository-topology.md
 [ADR-13]: decisions/ADR-13-deployment-architecture.md
+[ADR-11 rev 2]: decisions/ADR-11-database.md
 [decisions-log]: decisions-log.md
 [REVIEW-GUIDE]: REVIEW-GUIDE.md
 [CLAUDE.md]: ../CLAUDE.md

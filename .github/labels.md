@@ -1,7 +1,8 @@
 # GitHub labels for defect tracking
 
 Create these labels once in the repository (**Issues → Labels → New label**), or with the GitHub CLI.
-Meaning and triage rules: `docs/03-engineering/test-strategy.md` section 7.
+Meaning and triage rules: `docs/03-engineering/test-strategy.md` section 8. Also used: `type:feature`, `type:task`,
+`type:bug`, `type:cr`, `type:cross-cutting`, `priority: Must`, `priority: Could` (created by `scripts/tracking/create-issues.ps1`).
 
 | Label | Colour | Description |
 |---|---|---|
@@ -16,7 +17,7 @@ Meaning and triage rules: `docs/03-engineering/test-strategy.md` section 7.
 | `priority: P3` | `#c5def5` | Fix if time allows |
 | `security` | `#000000` | Security-related (at least High until triaged) |
 
-With the GitHub CLI (`gh`, not installed on the development machine on 2026-12-10):
+With the GitHub CLI (`gh`, installed 2026-12-13):
 
 ```sh
 gh label create "needs-triage" --color fbca04 --description "Severity / priority not set yet"

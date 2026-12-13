@@ -1,8 +1,8 @@
-# ADR-08 — Testing tools (unit, repository/API on two databases, front end, end-to-end, visual)
+# ADR-08 — Testing tools (unit, repository/API, front end, end-to-end, visual)
 
 | Item | Value |
 |---|---|
-| Status | **Decided by the user (2026-12-13, D-58)**; parts earlier: tests on both databases (D-46), visual comparison (D-52); scope of some tests is a BO option in plan.md (time box) — pending joint Business Owner review |
+| Status | **Decided by the user (2026-12-13, D-58)**; parts earlier: tests on both databases (D-46; Oracle run deferred to T-34 by D-67), visual comparison (D-52); scope of some tests is a BO option in plan.md (time box) — pending joint Business Owner review |
 | Date | 2026-12-13 (revision 6) |
 | Serves | Phase 04 gate "all tests pass in CI", Phase 05; DR-17, DR-50; NFR-01 … NFR-07; all REQ/BR (traceability-matrix.md) |
 | Related | `context.md`; ADR-01, ADR-10, ADR-11, ADR-02, ADR-05, ADR-09; design.md 10.2 |
@@ -15,6 +15,7 @@
 | 3 | 2026-12-10 | XSS, boundary pairs, security negatives, Arabic search, autocannon load test; GitHub Issues for defects. |
 | 4 | 2026-12-10 | ASP.NET Core: xUnit + `WebApplicationFactory` on SQLite (not InMemory) + coverlet; `FakeTimeProvider`; Vitest; Playwright; Postman optional. |
 | 5 | 2026-12-13 | Load test removed (CR-01); stack points superseded by D-46. |
+| **7** | **2026-12-13** | **D-67 / D-70:** Oracle repository/API run moved to T-34 (after delivery). Until it passes, results are reported for **SQLite only**; Oracle is "designed for, not tested". E2E on 2 projects (D-67 O4); clean-machine check by hand (O5). |
 | **6** | **2026-12-13** | **Batch 3.** (1) **Service unit tests with mocks** (NSubstitute) because services now depend on repository interfaces (ADR-01 rev 4). (2) **Repository and API tests run on SQLite and on Oracle** (D-46, ADR-11). (3) Front end in **TypeScript**: type check in CI (ADR-10). (4) **Visual comparison against the approved baselines in T-27** (D-52). (5) 9-criteria table; Microsoft's testing guidance verified. |
 
 ## Context (from `context.md`)
@@ -50,12 +51,12 @@
 | Level | Tool | Database | What | When |
 |---|---|---|---|---|
 | **Service unit tests** | xUnit + **NSubstitute** (mocks of repository interfaces, `IImageStore`, `IBoundary`) + `FakeTimeProvider` | none | Every business rule BR-01 … BR-23 in isolation: nearby 9.9 / 10.0 / 10.1 m, BR-17/18 decisions, BR-21 change detection, dates across Riyadh midnight, Arabic search key (BR-23), username key (BR-22), password settings, image pipeline (real SkiaSharp on fixtures) | every push |
-| **Repository tests** | xUnit + real `GeoAssetsDbContext` | **SQLite** (every push) **and Oracle** (CI job 2) | Queries, unique/FK/check constraints, counter and last-Admin transactions, filtered/normal index use, empty string → NULL | every push (SQLite); every push to `main` and every pull request (Oracle) |
-| **API tests** | xUnit + `WebApplicationFactory<Program>` | **SQLite and Oracle** (same test classes; provider from `TEST_DB_PROVIDER`) | Every endpoint: status codes, envelopes, MSG IDs, save sequence, nearby 409 + confirm, Amman → MSG-06, **permission matrix** (every endpoint × anonymous / Viewer / Admin / deactivated; fails if an endpoint is missing from the table), start-up role check | as above |
+| **Repository tests** | xUnit + real `GeoAssetsDbContext` | **SQLite** (every push); **Oracle only from T-34** (after delivery, D-67) | Queries, unique/FK/check constraints, counter and last-Admin transactions, filtered/normal index use, empty string → NULL | every push (SQLite); every push to `main` and every pull request (Oracle) |
+| **API tests** | xUnit + `WebApplicationFactory<Program>` | **SQLite** now; **Oracle from T-34** (same test classes; provider from `TEST_DB_PROVIDER`) | Every endpoint: status codes, envelopes, MSG IDs, save sequence, nearby 409 + confirm, Amman → MSG-06, **permission matrix** (every endpoint × anonymous / Viewer / Admin / deactivated; fails if an endpoint is missing from the table), start-up role check | as above |
 | **Front-end unit** | Vitest + jsdom + Testing Library; `tsc --noEmit` | — | Catalog parity AR/EN, DD/MM/YYYY parsing, API client error mapping, map-module interface with a fake engine, no HTML injection | every push |
-| **E2E smoke** | Playwright Test, 4 projects (360 / 1366 px × AR / EN) on the **published** app (SQLite) | SQLite | TC-60 … TC-65; fails on console error or CSP violation | every push to `main` |
+| **E2E smoke** | Playwright Test, 2 projects (360 px AR, 1366 px EN; D-67 O4 — the other two by hand) on the **published** app (SQLite) | SQLite | TC-60 … TC-65; fails on console error or CSP violation | every push to `main` |
 | **Visual comparison (T-27, D-52)** | Playwright screenshot assertion | SQLite (demo seed) | Same views as `docs/02-product-design/screens/`. **First run:** human side-by-side review against the prototype baselines (design.md 10.2). After the BO accepts the first build, its screenshots become the pixel baselines; diffs reviewed by a person (expected / defect / noise); map tiles and dates masked | T-27; Phase 05 |
-| **Volume check** | `seed-10k` + Playwright timings | SQLite (and Oracle once, Phase 05) | NFR-05 / NFR-06 (CR-01: no concurrent-user load test) | Phase 05 |
+| **Volume check** | `seed-10k` + Playwright timings | SQLite (Oracle only after T-34) | NFR-05 / NFR-06 (CR-01: no concurrent-user load test) | Phase 05 |
 | Exploratory API | Postman CLI (optional) | — | TC-84 | manual |
 
 - **Test isolation:** SQLite = fresh file per test class; Oracle = fresh schema (or transaction rollback) per test class,
@@ -73,7 +74,7 @@
 - Same main tools as the organization (xUnit, coverlet), plus Playwright for the browser.
 
 ## Consequences
-- CI has three jobs: build + SQLite tests + front end; **Oracle tests**; E2E + visual. Estimated **+1 h** for the
+- CI has two jobs in this delivery: build + SQLite tests + front end; E2E + visual. **T-34** adds the Oracle job. Estimated **+1 h** for the
   Oracle job and **+0.25 h** for visual comparison (Step 3 re-plan).
 - Map E2E needs WebGL in headless Chromium (ArcGIS SDK, ADR-02 E7) — proved in T-20; Leaflet fallback trigger.
 - Test-strategy.md is updated in Step 3 (levels, TC list, Oracle job, visual review).

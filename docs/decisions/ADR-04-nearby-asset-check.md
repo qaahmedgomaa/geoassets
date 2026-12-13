@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Status | **Accepted (pending joint Business Owner review)** |
-| Date | 2026-12-13 (revision 4 — repository interface; tests on SQLite and Oracle) |
+| Date | 2026-12-13 (revision 4 — repository interface; tested on SQLite; Oracle only in T-34) |
 | Serves | REQ-MAP-06, REQ-AST-01, REQ-AST-05; BR-07, BR-08, BR-09, BR-21, BR-04; DLG-01, MSG-09 |
 | Related | ADR-01 |
 

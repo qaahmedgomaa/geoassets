@@ -851,8 +851,8 @@ screen/component, change, minor/major, approved by, decision D-NN, task, baselin
 - **Expected first difference:** the prototype is low-fidelity and uses system fonts; the first comparison of the
   built app against these baselines is a **human side-by-side review** (layout, order, texts, states). After the BO
   accepts the first build, its screenshots become the pixel baselines for later regressions (recorded as a DC).
-- **Decided (user, 2026-12-13, D-52):** visual comparison is added to T-27 (E2E smoke, 4 projects 360/1366 × AR/EN),
-  +0.25 h (tasks.md v0.6, ADR-08 rev 6).
+- **Decided (user, 2026-12-13, D-52):** visual comparison is added to T-27 (E2E smoke; 2 projects 360 px AR / 1366 px EN since D-67,
+  the other two by hand), see plan.md v2.1 and ADR-08 rev 7.
 
 ---
 

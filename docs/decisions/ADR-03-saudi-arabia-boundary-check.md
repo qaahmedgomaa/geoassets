@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Status | **Accepted (pending joint Business Owner review)** |
-| Date | 2026-12-13 (revision 4 — runs unchanged on SQLite and Oracle; Oracle spatial re-checked) |
+| Date | 2026-12-13 (revision 4 — provider-independent by design; tested on SQLite; Oracle only in T-34; Oracle spatial re-checked) |
 | Serves | BR-16, REQ-MAP-01 AC4, MSG-06; DR-13 (E-01); NFR-07 |
 | Related | ADR-01, ADR-02, ADR-08, TQ-02 |
 

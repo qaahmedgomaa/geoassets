@@ -23,11 +23,16 @@ ready to release. "No critical bugs" alone never means "complete".
   spacing, colors and missing elements; a **human** reviews every difference and also checks what tools cannot judge:
   overall look and balance, readability, meaning of texts, real data, RTL feel, focus and motion behavior.
 - Exploratory testing session per Feature (time-boxed, notes kept).
+- **Result values:** Passed · Failed · Blocked · **Not run**. A test that was not executed — for any reason,
+  including a scope or time cut — is **Not run**, never Passed. A cut may only **move** a test (e.g. automated →
+  manual) or mark it Not run with the owner's agreement; it never changes the gate.
 
 ## Bugs
 Report with the bug template: title, Feature, Task, TC, REQ/BR, environment, preconditions, steps, expected,
 actual, evidence, severity (Critical / High / Medium / Low), priority. Lifecycle: New → Confirmed → In Progress →
 Fixed → Retest → Closed / Reopened. Every fixed bug gets a regression test at the lowest useful level.
+A fix references the bug with `Refs #N` — **never a closing keyword**; merging the fix sets the bug to Fixed →
+Retest, not Closed. Only the tester closes it, after the retest passes with evidence.
 
 ## Regression
 On every change: full automated suite in CI. Before closing a Feature: its tests + tests of related Features.
@@ -38,6 +43,9 @@ Before release: full automated suite + all manual checklists on the release buil
 |---|---|
 | Each phase document | Checklist of its skill passed, owner approval recorded |
 | Task | Task definition of done (project-tracking) |
-| Feature | Feature definition of done: all TCs passed with evidence, ACs verified, no open Critical/High bug |
+| Feature | Feature definition of done: all **mandatory** TCs **Passed** with evidence (none Not run, Failed or Blocked), ACs verified, every Must requirement met, no open Critical/High bug |
 | System acceptance | All Must Features Done; all NFR checks executed under documented conditions; no open Critical/High; Medium/Low only with owner agreement; known issues listed |
 | Release | Release skill checklist passed |
+
+Gates are never relaxed to meet a time box. Claims of support (a browser, a database, a device) are made only for
+what was actually tested; anything else is stated as "designed for, not tested".

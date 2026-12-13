@@ -21,7 +21,7 @@ See `CLAUDE.md` for the working methodology and `docs/` for phase outputs.
 4. Open **http://localhost:5000** and log in with a demo account: `admin` / `admin1234` (Admin) or `viewer` / `viewer1234` (Viewer).
    Details are in `START-HERE.txt` inside the zip. Demo mode only listens on this computer.
 
-**(b) Clone and build — for developers** (needs the .NET SDK per TQ-12 and Node.js LTS)
+**(b) Clone and build — for developers** (needs the .NET 10 SDK and Node.js LTS)
 ```powershell
 git clone https://github.com/qaahmedgomaa/geoassets.git
 cd geoassets
@@ -36,4 +36,6 @@ and the table of decisions needed (with proposed defaults) before Phase 04 can s
 
 ## Bug reports
 Defects are tracked as GitHub Issues with the "Bug report" template (`.github/ISSUE_TEMPLATE/`); labels in
-[`.github/labels.md`](.github/labels.md), process in `docs/03-engineering/test-strategy.md` section 7.
+[`.github/labels.md`](.github/labels.md), process in `docs/03-engineering/test-strategy.md` section 8. A fix references the bug with `Refs #N` —
+never `Closes` / `Fixes` — so no commit or merged PR closes it: the bug goes Fixed → Retest and the tester closes it
+only after the retest passes, with evidence.

@@ -7,6 +7,9 @@ body:
     attributes:
       value: |
         One issue per defect. **Never paste passwords, session cookies, CSRF tokens or API keys.**
+        **Closing rule:** a fix references this bug with `Refs #N` — never `Closes` / `Fixes` / `Resolves`.
+        After the fix the status is **Fixed → Retest**; the tester closes the bug only when the retest passes,
+        with evidence linked here. Otherwise it is **Reopened**.
         Severity levels are defined in `docs/03-engineering/test-strategy.md` section 8.1.
   - type: input
     id: feature
@@ -91,5 +94,12 @@ body:
     attributes:
       label: Found by test case
       placeholder: "TC-32 or exploratory"
+    validations:
+      required: true
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Found in phase
+      options: ["04 Implementation", "05 Testing & QA", "06 Release", "After release"]
     validations:
       required: true

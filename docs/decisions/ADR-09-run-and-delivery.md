@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Status | **Accepted (pending joint Business Owner review)** |
-| Date | 2026-12-13 (revision 5 — .NET 10, TypeScript, Oracle migration script; hosting options moved to ADR-13, network to ADR-14) |
+| Date | 2026-12-13 (revision 6 — clean-machine check by hand for this delivery; Oracle only after T-34) |
 | Serves | Phase 06 gate "app runs from a clean setup"; NFR-01, NFR-07 (HTTPS), NFR-08; Q-11 (cost) |
 | Related | ADR-01, ADR-02, ADR-05, ADR-06, ADR-08, TQ-01, TQ-04, TQ-07, TQ-08, TQ-12 |
 
@@ -14,11 +14,12 @@
 | 2 | 2026-12-10 | Local run with Node.js LTS and npm scripts; container optional (Docker Engine / Podman, not Docker Desktop). |
 | 3 | 2026-12-10 | **ASP.NET Core stack (ADR-01 rev 3).** **Kestrel** locally; **IIS on Windows** with the ASP.NET Core Hosting Bundle for the organization; **Jenkins-compatible build steps** documented; **GitHub Actions** for this repository; **no Docker** (the organization does not use it). |
 | 4 | 2026-12-10 | **Simple, reliable delivery** (user request): one-command developer build/run (`scripts/build.ps1`, `scripts/build.sh`) that builds the React app into `wwwroot` (one process, one URL); **reviewer package** = self-contained single-folder `win-x64` publish, zipped with `START-HERE.txt`, built by GitHub Actions and attached to a **GitHub Release**; **demo mode** (demo data on first run only); **clean-machine check** on a fresh `windows-latest` runner = Phase 06 gate "runs from a clean setup". Local URL changed to `http://localhost:5000`. |
+| 6 | 2026-12-13 | **D-67 O5, D-70:** for this delivery the clean-machine check TC-90 is done **by hand** on another Windows PC without .NET / Node (the `windows-latest` job below is the later option). The reviewer package and release notes state **"Oracle: designed for, not yet tested (T-34)"**; the Oracle SQL script exists only after T-34. Never an API key in the package (D-61). |
 | 5 | 2026-12-13 | Batch 3: **.NET 10 SDK / Hosting Bundle** (ADR-01 rev 4); build script adds `npm run typecheck` (ADR-10); CI produces the **Oracle idempotent migration script** as an artefact (ADR-11); the reviewer package stays **SQLite**, and uses the map setting of ADR-02 rev 4 (**P-13:** OSM via `WebTileLayer`, no personal Esri key in the zip — to confirm). The "Options — hosting for the organization" table and section 4 (IIS) are now **ADR-13 (deployment architecture)**; HTTPS, proxy and firewall points are **ADR-14 (network configuration)**. This ADR keeps: developer build/run, demo mode, reviewer package, clean-machine check, Jenkins steps, settings. |
 
 ## Context
 - Phase 06 requires the app to run from a clean setup, with documented steps.
-- Development machine: Windows; .NET SDK (TQ-01 / TQ-12) and Node.js LTS (React build and test tools).
+- Development machine: Windows; .NET 10 SDK (TQ-01; D-46) and Node.js LTS (React build and test tools).
 - The organization builds with **Jenkins** and deploys to **IIS on Windows**; **no Docker** (TQ-09 answer).
 - Docker Desktop needs a paid subscription for government entities (checked 2026-12-10) — not needed now.
 - HTTPS is required for real use (NFR-07); hosting location for personal data: TQ-07.
@@ -85,7 +86,8 @@ Decision: **A for developers** (one command) and **C for reviewers** (download a
    - **Built by GitHub Actions** (`.github/workflows/release.yml`, on a version tag `v*`): full test suite → package →
      `START-HERE.txt` added → zip → SHA-256 checksum → **attached to a GitHub Release** (with `gh release` and the
      workflow's `GITHUB_TOKEN`; no third-party action).
-3. **Clean-machine check — Phase 06 gate "runs from a clean setup":**
+3. **Clean-machine check — Phase 06 gate "runs from a clean setup":** *(this delivery: by hand on another Windows
+   PC with the same steps, D-67 O5; the automated job below is the later option)*
    - A second job in the release workflow runs on a **fresh `windows-latest` runner** (new VM, no repository checkout,
      no build): downloads the zip **from the Release**, checks the SHA-256, unzips, starts `GeoAssets.exe` with a PATH
      **without** `dotnet` and `node` and `DOTNET_ROOT` pointing to an empty folder (so a preinstalled SDK cannot be used),
@@ -108,7 +110,7 @@ Decision: **A for developers** (one command) and **C for reviewers** (download a
      If another reverse proxy sits in front, `ForwardedHeaders` with known proxies only (real client IP for logs / TQ-05).
    - Settings per server via environment variables on the app pool or `appsettings.Production.json` outside Git;
      the Esri key (if TQ-08 = yes) as an environment variable.
-   - **Oracle in production** (ADR-11, rev 5): `Database:Provider = Oracle` + connection string from the app-pool
+   - **Oracle in production — only after T-34 passes** (ADR-11, D-70): `Database:Provider = Oracle` + connection string from the app-pool
      environment; the Oracle migration set's idempotent SQL script (CI artefact) is run by the organization's DBA
      before the new version starts. *(Section 4 is superseded by ADR-13; kept for history.)*
 5. **Jenkins (organization) — documented steps, same as CI:**
@@ -143,7 +145,7 @@ Decision: **A for developers** (one command) and **C for reviewers** (download a
 ## Tools (this ADR) and licences
 | Tool | Use | Licence |
 |---|---|---|
-| .NET SDK, Kestrel (LTS line per TQ-12) | Build, run locally | MIT |
+| .NET 10 SDK, Kestrel (LTS, D-46) | Build, run locally | MIT |
 | ASP.NET Core Hosting Bundle (ASP.NET Core Module) | Run under IIS | MIT |
 | IIS | Organization's web server | Part of Windows Server (organization's licence) |
 | Node.js LTS, npm | Front-end build and test tools | MIT / Artistic-2.0 (npm CLI) |

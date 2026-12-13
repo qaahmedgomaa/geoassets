@@ -2,15 +2,16 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.1 |
+| Version | 1.2 |
 | Date | 2026-12-13 |
-| Inputs | `requirements.md` v1.4 · `features.md` v1.0 · `design.md` v1.6, `design-system.md` v1.0, `edge-cases.md` · `context.md` v1.0 · ADR-01 … ADR-14 · prototype |
+| Inputs | `requirements.md` v1.4 · `features.md` v1.0 · `design.md` v1.6, `design-system.md` v1.0, `edge-cases.md` · `context.md` v1.1 · ADR-01 … ADR-14 · prototype |
 | Status | **Complete — reviewed by the user (2026-12-13, D-58 … D-62); pending joint review.** |
-| Stack | **.NET 10 LTS** · ASP.NET Core Web API (C#) · EF Core 10 with **SQLite (dev/demo)** and **Oracle (production)** · **React + TypeScript** (Vite) · **ArcGIS Maps SDK for JavaScript** behind one map module (Leaflet fallback) — ADR-01, ADR-10, ADR-11, ADR-02 |
+| Stack | **.NET 10 LTS** · ASP.NET Core Web API (C#) · EF Core 10 with **SQLite (dev/demo, tested)**; **Oracle = production target, designed for but not tested until T-34** · **React + TypeScript** (Vite) · **ArcGIS Maps SDK for JavaScript** behind one map module (Leaflet fallback) — ADR-01, ADR-10, ADR-11, ADR-02 |
 
 ## Change log
 | Version | Date | Change |
 |---|---|---|
+| **1.2** | **2026-12-13** | **Manager review 3 (D-70):** Oracle wording everywhere — "designed to allow Oracle" in this delivery; "implemented and tested on Oracle" only after **T-34** (D-67). Oracle migration project and CI job marked T-34; risks R-17, R-20 and review point P-15 updated. |
 | 0.1 – 0.3 | 2026-12-10 | First versions (Node.js / Fastify stack); user review fixes; Arabic search, 5 MB, tests. |
 | 0.4 – 0.5 | 2026-12-10 | Rewritten for ASP.NET Core (TQ-09); simple, reliable delivery. |
 | 0.6 | 2026-12-13 | Batch 1: CR-01, CR-02, BR-23. |
@@ -112,7 +113,8 @@ users.CountActiveAdminsExceptAsync(5).Returns(0);
 var svc = new UserService(users, uow, clock);
 await Assert.ThrowsAsync<RuleException>(() => svc.DeactivateAsync(actorId: 1, targetId: 5)); // MSG-24
 ```
-Repository tests and API tests then prove the same behaviour against **real SQLite and real Oracle** (ADR-08).
+Repository tests and API tests then prove the same behaviour against **real SQLite** now; the same tests run against
+**real Oracle** only in T-34 (after delivery, D-67) — until then Oracle behaviour is designed for, not proven (ADR-08).
 
 **How a new Feature is added** (example: "asset inspection notes", if the BO ever asks — not in scope):
 1. Change Request approved by the BO (requirements.md section 12) → Feature `F-NN`, REQs, ACs.
@@ -230,7 +232,7 @@ WAF or on an intranet (ADR-01 ≠ ADR-14); a web farm needs shared files and key
 GeoAssets.sln · global.json (.NET 10 SDK) · Directory.Build.props (nullable, warnings as errors, analyzers)
 Directory.Packages.props (central versions) · .config/dotnet-tools.json (dotnet-ef)
 scripts/            build.ps1 · build.sh · START-HERE.txt (ADR-09)
-.github/workflows/  ci.yml (build, SQLite tests, Oracle tests, front end, E2E + visual) · release.yml
+.github/workflows/  ci.yml (build, SQLite tests, front end, E2E + visual; Oracle job added in T-34) · release.yml
 src/
   GeoAssets.Api/              Program.cs (DI, middleware order, start-up checks, CLI commands) · appsettings*.json ·
                               web.config · Controllers/ · Contracts/ (DTO records) · Middleware/ · Security/
@@ -244,15 +246,15 @@ src/
                               Repositories/ · Files/ (DiskImageStore) · Images/ (SkiaImageProcessor) ·
                               Geo/ (NtsBoundary + Resources/sau-adm0.geojson + README) · Security/ (DbTicketStore)
   GeoAssets.Migrations.Sqlite/  EF Core migrations for SQLite
-  GeoAssets.Migrations.Oracle/  EF Core migrations for Oracle
+  GeoAssets.Migrations.Oracle/  EF Core migrations for Oracle — created in T-34 (after delivery)
 web/
   index.html · package.json · tsconfig.json · vite.config.ts · eslint.config.js · public/fonts/ (Noto, OFL)
   src/app/ · src/features/{auth,users,categories,assets,map,dashboard}/ · src/components/ · src/api/ ·
   src/map/ · src/i18n/ · src/lib/ · src/styles/ (tokens.css from design-system.md, base.css)
 tests/
   GeoAssets.UnitTests/        services with mocks; rules; image pipeline (fixtures)
-  GeoAssets.RepositoryTests/  queries, constraints, transactions — SQLite and Oracle
-  GeoAssets.ApiTests/         WebApplicationFactory; one class per controller + PermissionMatrixTests — SQLite and Oracle
+  GeoAssets.RepositoryTests/  queries, constraints, transactions — SQLite (Oracle from T-34)
+  GeoAssets.ApiTests/         WebApplicationFactory; one class per controller + PermissionMatrixTests — SQLite (Oracle from T-34)
   web/                        Vitest
   e2e/                        Playwright smoke + visual comparison
   fixtures/                   images (GPS EXIF, rotated, PNG, GIF, renamed PDF, 6 MB, pixel bomb)
@@ -337,10 +339,10 @@ public class Counter { public string Name { get; set; } = ""; public int Value {
 |---|---|---|---|---|
 | Migrations | own set | own set | two migration projects (ADR-11 F7) | ✅ Microsoft docs |
 | Case-insensitive uniqueness | case-sensitive by default | depends on settings | **normalized key columns** + plain unique index | design |
-| Empty string | stored | treated as NULL | optional text → NULL when empty | guarded in code; tested on Oracle |
-| Filtered index | supported | not supported | normal composite index on Oracle | tested on Oracle |
-| `double` column type | REAL | BINARY_DOUBLE or NUMBER | explicit type if the Oracle run shows a difference | **UNVERIFIED** → T-02 |
-| `DateOnly` mapping | TEXT `YYYY-MM-DD` | `DATE` | provider mapping; fallback: `DateTime` date part | **UNVERIFIED** for Oracle → T-02 |
+| Empty string | stored | treated as NULL | optional text → NULL when empty | guarded in code; Oracle test in T-34 |
+| Filtered index | supported | not supported | normal composite index on Oracle | Oracle test in T-34 |
+| `double` column type | REAL | BINARY_DOUBLE or NUMBER | explicit type if the Oracle run shows a difference | **UNVERIFIED** → T-34 |
+| `DateOnly` mapping | TEXT `YYYY-MM-DD` | `DATE` | provider mapping; fallback: `DateTime` date part | **UNVERIFIED** for Oracle → T-34 |
 | Enums as text | TEXT | VARCHAR2/NVARCHAR2 | `HasConversion<string>()` | design |
 | Write concurrency | one writer at a time | row locks | same transaction code; tested on both (TC-17, TC-32) | ✅ sqlite.org |
 | Identifier length | no practical limit | ≤ 30 characters kept (older Oracle versions) | naming rule | design |
@@ -592,9 +594,9 @@ changing them changes an approved rule.
 | Environment | Database | How |
 |---|---|---|
 | Development | SQLite | `scripts/build.ps1 -Run -Demo`; or `dotnet watch` + `npm run dev` |
-| CI | SQLite + **Oracle** (job 2) | ADR-08 |
+| CI | SQLite (Oracle job from T-34) | ADR-08 |
 | Reviewer package | SQLite | self-contained zip, demo mode, OSM basemap (P-13) |
-| Production | **Oracle** | IIS, HTTPS, DBA runs the migration script (ADR-11, ADR-13) |
+| Production | **Oracle — only after T-34 passes** | IIS, HTTPS, DBA runs the migration script (ADR-11, ADR-13) |
 
 ---
 
@@ -662,8 +664,9 @@ already give, the **current limit**, and the **trigger** (a measurement or a dec
   storage (new `IImageStore` implementation, data copied once). More images per asset = BO Change Request.
 
 ### Q7 — How can the database or runtime environment evolve?
-- **How:** **database:** provider chosen by configuration; two migration sets kept in step by CI; all repository and API
-  tests run on SQLite **and** Oracle, so a provider change is proven, not assumed (ADR-11, ADR-08). **Runtime:**
+- **How:** **database:** provider chosen by configuration; repository and API tests are provider-independent; from T-34 a
+  second migration set and the same tests on Oracle prove the change instead of assuming it (ADR-11, ADR-08). Until
+  T-34 passes, Oracle is **designed for, not tested**. **Runtime:**
   .NET 10 LTS (to 2028-11-14), pinned in `global.json`; Node.js is build-time only.
 - **Current limit:** Oracle provider supports EF Core 8–10 only (not 11); SQLite is dev/demo only; Oracle 19c or later.
 - **Trigger:** 6 months before .NET 10 end of support, or the Oracle provider supporting a newer EF Core → upgrade to the
@@ -723,7 +726,7 @@ already give, the **current limit**, and the **trigger** (a measurement or a dec
 | Images on local disk | One server | Second server; disk > 80 % | Shared storage / BLOB / object storage |
 | Two roles | Approved scope | Change Request for roles or finer rights | Policy-based permissions |
 | No audit trail | Out of scope (D-05) | BO requests one (Change Request) | Audit table + retention |
-| SQLite only for dev/demo | Tests also run on Oracle | Frequent provider differences | Oracle Database Free for developers |
+| SQLite only for dev/demo | Oracle tests in T-34 before go-live | Frequent provider differences | Oracle Database Free for developers |
 | Map engine needs WebGL2 (ArcGIS, if chosen) | Latest browsers (NFR-01) | Field phones fail (Phase 05) | Switch implementation behind the map interface |
 | Free ArcGIS account / OSM tiles | Dev/demo only | Go-live | Organization's licence (TQ-13) |
 | .NET 10 support to 2028-11-14 | Two years left | Six months before the end | Next LTS |
@@ -755,10 +758,10 @@ map engine, a second deployment package, an audit trail, API versioning.
 | R-14 | Large phone photos on slow networks | Slow saves | Pre-upload when picked |
 | R-15 | Organization insists on .NET 8 | No security fixes | .NET 10 decided (D-46); .NET 8 risk accepted in writing if ever required |
 | R-16 | IIS upload limit / folder rights | Production-only errors | `web.config` limit; rights in release notes; smoke check after deploy |
-| R-17 | **SQLite and Oracle behave differently** (types, empty strings, locking) | Bugs only in production | Tests on both in CI (ADR-08); provider-differences table (4.3) |
+| R-17 | **SQLite and Oracle behave differently** (types, empty strings, locking) | Bugs only in production | Same tests on Oracle in T-34 before go-live (ADR-08); provider-differences table (4.3); no Oracle claim before T-34 |
 | R-18 | Reviewer cannot start the package | No review | START-HERE, clean-machine check |
 | R-19 | Demo passwords published | Exposure | Loopback-only demo mode |
-| R-20 | **No Oracle database reachable from CI** (TQ-15; image UNVERIFIED) | Phase 04 gate "tests on both" cannot pass | Raised at T-02; reported as blocked, never skipped; organization test schema as alternative |
+| R-20 | **No Oracle database reachable from CI** (TQ-15; image UNVERIFIED) | T-34 cannot pass; go-live on Oracle waits | Raised at T-34; reported as blocked, never skipped; organization test schema as alternative |
 | R-21 | Two migration sets drift | Oracle deploy fails | CI check for pending model changes per provider; script artefact reviewed by the DBA |
 | R-22 | Network unknown (TQ-14): field staff cannot reach the app, or browsers cannot reach Esri | Map or app unusable in the field | ADR-14 rules; map basemap configurable (organization's ArcGIS Enterprise / internal tiles) |
 
@@ -778,7 +781,7 @@ Technical choices for the **user / manager** (v1.0 → decided in v1.1):
 |---|---|---|
 | P-13 | Reviewer package basemap | **D-61:** T-20 (first task after setup) checks ArcGIS + OSM without a key; yes → ArcGIS, no → Leaflet; never a key in a package |
 | P-14 | Leaflet fallback | **D-61:** only one engine is built |
-| P-15 | Oracle tests on every PR or nightly | Scope is a **BO option** in plan.md (time box) |
+| P-15 | Oracle tests on every PR or nightly | **Decided (D-67):** Oracle work deferred to T-34 (after delivery) |
 | P-16 | Project split | Accepted with the architecture (D-58) |
 | P-17 | No global state / data-fetching library | Accepted with ADR-10 (D-46) |
 | P-18 | Topology | **D-59, D-60** |
@@ -787,7 +790,7 @@ Technical choices for the **user / manager** (v1.0 → decided in v1.1):
 ---|---|---|---|
 | P-13 | Reviewer package basemap | OSM via `WebTileLayer` (no personal Esri key shipped); Esri basemap only in development | ADR-02 |
 | P-14 | Leaflet fallback built now or only when triggered | Only when triggered (~3 h estimate) — keeps the time box | ADR-02 |
-| P-15 | Oracle tests on every pull request or nightly | Every push to `main` and every PR; nightly if > 10 min | ADR-08 |
+| P-15 | Oracle tests on every pull request or nightly | Decided: Oracle job deferred to T-34 (D-67); then every PR, nightly if > 10 min | ADR-08 |
 | P-16 | Project split (Api / Application / Data / two migration projects) | As in section 3 — enforces dependency direction at low cost | 1.2 |
 | P-17 | No global state library, no data-fetching library | As in 1.3 | ADR-10 |
 | P-18 | Repository topology, deployment, network | ADR-12, ADR-13, ADR-14 recommendations | section 2 |
