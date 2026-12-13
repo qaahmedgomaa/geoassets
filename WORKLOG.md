@@ -6,8 +6,21 @@
 | Updated | 2026-12-13 20:28 |
 | Current task | **Checkpoint 1 reached** (plan.md §6): T-00, T-01, T-20, T-02 … T-07, T-11, T-13 all In Review, CI green. Waiting for the user's review and the C1 decision |
 | Next step | After the user's go: next task in plan order after T-13 (plan.md §4, Day 1 afternoon). Open: TQ-02 (boundary at coast / piers) for the BO; user's review of 11 In Review tasks |
-| Plan order to Checkpoint 1 | T-00 ✔ → T-01 ✔ → T-20 ✔ → T-02 ✔ → T-03 ✔ → T-04 ✔ → T-05 ✔ → T-06 ✔ → T-07 ✔ → T-11 ✔ → T-13 ✔ (all In Review) → C1 report → T-20 → T-02 → T-03 → T-04 → T-05 → T-06 → T-07 → T-11 → T-13 → **C1 report** |
+| Plan order to Checkpoint 1 | T-00 ✔ → T-01 ✔ → T-20 ✔ → T-02 ✔ → T-03 ✔ → T-04 ✔ → T-05 ✔ → T-06 ✔ → T-07 ✔ → T-11 ✔ → T-13 ✔ (all In Review) → C1 report ✔ |
 | Tool notes | `dotnet` is in `C:\Program Files\dotnet` (add to PATH in Git Bash); board fields set with `gh project item-edit` (Status "In Progress" / "In Review"; Done only after the user's review) |
+
+## Metrics (Phases 04–06, manager review 3)
+Defects per phase. A defect caught by a test **before commit** is counted here but not filed as a GitHub bug (it never
+reached the repository); a defect found after commit is filed as `BUG-NN` with evidence (D-78).
+
+| Phase | Found how | Count | Items |
+|---|---|---|---|
+| 04 Implementation | Unit / API test, before commit | 1 | T-06: session key reused when signing in after sign-out in the same request (session fixation), caught by TC-25, fixed in T-06 |
+| 04 Implementation | Filed bugs (after commit) | 0 | — |
+| 05 Testing & QA | Filed bugs | 0 | — |
+| 06 Release | Filed bugs | 0 | — |
+
+Usage (Claude usage page): start 18:34 weekly 75 % / session 61 % · Checkpoint 1 weekly 82 % / session 11 % (session reset 20:00).
 
 ## Log
 
@@ -71,4 +84,4 @@ Total active time on 2026-12-10: about 5h 15m (plus waiting for Business Owner r
 | 2026-12-13 20:06–20:10 | 04 Implementation | T-07 · est 20 / act 4 min · bugs found: 0. Users API, BR-17 / BR-18 in one IMMEDIATE transaction; TC-15, TC-27, TC-30 … TC-34 incl. concurrent deactivation. | 4 min | — |
 | 2026-12-13 20:11–20:15 | 04 Implementation | T-11 · est 10 / act 4 min · bugs found: 0. Categories API; TC-35 … TC-37. TC-36 "asset details" part → T-16. | 4 min | — |
 | 2026-12-13 20:16–20:21 | 04 Implementation | T-13 · est 10 / act 5 min · bugs found: 0. NtsBoundary + geoBoundaries SAU ADM0 (ODbL); TC-05, TC-06. | 5 min | First Jeddah test point was 70 m in the sea (polygon follows the coastline) → R-04 / TQ-02 note in ADR-03. |
-| 2026-12-13 20:28 | 04 Implementation | **Checkpoint 1.** 11 / 11 tasks In Review; actual 102 min task time (107 min wall clock 18:34 → 20:21) vs 240 planned. Tests: 117 .NET + 8 Vitest + 6 E2E passed, 0 failed; not run yet: TC-36 asset-details part and Amman API test (T-16). Bugs open: 0. | — | Usage at C1: asked from the user. |
+| 2026-12-13 20:28 | 04 Implementation | **Checkpoint 1.** 11 / 11 tasks In Review; actual 102 min task time (107 min wall clock 18:34 → 20:21) vs 240 planned. Tests: 117 .NET + 8 Vitest + 6 E2E passed, 0 failed; not run yet: TC-36 asset-details part and Amman API test (T-16). Bugs open: 0. | — | **Usage at C1: weekly 82 %, session 11 %** (user, 20:3x; session reset at 20:00). |

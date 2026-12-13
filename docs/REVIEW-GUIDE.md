@@ -152,7 +152,7 @@ or until you answer.
 
 | ID | Question | Proposed default | Who |
 |---|---|---|---|
-| TQ-02 | Assets offshore, on piers or islands, or right on the border/coast? (Boundary check has no tolerance zone.) | Use the official boundary as is, no tolerance | BO |
+| TQ-02 | **Open.** Assets offshore, on piers or islands, or right on the border/coast? **Tolerance for coastal assets (piers, reclaimed land)?** T-13 found the polygon follows the land coastline (a point ≈ 70 m into the sea at Jeddah is refused). | Official boundary as is, no tolerance | BO |
 | TQ-03 | Role change takes effect at the user's **next request** (not only next login) — acceptable? | Yes, next request | BO |
 | TQ-04 | ~~Production base-map provider~~ | **Merged into TQ-13** | — |
 | TQ-05 | Add login **brute-force protection**? Risk: locking per username lets anyone lock out a real Admin. | Not implemented until confirmed; if yes: lock per **username + IP** (5 failures / 15 min) | BO |
