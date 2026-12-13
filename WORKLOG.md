@@ -3,9 +3,9 @@
 ## Resume point (kept current — updated at the end of every task)
 | Item | Value |
 |---|---|
-| Updated | 2026-12-13 20:28 |
-| Current task | **Checkpoint 1 reached** (plan.md §6): T-00, T-01, T-20, T-02 … T-07, T-11, T-13 all In Review, CI green. Waiting for the user's review and the C1 decision |
-| Next step | After the user's go: next task in plan order after T-13 (plan.md §4, Day 1 afternoon). Open: TQ-02 (boundary at coast / piers) for the BO; user's review of 11 In Review tasks |
+| Updated | 2026-12-13 20:53 |
+| Current task | **Waiting for the user's review of #13 … #23** (user's instruction: do not continue to C2 before it). BUG-01 #60 in **Retest** with the user |
+| Next step | After the review: move reviewed tasks to Done (user), then continue in plan order after T-13 towards Checkpoint 2. Open: TQ-02 (BO) |
 | Plan order to Checkpoint 1 | T-00 ✔ → T-01 ✔ → T-20 ✔ → T-02 ✔ → T-03 ✔ → T-04 ✔ → T-05 ✔ → T-06 ✔ → T-07 ✔ → T-11 ✔ → T-13 ✔ (all In Review) → C1 report ✔ |
 | Tool notes | `dotnet` is in `C:\Program Files\dotnet` (add to PATH in Git Bash); board fields set with `gh project item-edit` (Status "In Progress" / "In Review"; Done only after the user's review) |
 
@@ -16,7 +16,7 @@ reached the repository); a defect found after commit is filed as `BUG-NN` with e
 | Phase | Found how | Count | Items |
 |---|---|---|---|
 | 04 Implementation | Unit / API test, before commit | 1 | T-06: session key reused when signing in after sign-out in the same request (session fixation), caught by TC-25, fixed in T-06 |
-| 04 Implementation | Filed bugs (after commit) | 1 | **BUG-01** #60 (Medium, P2 proposed): invalid request body → ASP.NET ProblemDetails instead of the error envelope; found by a manual check at C1 (T-03 area); status New, not fixed |
+| 04 Implementation | Filed bugs (after commit) | 1 | **BUG-01** #60 (Medium, P2 proposed): invalid request body → ASP.NET ProblemDetails instead of the error envelope; found by a manual check at C1 (T-03 area); fixed in d33996d (8 min), status **Retest** — the user retests and closes |
 | 05 Testing & QA | Filed bugs | 0 | — |
 | 06 Release | Filed bugs | 0 | — |
 
@@ -86,3 +86,4 @@ Total active time on 2026-12-10: about 5h 15m (plus waiting for Business Owner r
 | 2026-12-13 20:16–20:21 | 04 Implementation | T-13 · est 10 / act 5 min · bugs found: 0. NtsBoundary + geoBoundaries SAU ADM0 (ODbL); TC-05, TC-06. | 5 min | First Jeddah test point was 70 m in the sea (polygon follows the coastline) → R-04 / TQ-02 note in ADR-03. |
 | 2026-12-13 20:28 | 04 Implementation | **Checkpoint 1.** 11 / 11 tasks In Review; actual 102 min task time (107 min wall clock 18:34 → 20:21) vs 240 planned. Tests: 117 .NET + 8 Vitest + 6 E2E passed, 0 failed; not run yet: TC-36 asset-details part and Amman API test (T-16). Bugs open: 0. | — | **Usage at C1: weekly 82 %, session 11 %** (user, 20:3x; session reset at 20:00). |
 | 2026-12-13 20:35–20:50 | 04 Implementation | C1 follow-up: usage logged, defect metrics, TQ-02 Open for the BO, review brief. Hand check of the API (curl) found **BUG-01** #60 → filed with request / response evidence. | 15 min | Test gap: TC-54 did not cover invalid request bodies. |
+| 2026-12-13 20:39–20:47 | 04 Implementation | BUG-01 #60 fix: 4 regression tests red first, then the envelope for unreadable bodies; CSRF gap tests (PUT / PATCH / DELETE without token, token from another session) — passed already, now guarded. 123 .NET tests, CI green. Bug → Fixed → Retest with evidence. Spec 5.1, TC-28, TC-54 updated. | 8 min | — |
