@@ -4,7 +4,7 @@
 |---|---|
 | Date | 2026-12-13 |
 | Reviews (original text) | **R1** — [review-01-2026-12-10.md](reviews/review-01-2026-12-10.md) · **R2** — [review-02-2026-12-13.md](reviews/review-02-2026-12-13.md) · **R3** — [review-03-2026-12-13.md](reviews/review-03-2026-12-13.md) |
-| Status | Every comment of reviews 1–3 and the final notes answered; visual review 1 closed. Waiting for the second-reviewer technical discussion and the explicit approval of Phases 01–03; **Phase 04 not approved, not started** |
+| Status | Every comment of reviews 1–3 and the final notes answered; visual review 1 closed. Second-reviewer technical discussion done (D-77); **manager approved implementation and testing** and is informed for review (D-79); explicit approval of Phases 01–03 per decisions-log §2 |
 | Tracking | [GitHub Issues](https://github.com/qaahmedgomaa/geoassets/issues) · [Project board](https://github.com/users/qaahmedgomaa/projects/1) |
 
 **Numbering.** `R1 1.3` = Review 1, section 1 ("أولًا"), item 3 — the manager's own section order and item numbers.
@@ -275,7 +275,7 @@ The review lists no business scope change and asks for no new function; none was
 
 | # | What the note asked | What changed | Where | Status |
 |---|---|---|---|---|
-| FN 1 | Record the current approvals; implementation not yet approved; technical discussion with a second reviewer pending | Approvals table rewritten to the current state; Phase 04 "Not approved — must not start" | [decisions-log] §2, D-74 | Done |
+| FN 1 | Record the current approvals; implementation not yet approved; technical discussion with a second reviewer pending | Approvals table rewritten to the current state; Phase 04 "Not approved — must not start" (D-74), then updated: second reviewer approved implementation (D-77); manager approved implementation and testing, to be informed for review (D-79) | [decisions-log] §2, D-74, D-77, D-79 | Done |
 | FN 2 | Update remaining old references, especially decisions-log.md and tasks.md | decisions-log header, sources and approvals; tasks.md → plan v2.1, T-34 after delivery, T-29 Deferred, DR-18 → T-33; REVIEW-GUIDE | decisions-log, `03-engineering/tasks.md`, [REVIEW-GUIDE] | Done |
 | FN 3 | Record the final closure of VR-01 … VR-04 (#55 … #58) everywhere | Closure with time and result in the visual review record, this response, REVIEW-GUIDE, decisions-log (D-76), design DC register, board status Closed | [visual review 1], D-76 | Done |
 | FN 4 | F-11: out of approved scope, Deferred | CR-04; requirements v1.5, features v1.1, plan, traceability, tasks.md; tracker #11 and #54 labelled `deferred` | D-75 | Done |

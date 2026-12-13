@@ -5,7 +5,7 @@
 | For | Manager / Business Owner — joint review of Phases 01, 02 and 03 (BO decision, voice message 2026-12-10, 19:30) |
 | Date | 2026-12-13 (after manager review 3, visual review 1 and the manager's final notes) |
 | Purpose | Where every output is, what each phase decided, and **every decision still needed**, with a proposed default |
-| Gate | **Phase 04 (Implementation) is not approved.** It starts only after the technical discussion with a second reviewer and when Phases 01, 02 and 03 are all marked Approved (D-74) |
+| Gate | **Implementation (Phase 04) and testing (Phase 05) approved** by the manager (D-79), after the second reviewer's technical discussion (D-77); the manager is **informed for review** after each. Phases 01, 02 and 03 approvals: decisions-log section 2 |
 
 ## How to use this guide
 1. Read the one-page summary of each phase (sections 2–4).
@@ -143,8 +143,8 @@ or until you answer.
 | # | Decision | Where | Proposed default | Who |
 |---|---|---|---|---|
 | A-1 | Approve **Phase 01** (features v1.1, requirements v1.5: confirm the v1.1 … v1.5 changes incl. CR-01 … CR-04) | requirements.md §11 | Approve | BO |
-| A-2 | Approve **Phase 02** (design v1.7, design system v1.1 incl. DC-01 / DC-02, prototype, review findings) **incl. the visual approval** after the human visual review (section 7) | design.md §9, §11 | Approve | BO |
-| A-3 | Approve **Phase 03** (context, ADRs, spec v1.2, traceability v1.0, test strategy v1.2, plan v2.1, tracking) — **after the second-reviewer technical discussion** (D-74) | technical-decisions.md | Approve, with the answers below | BO / M |
+| A-2 | Approve **Phase 02** (design v1.7, design system v1.1 incl. DC-01 … DC-03, prototype, review findings) **incl. the visual approval** after the human visual review (section 7) | design.md §9, §11 | Approve | BO |
+| A-3 | Approve **Phase 03** (context, ADRs, spec v1.2, traceability v1.0, test strategy v1.3, plan v2.1, tracking) — second-reviewer technical discussion **done** (D-77) | technical-decisions.md | Approve, with the answers below | BO / M |
 | A-4 | **DR-10:** asset number not shown on the Add form, read-only on Edit (requirements v1.2) | requirements.md v1.2 | Accept | BO |
 | A-5 | **DR-11:** asset name has no minimum length (1 character accepted) | design.md §9 | Accept (rule BR-13 unchanged) | BO |
 
