@@ -31,7 +31,7 @@
 | 03 | Technical specification **v1.1** (architecture explained, four topology choices, API per Feature, scalability) | [`docs/03-engineering/technical-spec.md`](03-engineering/technical-spec.md) | Reviewed by the user (D-58 … D-62); pending joint review |
 | 03 | Traceability matrix **v1.0** (section 0: one row per Feature) | [`docs/03-engineering/traceability-matrix.md`](03-engineering/traceability-matrix.md) | Complete — pending joint review |
 | 03 | Test strategy **v1.0** (levels on both databases, design rules, evidence, task / Feature / system / release gates, bug lifecycle, 83 planned TCs) | [`docs/03-engineering/test-strategy.md`](03-engineering/test-strategy.md) | Complete — pending joint review |
-| 03 | **Plan for Phases 04–06 v1.0** (estimation basis, time per activity, tasks by Feature, dependency graph, computed critical path, day plan, **scope options for the BO**) — `tasks.md` is now a pointer | [`docs/03-engineering/plan.md`](03-engineering/plan.md) | Complete — **does not fit the time box; BO decision TQ-16** |
+| 03 | **Plan for Phases 04–06 v2.0 — Plan A: 2 days, all Must Features** (measured estimation basis, day-by-day schedule, checkpoints, pre-ordered cuts, critical path) — `tasks.md` is a pointer | [`docs/03-engineering/plan.md`](03-engineering/plan.md) | Complete — pending joint review |
 | — | Work log (what was done, time, problems) | [`WORKLOG.md`](../WORKLOG.md) | Updated after each session |
 | — | Working method and lifecycle rules | [`CLAUDE.md`](../CLAUDE.md), `.claude/skills/` | — |
 
@@ -96,11 +96,14 @@
   reverse proxy (ADR-14).
 - **Scalability** (technical-spec 11): the manager's 12 questions answered — how the design achieves each, the current
   limit and the trigger to evolve; initial volume is not the lifetime maximum; nothing over-engineered.
-- **Plan (`plan.md`, Batch 4):** 44 tasks (each ≤ 2 h) for Phases 04–06, three-point estimates, computed critical path.
-  **Total ≈ 52 h ≈ 6.5 working days for one developer** (implementation 31.5 h, review 3.2 h, testing 5.3 h, bug fixing
-  4 h, release 2.8 h, buffer 4.7 h). **Critical path 22.25 h — longer than the 16 h time box even with unlimited
-  people.** Options O1 … O10 keep every Must Feature but save only ≈ 6 h. **The BO must choose (TQ-16):** D1 more time
-  (recommended, ≈ 5.7–6.2 days), D2 a second developer (≈ 3 days), or D3 fewer Must Features by Change Request.
+- **Plan A (`plan.md` v2.0, D-66, D-67): 2 working days with all Must Features.** Basis: measured AI run times
+  (prototype ≈ 10 min, design system ≈ 31 min, Phase 03 < 2 h) + human review and testing time from WORKLOG. Total
+  **910 min (15.2 h)** = AI 275 + human 635; buffer 50 min; ≈ 125 min of pre-ordered cuts; critical path 485 min.
+  Day 1: API, shell, login, users, categories, list, details, picker. Day 2: form, map, dashboard, responsive, E2E +
+  visual, seeds; then testing, bug fixing, delivery. Checkpoints at mid-day 1 and end of day 1 compare actual vs plan.
+  Scope: Oracle migration set + CI job after delivery (T-34, design Oracle-ready); E2E on 2 projects; clean-machine
+  check by hand; visual comparison and ArcGIS check kept; F-11 not built. **Tight:** AI speed was measured on
+  documents, not on compiled code — checkpoint C1 tests this early. D1 / D2 only as contingency.
 - **Test strategy v1.0:** task gate, Feature gate (all TCs passed with evidence, ACs verified, no open Critical/High,
   BO accepts), system acceptance (all Must Features Done, NFRs under documented conditions, known issues listed) and
   release conditions (no API key in the package, clean-machine check).
@@ -140,7 +143,7 @@ or until you answer.
 | **TQ-13** | **Production map licence:** does the organization have ArcGIS Online / Enterprise that GeoAssets may use in production? If not: buy a Location Platform plan, or use another tile service? | Free developer account for dev/demo only; **no production default** | **BO** — **Sent (D-63), default applied** |
 | **TQ-14** | **Network:** must field staff reach GeoAssets from outside the office network? Is there a reverse proxy / WAF? May browsers reach Esri's cloud? | Internal network only; built to work behind a proxy | **BO / organization IT** — **Sent (D-63), default applied** |
 | **TQ-15** | **Oracle:** production version and edition; a test schema for CI or Oracle Database Free; Spatial licensed? | Oracle Database Free in CI; no spatial column | **Dev team** — **Sent (D-63), default applied** |
-| **TQ-16** | **Time box:** the Must scope needs ≈ 5.7–6.5 working days for one developer (≈ 3 for two). Choose D1 more time, D2 a second developer, or D3 fewer Must Features by Change Request; and which options O1 … O10 to apply (plan.md 7) | S1 order, no options applied; re-plan at checkpoint C1 | **BO** |
+| ~~TQ-16~~ | Time box vs scope | **Answered (D-66): keep the 2-day box → Plan A** | — |
 
 (TQ-01 — install the .NET 10 SDK and Node.js LTS on the development machine — is an environment task for the team.)
 
