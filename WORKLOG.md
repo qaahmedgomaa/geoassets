@@ -3,10 +3,10 @@
 ## Resume point (kept current — updated at the end of every task)
 | Item | Value |
 |---|---|
-| Updated | 2026-12-13 19:12 |
-| Current task | **T-20** (#15) — In Progress since 18:58, **waiting for the user's CSP decision**. Check done: ArcGIS SDK 5.2.13 + OSM `WebTileLayer` renders **without any key** in headless Chromium (E9 holds); SDK assets self-hosted (`/arcgis/assets`, no Esri CDN); the map **needs `script-src 'wasm-unsafe-eval'`**; 1 eval probe + 2 inline `style` attributes are blocked with no visible effect. `web/src/map/` (types, basemap + TC-18: 7 passed, ArcGisAssetMap), check page `tests/e2e/map-check/` |
-| Next step | After the decision: record E9/E10/E11 and the engine in ADR-02; copy SDK assets into `wwwroot` at build; add the map-check render test to CI (headless); then T-02 |
-| Plan order to Checkpoint 1 | T-00 ✔ → T-01 ✔ (both In Review) → T-20 → T-02 → T-03 → T-04 → T-05 → T-06 → T-07 → T-11 → T-13 → **C1 report** |
+| Updated | 2026-12-13 19:55 |
+| Current task | **T-05** (#19) — implemented and pushed (bf2fe8f), CI run 49143249900 pending; then record Actual (19:43 → 19:52 = 9 min) and set In Review |
+| Next step | **T-06** (#20) auth endpoints (login / logout / me, first Admin via `dotnet run -- setup`, security log): TC-22 … TC-25, TC-53; then T-07, T-11, T-13 → Checkpoint 1 report |
+| Plan order to Checkpoint 1 | T-00 ✔ → T-01 ✔ → T-20 ✔ → T-02 ✔ → T-03 ✔ → T-04 ✔ (all In Review) → T-20 → T-02 → T-03 → T-04 → T-05 → T-06 → T-07 → T-11 → T-13 → **C1 report** |
 | Tool notes | `dotnet` is in `C:\Program Files\dotnet` (add to PATH in Git Bash); board fields set with `gh project item-edit` (Status "In Progress" / "In Review"; Done only after the user's review) |
 
 ## Log
@@ -62,3 +62,8 @@ Total active time on 2026-12-10: about 5h 15m (plus waiting for Business Owner r
 | 2026-12-13 | 01–03 approval (D-80) | Manager (= BO of this assignment) instruction to start implementation and testing recorded as the explicit approval of Phases 01, 02 and 03 (incl. visual approval, plan, tracking): decisions-log D-80 and §2; status lines of all Phase 01–03 documents and ADRs; REVIEW-GUIDE. | ≈ 10 min (AI-assisted) | None. |
 | 2026-12-13 18:34 | **04 Implementation — START (clock started)** | Phase 04 started per plan.md Plan A. **Claude usage at start: weekly 75 %, session 61 %** (session resets 20:00, weekly Monday 23:00). T-00 (#13) → In Progress 18:34. | — | `dotnet` is not installed on this machine (no SDK found); Node v22.21.1, npm 10.9.4, git 2.50.1 present. |
 | 2026-12-13 18:42–19:00 | 04 Implementation | T-01 · est 45 / act 18 min · bugs found: 0 · Claude usage: 61 % → (not read). Solution + projects, health API, SPA hosting, web (React 19, TS 6.0.3, Vite 8), Vitest, Playwright smoke (2 projects, D-78 settings), build scripts, CI green (run 49137349074). | 18 min | CI run 1 failed: jsdom not hoisted in the npm workspace → lockfile regenerated. TS 7 not supported by typescript-eslint → TS 6.0.3. |
+| 2026-12-13 18:58–19:20 | 04 Implementation | T-20 · est 35 / act 22 min · bugs found: 0. ArcGIS + OSM without key verified headless (E9), licence (E10), CSP (E11); **user decision D-81**: ArcGIS, only `'wasm-unsafe-eval'`; SDK assets self-hosted; map check in E2E; ADR-02 rev 6. | 22 min (incl. ≈ 9 min waiting for the decision) | Tests for `basemap.ts` written with the code, not run red first. |
+| 2026-12-13 19:21–19:26 | 04 Implementation | T-02 · est 25 / act 5 min · bugs found: 0. Entities, DbContext, constraints, InitialCreate migration, unit of work, counter; TC-16, TC-17 on real SQLite. | 5 min | `.editorconfig` + `.gitattributes` (LF) so `dotnet format` agrees on Windows and CI. |
+| 2026-12-13 19:26–19:40 | 04 Implementation | T-03 · est 15 / act 14 min · bugs found: 0. Error envelope, security headers + CSP from map settings, Origin check, Serilog; TC-29, TC-54, TC-28 (Origin). TC-29 text aligned with D-81. | 14 min | — |
+| 2026-12-13 19:40–19:43 | 04 Implementation | T-04 · est 10 / act 3 min · bugs found: 0. Text rules, limits, password hasher (210,000 iterations); TC-01 … TC-03. | 3 min | — |
+| 2026-12-13 19:43–19:52 | 04 Implementation | T-05 · est 30 / act 9 min · bugs found: 0. DbTicketStore, cookie auth, idle check, role reload, start-up role check, CSRF filter; TC-04, TC-21, TC-26, TC-28. ADR-05 implementation notes. | 9 min | Built-in `AutoValidateAntiforgeryToken` needs MVC view services → own `CsrfFilter` over the same `IAntiforgery` service (same rules). |
