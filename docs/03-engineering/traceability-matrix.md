@@ -29,7 +29,7 @@ Feature and are not repeated per row. The **Feature gate** is defined in `test-s
 | **F-08** Interactive map | REQ-MAP-02, REQ-MAP-03, REQ-MAP-04, REQ-MAP-05 | BR-02, BR-04, BR-12, BR-23 | NFR-04, NFR-06, NFR-10 | SCR-04 · FLOW-05 | `GET /map/assets`, `GET /assets/:id/thumbnail` | T-02, T-05, T-14, T-15, T-16, T-18, T-20, T-22, T-23, T-24, T-26 | TC-08 U, TC-12 U, TC-17 U, TC-20 A, TC-21 A, TC-39 A, TC-45 A, TC-48 A, TC-49 A, TC-51 A, TC-52 A, TC-62 E, TC-63 E, TC-64 E, TC-74 M, TC-75 M, TC-89 U | 17 TCs passed with evidence; ACs verified; no open Critical/High |
 | **F-09** Dashboard | REQ-DSH-01, REQ-DSH-02, REQ-DSH-03 | BR-02, BR-04 | NFR-06 | SCR-02 · FLOW-01 landing | `GET /dashboard` | T-02, T-14, T-16, T-18, T-22, T-24 | TC-08 U, TC-12 U, TC-17 U, TC-39 A, TC-45 A, TC-48 A, TC-49 A, TC-51 A, TC-52 A, TC-63 E, TC-79 M | 11 TCs passed with evidence; ACs verified; no open Critical/High |
 | **F-10** Bilingual, Saudi context | — (delivers NFR-02, NFR-04) | — | NFR-02, NFR-03, NFR-04, NFR-09 | All screens · FLOW-08 | — (no own endpoint; applies to all) | T-08, T-15, T-20, T-22, T-25, T-27 | TC-10 U, TC-11 U, TC-14 U, TC-60 E, TC-64 E, TC-71 M, TC-72 M, TC-73 M, TC-75 M, TC-80 M | 10 TCs passed with evidence; ACs verified; no open Critical/High |
-| **F-11** Field-capture helpers (**Could**) | REQ-AST-07 AC5, REQ-MAP-01 AC3 | BR-03, BR-16 (still apply) | NFR-03 | SCR-06 (My location, camera) · FLOW-02, 03 optional steps | none new | T-29 | TC-85 M | Only if built (option O2) |
+| **F-11** Field-capture helpers (**Could**) | REQ-AST-07 AC5, REQ-MAP-01 AC3 | BR-03, BR-16 (still apply) | NFR-03 | SCR-06 (My location, camera) · FLOW-02, 03 optional steps | none new | T-29 | TC-85 M | **Deferred — out of approved scope (D-75)**; not in this delivery |
 
 
 Columns of sections 1–4: requirement → screen(s) / dialog(s) (design.md) → API endpoint(s) (technical-spec.md 3, all under `/api`) →
@@ -145,4 +145,4 @@ smoke · **M** manual · **R** release check).
 | Every BR has enforcement, task and at least one automated test | ✅ 22 / 22 |
 | Every NFR has an approach, task and at least one test | ✅ 10 / 10 |
 | Every TC listed here exists in `test-strategy.md` 10, and every task exists in `plan.md` | ✅ checked by script on 2026-12-13 |
-| Every Must Feature has REQ/NFR, screen, task and at least one test (section 0) | ✅ 10 / 10; F-11 (Could) → T-29, TC-85 |
+| Every Must Feature has REQ/NFR, screen, task and at least one test (section 0) | ✅ 10 / 10; F-11 (Could) **Deferred** (D-75) → T-29, TC-85 later |

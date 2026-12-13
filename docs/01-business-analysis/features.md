@@ -2,10 +2,10 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.0 |
+| Version | 1.1 |
 | Date | 2026-12-13 |
 | Sources | `docs/00-input/business-requirements.md`; `clarifications.md` (Q-01 … Q-23); `design.md` DQ-01 … DQ-10; `decisions-log.md`; `requirements.md` v1.4 |
-| Status | **New — pending BO review** (joint review of Phases 01–03) |
+| Status | **New — pending BO review** (joint review of Phases 01–03). v1.1 (2026-12-13): F-11 Deferred (D-75). |
 
 A **Feature** is the unit that is designed, planned, built, tested and closed. Each Feature is tracked as one GitHub
 issue; its tasks are sub-issues (CLAUDE.md, project-tracking). Requirement and AC texts live in `requirements.md`
@@ -25,7 +25,7 @@ section 5 (one place, no copies); this file links them and adds the Feature view
 | F-08 | Interactive map view | Users see where assets are and which need attention, without leaving the map | Admin, Viewer | Must | F-04, F-07 (shared filters) | Backlog |
 | F-09 | Dashboard | Management sees inventory size, composition and condition at a glance | Admin, Viewer | Must | F-04 | Backlog |
 | F-10 | Bilingual interface and Saudi context | Arabic-first staff and English users work in their language with local dates | Admin, Viewer | Must | — (applies to all) | Backlog |
-| F-11 | Field-capture helpers (camera, "My location") | Faster capture on a phone in the field | Admin | **Could** (owner: optional enhancements) | F-04, F-05 | Backlog |
+| F-11 | Field-capture helpers (camera, "My location") | Faster capture on a phone in the field | Admin | **Could** (owner: optional enhancements) | F-04, F-05 | **Deferred** — out of approved scope (D-75) |
 
 Counts: **11 Features** (10 Must, 1 Could) · **27 REQ** · **23 BR** · **10 NFR**. Every REQ and BR belongs to at least
 one Feature (sections 3 and 4).
@@ -194,7 +194,10 @@ Done (accepted). All Features stay **Backlog** until the joint review approves P
 - **Sources:** input "يدعم اللغتين العربية والإنجليزية", "موجه للاستخدام داخل المملكة العربية السعودية"; Q-17, Q-19, Q-21; DQ-01.
 
 ### F-11
-**Field-capture helpers (camera, "My location")** — **Could** (optional enhancements)
+**Field-capture helpers (camera, "My location")** — **Could** (optional enhancements) — **Deferred: out of approved
+scope** (manager's final notes, D-75, CR-04). Not built in this delivery; kept here for a later release.
+- **Prototype check:** the camera input (`accept="image/*" capture="environment"`) opened the camera on a real
+  Android phone (Chrome) — VR-03, #57, closed 2026-12-13.
 - **Goal / value:** on a phone in the field, take the photo directly with the camera and place the marker at the
   current GPS position.
 - **Roles:** Admin.

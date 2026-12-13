@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.4 |
+| Version | 1.5 |
 | Date | 2026-12-13 |
 | Sources | `docs/00-input/business-requirements.md`, `docs/01-business-analysis/clarifications.md` (Q-01 … Q-22, A-09, A-10); `docs/02-product-design/design.md` DQ-04 (v1.1), DQ-10 (v1.3); `docs/decisions-log.md` D-43, D-47 … D-49 (v1.4); `features.md` v1.0 |
 | Status | **Approved** v1.0 — Business Owner, 2026-12-10 (see section 11). **v1.4 changes (CR-01 … CR-03) pending BO confirmation in the joint review.** |
@@ -16,6 +16,7 @@
 | 1.1 | 2026-12-10 | REQ-MAP-01 AC3 changed: "My location" (GPS) is an optional enhancement (priority **Could**), and the location is picked on the map only, with no manual coordinate entry. Source: Phase 02 design question DQ-04, Business Owner decision of 2026-12-10. The rest of REQ-MAP-01 stays **Must**. |
 | 1.2 | 2026-12-10 | REQ-AST-02 AC2 reworded: the asset number is not shown on the Add form (assigned on save) and is shown read-only on the Edit form. Source: Phase 02 design review finding DR-10. This is a design change only; no business rule changed (BR-01 still applies: system-generated, unique, not editable). To be confirmed by the Business Owner in the Phase 02 review. |
 | 1.4 | 2026-12-13 | **Manager review and BO decisions of 2026-12-13.** (1) Requirements regrouped **by Feature** (F-01 … F-11, `features.md`); content of every REQ kept. (2) **CR-01:** NFR-05 corrected to "50 user accounts and 10,000 assets as initial volume" — the condition "up to 50 users online at the same time" had no source and is removed. (3) **CR-02:** camera capture (REQ-AST-07 AC5) marked **Could**; "My location" (REQ-MAP-01 AC3) already Could (DQ-04); both grouped in Feature F-11. (4) **CR-03:** new business rule **BR-23** (Arabic search ignores letter variants and diacritics; stored data unchanged; BO decision TQ-11) with REQ-AST-08 AC7–AC8. (5) Boundary-value ACs added from approved limits: REQ-USR-03 AC6, REQ-AST-01 AC6, REQ-AST-03 AC5, REQ-AST-07 AC6, REQ-AST-09 AC5, REQ-CAT-02 AC4, REQ-MAP-06 AC9. (6) New section 7a: business audit trail vs technical and security logs. (7) New section 12: change management and CR register. (8) New open question Q-23 (tatweel). Coverage appendix now maps input → Feature → REQ/BR/NFR. |
+| 1.5 | 2026-12-13 | **CR-04 (manager's final notes, D-75):** F-11 (REQ-AST-07 AC5, REQ-MAP-01 AC3) is **out of approved scope — Deferred**. The acceptance criteria stay here, marked Deferred, for a later release; nothing else changes. |
 | 1.3 | 2026-12-10 | New business rule BR-22: usernames are case-insensitive (Admin, admin and ADMIN are the same username); uniqueness ignores letter case on create and edit; login accepts any letter case; passwords stay case-sensitive. Acceptance criteria updated: REQ-USR-01 (AC6, AC7), REQ-USR-03 (AC2), REQ-USR-04 (AC5, AC7). Data model 4.3 updated. Source: Phase 02 design question DQ-10 (from design review DR-14), **Business Owner decision** of 2026-12-10. |
 
 ---
@@ -362,7 +363,7 @@ No separate functional REQ: this Feature delivers **NFR-02** (Arabic default, En
 the device — DQ-01) and **NFR-04** (map start view on Saudi Arabia, Gregorian DD/MM/YYYY, Asia/Riyadh) on every screen.
 Acceptance criteria: `features.md` F-10. Related: REQ-USR-01 AC2 (first visit in Arabic).
 
-### 5.11 F-11 — Field-capture helpers (Could — optional enhancements)
+### 5.11 F-11 — Field-capture helpers (Could — optional enhancements) — **Deferred, out of approved scope (CR-04, D-75)**
 Groups the optional mobile helpers the owner called enhancements: **REQ-AST-07 AC5** (take the photo with the phone
 camera, CR-02) and **REQ-MAP-01 AC3** ("My location" GPS button, DQ-04). Both are **Could**: the Must Features F-04
 and F-05 are complete without them (map picking and file choice always work).
@@ -522,6 +523,7 @@ the next release's notes.
 | CR-01 | 2026-12-13 | Manager review (via user, D-47) | NFR-05 = "50 user accounts and 10,000 assets as initial volume"; remove "50 users online at the same time" (no source) | requirements NFR-05, overview, coverage; test-strategy (Load level and TC-74 load part removed); ADR-08 (autocannon removed); tasks T-28 (load script removed); technical-spec 6.1; traceability NFR-05; technical-decisions licence table; REVIEW-GUIDE | Less work (load script removed); re-plan in Phase 03 | Implemented in documents — **BO confirmation pending** |
 | CR-02 | 2026-12-13 | Manager review (via user, D-48) | Camera capture (REQ-AST-07 AC5) = Could; with "My location" (REQ-MAP-01 AC3, already Could by DQ-04) grouped in Feature F-11 | requirements REQ-AST-07; features F-05, F-11; design.md SCR-06 image row; technical-spec BR-03 row; tasks T-29 (both helpers, Could); test-strategy TC-78 (camera removed) and TC-85 (both helpers); traceability REQ-AST-07, REQ-MAP-01 | Camera moves from Must to the Could task T-29 | Implemented in documents — **BO confirmation pending** |
 | CR-03 | 2026-12-13 | BO (TQ-11, D-43) | New BR-23: Arabic search ignores letter variants and diacritics; stored data unchanged | requirements BR-23, REQ-AST-08 AC7–AC8; features F-07, F-08; technical-spec 2.4 / 3.5 (already designed as the TQ-11 default); TC-89; traceability | None (already planned as the default in T-15) | Approved (BO) — implemented in documents; tatweel → Q-23 |
+| CR-04 | 2026-12-13 | Manager's final notes (via user, D-75) | **F-11 out of approved scope — Deferred** (camera capture REQ-AST-07 AC5, "My location" REQ-MAP-01 AC3); F-04 and F-05 stay complete without it | features F-11; requirements 5.11; plan.md (already not built); traceability F-11; test-strategy TC-85 not in this delivery; tracker #11, #54 | None (T-29 was not in Plan A) | **Decided — Deferred** |
 
 ---
 

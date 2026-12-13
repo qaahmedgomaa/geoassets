@@ -6,16 +6,17 @@
 | Reviewer | User (human visual review; REVIEW-GUIDE §7, checklist V-01 … V-11) |
 | Object | Prototype `docs/02-product-design/prototype/index.html`, gallery `#/gallery`, baselines `docs/02-product-design/screens/` |
 | Findings | VR-01 … VR-04 (below), in the user's words and classification |
+| **Result** | **Closed — all four findings closed by the user on 2026-12-13 after the re-checks (D-76)** |
 | Rule | Fixes reference the item with `Refs #N`; each item is set to **Retest**; **only the user closes it**, after the re-check passes |
 
 ## Findings
 
 | ID | User's classification | Finding (user) | Tracker | Status |
 |---|---|---|---|---|
-| VR-01 | Bug | The date-range filter (from/to) does not open the calendar. Clicking anywhere on the field must open the picker, keyboard included, AR and EN | BUG-01 · [#55](https://github.com/qaahmedgomaa/geoassets/issues/55) (+ DC-02 for the C-07 spec) | Retest |
-| VR-02 | Design change | The success notification is a full-width green bar. Fix it in the component: compact toast sized to the message, top reading-start corner (RTL/LTR), ~5 s, close button, `role="status"` / `aria-live` | DC-01 · [#56](https://github.com/qaahmedgomaa/geoassets/issues/56) | Retest |
-| VR-03 | Needs decision (not a bug yet) | "Take photo with camera" opens the file picker; on desktop this is normal and DevTools cannot test a camera. Confirm `accept="image/*" capture="environment"`; give a way to test on a real phone. F-11 scope unchanged | [#57](https://github.com/qaahmedgomaa/geoassets/issues/57) (`needs-decision`) | Retest (phone test), then user decision |
-| VR-04 | Bug (edge case) | Long text without spaces in Notes overflows horizontally in the edit form instead of wrapping. Check all text fields and detail views | BUG-02 · [#58](https://github.com/qaahmedgomaa/geoassets/issues/58) | Retest |
+| VR-01 | Bug | The date-range filter (from/to) does not open the calendar. Clicking anywhere on the field must open the picker, keyboard included, AR and EN | BUG-01 · [#55](https://github.com/qaahmedgomaa/geoassets/issues/55) (+ DC-02 for the C-07 spec) | **Closed** 14:39 (completed) |
+| VR-02 | Design change | The success notification is a full-width green bar. Fix it in the component: compact toast sized to the message, top reading-start corner (RTL/LTR), ~5 s, close button, `role="status"` / `aria-live` | DC-01 · [#56](https://github.com/qaahmedgomaa/geoassets/issues/56) (+ DC-03) | **Closed** 14:58 (completed) |
+| VR-03 | Needs decision (not a bug yet) | "Take photo with camera" opens the file picker; on desktop this is normal and DevTools cannot test a camera. Confirm `accept="image/*" capture="environment"`; give a way to test on a real phone. F-11 scope unchanged | [#57](https://github.com/qaahmedgomaa/geoassets/issues/57) (`needs-decision`) | **Closed** 14:35 (not planned) — not a bug: camera opened on a real Android phone (Chrome) |
+| VR-04 | Bug (edge case) | Long text without spaces in Notes overflows horizontally in the edit form instead of wrapping. Check all text fields and detail views | BUG-02 · [#58](https://github.com/qaahmedgomaa/geoassets/issues/58) | **Closed** 14:49 (completed) |
 
 ## Analysis and fixes
 
@@ -79,3 +80,13 @@ and list: centred on the content area (< 2 px), width ≤ 420 px, below the head
 buttons, view switch or back link (at 360 px it moves below the title / Filters rows); long message wraps; ✕ closes;
 shown at 4.7 s, gone after 5 s; `check-prototype.js` 234 checks, 0 failed.
 **Changed baselines:** `GALLERY-components_ar_360`, `_ar_1366`, `_en_360`, `_en_1366`. Tracker: #56 → Retest.
+
+## Closure (2026-12-13, D-76)
+| Item | Closed by | When | Result |
+|---|---|---|---|
+| VR-01 BUG-01 #55 | User | 14:39 | Completed |
+| VR-02 DC-01 / DC-03 #56 | User | 14:58 | Completed ("fixed") |
+| VR-03 #57 | User | 14:35 | Not planned — retest on a real Android phone, Chrome: "Take photo" opens the camera, photo shown in the preview; not a bug (DevTools device mode cannot test a camera) |
+| VR-04 BUG-02 #58 | User | 14:49 | Completed |
+
+F-11 itself is now **Deferred — out of approved scope** (D-75); the VR-03 check stays as information for a later release.

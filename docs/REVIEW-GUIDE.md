@@ -3,9 +3,9 @@
 | Item | Value |
 |---|---|
 | For | Manager / Business Owner — joint review of Phases 01, 02 and 03 (BO decision, voice message 2026-12-10, 19:30) |
-| Date | 2026-12-13 (after manager review 3: consistency sweep, closing points 1–7) |
+| Date | 2026-12-13 (after manager review 3, visual review 1 and the manager's final notes) |
 | Purpose | Where every output is, what each phase decided, and **every decision still needed**, with a proposed default |
-| Gate | **Phase 04 (Implementation) starts only when Phases 01, 02 and 03 are all marked Approved** after this review |
+| Gate | **Phase 04 (Implementation) is not approved.** It starts only after the technical discussion with a second reviewer and when Phases 01, 02 and 03 are all marked Approved (D-74) |
 
 ## How to use this guide
 1. Read the one-page summary of each phase (sections 2–4).
@@ -26,12 +26,12 @@
 |---|---|---|---|
 | 00 | Original business input (source of truth) | [`docs/00-input/business-requirements.md`](00-input/business-requirements.md) | — |
 | 01 | Clarification questions and BO answers (Q-01 … Q-23) | [`docs/01-business-analysis/clarifications.md`](01-business-analysis/clarifications.md) | Q-01 … Q-22 answered; Q-23 see the document |
-| 01 | **Feature register F-01 … F-11** (v1.0) | [`docs/01-business-analysis/features.md`](01-business-analysis/features.md) | Pending joint review |
-| 01 | Requirements specification **v1.4** (by Feature; CR-01 … CR-03; change management §12) | [`docs/01-business-analysis/requirements.md`](01-business-analysis/requirements.md) | v1.0 **Approved** (2026-12-10); v1.1 … v1.4 changes pending BO confirmation |
+| 01 | **Feature register F-01 … F-11** (v1.1; F-11 Deferred, D-75) | [`docs/01-business-analysis/features.md`](01-business-analysis/features.md) | Pending joint review |
+| 01 | Requirements specification **v1.5** (by Feature; CR-01 … CR-04; change management §12) | [`docs/01-business-analysis/requirements.md`](01-business-analysis/requirements.md) | v1.0 **Approved** (2026-12-10); v1.1 … v1.5 changes pending BO confirmation |
 | 01 | Consultative proposals PRO-01 … PRO-18 (v1.0) | [`docs/01-business-analysis/proposals.md`](01-business-analysis/proposals.md) | For the BO — not in scope until accepted |
 | 02 | Product design **v1.7** (Feature map, flows, screens, messages, design-change control, visual approval package) | [`docs/02-product-design/design.md`](02-product-design/design.md) | Complete — pending joint review |
 | 02 | Design system v1.1 (tokens, C-01 … C-37, patterns) · edge-case matrix v1.0 | [`design-system.md`](02-product-design/design-system.md) · [`edge-cases.md`](02-product-design/edge-cases.md) | Complete — pending joint review |
-| 02 | **Visual approval package** — 23 views × AR / EN × 360 / 1366 px | [`docs/02-product-design/screens/`](02-product-design/screens/) | Visual review 1 done by the user: [findings VR-01 … VR-04](reviews/visual-review-01-2026-12-13.md) in Retest; then BO approval |
+| 02 | **Visual approval package** — 23 views × AR / EN × 360 / 1366 px | [`docs/02-product-design/screens/`](02-product-design/screens/) | Visual review 1 by the user **closed** — [VR-01 … VR-04](reviews/visual-review-01-2026-12-13.md), #55 … #58 (D-76); BO visual approval in the joint review |
 | 02 | Clickable prototype + component gallery (`#/gallery`) | [`docs/02-product-design/prototype/index.html`](02-product-design/prototype/index.html) | Demo logins: `admin` / `admin1234`, `viewer` / `viewer1234` |
 | 02 | Design review findings DR-01 … DR-51 (incl. Nielsen + WCAG 2.1 AA evaluation) | [`docs/02-product-design/review-findings.md`](02-product-design/review-findings.md) | Fixed, or deferred and linked to tasks (B5, GitHub); DR-11 for the BO |
 | 02 | Automated prototype test report | [`docs/02-product-design/prototype-test-report.md`](02-product-design/prototype-test-report.md) | Retest passed |
@@ -42,9 +42,9 @@
 | 03 | Traceability matrix **v1.0** (section 0: one row per Feature) | [`docs/03-engineering/traceability-matrix.md`](03-engineering/traceability-matrix.md) | Complete — pending joint review |
 | 03 | Test strategy **v1.2** (levels on SQLite — Oracle in T-34, design rules, evidence, result values incl. Not run, task / Feature / system / release gates, bug lifecycle — bugs never closed by a commit, 83 planned TCs) | [`docs/03-engineering/test-strategy.md`](03-engineering/test-strategy.md) | Complete — pending joint review |
 | 03 | **Plan for Phases 04–06 v2.1 — Plan A: 2-day target, all Must Features** (measured estimation basis, day-by-day schedule, checkpoints, cuts that keep the gates, critical path, measures) — `tasks.md` is a pointer | [`docs/03-engineering/plan.md`](03-engineering/plan.md) | Complete — pending joint review |
-| — | Decisions and approvals log (D-01 … D-71) | [`decisions-log.md`](decisions-log.md) | Updated with every decision |
+| — | Decisions and approvals log (D-01 … D-76; **current approvals in §2**) | [`decisions-log.md`](decisions-log.md) | Updated with every decision |
 | — | Work log (what was done, time, problems; from Phase 04 also estimate vs actual, defects, AI usage %) | [`WORKLOG.md`](../WORKLOG.md) | Updated after each session |
-| — | Tracking: Issues + Project board | [Issues](https://github.com/qaahmedgomaa/geoassets/issues) · [board](https://github.com/users/qaahmedgomaa/projects/1) | 54 items, all Backlog until approval |
+| — | Tracking: Issues + Project board | [Issues](https://github.com/qaahmedgomaa/geoassets/issues) · [board](https://github.com/users/qaahmedgomaa/projects/1) | 58 items: 54 planned (Backlog until approval; F-11 #11 and T-29 #54 Deferred) + visual review 1 #55 … #58 Closed |
 | — | Working method and lifecycle rules | [`CLAUDE.md`](../CLAUDE.md), `.claude/skills/` | — |
 
 ## 2. Phase 01 — Business Analysis (one page)
@@ -57,7 +57,7 @@
   and English, desktop and mobile browsers.
 - **Roles:** **Admin** (manages assets, categories and users) and **Viewer** (read-only, incl. map and dashboard).
   No self-registration; at least one active Admin always.
-- **Content:** **11 Features** (10 Must, F-11 Could) · **27 functional requirements** (users 5, assets 9, categories 4,
+- **Content:** **11 Features** (10 Must; F-11 Could — **Deferred, out of approved scope**, D-75) · **27 functional requirements** (users 5, assets 9, categories 4,
   map 6, dashboard 3) with acceptance criteria incl. negative cases; **23 business rules** (BR-01 … BR-23); **10 non-functional requirements**
   (browsers, languages/RTL, mobile, Saudi context, capacity, performance targets, security, data protection, usability,
   map licensing).
@@ -123,7 +123,7 @@
   end of day 1 and mid-day 2 compare actual vs plan; quality is never lowered and no unverified result is recorded to
   meet the time. Measures: estimate vs actual per task, defects per phase, Claude usage % per session.
   Scope: Oracle migration set + CI job after delivery (T-34; design allows Oracle); E2E on 2 projects; clean-machine
-  check by hand; visual comparison and ArcGIS check kept; F-11 not built. **Tight:** AI speed was measured on
+  check by hand; visual comparison and ArcGIS check kept; F-11 Deferred (D-75). **Tight:** AI speed was measured on
   documents, not on compiled code — checkpoint C1 tests this early. D1 / D2 only as contingency.
 - **Test strategy v1.2:** task gate; Feature gate (all mandatory TCs **Passed** with evidence — Not run or Failed keeps the
   Feature In Test — ACs verified, Must requirements met, no open Critical/High, BO accepts); system acceptance (all Must
@@ -142,9 +142,9 @@ or until you answer.
 
 | # | Decision | Where | Proposed default | Who |
 |---|---|---|---|---|
-| A-1 | Approve **Phase 01** (features v1.0, requirements v1.4: confirm the v1.1 … v1.4 changes incl. CR-01 … CR-03) | requirements.md §11 | Approve | BO |
+| A-1 | Approve **Phase 01** (features v1.1, requirements v1.5: confirm the v1.1 … v1.5 changes incl. CR-01 … CR-04) | requirements.md §11 | Approve | BO |
 | A-2 | Approve **Phase 02** (design v1.7, design system v1.1 incl. DC-01 / DC-02, prototype, review findings) **incl. the visual approval** after the human visual review (section 7) | design.md §9, §11 | Approve | BO |
-| A-3 | Approve **Phase 03** (context, ADRs, spec v1.2, traceability v1.0, test strategy v1.2, plan v2.1, tracking) | technical-decisions.md | Approve, with the answers below | BO / M |
+| A-3 | Approve **Phase 03** (context, ADRs, spec v1.2, traceability v1.0, test strategy v1.2, plan v2.1, tracking) — **after the second-reviewer technical discussion** (D-74) | technical-decisions.md | Approve, with the answers below | BO / M |
 | A-4 | **DR-10:** asset number not shown on the Add form, read-only on Edit (requirements v1.2) | requirements.md v1.2 | Accept | BO |
 | A-5 | **DR-11:** asset name has no minimum length (1 character accepted) | design.md §9 | Accept (rule BR-13 unchanged) | BO |
 
@@ -255,11 +255,11 @@ Automated checks do not replace this review: the design and the user experience 
 | V-07 | Forms: required marks, errors next to the field, counters, unsaved-changes dialog |
 | V-08 | Keyboard: visible focus on every control; dialogs keep focus; Esc closes |
 | V-09 | Gallery: every component state is consistent with the screens (same buttons, fields, badges) |
-| V-10 | F-11 controls carry the "Could" tag and can be removed without changing the screen |
+| V-10 | F-11 controls carry the "Could" tag and can be removed without changing the screen (F-11 now Deferred, D-75) |
 | V-11 | Overall look: balanced, consistent spacing and sizes, comfortable on a phone |
 
 **Result of visual review 1 (2026-12-13):** [VR-01 … VR-04](reviews/visual-review-01-2026-12-13.md) — tracker
-#55 … #58, all **Retest**; the user closes them after the re-check.
+#55 … #58 — **all closed by the user** after the re-checks (D-76); VR-03 was not a bug (camera works on a real phone).
 
 **Record the result:** each finding as a DR-NN row in
 [`review-findings.md`](02-product-design/review-findings.md) (Enhancement / Defect, severity); then the **visual approval**

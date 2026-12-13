@@ -2,10 +2,10 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.3 |
-| Date | 2026-12-13 (v1.1: Batch 2, D-50 … D-51; v1.2: Batch 3, D-52 … D-57; v1.3: Batch 3 review + Batch 4, D-58 … D-65; then D-66 … D-71) |
+| Version | 1.4 |
+| Date | 2026-12-13 (v1.1: Batch 2, D-50 … D-51; v1.2: Batch 3, D-52 … D-57; v1.3: Batch 3 review + Batch 4, D-58 … D-65; then D-66 … D-73; v1.4: manager's final notes, D-74 … D-76, approvals updated) |
 | Purpose | One place for every **business, design and scope decision and every approval**: who, when, what, where it is applied. Technical decisions are ADRs in `docs/decisions/`; this log only points to them. |
-| Sources | `clarifications.md` (Q-01 … Q-22, A-09, A-10), `design.md` section 3 (DQ-01 … DQ-10) and section 9, `requirements.md` section 11, `technical-decisions.md` section 4 (TQ), `WORKLOG.md`, messages relayed by the user |
+| Sources | `clarifications.md` (Q-01 … Q-23, A-09, A-10), `design.md` section 3 (DQ-01 … DQ-10) and section 9, `requirements.md` section 11, `technical-decisions.md` section 4 (TQ), `docs/reviews/` (manager reviews 1–3, visual review 1), GitHub issues, `WORKLOG.md`, messages relayed by the user |
 
 **Note on sources.** No e-mail or message text is stored in the repository. Each entry below is taken from the
 document where the answer was recorded at the time (BO answers are kept verbatim in Arabic there). If the original
@@ -91,17 +91,22 @@ Type: **B** business rule / scope · **D** design · **P** priority · **A** app
 | D-71 | 2026-12-13 | U | P | Closing point 2 (visual approval) is the **user's human visual review**; the AI only prepared the package (how to open the prototype and gallery, screenshots, checklist V-01 … V-11). Visual approval by the BO then recorded here before Phase 04. | User message 2026-12-13 | REVIEW-GUIDE §7 |
 | D-72 | 2026-12-13 | U | D | **User's visual review 1 (closing point 2):** VR-01 → BUG-01 (#55) and design change DC-02 (C-07 calendar picker); VR-02 → **DC-01** (#56, C-21 toast: compact, reading-start corner, ~5 s, close button, live region) — both requested by the user, **visible changes → BO approval in the joint review**; VR-03 → camera input `accept="image/*" capture="environment"` and a real-phone test route, **decision pending with the user, F-11 scope unchanged** (#57); VR-04 → BUG-02 (#58, long text / textarea resize). All set to **Retest**; the user closes them after the re-check. 12 baselines re-captured. | User message 2026-12-13; `docs/reviews/visual-review-01-2026-12-13.md` | design.md v1.7 (10.1 register), design-system v1.1, prototype, `screens/` |
 | D-73 | 2026-12-13 | U | D | **DC-03 (design change on DC-01):** the success toast is placed at the **top center of the content area**, the same in Arabic and English, floating, never covering the page title or main actions; compact (fits the message, max width, long text wraps); ~5 s auto-dismiss, close button and `role="status"` kept. Linked to #56, set to Retest. | User message 2026-12-13 | design-system C-21, design 4.x / 5.9 / 10.1, prototype, gallery baselines |
+| D-74 | 2026-12-13 | M (via user) | A / PL | **Manager's final notes — no new review cycle.** Current approval state recorded in section 2. **Implementation (Phase 04) is not yet approved:** a technical discussion with a **second reviewer** is pending; Phase 04 does not start before it and before the explicit approvals of Phases 01–03. Remaining old references updated (this log, `tasks.md`, REVIEW-GUIDE). | User message 2026-12-13 (manager's final notes) | Section 2; CLAUDE.md lifecycle gate unchanged |
+| D-75 | 2026-12-13 | M (via user) | B / P | **F-11 (field-capture helpers: camera, "My location") is out of approved scope — Deferred.** Recorded as **CR-04**. Not built in this delivery; its acceptance criteria are kept, marked Deferred, for a later release. F-04 and F-05 are complete without it. Supersedes the "Could, built only if time allows" status (D-48, D-66). | User message 2026-12-13 (manager's final notes) | requirements v1.5 (5.11, CR-04); features v1.1; plan.md; traceability; tasks.md; tracker #11, #54 (label `deferred`, Planned day "Not planned") |
+| D-76 | 2026-12-13 | U | A | **Visual review 1 closed by the user** after the re-checks: VR-01 BUG-01 #55 closed 14:39 (completed); VR-03 #57 closed 14:35 (not planned — not a bug: the camera opened on a real Android phone in Chrome; DevTools cannot test a camera); VR-04 BUG-02 #58 closed 14:49 (completed); VR-02 DC-01 / DC-03 #56 closed 14:58 (completed). Supersedes the "Retest" status in D-72 / D-73. DC-01 … DC-03 are visible changes: the BO sees them in the joint review. | GitHub issues #55 … #58 (closed by the user) | visual-review-01; REVIEW-RESPONSE; REVIEW-GUIDE; design.md 10.1; board status Closed |
 
-## 2. Approvals — current state
+## 2. Approvals — current state (2026-12-13, after the manager's final notes, D-74)
 
-| Item | Status | Approved by / date | Pending |
+| Item | Status | Approved / decided by, date | Pending |
 |---|---|---|---|
-| Phase 01 — requirements.md | Approved v1.0 (D-27); v1.1 (DQ-04) and v1.3 (DQ-10) are BO decisions | BO, 2026-12-10 | v1.2 (DR-10) and **v1.4 (CR-01, CR-02, CR-03, features, Could marks)** — BO confirmation in the joint review |
-| Phase 01 — features.md, proposals.md | New (v1.0) | — | Joint review (BO) |
-| Phase 02 — design.md v1.6, design-system.md, edge-cases.md, prototype + gallery | Complete — pending joint review | Design enhancements DR-26/27/31/35/40: user, 2026-12-13 (D-55) | Joint review (BO): **visual approval** of `screens/` with the delivery (D-54); **DQ-11** sent, default applied (D-53); DR-11 observation |
-| Phase 03 plan — visual comparison | **Decided** (D-52) | User, 2026-12-13 | — (in T-27) |
-| Phase 03 — context, ADRs, spec (Batch 3 Steps 0–2) | Complete — **pending user review**, then joint review | D-46 decisions recorded (D-56) | User: confirm ADR-05/06/08, decide ADR-12/13/14, P-13 … P-19; TQ-13, TQ-14 to the BO; TQ-15 to the dev team; Step 3 (re-plan) next |
-| Change requests CR-01 … CR-03 | See requirements.md section 12 | CR-03: BO (D-43) | CR-01, CR-02: BO confirmation |
+| Phase 01 — requirements.md | **Approved v1.0** (D-27); v1.1 (DQ-04) and v1.3 (DQ-10) are BO decisions; CR-03 BO (D-43) | BO, 2026-12-10 / 2026-12-13 | v1.2 (DR-10), v1.4 (CR-01, CR-02, by-Feature structure) and v1.5 (CR-04, F-11 Deferred) — **BO confirmation in the joint review** |
+| Phase 01 — features.md v1.1, proposals.md v1.0 | Complete — not approved | — | Joint review (BO) |
+| Phase 02 — design.md v1.7, design-system.md v1.1, edge-cases.md, prototype + gallery, `screens/` | Complete — not approved | User: design enhancements (D-55); **user's visual review 1 done and all findings closed** (D-76); DC-01 … DC-03 decided by the user (D-72, D-73) | **BO approval incl. visual approval** in the joint review (D-54); DQ-11 (default applied, D-53); DR-11 observation |
+| Phase 03 — context, ADR-01 … ADR-14, technical-spec v1.2, traceability v1.0, test-strategy v1.2, plan v2.1, tracking | Complete — not approved | **User's technical decisions:** D-46, D-58 … D-61, D-66, D-67 (Plan A), D-70 (review 3 rules); manager reviews 1–3 answered (REVIEW-RESPONSE) — **no new review cycle** (D-74) | **Technical discussion with a second reviewer**; then joint approval (BO / M). TQ-13, TQ-14 (BO), TQ-15 (dev team) open with defaults |
+| **Phase 04 — Implementation** | **Not approved — must not start** | — | Second-reviewer technical discussion (D-74) **and** explicit approval of Phases 01, 02 and 03 recorded here |
+| F-11 field-capture helpers | **Deferred — out of approved scope** (CR-04) | Manager, 2026-12-13 (D-75) | Later release, by a new decision |
+| Change requests | CR-03 decided (BO, D-43); CR-04 decided (M, D-75) | — | CR-01, CR-02: BO confirmation |
+| Visual review 1 (VR-01 … VR-04, #55 … #58) | **Closed** by the user | User, 2026-12-13 (D-76) | — |
 
 ## 3. How to add an entry
 New row with the next `D-NN`: date (and time if known), who decided, type, the decision in one or two sentences,

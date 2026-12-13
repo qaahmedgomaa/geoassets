@@ -61,7 +61,7 @@ pre-ordered cuts** that keep every Must Feature and every quality gate (section 
 | O4 E2E projects | **2 projects:** 360 px AR, 1366 px EN | 360 EN and 1366 AR checked by hand (T-43) |
 | O5 Clean-machine check | **By hand** on one other Windows PC (T-32, TC-90) | Not repeated automatically per release |
 | O6 ArcGIS check | **Kept** (T-20, time-boxed: if OSM without a key is not proven within the task, Leaflet — D-61) | — |
-| F-11 (Could) | **Not built** (T-29 dropped) | No "My location" / camera button |
+| F-11 (Could) | **Not built — Deferred, out of approved scope (D-75, CR-04)**; T-29 not planned | No "My location" / camera button |
 | All Must Features F-01 … F-10 | **Kept** | — |
 
 ## 4. Day-by-day schedule (one developer + AI, computed)
