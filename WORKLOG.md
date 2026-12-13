@@ -3,10 +3,10 @@
 ## Resume point (kept current — updated at the end of every task)
 | Item | Value |
 |---|---|
-| Updated | 2026-12-13 18:55 |
-| Current task | **T-01** (#14) — In Progress since 18:42: solution + projects scaffolded (`GeoAssets.sln`, `global.json` SDK 10.0.405, `Directory.Build.props`, `Directory.Packages.props`); not yet committed |
-| Next step | Write the health API test (tests first), `Program.cs` + SPA fallback, `web/` (Vite + React + TS 6.0.3, ESLint, Vitest), `tests/e2e` (Playwright, D-78 settings), `scripts/build.ps1` / `build.sh`, `.github/workflows/ci.yml`; then T-20 |
-| Plan order to Checkpoint 1 | T-00 ✔ (In Review) → T-01 → T-20 → T-02 → T-03 → T-04 → T-05 → T-06 → T-07 → T-11 → T-13 → **C1 report** |
+| Updated | 2026-12-13 19:01 |
+| Current task | **T-20** (#15) — In Progress since 18:58: `@arcgis/core` 5.2.13 installed in `web`; checking OSM tiles without a key (E9), CSP needs (E11), licence (E10: Esri MLA, from the package's LICENSE.md) |
+| Next step | Build `web/src/map/` (AssetMap interface, basemap config + TC-18 unit test, ArcGIS implementation), run a headless check page under a strict CSP, record the engine in ADR-02; then T-02 |
+| Plan order to Checkpoint 1 | T-00 ✔ → T-01 ✔ (both In Review) → T-20 → T-02 → T-03 → T-04 → T-05 → T-06 → T-07 → T-11 → T-13 → **C1 report** |
 | Tool notes | `dotnet` is in `C:\Program Files\dotnet` (add to PATH in Git Bash); board fields set with `gh project item-edit` (Status "In Progress" / "In Review"; Done only after the user's review) |
 
 ## Log
@@ -61,3 +61,4 @@ Total active time on 2026-12-10: about 5h 15m (plus waiting for Business Owner r
 | 2026-12-13 | 01–03 (manager's final notes, re-check) | Re-checked the final notes: F-11 Deferred (D-75), VR-01 … VR-04 closure (D-76, issues #55 … #58 closed) and tasks.md were already done. Fixed: manager's approval of implementation and testing + "inform for review" (D-79) in decisions-log §2 (Phase 04 and new Phase 05 row); stale references in REVIEW-GUIDE (gate line, A-3 test strategy v1.3 / second reviewer done, A-2 DC-01 … DC-03) and REVIEW-RESPONSE (status, FN 1). | ≈ 10 min (AI-assisted) | None. |
 | 2026-12-13 | 01–03 approval (D-80) | Manager (= BO of this assignment) instruction to start implementation and testing recorded as the explicit approval of Phases 01, 02 and 03 (incl. visual approval, plan, tracking): decisions-log D-80 and §2; status lines of all Phase 01–03 documents and ADRs; REVIEW-GUIDE. | ≈ 10 min (AI-assisted) | None. |
 | 2026-12-13 18:34 | **04 Implementation — START (clock started)** | Phase 04 started per plan.md Plan A. **Claude usage at start: weekly 75 %, session 61 %** (session resets 20:00, weekly Monday 23:00). T-00 (#13) → In Progress 18:34. | — | `dotnet` is not installed on this machine (no SDK found); Node v22.21.1, npm 10.9.4, git 2.50.1 present. |
+| 2026-12-13 18:42–19:00 | 04 Implementation | T-01 · est 45 / act 18 min · bugs found: 0 · Claude usage: 61 % → (not read). Solution + projects, health API, SPA hosting, web (React 19, TS 6.0.3, Vite 8), Vitest, Playwright smoke (2 projects, D-78 settings), build scripts, CI green (run 49137349074). | 18 min | CI run 1 failed: jsdom not hoisted in the npm workspace → lockfile regenerated. TS 7 not supported by typescript-eslint → TS 6.0.3. |
