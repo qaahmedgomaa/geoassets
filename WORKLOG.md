@@ -16,7 +16,7 @@ reached the repository); a defect found after commit is filed as `BUG-NN` with e
 | Phase | Found how | Count | Items |
 |---|---|---|---|
 | 04 Implementation | Unit / API test, before commit | 1 | T-06: session key reused when signing in after sign-out in the same request (session fixation), caught by TC-25, fixed in T-06 |
-| 04 Implementation | Filed bugs (after commit) | 0 | — |
+| 04 Implementation | Filed bugs (after commit) | 1 | **BUG-01** #60 (Medium, P2 proposed): invalid request body → ASP.NET ProblemDetails instead of the error envelope; found by a manual check at C1 (T-03 area); status New, not fixed |
 | 05 Testing & QA | Filed bugs | 0 | — |
 | 06 Release | Filed bugs | 0 | — |
 
@@ -85,3 +85,4 @@ Total active time on 2026-12-10: about 5h 15m (plus waiting for Business Owner r
 | 2026-12-13 20:11–20:15 | 04 Implementation | T-11 · est 10 / act 4 min · bugs found: 0. Categories API; TC-35 … TC-37. TC-36 "asset details" part → T-16. | 4 min | — |
 | 2026-12-13 20:16–20:21 | 04 Implementation | T-13 · est 10 / act 5 min · bugs found: 0. NtsBoundary + geoBoundaries SAU ADM0 (ODbL); TC-05, TC-06. | 5 min | First Jeddah test point was 70 m in the sea (polygon follows the coastline) → R-04 / TQ-02 note in ADR-03. |
 | 2026-12-13 20:28 | 04 Implementation | **Checkpoint 1.** 11 / 11 tasks In Review; actual 102 min task time (107 min wall clock 18:34 → 20:21) vs 240 planned. Tests: 117 .NET + 8 Vitest + 6 E2E passed, 0 failed; not run yet: TC-36 asset-details part and Amman API test (T-16). Bugs open: 0. | — | **Usage at C1: weekly 82 %, session 11 %** (user, 20:3x; session reset at 20:00). |
+| 2026-12-13 20:35–20:50 | 04 Implementation | C1 follow-up: usage logged, defect metrics, TQ-02 Open for the BO, review brief. Hand check of the API (curl) found **BUG-01** #60 → filed with request / response evidence. | 15 min | Test gap: TC-54 did not cover invalid request bodies. |
