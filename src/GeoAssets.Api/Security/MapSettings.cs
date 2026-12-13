@@ -12,6 +12,9 @@ public sealed class MapSettings
     public string? TileUrl { get; set; }
     public string? Attribution { get; set; }
 
+    /// <summary>Secret: developer user-secrets / server environment only, never in a package (D-61).</summary>
+    public string? EsriApiKey { get; set; }
+
     /// <summary>Hosts the browser must reach for this basemap (used by the CSP).</summary>
     public IReadOnlyList<string> TileHosts() => Basemap switch
     {

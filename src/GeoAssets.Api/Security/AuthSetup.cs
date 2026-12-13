@@ -4,6 +4,7 @@ using System.Security.Claims;
 using GeoAssets.Api.Errors;
 using GeoAssets.Data;
 using GeoAssets.Data.Security;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.DataProtection;
@@ -15,6 +16,13 @@ namespace GeoAssets.Api.Security;
 public static class AuthSetup
 {
     public const string CookieName = "ga_sid";
+
+    /// <summary>
+    /// Second cookie handler used only to sign in at login. ASP.NET Core keeps the session key of the request's own
+    /// handler after sign-out and would reuse it at sign-in; a separate handler always stores a NEW key (no fixation).
+    /// Both handlers read and write the same cookie format.
+    /// </summary>
+    public const string LoginScheme = "Cookies.Login";
     public const string CsrfHeader = "X-CSRF-TOKEN";
 
     public static IServiceCollection AddGeoAssetsAuth(this IServiceCollection services, IConfiguration config, string dataDir)
@@ -29,10 +37,14 @@ public static class AuthSetup
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) keys.ProtectKeysWithDpapi();
 
         services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-            .AddCookie(CookieAuthenticationDefaults.AuthenticationScheme, _ => { });
-        services.AddOptions<CookieAuthenticationOptions>(CookieAuthenticationDefaults.AuthenticationScheme)
-            .Configure<DbTicketStore>((o, store) =>
+            .AddCookie(CookieAuthenticationDefaults.AuthenticationScheme, _ => { })
+            .AddCookie(LoginScheme, _ => { });
+        foreach (var scheme in new[] { CookieAuthenticationDefaults.AuthenticationScheme, LoginScheme })
+        {
+            services.AddOptions<CookieAuthenticationOptions>(scheme)
+            .Configure<DbTicketStore, IDataProtectionProvider>((o, store, dp) =>
             {
+                o.TicketDataFormat = new TicketDataFormat(dp.CreateProtector("GeoAssets.SessionCookie.v1"));
                 o.Cookie.Name = CookieName;
                 o.Cookie.HttpOnly = true;
                 o.Cookie.SameSite = SameSiteMode.Lax;
@@ -47,6 +59,7 @@ public static class AuthSetup
                     OnRedirectToAccessDenied = c => ErrorEnvelope.WriteAsync(c.HttpContext, StatusCodes.Status403Forbidden, new { type = "forbidden", code = "MSG-17" }),
                 };
             });
+        }
 
         // A forgotten attribute is never public (fallback = authenticated user); the start-up check also refuses it (TC-21).
         services.AddAuthorizationBuilder()

@@ -1,9 +1,14 @@
 // GeoAssets API host: one process serves the API (/api/*) and the built React app (wwwroot) — ADR-01, ADR-13.
 using System.Text.Json.Serialization;
+using GeoAssets.Api;
 using GeoAssets.Api.Errors;
 using GeoAssets.Api.Middleware;
 using GeoAssets.Api.Security;
+using GeoAssets.Application.Abstractions;
+using GeoAssets.Application.Services;
 using GeoAssets.Data;
+using GeoAssets.Data.Repositories;
+using GeoAssets.Data.Security;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
 using Serilog.Events;
@@ -35,19 +40,34 @@ var connection = (builder.Configuration.GetConnectionString("GeoAssets") ?? "Dat
 builder.Services.AddDbContext<GeoAssetsDbContext>(o => o.UseGeoAssetsSqlite(connection));
 
 builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<IPasswordHasher, IdentityPasswordHasher>();
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+builder.Services.AddScoped<ICounterRepository, CounterRepository>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<AuthService>();
 builder.Services.AddGeoAssetsAuth(builder.Configuration, dataDir);
 
 builder.Services.AddControllers(o =>
     {
         o.Filters.Add<CsrfFilter>(); // every POST/PUT/PATCH/DELETE (ADR-05)
     })
-    .AddJsonOptions(o => o.JsonSerializerOptions.UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow); // no mass assignment
+    .AddJsonOptions(o =>
+    {
+        o.JsonSerializerOptions.UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow; // no mass assignment
+        o.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
+    });
 
 var app = builder.Build();
 
 await using (var scope = app.Services.CreateAsyncScope())
 {
     await scope.ServiceProvider.GetRequiredService<GeoAssetsDbContext>().Database.MigrateAsync(); // SQLite (dev/demo)
+}
+
+// `dotnet run -- setup`: creates the database and the first Admin, then exits (ADR-09).
+if (args.Length > 0 && args[0] == "setup")
+{
+    return await SetupCommand.RunAsync(app.Services);
 }
 
 app.UseMiddleware<SecurityHeadersMiddleware>();
@@ -68,6 +88,7 @@ app.MapFallbackToFile("index.html").AllowAnonymous();
 EndpointRoleCheck.Verify(((IEndpointRouteBuilder)app).DataSources.SelectMany(d => d.Endpoints)); // TC-21
 
 await app.RunAsync();
+return 0;
 
 /// <summary>Entry point; public so the API tests can host it with WebApplicationFactory.</summary>
 public partial class Program;
