@@ -65,8 +65,8 @@ Rules:
 - One **GitHub Project** (board + table) with fields Status, Type, Feature, Priority, Severity, Estimate (h),
   Actual (h), Planned day. Commits and PRs reference issues (`Refs #N`, `Closes #N`).
 - Statuses and definitions of done: see the `project-tracking` skill.
-- The GitHub CLI `gh` is **not installed** on the development machine (checked 2026-12-10); issues, labels and the
-  Project are created by hand or after `gh` is installed.
+- The GitHub CLI `gh` is installed and authenticated (2026-12-13). Issues, sub-issues, dependencies and the Project
+  "GeoAssets" (https://github.com/users/qaahmedgomaa/projects/1) are created by `scripts/tracking/create-issues.ps1`.
 
 ## Project facts and decisions (summary — details in `docs/`)
 - Scale (input): 50 user accounts and 10,000 assets as **initial volume** (NFR-05). No concurrent-users figure exists

@@ -14,6 +14,11 @@
 4. Tell the team the result: approval (or changes) per phase and the answers in section 5. The team records them in the
    documents; nobody else marks a phase Approved.
 
+## 0. Manager's reviews and tracking
+- **Response to both manager reviews, comment by comment:** [REVIEW-RESPONSE.md](REVIEW-RESPONSE.md) (original texts in [`reviews/`](reviews/))
+- **Project board:** https://github.com/users/qaahmedgomaa/projects/1 · **Issues:** https://github.com/qaahmedgomaa/geoassets/issues
+  (Features with tasks as sub-issues, "blocked by" dependencies, all Backlog until approval)
+
 ## 1. Where everything is
 
 | Phase | Output | Path | Status today |

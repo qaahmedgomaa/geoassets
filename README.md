@@ -2,6 +2,13 @@
 Geographic asset management system — AI-assisted full-lifecycle training project.
 See `CLAUDE.md` for the working methodology and `docs/` for phase outputs.
 
+> **Manager:** response to both reviews, comment by comment → **[docs/REVIEW-RESPONSE.md](docs/REVIEW-RESPONSE.md)**
+
+## Project tracking
+- **Project board:** https://github.com/users/qaahmedgomaa/projects/1 (fields Status, Item type, Feature, Priority, Severity, Estimate (min), Actual (min), Planned day; everything **Backlog** until the joint review approves Phases 01–03)
+- **Issues:** https://github.com/qaahmedgomaa/geoassets/issues — one issue per Feature (`type:feature`), its tasks as **sub-issues** (`type:task`) with "blocked by" dependencies; bugs and change requests through the issue forms
+- Created by [`scripts/tracking/create-issues.ps1`](scripts/tracking/create-issues.ps1) (re-runnable; skips what exists)
+
 ## Run in 2 minutes
 
 > **Status:** planned in Phase 03 (ADR-09). Path (a) works from the first GitHub Release (Phase 06); path (b) works once
