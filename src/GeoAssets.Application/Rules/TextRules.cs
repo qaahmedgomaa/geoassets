@@ -35,4 +35,40 @@ public static class TextRules
 
     /// <summary>Category name key for uniqueness per language (BR-15): same rule as usernames ("trees" = "Trees").</summary>
     public static string NameKey(string name) => UsernameKey(name);
+
+    /// <summary>
+    /// Search key for asset names and the search text (BR-23, TQ-11): trimmed, NFKC, lower case (invariant),
+    /// Arabic diacritics and tatweel removed (tatweel: Q-23 proposed default), أ إ آ ٱ → ا, ة → ه, ى → ي,
+    /// spaces collapsed. Used for search only; the stored name is unchanged.
+    /// </summary>
+    public static string SearchKey(string text)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        var source = text.Trim().Normalize(NormalizationForm.FormKC);
+        var sb = new StringBuilder(source.Length);
+        var space = false;
+        foreach (var ch in source)
+        {
+            if (IsArabicMark(ch) || ch == '\u0640') continue;           // diacritics, Quranic marks, tatweel
+            var c = ch switch
+            {
+                '\u0623' or '\u0625' or '\u0622' or '\u0671' => '\u0627', // أ إ آ ٱ → ا
+                '\u0629' => '\u0647',                                       // ة → ه
+                '\u0649' => '\u064A',                                       // ى → ي
+                _ => char.ToLowerInvariant(ch),
+            };
+            if (char.IsWhiteSpace(c))
+            {
+                if (!space) sb.Append(' ');
+                space = true;
+                continue;
+            }
+            space = false;
+            sb.Append(c);
+        }
+        return sb.ToString();
+    }
+
+    private static bool IsArabicMark(char c) =>
+        c is >= '\u064B' and <= '\u065F' or '\u0670' or >= '\u06D6' and <= '\u06ED' or >= '\u0610' and <= '\u061A';
 }
