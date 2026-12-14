@@ -9,7 +9,7 @@ test('built app loads the login route without console errors', async ({ page }) 
 
   const response = await page.goto('/login');
   expect(response?.status()).toBe(200);
-  await expect(page.getByTestId('app-root')).toBeVisible();
+  await expect(page.getByRole('main')).toBeVisible(); // T-08 app frame
   expect(errors).toEqual([]);
 });
 

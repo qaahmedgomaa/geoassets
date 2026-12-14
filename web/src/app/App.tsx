@@ -1,8 +1,15 @@
-// T-01 placeholder: proves the build and hosting chain. The real shell, routes and login screen come in T-08 / T-09.
+import { BrowserRouter } from 'react-router';
+import '../i18n';
+import { AppFrame } from './AppFrame';
+import { AppRoutes } from './routes';
+
+// App shell (technical-spec 1.6): router, i18n, frame. The session provider and login screen come in T-09.
 export function App() {
   return (
-    <main data-testid="app-root">
-      <h1>GeoAssets</h1>
-    </main>
+    <BrowserRouter>
+      <AppFrame user={null}>
+        <AppRoutes />
+      </AppFrame>
+    </BrowserRouter>
   );
 }

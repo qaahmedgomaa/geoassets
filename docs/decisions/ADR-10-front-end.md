@@ -74,7 +74,7 @@
 | Library | Use | Licence |
 |---|---|---|
 | React, React DOM | UI | MIT (verified 2026-12-13) |
-| React Router | Routing | MIT (checked at pinning) |
+| React Router (`react-router` 7.18.7) | Routing | MIT (verified 2026-12-14: npm registry licence field and LICENSE.md in the package). 8.x needs Node ≥ 22.22; the project pins Node 22.21.1, so 7.x |
 | TypeScript | Types, type check | Apache-2.0 (verified 2026-12-13) |
 | Vite, @vitejs/plugin-react | Dev server, build | MIT (checked at pinning) |
 | typescript-eslint, ESLint, eslint-plugin-react-hooks | Lint | MIT (checked at pinning) |

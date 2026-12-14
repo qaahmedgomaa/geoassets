@@ -102,7 +102,7 @@ Real map tiles are not known yet: marker and legend contrast on the chosen base 
 ### 2.5 Typography
 | Token | Value | Use |
 |---|---|---|
-| `font-family-base` | `"Noto Sans Arabic", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif` | One family for Arabic and Latin. **Candidates only**: final font and its licence are chosen and verified in Phase 03 / T-08 (E-06, DR-47) — licences `UNVERIFIED` here. |
+| `font-family-base` | `"Noto Sans Arabic", "Noto Sans", "Segoe UI", Tahoma, Arial, sans-serif` | One family for Arabic and Latin. **Chosen in T-08 (DR-47, 2026-12-14):** Noto Sans Arabic + Noto Sans, SIL OFL 1.1, self-hosted (ADR-07); the others are fallbacks only. |
 | `font-size-xs` | 12 px | Prototype notes, Could tag only — never for content users must read |
 | `font-size-sm` | 14 px | Hints, table header, counters, badges, field errors |
 | `font-size-md` | 16 px | Body text, inputs, buttons (mobile and desktop) |

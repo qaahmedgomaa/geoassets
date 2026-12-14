@@ -1,0 +1,112 @@
+/* Base styles and app frame: design-system.md sections 2-3 and the approved prototype (classes kept: .btn, .card,
+   .topbar, .side, .backdrop, .banner, .err, .hint, .skip). Tokens only; no inline styles (CSP style-src 'self'). */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+button, input, select, textarea { font: inherit; }
+a { color: var(--color-primary); }
+:focus-visible { outline: var(--size-focus-ring) solid var(--color-focus); outline-offset: 2px; } /* DR-24 */
+h1 { font-size: var(--font-size-xl); margin: 0 0 var(--space-4); }
+h2 { font-size: var(--font-size-lg); margin: 0 0 var(--space-3); }
+
+/* DR-02: user-entered text wraps and never widens the page */
+bdi, td, dd, dt, h1, h2, h3, .banner, .err, .hint, label, .card p, li { overflow-wrap: anywhere; }
+
+/* C-25 SkipLink (DR-28) */
+.skip {
+  position: absolute; inset-inline-start: var(--space-2); top: -60px; z-index: 50;
+  background: var(--color-surface); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md);
+}
+.skip:focus { top: var(--space-2); }
+
+/* C-01 Button, C-02 IconButton */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; /* DR-05 centred */
+  min-height: var(--size-touch); padding: 0 var(--space-4); border-radius: var(--radius-md);
+  border: 1px solid var(--color-primary); background: var(--color-surface); color: var(--color-primary);
+  cursor: pointer; text-decoration: none; line-height: 1.2;
+  transition: background-color var(--motion-fast);
+}
+.btn:hover { background: var(--color-primary-subtle); }
+.btn.primary { background: var(--color-primary); color: var(--color-on-primary); }
+.btn.primary:hover { background: var(--color-primary-hover); }
+.btn.danger { background: var(--color-danger); border-color: var(--color-danger); color: var(--color-on-primary); }
+.btn.danger:hover { background: var(--color-danger-hover); }
+.btn.link { border: none; background: none; text-decoration: underline; padding: 0 var(--space-1); }
+.btn.link:hover { background: none; color: var(--color-primary-hover); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn[aria-busy='true'] { cursor: progress; opacity: .8; }
+.btn[aria-busy='true']::before {
+  content: ''; width: 14px; height: 14px; border: 2px solid currentColor; border-inline-end-color: transparent;
+  border-radius: 50%; animation: spin .8s linear infinite;
+}
+.btn.icon { min-width: var(--size-touch); padding: 0; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* C-14 Card, C-22 Banner, C-23 FieldError, hints */
+.card {
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+  padding: var(--space-4); margin-bottom: var(--space-4); min-width: 0;
+}
+.banner { border-radius: var(--radius-md); padding: var(--space-3); margin-bottom: var(--space-3); }
+.banner.error { background: var(--color-danger-subtle); color: var(--color-danger); border: 1px solid var(--color-danger-border); }
+.banner.info { background: var(--color-info-subtle); color: var(--color-info); border: 1px solid var(--color-info-border); }
+.banner.warning { background: var(--color-warning-subtle); color: var(--color-warning); }
+.err { color: var(--color-danger); font-size: var(--font-size-sm); margin-top: var(--space-1); }
+.err::before { content: '⚠ '; }
+.hint { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+
+/* C-30 TopBar */
+.topbar {
+  display: flex; align-items: center; gap: var(--space-2); background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border); padding: var(--space-2) var(--space-4); min-height: 56px;
+  position: sticky; top: 0; z-index: var(--z-topbar);
+}
+.topbar .brand { font-weight: var(--font-weight-bold); color: var(--color-primary); flex: 1; min-width: 0; }
+.topbar .who { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+.btn.menu-btn { display: none; } /* DR-38: menu button only below 1024 px */
+
+/* C-31 SideNav / Drawer */
+.layout { display: flex; min-height: calc(100vh - 56px); }
+.side {
+  width: 220px; background: var(--color-surface); border-inline-end: 1px solid var(--color-border);
+  padding: var(--space-4) var(--space-2); flex-shrink: 0;
+}
+.side a, .side .side-action {
+  display: flex; align-items: center; min-height: var(--size-touch); padding: 0 var(--space-3);
+  border-radius: var(--radius-md); text-decoration: none; color: var(--color-text);
+}
+.side .side-action { width: 100%; border: none; background: none; cursor: pointer; text-align: start; }
+.side a:hover, .side .side-action:hover { background: var(--color-row-hover); }
+.side a[aria-current='page'] {
+  background: var(--color-primary-subtle); color: var(--color-primary); font-weight: var(--font-weight-bold);
+}
+.side .drawer-extra, .drawer-close, .backdrop { display: none; }
+.side .drawer-extra .hint { padding: 0 var(--space-3); }
+.content { flex: 1; padding: var(--space-5); min-width: 0; }
+.content:focus { outline: none; }
+
+@media (max-width: 1023px) {
+  .btn.menu-btn { display: inline-flex; }
+  .topbar .who, .topbar .lang-top, .topbar .logout-top { display: none; }
+  .side {
+    position: fixed; top: 0; bottom: 0; inset-inline-start: 0; z-index: var(--z-drawer); width: 260px;
+    transform: translateX(var(--off)); visibility: hidden;
+    transition: transform var(--motion-base) var(--motion-easing), visibility var(--motion-base);
+  }
+  html[dir='rtl'] .side { --off: 100%; }
+  html[dir='ltr'] .side { --off: -100%; }
+  .side.open { transform: none; visibility: visible; box-shadow: var(--elevation-2); }
+  .backdrop.open { display: block; position: fixed; inset: 0; background: var(--color-scrim); z-index: var(--z-backdrop); }
+  .drawer-close { display: flex; justify-content: flex-end; margin-bottom: var(--space-2); }
+  .side .drawer-extra {
+    display: block; border-top: 1px solid var(--color-border); margin-top: var(--space-3); padding-top: var(--space-3);
+  }
+  .content { padding: var(--space-4); }
+}

@@ -1,0 +1,29 @@
+/* Design tokens: design-system.md section 2. Names and values copied unchanged from the approved prototype
+   (docs/02-product-design/prototype/index.html). Only font-family-base names the chosen fonts (DR-47). */
+:root{
+  /* colour — brand and neutral */
+  --color-primary:#1F5F8B; --color-primary-hover:#174A6D; --color-primary-subtle:#E3EEF6; --color-on-primary:#FFFFFF;
+  --color-text:#1C1C1C; --color-text-secondary:#5F6368; --color-bg:#F5F6F8; --color-surface:#FFFFFF; --color-surface-muted:#EEF0F3;
+  --color-border:#D0D4DA; --color-border-control:#80868B; --color-focus:#1F5F8B; --color-row-hover:#F0F6FB;
+  --color-placeholder-bg:#E6E9ED; --color-placeholder-text:#3C4043; --color-scrim:rgba(0,0,0,.45);
+  /* colour — semantic */
+  --color-success:#1E7B34; --color-danger:#B3261E; --color-danger-hover:#8E1F18; --color-danger-subtle:#FCE8E6; --color-danger-border:#F4B4AE;
+  --color-info:#174EA6; --color-info-subtle:#E8F0FE; --color-info-border:#AECBFA; --color-warning:#6E4300; --color-warning-subtle:#FFF4E0;
+  /* colour — asset status (shape fill / text) */
+  --color-status-good:#2E7D32; --color-status-maint:#B26A00; --color-status-maint-text:#8A5300; --color-status-out:#C62828;
+  /* typography */
+  --font-family-base:"Noto Sans Arabic","Noto Sans","Segoe UI",Tahoma,Arial,sans-serif;   /* ADR-07 E-06, DR-47: self-hosted Noto (OFL-1.1) */
+  --font-size-xs:12px; --font-size-sm:14px; --font-size-md:16px; --font-size-lg:18px; --font-size-xl:22px; --font-size-xxl:32px;
+  --font-weight-regular:400; --font-weight-semibold:600; --font-weight-bold:700; --line-height-body:1.5; --line-height-tight:1.25;
+  /* spacing, radius, elevation, size */
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px;
+  --radius-sm:4px; --radius-md:6px; --radius-lg:8px; --radius-xl:12px;
+  --elevation-1:0 2px 8px rgba(0,0,0,.2); --elevation-2:0 0 16px rgba(0,0,0,.3);
+  --size-touch:44px; --size-focus-ring:3px;
+  /* z-index */
+  --z-map-popup:5; --z-toast:15; --z-topbar:20; --z-backdrop:25; --z-drawer:30; --z-dialog:40;
+  /* motion */
+  --motion-fast:120ms; --motion-base:200ms; --motion-easing:ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } } /* DR-31 */

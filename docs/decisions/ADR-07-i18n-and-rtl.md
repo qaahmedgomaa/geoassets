@@ -63,10 +63,17 @@
 - New messages added during implementation must be added to both JSON files and to design.md 4.10.
 - Map tile labels are not controlled by this catalog (ADR-02 consequence).
 
+## Implementation notes (T-08, 2026-12-14)
+- Catalog keys are the prototype keys, except the message keys: `MSG11` → `MSG-11` (and `MSG09t` → `MSG-09-title`)
+  so that the code the API returns (`"code": "MSG-11"`) is the key itself. Texts and placeholders are unchanged.
+- Texts used only by the prototype tools (control bar, component gallery, Could tag, design notes) are not copied.
+- i18next runs with `keySeparator: false` (flat keys) and `escapeValue: false`; TC-19 checks that values with HTML
+  render as text.
+
 ## Libraries (this ADR) and licences
 | Library / asset | Use | Licence |
 |---|---|---|
-| i18next | Translation core | MIT |
-| react-i18next | React binding | MIT |
+| i18next 27.2.12 | Translation core | MIT (verified 2026-12-14: npm registry licence field and the LICENSE file in the package) |
+| react-i18next 18.0.3 | React binding | MIT (verified 2026-12-14: npm registry licence field and the LICENSE file in the package) |
 | Intl (browsers), `TimeZoneInfo` / `TimeProvider` (.NET) | Dates, time zone | — (platform) |
-| Noto Sans Arabic, Noto Sans | Fonts | SIL OFL 1.1 |
+| Noto Sans Arabic, Noto Sans — via `@fontsource/noto-sans-arabic` 5.3.1 and `@fontsource/noto-sans` 5.3.1 (subsets arabic / latin, weights 400 / 600 / 700, bundled by Vite, served from our origin) | Fonts | SIL OFL 1.1 (verified 2026-12-14: npm registry licence field and the LICENSE file in the package; Noto Project Authors) — DR-47 |

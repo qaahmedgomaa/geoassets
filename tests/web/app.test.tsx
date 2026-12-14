@@ -1,9 +1,12 @@
-import { render, screen } from '@testing-library/react';
-import { expect, test } from 'vitest';
+import { cleanup, render, screen } from '@testing-library/react';
+import { afterEach, expect, test } from 'vitest';
 import { App } from '../../web/src/app/App';
 
-// T-01: the front-end test chain works (Vitest + jsdom + Testing Library).
-test('App renders its root', () => {
+afterEach(cleanup);
+
+// T-01 / T-08: the whole app renders with router, i18n and frame.
+test('App renders the frame and the skip link', () => {
   render(<App />);
-  expect(screen.getByTestId('app-root')).toBeTruthy();
+  expect(screen.getByRole('main')).toBeTruthy();
+  expect(screen.getByRole('link', { name: 'تخطي إلى المحتوى' })).toBeTruthy();
 });
