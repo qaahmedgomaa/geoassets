@@ -1,4 +1,5 @@
 using GeoAssets.Application.Abstractions;
+using GeoAssets.Application.Domain;
 using GeoAssets.Application.Services;
 using Microsoft.EntityFrameworkCore;
 
@@ -18,4 +19,21 @@ public sealed class AssetRepository(GeoAssetsDbContext db) : IAssetRepository
             .Select(a => new NearbyCandidate(a.Id, a.AssetNumber, a.Name, a.Latitude, a.Longitude))
             .ToListAsync(ct);
     }
+
+    public Task<Asset?> GetActiveAsync(int id, CancellationToken ct = default) =>
+        db.Assets.AsNoTracking().Include(a => a.Category).SingleOrDefaultAsync(a => a.Id == id && !a.IsArchived, ct);
+
+    public Task<Asset?> GetActiveForUpdateAsync(int id, CancellationToken ct = default) =>
+        db.Assets.SingleOrDefaultAsync(a => a.Id == id && !a.IsArchived, ct);
+
+    public Task<bool> CategoryExistsAsync(int categoryId, CancellationToken ct = default) =>
+        db.Categories.AnyAsync(c => c.Id == categoryId, ct);
+
+    public async Task AddAsync(Asset asset, CancellationToken ct = default)
+    {
+        db.Assets.Add(asset);
+        await db.SaveChangesAsync(ct);
+    }
+
+    public Task SaveAsync(CancellationToken ct = default) => db.SaveChangesAsync(ct);
 }
