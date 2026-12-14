@@ -8,14 +8,14 @@ import { STORAGE_KEY, setLang } from '../../../web/src/i18n';
 
 // T-08 done-when: the app frame renders in Arabic (RTL) and English (LTR). Also NFR-09 one menu, BR-12 hidden items,
 // DR-29 drawer focus, DR-51 / P-10 unknown page -> MSG-40.
-const admin: SessionUser = { fullName: 'مدير النظام', role: 'ADMIN' };
-const viewer: SessionUser = { fullName: 'Viewer One', role: 'VIEWER' };
+const admin: SessionUser = { id: 1, fullName: 'مدير النظام', role: 'ADMIN' };
+const viewer: SessionUser = { id: 2, fullName: 'Viewer One', role: 'VIEWER' };
 
-function renderFrame(user: SessionUser | null, path = '/') {
+function renderFrame(user: SessionUser, path = '/') {
   return render(
     <MemoryRouter initialEntries={[path]}>
       <AppFrame user={user} onLogout={() => {}}>
-        <AppRoutes />
+        <AppRoutes user={user} />
       </AppFrame>
     </MemoryRouter>,
   );
@@ -104,7 +104,7 @@ describe('app frame', () => {
   });
 
   test('user names are text, never HTML', async () => {
-    renderFrame({ fullName: '<img src=x onerror=alert(1)>', role: 'ADMIN' });
+    renderFrame({ id: 1, fullName: '<img src=x onerror=alert(1)>', role: 'ADMIN' });
     expect(document.querySelector('img')).toBeNull();
   });
 });

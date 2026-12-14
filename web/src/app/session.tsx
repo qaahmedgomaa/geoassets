@@ -8,6 +8,7 @@ import { authApi } from '../features/auth/api';
 export type Role = 'ADMIN' | 'VIEWER';
 
 export interface SessionUser {
+  id: number;
   fullName: string;
   role: Role;
 }
@@ -30,7 +31,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   const signedIn = useCallback((session: SessionResponse) => {
     setCsrfToken(session.csrfToken);
-    setState({ status: 'signedIn', user: { fullName: session.user.fullName, role: session.user.role } });
+    setState({ status: 'signedIn', user: { id: session.user.id, fullName: session.user.fullName, role: session.user.role } });
   }, []);
 
   useEffect(() => {

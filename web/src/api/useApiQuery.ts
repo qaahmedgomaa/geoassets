@@ -28,5 +28,8 @@ export function useApiQuery<T>(load: (signal: AbortSignal) => Promise<T>, deps: 
     setAttempt((n) => n + 1);
   }, []);
 
-  return { state, reload };
+  /** Loads again in the background: the current data stays on screen (focus is not lost after a dialog). */
+  const refresh = useCallback(() => setAttempt((n) => n + 1), []);
+
+  return { state, reload, refresh };
 }

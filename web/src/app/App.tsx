@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import '../i18n';
 import { LoadingState } from '../components/LoadingState';
+import { ToastProvider } from '../components/Toast';
 import { LoginPage } from '../features/auth/LoginPage';
 import { AppFrame } from './AppFrame';
 import { AppRoutes } from './routes';
@@ -25,9 +26,11 @@ function Shell() {
       <Route
         path="*"
         element={
-          <AppFrame user={state.user} onLogout={() => void logout()}>
-            <AppRoutes />
-          </AppFrame>
+          <ToastProvider>
+            <AppFrame user={state.user} onLogout={() => void logout()}>
+              <AppRoutes user={state.user} />
+            </AppFrame>
+          </ToastProvider>
         }
       />
     </Routes>
