@@ -13,6 +13,7 @@ import { usePageTitle } from '../../components/usePageTitle';
 import { isoToDisplay } from '../../lib/dates';
 import { activeCount, filtersQuery, readFilters, type Filters } from '../../lib/filters';
 import { assetsApi, type AssetListItem } from './api';
+import type { AssetsBackState } from './AssetDetailsPage';
 
 // SCR-03 Assets — List view (REQ-AST-03, -08, -09; DQ-02): search and filters in the URL (shared with the Map view,
 // Back works), 20 per page newest first (server), table on >= 600 px with a link on the number (DR-23), cards on
@@ -29,6 +30,9 @@ export function AssetListPage({ canAdd }: { canAdd: boolean }) {
   const categories = cats.state.status === 'success' ? cats.state.data : [];
 
   const go = (f: Filters, p = 1) => setParams(new URLSearchParams(filtersQuery(f, p)));
+  // Details: "Back to assets" (and the list after a delete) return to this list with its search and filters.
+  const back: AssetsBackState = { back: `/assets${query}` };
+  const open = (id: number) => navigate(`/assets/${id}`, { state: back });
   const catName = (a: AssetListItem) => (i18n.language === 'ar' ? a.category.nameAr : a.category.nameEn);
   const date = (iso: string) => <span className="num" dir="ltr">{isoToDisplay(iso)}</span>;
   const addAsset = canAdd && (
@@ -76,9 +80,9 @@ export function AssetListPage({ canAdd }: { canAdd: boolean }) {
             </thead>
             <tbody>
               {list.state.data.items.map((a) => (
-                <tr key={a.id} className="click" onClick={() => navigate(`/assets/${a.id}`)}>
+                <tr key={a.id} className="click" onClick={() => open(a.id)}>
                   <td>
-                    <Link className="rowlink num" dir="ltr" to={`/assets/${a.id}`} onClick={(e) => e.stopPropagation()}>
+                    <Link className="rowlink num" dir="ltr" to={`/assets/${a.id}`} state={back} onClick={(e) => e.stopPropagation()}>
                       {a.assetNumber}
                     </Link>
                   </td>
@@ -98,10 +102,10 @@ export function AssetListPage({ canAdd }: { canAdd: boolean }) {
           </table>
           <ul className="only-mobile cards">
             {list.state.data.items.map((a) => (
-              <li key={a.id} className="item click" onClick={() => navigate(`/assets/${a.id}`)}>
+              <li key={a.id} className="item click" onClick={() => open(a.id)}>
                 <div className="row">
                   <strong className="spacer">
-                    <Link className="rowlink" to={`/assets/${a.id}`} onClick={(e) => e.stopPropagation()}>
+                    <Link className="rowlink" to={`/assets/${a.id}`} state={back} onClick={(e) => e.stopPropagation()}>
                       <bdi>{a.name}</bdi>
                     </Link>
                   </strong>
