@@ -3,11 +3,11 @@
 ## Resume point (kept current — updated at the end of every task)
 | Item | Value |
 |---|---|
-| Updated | 2026-12-14 09:38 (RESUME) |
-| Current task | **RESUMED 09:38.** C1 review script for the user (scripts/review), then C2 in plan order. C1 code frozen unless the user reports a bug |
-| Next step | Tomorrow: the user reviews #13 … #23 and retests #60; then continue in plan order towards Checkpoint 2. Open: TQ-02 (BO) |
+| Updated | 2026-12-14 10:04 |
+| Current task | C2 in plan order: T-14 ✔, T-15 ✔ (In Review), T-16 pushed (cd4bcfc, CI pending → then In Review, 09:52 → 10:03 = 11 min). C1 code frozen unless the user reports a bug |
+| Next step | **T-17** (#27) images: SkiaSharp pipeline, upload + image routes (TC-13, TC-47, TC-87 image limit, TC-88 image part); then T-08, T-09, T-24, T-10, T-12, T-18, T-33, T-19, T-21 (start) → C2 report |
 | Plan order to Checkpoint 1 | T-00 ✔ → T-01 ✔ → T-20 ✔ → T-02 ✔ → T-03 ✔ → T-04 ✔ → T-05 ✔ → T-06 ✔ → T-07 ✔ → T-11 ✔ → T-13 ✔ (all In Review) → C1 report ✔ |
-| Tool notes | `dotnet` is in `C:\Program Files\dotnet` (add to PATH in Git Bash); board fields set with `gh project item-edit` (Status "In Progress" / "In Review"; Done only after the user's review) |
+| Tool notes | `dotnet` is in `C:\Program Files\dotnet` (add to PATH in Git Bash); board fields set with `gh project item-edit` (Status "In Progress" / "In Review"; Done only after the user's review); **the user's app runs from `src/GeoAssets.Api/bin/Debug` on port 5000 — build / test with `--artifacts-path <scratchpad>/artifacts` and run my app on port 5055, never stop the user's process** |
 
 ## Metrics (Phases 04–06, manager review 3)
 Defects per phase. A defect caught by a test **before commit** is counted here but not filed as a GitHub bug (it never
@@ -89,3 +89,7 @@ Total active time on 2026-12-10: about 5h 15m (plus waiting for Business Owner r
 | 2026-12-13 20:39–20:47 | 04 Implementation | BUG-01 #60 fix: 4 regression tests red first, then the envelope for unreadable bodies; CSRF gap tests (PUT / PATCH / DELETE without token, token from another session) — passed already, now guarded. 123 .NET tests, CI green. Bug → Fixed → Retest with evidence. Spec 5.1, TC-28, TC-54 updated. | 8 min | — |
 | 2026-12-13 20:56 | 04 Implementation | **PAUSE** (user). Usage: weekly 17 %, session 83 %. State: C1 tasks #13 … #23 In Review, waiting for the user's manual review; BUG-01 #60 in Retest. Next step tomorrow: user reviews #13 … #23 and retests #60, then continue to C2. | — | — |
 | 2026-12-14 09:38 | 04 Implementation | **RESUME** (user). Usage: weekly 3 %, session 83 %. User reviews C1 (#13 … #23) and retests #60 in parallel; I write a C1 review script, then continue to C2. My app runs use port 5055 (the user uses 5000). | — | — |
+| 2026-12-14 09:38–09:41 | 04 Implementation | C1 review script `scripts/review/c1-review.ps1` (37 API checks, checked on port 5055: 37 passed). | 3 min | — |
+| 2026-12-14 09:41–09:45 | 04 Implementation | T-14 · est 15 / act 4 min · bugs found: 0. Haversine, NearbyBox, NearbyService, SQLite candidate query; TC-07 … TC-09. | 4 min | — |
+| 2026-12-14 09:43–09:51 | 04 Implementation | T-15 · est 15 / act 8 min · bugs found: 0. Riyadh date, AssetFilter, SearchKey (Q-23 default), escaped LIKE query, web dates.ts; TC-10 … TC-12, TC-89. | 8 min | Own test expectation wrong once ("w_o" is in "new_one") — test data, not a defect. |
+| 2026-12-14 09:52–10:03 | 04 Implementation | T-16 · est 25 / act 11 min · bugs found: 0. Assets API with the full save sequence, 409 nearby, archive, details, FileImageStore; TC-38 … TC-46, TC-87 / TC-88 asset parts. | 11 min | The user's running app locked `bin/Debug` → switched to `--artifacts-path`. Own test moved the fake clock after login (idle timeout → 401, correct) → clock set before login. |
