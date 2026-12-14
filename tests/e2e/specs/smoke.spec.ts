@@ -4,7 +4,10 @@ import { expect, test } from '@playwright/test';
 // Fails on any console error (test-strategy 10.3).
 test('built app loads the login route without console errors', async ({ page }) => {
   const errors: string[] = [];
-  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  // The one expected browser message: the signed-out session probe GET /api/auth/me answers 401 (T-09).
+  const expected401 = (m: { text(): string; location(): { url: string } }) =>
+    m.text().includes('401') && m.location().url.endsWith('/api/auth/me');
+  page.on('console', (m) => { if (m.type() === 'error' && !expected401(m)) errors.push(m.text()); });
   page.on('pageerror', (e) => errors.push(e.message));
 
   const response = await page.goto('/login');

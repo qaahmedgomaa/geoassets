@@ -1,12 +1,20 @@
 import { cleanup, render, screen } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { App } from '../../web/src/app/App';
+import { setLang } from '../../web/src/i18n';
+import { fakeServer, session } from './fakeServer';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
-// T-01 / T-08: the whole app renders with router, i18n and frame.
-test('App renders the frame and the skip link', () => {
+// T-01 / T-08 / T-09: the whole app renders with router, i18n, session and frame.
+test('App renders the frame and the skip link for a signed-in user', async () => {
+  await setLang('ar');
+  window.history.pushState({}, '', '/');
+  fakeServer({ 'GET /api/auth/me': () => [200, session('ADMIN')] });
   render(<App />);
-  expect(screen.getByRole('main')).toBeTruthy();
+  expect(await screen.findByRole('main')).toBeTruthy();
   expect(screen.getByRole('link', { name: 'تخطي إلى المحتوى' })).toBeTruthy();
 });

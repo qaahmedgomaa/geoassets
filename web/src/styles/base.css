@@ -110,3 +110,33 @@ bdi, td, dd, dt, h1, h2, h3, .banner, .err, .hint, label, .card p, li { overflow
   }
   .content { padding: var(--space-4); }
 }
+
+/* Forms: C-05 FormField + TextField, C-06 PasswordField (prototype rules; DR-21 control border >= 3:1) */
+label { display: block; font-weight: var(--font-weight-semibold); margin: var(--space-3) 0 var(--space-1); }
+.req { color: var(--color-danger); }
+input[type='text'], input[type='password'], select, textarea {
+  width: 100%; min-width: 0; max-width: 100%; min-height: var(--size-touch); padding: var(--space-2) 10px;
+  border: 1px solid var(--color-border-control); border-radius: var(--radius-md);
+  background: var(--color-surface); color: var(--color-text);
+}
+input:hover, select:hover, textarea:hover { border-color: var(--color-text); }
+input:disabled, select:disabled, textarea:disabled {
+  background: var(--color-surface-muted); color: var(--color-text-secondary); cursor: not-allowed;
+}
+input.invalid, select.invalid, textarea.invalid { border-color: var(--color-danger); }
+.pw { position: relative; }
+.pw input { padding-inline-end: 52px; }
+.pw-toggle {
+  position: absolute; top: 0; inset-inline-end: 0; width: 48px; height: var(--size-touch);
+  display: flex; align-items: center; justify-content: center; border: none; background: none;
+  color: var(--color-text-secondary); cursor: pointer; border-radius: var(--radius-md);
+}
+.pw-toggle:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.spacer { flex: 1; min-width: 0; }
+.full { width: 100%; }
+
+/* SCR-01 Login: one centred card, max 400 px */
+.login-wrap { max-width: 400px; margin: var(--space-7) auto; padding: 0 var(--space-4); }
+.login-wrap h1 { margin: 0; }
+.login-wrap .actions { margin-top: var(--space-4); }
