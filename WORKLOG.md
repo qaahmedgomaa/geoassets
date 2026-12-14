@@ -3,9 +3,9 @@
 ## Resume point (kept current — updated at the end of every task)
 | Item | Value |
 |---|---|
-| Updated | 2026-12-14 10:04 |
-| Current task | C2 in plan order: T-14 ✔, T-15 ✔ (In Review), T-16 pushed (cd4bcfc, CI pending → then In Review, 09:52 → 10:03 = 11 min). C1 code frozen unless the user reports a bug |
-| Next step | **T-17** (#27) images: SkiaSharp pipeline, upload + image routes (TC-13, TC-47, TC-87 image limit, TC-88 image part); then T-08, T-09, T-24, T-10, T-12, T-18, T-33, T-19, T-21 (start) → C2 report |
+| Updated | 2026-12-14 10:17 |
+| Current task | C2 in plan order: T-14, T-15 In Review; T-16 (cd4bcfc), T-17 (4a5aa6d) pushed, CI pending → In Review. C1 review done (D-82): #13 … #22 Done, T-13 In Review, BUG-01 closed by the user |
+| Next step | Record T-16 / T-17 after CI; then **T-08** (#28) front-end shell, i18n, tokens; then T-09, T-24, T-10, T-12, T-18, T-33, T-19, T-21 (start) → C2 report. **Open question for the user:** image Cache-Control (C1 middleware change) |
 | Plan order to Checkpoint 1 | T-00 ✔ → T-01 ✔ → T-20 ✔ → T-02 ✔ → T-03 ✔ → T-04 ✔ → T-05 ✔ → T-06 ✔ → T-07 ✔ → T-11 ✔ → T-13 ✔ (all In Review) → C1 report ✔ |
 | Tool notes | `dotnet` is in `C:\Program Files\dotnet` (add to PATH in Git Bash); board fields set with `gh project item-edit` (Status "In Progress" / "In Review"; Done only after the user's review); **the user's app runs from `src/GeoAssets.Api/bin/Debug` on port 5000 — build / test with `--artifacts-path <scratchpad>/artifacts` and run my app on port 5055, never stop the user's process** |
 
@@ -93,3 +93,5 @@ Total active time on 2026-12-10: about 5h 15m (plus waiting for Business Owner r
 | 2026-12-14 09:41–09:45 | 04 Implementation | T-14 · est 15 / act 4 min · bugs found: 0. Haversine, NearbyBox, NearbyService, SQLite candidate query; TC-07 … TC-09. | 4 min | — |
 | 2026-12-14 09:43–09:51 | 04 Implementation | T-15 · est 15 / act 8 min · bugs found: 0. Riyadh date, AssetFilter, SearchKey (Q-23 default), escaped LIKE query, web dates.ts; TC-10 … TC-12, TC-89. | 8 min | Own test expectation wrong once ("w_o" is in "new_one") — test data, not a defect. |
 | 2026-12-14 09:52–10:03 | 04 Implementation | T-16 · est 25 / act 11 min · bugs found: 0. Assets API with the full save sequence, 409 nearby, archive, details, FileImageStore; TC-38 … TC-46, TC-87 / TC-88 asset parts. | 11 min | The user's running app locked `bin/Debug` → switched to `--artifacts-path`. Own test moved the fake clock after login (idle timeout → 401, correct) → clock set before login. |
+| 2026-12-14 10:03–10:12 | 04 Implementation | T-17 · est 25 / act 9 min · bugs found: 0. SkiaSharp pipeline (format by content, 40 MP header check, EXIF orientation, metadata removed, thumbnail), upload + image routes, tmp cleanup; TC-13, TC-47, TC-87 image limit, TC-88 image part. | 9 min | MVC model binding read the form before the size limit (CancellationToken parameter) → no bound parameters on the upload action. ADR-06 image Cache-Control pending: needs a one-line change in C1 `SecurityHeadersMiddleware` → asked the user. |
+| 2026-12-14 10:12–10:17 | 04 Implementation | User's C1 review (D-82): #13 … #22 → Done + closed with evidence; T-13 stays In Review; evidence file converted UTF-16 → UTF-8 (97b1e25). Review script: stops with "cannot reach the server" (exit 2), deactivates the demo Viewer, T-13 Amman / Manama checks via the assets API (40 checks, 40 passed on port 5055). | 5 min | My `git add -A` in T-16 / T-17 also picked up the user's evidence file (still UTF-16); fixed in 97b1e25. |

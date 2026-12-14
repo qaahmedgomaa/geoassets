@@ -1,7 +1,8 @@
 ﻿# C1 review script (Checkpoint 1, tasks T-00 ... T-13, issues #13 ... #23). Windows PowerShell 5.1 or 7.
 # Calls the running API as Admin, creates demo users / categories with a per-run suffix, prints PASS / FAIL per check.
 # Usage:  powershell -ExecutionPolicy Bypass -File scripts\review\c1-review.ps1 [-BaseUrl http://localhost:5000] [-AdminUser admin]
-# The Admin password is asked (not echoed) unless -AdminPassword is given. Nothing is deleted except the demo category it creates.
+# The Admin password is asked (not echoed) unless -AdminPassword is given. It deletes the demo category it creates and
+# deactivates the demo Viewer at the end. Exit codes: 0 all passed, 1 a check failed, 2 server not reachable.
 param(
   [string]$BaseUrl = 'http://localhost:5000',
   [string]$AdminUser = 'admin',
@@ -57,6 +58,13 @@ function Show($r) { "$($r.Status) $($r.Body)" }
 
 Write-Host "C1 review against $BaseUrl (run $run)" -ForegroundColor Cyan
 $anon = New-Session
+
+# Stop at once when the back end is down (no FAIL per check).
+try { $probe = $anon.Client.GetAsync('/api/health').Result; $probe.Dispose() }
+catch {
+  Write-Host "Cannot reach the server at $BaseUrl. Start the back end first (scripts\build.ps1 -Run), then run this script again." -ForegroundColor Red
+  exit 2
+}
 
 # T-01 #14 build and run
 $r = Send $anon GET '/api/health'
@@ -132,6 +140,12 @@ Check 'T-11' 'Same English name in lower case -> 400 MSG-18 (BR-15)' (Has $r 400
 $r = Send $admin PUT "/api/categories/$catId" @{ nameAr = "أشجار تجربة $run"; nameEn = "$en renamed" }
 Check 'T-11' 'Rename -> 200 with the new name' (Has $r 200 'renamed') (Show $r)
 
+# T-13 #23 boundary through the assets API (T-16): points outside Saudi Arabia are refused, nothing is saved
+foreach ($pt in @(@{ n = 'Amman'; lat = 31.9454; lon = 35.9284 }, @{ n = 'Manama'; lat = 26.2285; lon = 50.586 })) {
+  $r = Send $admin POST '/api/assets' @{ name = "Boundary check $run"; categoryId = $catId; status = 'GOOD'; latitude = $pt.lat; longitude = $pt.lon }
+  Check 'T-13' "Asset in $($pt.n) -> 400 MSG-06 (BR-16)" (Has $r 400 '"field":"location","code":"MSG-06"') (Show $r)
+}
+
 # T-05 #19 CSRF
 $r = Send $admin DELETE "/api/categories/$catId" -NoCsrf
 Check 'T-05' 'DELETE without X-CSRF-TOKEN -> 403 csrf' (Has $r 403 '"type":"csrf"') (Show $r)
@@ -155,8 +169,14 @@ $r = Send $admin POST '/api/auth/logout'
 Check 'T-06' 'Logout -> 204' ($r.Status -eq 204) (Show $r)
 $r = Send $admin GET '/api/auth/me'
 Check 'T-06' 'After logout -> 401' ($r.Status -eq 401) (Show $r)
+$admin2 = New-Session
+Login $admin2 $AdminUser $AdminPassword | Out-Null
+
+# Clean-up: the demo Viewer is deactivated (accounts are never deleted, BR-19).
+$r = Send $admin2 POST "/api/users/$viewerId/deactivate"
+Check 'T-07' 'Clean-up: demo Viewer deactivated' (Has $r 200 '"isActive":false') (Show $r)
 
 Write-Host ''
-Write-Host 'Not checked through the API (see the review brief): T-00 build, T-02 database file, T-13 boundary (no assets API before T-16), MSG-24 (only reachable in the concurrent case, TC-32).' -ForegroundColor Yellow
-Write-Host ("Result: {0} passed, {1} failed. Demo users left: {2} (active)." -f $script:pass, $script:fail, $viewerName) -ForegroundColor Cyan
+Write-Host 'Not checked through the API (see the review brief): T-00 build, T-02 database file, T-13 accepted points (TC-05, unit tests: creating an asset here would keep the demo category in use), MSG-24 (only reachable in the concurrent case, TC-32).' -ForegroundColor Yellow
+Write-Host ("Result: {0} passed, {1} failed. Demo user left (inactive): {2}." -f $script:pass, $script:fail, $viewerName) -ForegroundColor Cyan
 if ($script:fail -gt 0) { exit 1 }
