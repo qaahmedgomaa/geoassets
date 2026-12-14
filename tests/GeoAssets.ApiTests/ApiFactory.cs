@@ -15,6 +15,9 @@ public class ApiFactory : WebApplicationFactory<Program>
 {
     public FakeTimeProvider Clock { get; } = new(DateTimeOffset.UtcNow);
 
+    /// <summary>The test host's data folder (database, images, tmp, keys, logs).</summary>
+    public string DataDir { get; } = Path.Combine(Path.GetTempPath(), "geoassets-api-tests", Guid.NewGuid().ToString("N"));
+
     protected virtual IEnumerable<(string Key, string Value)> Settings => [];
 
     protected virtual bool IncludeNoRolesController => false;
@@ -23,7 +26,7 @@ public class ApiFactory : WebApplicationFactory<Program>
     {
         ArgumentNullException.ThrowIfNull(builder);
         builder.UseEnvironment("Testing");
-        builder.UseSetting("DataDir", Path.Combine(Path.GetTempPath(), "geoassets-api-tests", Guid.NewGuid().ToString("N")));
+        builder.UseSetting("DataDir", DataDir);
         foreach (var (key, value) in Settings) builder.UseSetting(key, value);
         builder.ConfigureServices(s => s.AddControllers()
             .AddApplicationPart(typeof(TestOnlyController).Assembly)

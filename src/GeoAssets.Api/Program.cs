@@ -55,6 +55,9 @@ builder.Services.AddScoped<IAssetRepository, AssetRepository>();
 builder.Services.AddScoped<NearbyService>();
 builder.Services.AddScoped<AssetService>();
 builder.Services.AddSingleton<IImageStore>(new FileImageStore(dataDir)); // DataDir/tmp, DataDir/images (ADR-06)
+builder.Services.AddSingleton<IImageProcessor, SkiaImageProcessor>();
+builder.Services.AddScoped<ImageService>();
+builder.Services.AddHostedService<UploadCleanupService>();
 builder.Services.AddSingleton<IBoundary>(NtsBoundary.LoadSaudiArabia()); // loaded at start; missing / invalid file stops start-up (ADR-03)
 builder.Services.AddGeoAssetsAuth(builder.Configuration, dataDir);
 

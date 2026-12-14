@@ -54,4 +54,31 @@ public sealed class FileImageStore : IImageStore
             if (File.Exists(path)) File.Delete(path);
         }
     }
+
+    public Guid SaveUpload(ProcessedImage image)
+    {
+        ArgumentNullException.ThrowIfNull(image);
+        var id = Guid.NewGuid();
+        File.WriteAllBytes(Path.Combine(_tmp, FileName(id, image.Type, thumbnail: true)), image.Thumbnail);
+        File.WriteAllBytes(Path.Combine(_tmp, FileName(id, image.Type)), image.Image);
+        return id;
+    }
+
+    public string? PathOf(Guid imageKey, ImageType type, bool thumbnail)
+    {
+        var path = Path.Combine(_images, FileName(imageKey, type, thumbnail));
+        return File.Exists(path) ? path : null;
+    }
+
+    public int DeleteExpiredUploads(DateTime olderThanUtc)
+    {
+        var n = 0;
+        foreach (var file in Directory.EnumerateFiles(_tmp))
+        {
+            if (File.GetLastWriteTimeUtc(file) >= olderThanUtc) continue;
+            File.Delete(file);
+            n++;
+        }
+        return n;
+    }
 }

@@ -21,4 +21,7 @@
     <ProjectReference Include="..\..\src\GeoAssets.Api\GeoAssets.Api.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Include="..\GeoAssets.UnitTests\ImageFixtures.cs" Link="ImageFixtures.cs" />
+  </ItemGroup>
 </Project>
