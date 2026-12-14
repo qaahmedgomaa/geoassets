@@ -50,6 +50,8 @@ builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<CategoryService>();
+builder.Services.AddScoped<IAssetRepository, AssetRepository>();
+builder.Services.AddScoped<NearbyService>();
 builder.Services.AddSingleton<IBoundary>(NtsBoundary.LoadSaudiArabia()); // loaded at start; missing / invalid file stops start-up (ADR-03)
 builder.Services.AddGeoAssetsAuth(builder.Configuration, dataDir);
 
