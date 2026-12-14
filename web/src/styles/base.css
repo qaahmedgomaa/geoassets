@@ -282,3 +282,27 @@ tr.click, .item.click { cursor: pointer; }
   .filters .f-q { grid-column: 1 / -1; }
   .filters-toggle { display: inline-flex; }
 }
+
+/* C-33 MapView / C-37 LocationPicker (ADR-02). The map itself is never mirrored (design 5.7). */
+.map {
+  position: relative; direction: ltr; height: 460px; overflow: hidden;
+  border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-placeholder-bg);
+}
+.map.small { height: 220px; }
+.map.pick { height: 300px; cursor: crosshair; }
+.map.invalid { border-color: var(--color-danger); }
+.map:focus-within { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.map-wrap { position: relative; }
+.map-wrap .crosshair {
+  position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; transform: translate(-50%, -50%); /* the map centre, both directions */
+  pointer-events: none; z-index: 1;
+  background:
+    linear-gradient(var(--color-text), var(--color-text)) center / 2px 100% no-repeat,
+    linear-gradient(var(--color-text), var(--color-text)) center / 100% 2px no-repeat;
+  opacity: .7;
+}
+.picker .row { margin: var(--space-2) 0; }
+.hidden { display: none; }
+@media (max-width: 599px) {
+  .map { height: 380px; }
+}

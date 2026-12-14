@@ -148,5 +148,7 @@
   "skip": "Skip to content",
   "filtersN": "Filters ({n})",
   "photoOf": "Photo of {name}",
-  "pageTitle": "{page} — GeoAssets"
+  "pageTitle": "{page} — GeoAssets",
+  "setHere": "Set location here",
+  "mapKeys": "With the keyboard: move the map with the arrow keys, zoom with + and −, then press Enter or “Set location here”."
 }

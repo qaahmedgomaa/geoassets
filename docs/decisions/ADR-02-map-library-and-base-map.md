@@ -11,6 +11,7 @@
 ## Revision history
 | Rev | Date | Change |
 |---|---|---|
+| 7 | 2026-12-14 | T-33 implementation notes (no change to the decision): `mount` options get `label` (the map surface's accessible name in the UI language); `showLocation(p)` (one pin, small map / picker start) and `pickCentre()` ("Set location here") added to `AssetMap`; the SDK and its CSS are loaded with a dynamic `import()` in `map/loadMap.ts` on the first map of a page (same effect as `React.lazy`: screens without a map never download it). Picker: click / tap places or moves the pin, pin drag claimed synchronously so the map does not pan, `Enter` = centre; arrow-key pan and `+` / `−` zoom are the SDK's own keyboard navigation (checked in `tests/e2e/specs/map-pick.spec.ts`). |
 | **6** | **2026-12-13** | **T-20 check done; user decision D-81: engine = ArcGIS Maps SDK 5.2.13.** E9 verified (OSM `WebTileLayer` renders without any key, headless Chromium); E10 verified (licence = Esri Master License Agreement, from the package's `LICENSE.md`); E11 verified: the SDK needs **`script-src 'wasm-unsafe-eval'`** (WebAssembly only) — **the only CSP exception, approved by the user**; SDK assets self-hosted under `/arcgis/assets` (no Esri CDN in the CSP). Any further CSP exception → ask the user. |
 | 1 | 2026-12-10 | Leaflet + markercluster, OSM tiles, configurable URL. |
 | 2 | 2026-12-10 | Organization uses ArcGIS. ArcGIS Maps SDK vs Leaflet compared; Leaflet chosen, Esri basemaps by configuration; TQ-08 added. |
@@ -86,6 +87,8 @@ interface AssetMap {
   otherwise `LeafletAssetMap`. The other one is not written. A later switch (revisit triggers) replaces the
   implementation behind the same interface.
 - The module is **lazy-loaded** (`React.lazy`) only on map screens and the location picker (NFR-06 first load).
+  *Implemented (rev 7):* dynamic `import()` in `map/loadMap.ts`; interface members added in T-33: `label` in `mount`,
+  `showLocation(p)`, `pickCentre()`.
 - Settings come from `GET /api/config` (`engine`, `basemap`, `apiKey` or token endpoint, `tileUrl`, `attribution`);
   the CSP is built from the same settings (ADR-05).
 - **Attribution** (E6, E13) always visible; never hidden by CSS.

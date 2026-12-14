@@ -1,0 +1,46 @@
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { useTranslation } from 'react-i18next';
+import { createAssetMap } from './loadMap';
+import type { AssetMap } from './types';
+
+export type MapState = 'loading' | 'ready' | 'error';
+
+// Mounts one map in a container for the life of the screen; "Try again" mounts it again (C-33 error state, MSG-29).
+export function useAssetMap(container: RefObject<HTMLDivElement | null>, mode: 'view' | 'pick', label: string) {
+  const { i18n } = useTranslation();
+  const [state, setState] = useState<MapState>('loading');
+  const [attempt, setAttempt] = useState(0);
+  const map = useRef<AssetMap | null>(null);
+  const language = i18n.language === 'ar' ? 'ar' : 'en';
+
+  useEffect(() => {
+    const el = container.current;
+    if (!el) return;
+    let cancelled = false;
+    let created: AssetMap | null = null;
+    createAssetMap()
+      .then(async (m) => {
+        created = m;
+        if (cancelled) return;
+        await m.mount(el, { language, mode, label });
+        if (cancelled) return;
+        map.current = m;
+        setState('ready');
+      })
+      .catch(() => {
+        if (!cancelled) setState('error');
+      });
+    return () => {
+      cancelled = true;
+      map.current = null;
+      created?.destroy();
+    };
+  }, [container, mode, label, language, attempt]);
+
+  const retry = useCallback(() => {
+    setState('loading');
+    setAttempt((n) => n + 1);
+  }, []);
+
+  return { state, map, retry };
+}

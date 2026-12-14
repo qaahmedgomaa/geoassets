@@ -148,5 +148,7 @@
   "skip": "تخطي إلى المحتوى",
   "filtersN": "التصفية ({n})",
   "photoOf": "صورة {name}",
-  "pageTitle": "{page} — GeoAssets"
+  "pageTitle": "{page} — GeoAssets",
+  "setHere": "حدّد الموقع هنا",
+  "mapKeys": "باستخدام لوحة المفاتيح: حرّك الخريطة بالأسهم، وكبّر أو صغّر بـ + و −، ثم اضغط Enter أو «حدّد الموقع هنا»."
 }

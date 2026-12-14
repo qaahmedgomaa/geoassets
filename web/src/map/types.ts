@@ -13,12 +13,20 @@ export interface MapAsset {
   lng: number;
 }
 
+export interface MountOptions {
+  language: 'ar' | 'en';
+  mode: 'view' | 'pick';
+  label: string;                                // accessible name of the map surface (NFR-09)
+}
+
 export interface AssetMap {
-  mount(el: HTMLElement, opts: { language: 'ar' | 'en'; mode: 'view' | 'pick' }): Promise<void>;
+  mount(el: HTMLElement, opts: MountOptions): Promise<void>;
   showAssets(items: MapAsset[]): void;         // T-22: markers by status colour + shape, clustered (REQ-MAP-02/03)
   onAssetOpen(cb: (id: number) => void): void; // T-23: popup "View details" (REQ-MAP-04)
   fitSaudiArabia(): void;                       // initial view (NFR-04)
-  startPicking(initial?: LatLng): void;         // T-33: location picker (DQ-04, DR-18)
+  showLocation(p: LatLng): void;                // T-33: one pin, centred (small map on SCR-05, picker start)
+  startPicking(initial?: LatLng): void;         // T-33: click / tap places, drag moves the pin, Enter = centre (DQ-04, DR-18)
+  pickCentre(): void;                           // T-33: "Set location here" — the centre crosshair position (DR-18)
   onPicked(cb: (p: LatLng) => void): void;
   destroy(): void;
 }
