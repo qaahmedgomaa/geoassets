@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { AppFrame } from '../../../web/src/app/AppFrame';
 import { AppRoutes } from '../../../web/src/app/routes';
 import type { SessionUser } from '../../../web/src/app/session';
+import { ToastProvider } from '../../../web/src/components/Toast';
 import { STORAGE_KEY, setLang } from '../../../web/src/i18n';
 
 // T-08 done-when: the app frame renders in Arabic (RTL) and English (LTR). Also NFR-09 one menu, BR-12 hidden items,
@@ -14,9 +15,11 @@ const viewer: SessionUser = { id: 2, fullName: 'Viewer One', role: 'VIEWER' };
 function renderFrame(user: SessionUser, path = '/') {
   return render(
     <MemoryRouter initialEntries={[path]}>
-      <AppFrame user={user} onLogout={() => {}}>
-        <AppRoutes user={user} />
-      </AppFrame>
+      <ToastProvider>
+        <AppFrame user={user} onLogout={() => {}}>
+          <AppRoutes user={user} />
+        </AppFrame>
+      </ToastProvider>
     </MemoryRouter>,
   );
 }
@@ -87,7 +90,7 @@ describe('app frame', () => {
     act(() => menu.click());
     act(() => screen.getByRole('link', { name: 'Categories' }).click());
     expect(menu.getAttribute('aria-expanded')).toBe('false');
-    expect(screen.getByRole('heading', { name: 'Page not found.' })).toBeTruthy(); // SCR-07 arrives in T-12
+    expect(screen.getByRole('heading', { name: 'Categories' })).toBeTruthy(); // SCR-07 (T-12)
     act(() => menu.click());
     act(() => {
       fireEvent.click(document.querySelector('.backdrop')!);
