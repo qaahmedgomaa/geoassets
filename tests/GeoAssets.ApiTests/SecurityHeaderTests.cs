@@ -16,7 +16,8 @@ public sealed class SecurityHeaderTests
 
         Assert.Equal("nosniff", Header(res, "X-Content-Type-Options"));
         Assert.Equal("DENY", Header(res, "X-Frame-Options"));
-        Assert.Equal("same-origin", Header(res, "Referrer-Policy"));
+        // BUG-02 (#61): the origin must reach the tile server (OSMF tile policy 3.1); paths never leave the site.
+        Assert.Equal("strict-origin", Header(res, "Referrer-Policy"));
         Assert.Contains("camera=()", Header(res, "Permissions-Policy"), StringComparison.Ordinal);
         Assert.False(string.IsNullOrEmpty(Header(res, "Content-Security-Policy")));
     }

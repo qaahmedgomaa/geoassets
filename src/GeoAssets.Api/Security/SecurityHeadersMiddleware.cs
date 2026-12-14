@@ -39,7 +39,7 @@ public sealed class SecurityHeadersMiddleware
             var h = context.Response.Headers;
             h.XContentTypeOptions = "nosniff";
             h.XFrameOptions = "DENY";
-            h["Referrer-Policy"] = "same-origin";
+            h["Referrer-Policy"] = "strict-origin"; // BUG-02: tile servers need the origin (OSMF tile policy 3.1); no paths
             h["Permissions-Policy"] = "geolocation=(self), camera=(), microphone=()"; // ADR-05
             h.ContentSecurityPolicy = _csp;
             if (context.Request.Path.StartsWithSegments("/api", StringComparison.OrdinalIgnoreCase))

@@ -14,6 +14,7 @@
 | 2 | 2026-12-10 | Node.js / Fastify: official plugins for sessions, CSRF, headers; `crypto.scrypt`. CSP allows what the map needs (review note d). Lockout-DoS note (TQ-05, review note c). |
 | 3 | 2026-12-10 | Custom Knex session store named; scrypt N=2^16, r=8, p=2 with `maxmem` 128 MiB; CSRF token returned by login and `GET /api/auth/me`. |
 | 4 | 2026-12-10 | **ASP.NET Core stack (ADR-01 rev 3).** Built-in **cookie authentication with a server-side ticket store** (EF Core `Sessions` table), user re-checked on every request, 30-minute idle check on the server; built-in **antiforgery** (header `X-CSRF-TOKEN`); **ASP.NET Core Identity `PasswordHasher`** (PBKDF2-HMAC-SHA512, 210,000 iterations); own small security-headers middleware with the same CSP. **Why not the organization's 7-day JWT** added. Behaviour, rules and API unchanged. |
+| 6 | 2026-12-14 | **User decision D-83 (BUG-02 #61): `Referrer-Policy: strict-origin`** (was `same-origin`). With `same-origin` the browser sends no `Referer` to tile.openstreetmap.org, and OSM serves its "Access blocked" tile; the OSMF tile usage policy (https://operations.osmfoundation.org/policies/tiles/, read 2026-12-14, section 3.1) asks for a valid `Referer` and no restrictive Referrer-Policy. `strict-origin` sends only the origin (never paths such as `/assets/7`) and nothing from HTTPS to HTTP. Regression: `SecurityHeaderTests` and the tile-image check in `tests/e2e/specs/map-check.spec.ts`. |
 | 5 | 2026-12-13 | Batch 3: options re-compared on the **9 criteria** with `context.md`; option E (organization identity provider / Active Directory) added — UNKNOWN whether one exists (Q-C2); runtime .NET 10 (ADR-01 rev 4); session store goes through a repository (`ISessionRepository`) so it runs on SQLite and Oracle (ADR-11); CSP for the map now follows ADR-02 rev 4 (ArcGIS SDK; exact needs UNVERIFIED until T-20); revisit triggers added. **Mechanism unchanged:** cookie + server-side ticket store. |
 
 ## Options on the 9 criteria (rev 5)
@@ -166,7 +167,7 @@ Portable to Oracle (plain column + index, no collation settings).
 
 ### Security headers — own middleware (ASP.NET Core has no helmet)
 `UseHsts()` when HTTPS is on (ADR-09); `SecurityHeadersMiddleware` (~30 lines) adds `X-Content-Type-Options: nosniff`,
-`Referrer-Policy: same-origin`, `X-Frame-Options: DENY`, `Permissions-Policy: geolocation=(self), camera=(), microphone=()`
+`Referrer-Policy: strict-origin` (rev 6, D-83: the map tile server needs the origin), `X-Frame-Options: DENY`, `Permissions-Policy: geolocation=(self), camera=(), microphone=()`
 and this **Content Security Policy**, built at start-up from the map settings (ADR-02) — unchanged from rev 2:
 
 | Directive | Value | Why |

@@ -11,6 +11,7 @@
 ## Change log
 | Version | Date | Change |
 |---|---|---|
+| 1.3 | 2026-12-14 | Section 7 headers: `Referrer-Policy: strict-origin` (D-83, BUG-02 #61). |
 | **1.2** | **2026-12-13** | **Manager review 3 (D-70):** Oracle wording everywhere — "designed to allow Oracle" in this delivery; "implemented and tested on Oracle" only after **T-34** (D-67). Oracle migration project and CI job marked T-34; risks R-17, R-20 and review point P-15 updated. |
 | 0.1 – 0.3 | 2026-12-10 | First versions (Node.js / Fastify stack); user review fixes; Arabic search, 5 MB, tests. |
 | 0.4 – 0.5 | 2026-12-10 | Rewritten for ASP.NET Core (TQ-09); simple, reliable delivery. |
@@ -511,7 +512,7 @@ All 27 REQs map to endpoints (traceability-matrix.md keeps the full table; uncha
 | Input | DTOs refuse unknown fields; validators return MSG IDs; EF Core LINQ only; `LIKE` escaped | ADR-05 |
 | Uploads | Request limits (5,242,880 bytes); format by content; 40 MP before decoding; re-encode (EXIF/GPS removed); random names; GUID upload IDs | ADR-06 |
 | Output | React escaping; no `dangerouslySetInnerHTML`; popups with text only | ADR-05 |
-| Headers | HSTS (HTTPS on), `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: same-origin`, `Permissions-Policy`; **CSP** built from the map settings; fixed in T-20 (D-81): `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob: <tile host>; connect-src 'self' <tile host>; worker-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'` — `'wasm-unsafe-eval'` is the only exception (ArcGIS SDK, ADR-02 E11). Tile host: `osm` → `https://tile.openstreetmap.org`; `custom` → host of `Map:TileUrl`; `esri` → `https://*.arcgis.com` (exact Esri host list **UNVERIFIED**, checked when the Esri basemap is first used — dev key / TQ-13) | ADR-05, ADR-02 |
+| Headers | HSTS (HTTPS on), `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin` (D-83, BUG-02: sends only the origin, which the OSM tile server requires; was `same-origin`), `Permissions-Policy`; **CSP** built from the map settings; fixed in T-20 (D-81): `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob: <tile host>; connect-src 'self' <tile host>; worker-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'` — `'wasm-unsafe-eval'` is the only exception (ArcGIS SDK, ADR-02 E11). Tile host: `osm` → `https://tile.openstreetmap.org`; `custom` → host of `Map:TileUrl`; `esri` → `https://*.arcgis.com` (exact Esri host list **UNVERIFIED**, checked when the Esri basemap is first used — dev key / TQ-13) | ADR-05, ADR-02 |
 | Transport / network | HTTPS only; known proxies only for forwarded headers; server makes no outbound calls | ADR-14 |
 | Secrets | No secret in Git; user-secrets (dev), app-pool environment (server): Oracle connection string, Esri key | ADR-09 |
 | Supply chain | Supported runtime (.NET 10 LTS); lockfiles; vulnerability checks in CI; licences checked at pinning | ADR-01, ADR-08 |

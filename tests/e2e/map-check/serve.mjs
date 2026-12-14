@@ -10,7 +10,8 @@ createServer(async (req, res) => {
   let path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^([/\\])+/, ''); if (path === '.' || path === '') path = 'index.html';
   try {
     const body = await readFile(join(root, path || 'index.html'));
-    res.writeHead(200, { 'Content-Type': types[extname(path)] ?? 'application/octet-stream', ...(csp ? { 'Content-Security-Policy': csp } : {}) });
+    // Same Referrer-Policy as the app (SecurityHeadersMiddleware, BUG-02 #61); map-check.spec.ts compares both.
+    res.writeHead(200, { 'Content-Type': types[extname(path)] ?? 'application/octet-stream', 'Referrer-Policy': 'strict-origin', ...(csp ? { 'Content-Security-Policy': csp } : {}) });
     res.end(body);
   } catch { res.writeHead(404); res.end(); }
 }).listen(5099, () => console.log('ready 5099'));
