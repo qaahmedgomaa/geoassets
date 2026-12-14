@@ -1,12 +1,13 @@
 import type { ReactNode } from 'react';
 import { Route, Routes } from 'react-router';
 import { MessagePage } from '../components/MessagePage';
+import { AssetListPage } from '../features/assets/AssetListPage';
 import { CategoriesPage } from '../features/categories/CategoriesPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
 import { UsersPage } from '../features/users/UsersPage';
 import type { SessionUser } from './session';
 
-// Front-end routes: technical-spec 1.5, in one file. Each screen is added by its task (T-18 list, T-19 details,
+// Front-end routes: technical-spec 1.5, in one file. Each screen is added by its task (T-19 details,
 // T-21 form, T-22 map). Until then a path shows MSG-40. Guards only hide: the server refuses.
 export function AppRoutes({ user }: { user: SessionUser }) {
   const adminOnly = (page: ReactNode) =>
@@ -14,6 +15,7 @@ export function AppRoutes({ user }: { user: SessionUser }) {
   return (
     <Routes>
       <Route path="/" element={<DashboardPage />} />
+      <Route path="/assets" element={<AssetListPage canAdd={user.role === 'ADMIN'} />} />
       <Route path="/categories" element={<CategoriesPage canManage={user.role === 'ADMIN'} />} />
       <Route path="/users" element={adminOnly(<UsersPage ownId={user.id} />)} />
       <Route path="*" element={<MessagePage message="MSG-40" backTo="/" backLabel="backDash" />} />

@@ -1,4 +1,5 @@
 using GeoAssets.Application.Domain;
+using GeoAssets.Application.Rules;
 using GeoAssets.Application.Services;
 
 namespace GeoAssets.Application.Abstractions;
@@ -8,6 +9,12 @@ public sealed record NearbyCandidate(int Id, string AssetNumber, string Name, do
 
 public interface IAssetRepository
 {
+    /// <summary>Number of active assets matching the filter (BR-04).</summary>
+    Task<int> CountAsync(AssetFilter filter, CancellationToken ct = default);
+
+    /// <summary>One page of active assets matching the filter, newest registration first (DQ-02), with category.</summary>
+    Task<IReadOnlyList<Asset>> ListPageAsync(AssetFilter filter, int skip, int take, CancellationToken ct = default);
+
     /// <summary>Active assets counted per category and status in one query (dashboard, BR-04).</summary>
     Task<IReadOnlyList<AssetCount>> CountActiveAsync(CancellationToken ct = default);
 

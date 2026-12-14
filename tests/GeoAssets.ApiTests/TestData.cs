@@ -87,4 +87,33 @@ public static class TestData
         }
         await db.SaveChangesAsync();
     }
+
+    /// <summary>Adds one asset row with a chosen name, date and status (list / search / filter tests, T-18).</summary>
+    public static async Task<int> AddAssetAsync(ApiFactory f, int categoryId, string name, DateOnly date,
+        AssetStatus status = AssetStatus.Good, bool archived = false)
+    {
+        ArgumentNullException.ThrowIfNull(f);
+        await using var scope = f.Services.CreateAsyncScope();
+        var db = scope.ServiceProvider.GetRequiredService<GeoAssetsDbContext>();
+        var now = DateTime.UtcNow;
+        var n = await db.Assets.CountAsync() + 1;
+        var asset = new Asset
+        {
+            AssetNumber = AssetNumber.Format(n),
+            Name = name,
+            NameKey = TextRules.SearchKey(name),
+            CategoryId = categoryId,
+            Status = status,
+            Latitude = 24.0 + (n * 0.001),
+            Longitude = 46.675300,
+            RegistrationDate = date,
+            IsArchived = archived,
+            ArchivedAtUtc = archived ? now : null,
+            CreatedAtUtc = now,
+            UpdatedAtUtc = now,
+        };
+        db.Assets.Add(asset);
+        await db.SaveChangesAsync();
+        return asset.Id;
+    }
 }

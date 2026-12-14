@@ -14,6 +14,19 @@ namespace GeoAssets.Api.Controllers;
 [Route("api/assets")]
 public sealed class AssetsController(AssetService service) : ControllerBase
 {
+    [HttpGet]
+    [Authorize(Roles = "ADMIN,VIEWER")]
+    public async Task<IActionResult> List([FromQuery] string? q, [FromQuery] string? categoryId, [FromQuery] string? status,
+        [FromQuery] string? from, [FromQuery] string? to, [FromQuery] string? page, CancellationToken ct)
+    {
+        var result = await service.ListAsync(AssetFilter.Parse(q, categoryId, status, from, to), page, ct);
+        return Ok(new AssetListDto(
+            [.. result.Items.Select(a => new AssetListItemDto(a.Id, a.AssetNumber, a.Name,
+                new CategoryDto(a.Category.Id, a.Category.NameAr, a.Category.NameEn), StatusText.Of(a.Status),
+                a.RegistrationDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)))],
+            result.Page, result.PageSize, result.Total, result.TotalPages));
+    }
+
     [HttpGet("{id:int}")]
     [Authorize(Roles = "ADMIN,VIEWER")]
     public async Task<IActionResult> Get(int id, CancellationToken ct) => Ok(ToDto(await service.GetAsync(id, ct)));

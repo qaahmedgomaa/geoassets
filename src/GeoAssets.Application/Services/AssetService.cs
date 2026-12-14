@@ -1,3 +1,4 @@
+using System.Globalization;
 using GeoAssets.Application.Abstractions;
 using GeoAssets.Application.Domain;
 using GeoAssets.Application.Errors;
@@ -10,6 +11,9 @@ public sealed record AssetInput(
     string? Name, int? CategoryId, string? Status, double? Latitude, double? Longitude, string? Notes,
     string? ImageUploadId, bool ConfirmNearby, bool RemoveImage = false);
 
+/// <summary>One page of the asset list (technical-spec 5.6).</summary>
+public sealed record AssetPage(IReadOnlyList<Asset> Items, int Page, int PageSize, int Total, int TotalPages);
+
 /// <summary>
 /// F-04 asset records with the save sequence of technical-spec 5.5: 1 fields (all errors at once) → 2 boundary
 /// (BR-16) → 3 nearby (BR-07 … BR-09, BR-21) → 4 save in one transaction (number BR-01, Riyadh date BR-14).
@@ -18,7 +22,24 @@ public sealed class AssetService(
     IAssetRepository assets, ICounterRepository counters, IUnitOfWork uow, IBoundary boundary,
     NearbyService nearby, IImageStore images, TimeProvider clock)
 {
+    /// <summary>Assets per page of the list (D-29, DQ-02).</summary>
+    public const int PageSize = 20;
+
     private sealed record Valid(string Name, int CategoryId, AssetStatus Status, double Lat, double Lon, string? Notes, (Guid Id, ImageType Type)? Upload);
+
+    /// <summary>
+    /// F-07 list (REQ-AST-03, -08, -09): active assets matching the filter, 20 per page, newest first (DQ-02).
+    /// A page that is not a number or below 1 gives page 1; a page after the last gives the last page.
+    /// </summary>
+    public async Task<AssetPage> ListAsync(AssetFilter filter, string? page, CancellationToken ct = default)
+    {
+        var total = await assets.CountAsync(filter, ct);
+        var totalPages = (total + PageSize - 1) / PageSize;
+        var requested = int.TryParse(page, NumberStyles.None, CultureInfo.InvariantCulture, out var p) && p >= 1 ? p : 1;
+        var current = Math.Max(1, Math.Min(requested, totalPages));
+        var items = total == 0 ? [] : await assets.ListPageAsync(filter, (current - 1) * PageSize, PageSize, ct);
+        return new AssetPage(items, current, PageSize, total, totalPages);
+    }
 
     public async Task<Asset> GetAsync(int id, CancellationToken ct = default) =>
         await assets.GetActiveAsync(id, ct) ?? throw new NotFoundException("MSG-16");

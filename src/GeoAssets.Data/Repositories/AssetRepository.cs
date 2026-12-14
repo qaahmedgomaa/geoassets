@@ -1,5 +1,6 @@
 using GeoAssets.Application.Abstractions;
 using GeoAssets.Application.Domain;
+using GeoAssets.Application.Rules;
 using GeoAssets.Application.Services;
 using Microsoft.EntityFrameworkCore;
 
@@ -7,6 +8,16 @@ namespace GeoAssets.Data.Repositories;
 
 public sealed class AssetRepository(GeoAssetsDbContext db) : IAssetRepository
 {
+    public Task<int> CountAsync(AssetFilter filter, CancellationToken ct = default) =>
+        db.Assets.AsNoTracking().ApplyFilter(filter).CountAsync(ct);
+
+    public async Task<IReadOnlyList<Asset>> ListPageAsync(AssetFilter filter, int skip, int take, CancellationToken ct = default) =>
+        await db.Assets.AsNoTracking().ApplyFilter(filter)
+            .OrderByDescending(a => a.RegistrationDate).ThenByDescending(a => a.Id)
+            .Skip(skip).Take(take)
+            .Include(a => a.Category)
+            .ToListAsync(ct);
+
     public async Task<IReadOnlyList<AssetCount>> CountActiveAsync(CancellationToken ct = default) =>
         await db.Assets.AsNoTracking()
             .Where(a => !a.IsArchived)
