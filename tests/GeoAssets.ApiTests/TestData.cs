@@ -57,4 +57,34 @@ public static class TestData
         });
         await db.SaveChangesAsync();
     }
+
+    /// <summary>Adds many asset rows at once (dashboard volumes, T-24). Locations spread so no two are within 10 m.</summary>
+    public static async Task AddAssetsAsync(ApiFactory f, int categoryId, AssetStatus status, int count, bool archived = false)
+    {
+        ArgumentNullException.ThrowIfNull(f);
+        await using var scope = f.Services.CreateAsyncScope();
+        var db = scope.ServiceProvider.GetRequiredService<GeoAssetsDbContext>();
+        var now = DateTime.UtcNow;
+        var first = await db.Assets.CountAsync() + 1;
+        for (var i = 0; i < count; i++)
+        {
+            var n = first + i;
+            db.Assets.Add(new Asset
+            {
+                AssetNumber = AssetNumber.Format(n),
+                Name = $"Asset {n}",
+                NameKey = $"asset {n}",
+                CategoryId = categoryId,
+                Status = status,
+                Latitude = 24.0 + (n * 0.001),
+                Longitude = 46.675300,
+                RegistrationDate = new DateOnly(2026, 12, 13),
+                IsArchived = archived,
+                ArchivedAtUtc = archived ? now : null,
+                CreatedAtUtc = now,
+                UpdatedAtUtc = now,
+            });
+        }
+        await db.SaveChangesAsync();
+    }
 }

@@ -7,6 +7,13 @@ namespace GeoAssets.Data.Repositories;
 
 public sealed class AssetRepository(GeoAssetsDbContext db) : IAssetRepository
 {
+    public async Task<IReadOnlyList<AssetCount>> CountActiveAsync(CancellationToken ct = default) =>
+        await db.Assets.AsNoTracking()
+            .Where(a => !a.IsArchived)
+            .GroupBy(a => new { a.CategoryId, a.Status })
+            .Select(g => new AssetCount(g.Key.CategoryId, g.Key.Status, g.Count()))
+            .ToListAsync(ct);
+
     // Uses ix_assets_nearby (category_id, latitude, longitude) WHERE is_archived = 0 on SQLite (ADR-04, spec 4.2).
     public async Task<IReadOnlyList<NearbyCandidate>> FindNearbyCandidatesAsync(int categoryId, NearbyBox box, int? excludeId, CancellationToken ct = default)
     {

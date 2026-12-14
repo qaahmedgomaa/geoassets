@@ -54,6 +54,7 @@ builder.Services.AddScoped<CategoryService>();
 builder.Services.AddScoped<IAssetRepository, AssetRepository>();
 builder.Services.AddScoped<NearbyService>();
 builder.Services.AddScoped<AssetService>();
+builder.Services.AddScoped<DashboardService>();
 builder.Services.AddSingleton<IImageStore>(new FileImageStore(dataDir)); // DataDir/tmp, DataDir/images (ADR-06)
 builder.Services.AddSingleton<IImageProcessor, SkiaImageProcessor>();
 builder.Services.AddScoped<ImageService>();

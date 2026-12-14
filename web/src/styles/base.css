@@ -140,3 +140,31 @@ input.invalid, select.invalid, textarea.invalid { border-color: var(--color-dang
 .login-wrap { max-width: 400px; margin: var(--space-7) auto; padding: 0 var(--space-4); }
 .login-wrap h1 { margin: 0; }
 .login-wrap .actions { margin-top: var(--space-4); }
+
+/* C-12 StatusBadge (2.3; DR-20 amber text; DR-39 wraps between words only) */
+.badge { display: inline-flex; align-items: center; gap: 6px; overflow-wrap: normal; word-break: normal; }
+.shape { display: inline-block; width: 12px; height: 12px; flex-shrink: 0; }
+.s-good .shape { background: var(--color-status-good); border-radius: 50%; }
+.s-maint .shape {
+  width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent;
+  border-bottom: 12px solid var(--color-status-maint);
+}
+.s-out .shape { background: var(--color-status-out); }
+.s-good { color: var(--color-status-good); }
+.s-maint { color: var(--color-status-maint-text); }
+.s-out { color: var(--color-status-out); }
+
+/* C-15 StatCard, C-16 BarRow (DR-01: label · count · bar, the label wraps and never covers the count) */
+.big { font-size: var(--font-size-xxl); font-weight: var(--font-weight-bold); line-height: var(--line-height-tight); }
+.bar-row {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(3ch, auto) minmax(0, 2fr);
+  gap: var(--space-2); align-items: center; margin: var(--space-2) 0;
+}
+.bar-row > span { min-width: 0; }
+.bar-row > b { text-align: end; }
+.bar { height: 12px; background: var(--color-primary-subtle); border-radius: var(--radius-md); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--color-primary); }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); }
+.grid2 > * { min-width: 0; }
+.banner p { margin: 0 0 var(--space-2); }
+@media (max-width: 1023px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }

@@ -8,6 +8,9 @@ public sealed record NearbyCandidate(int Id, string AssetNumber, string Name, do
 
 public interface IAssetRepository
 {
+    /// <summary>Active assets counted per category and status in one query (dashboard, BR-04).</summary>
+    Task<IReadOnlyList<AssetCount>> CountActiveAsync(CancellationToken ct = default);
+
     /// <summary>Active assets of <paramref name="categoryId"/> inside <paramref name="box"/>, without <paramref name="excludeId"/> (BR-04, BR-08, BR-21).</summary>
     Task<IReadOnlyList<NearbyCandidate>> FindNearbyCandidatesAsync(int categoryId, NearbyBox box, int? excludeId, CancellationToken ct = default);
 
@@ -21,3 +24,6 @@ public interface IAssetRepository
     Task AddAsync(Asset asset, CancellationToken ct = default);
     Task SaveAsync(CancellationToken ct = default);
 }
+
+/// <summary>Number of active assets of one category with one status.</summary>
+public sealed record AssetCount(int CategoryId, AssetStatus Status, int Count);

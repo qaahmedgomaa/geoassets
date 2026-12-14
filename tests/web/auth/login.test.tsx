@@ -32,7 +32,7 @@ describe('login and session', () => {
     expect(window.location.pathname).toBe('/login');
     expect(screen.queryByRole('status', { name: '' })?.textContent ?? '').not.toContain('Your session');
     expect(screen.queryByText(/sign up|register|forgot/i)).toBeNull();
-    expect(document.title).toBe('Log in — GeoAssets');
+    await waitFor(() => expect(document.title).toBe('Log in — GeoAssets')); // set in an effect after the fetch
   });
 
   test('empty fields: MSG-01 on both, focus on username, nothing sent', async () => {
