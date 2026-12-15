@@ -25,7 +25,7 @@ export function formatLatLng(p: LatLng | null): string | null {
 export function LocationPicker({ value, onChange, error }: LocationPickerProps) {
   const { t } = useTranslation();
   const el = useRef<HTMLDivElement>(null);
-  const { state, map, retry } = useAssetMap(el, 'pick', `${t('location')}. ${t('mapHint')}`);
+  const { state, map, mounted, retry } = useAssetMap(el, 'pick', `${t('location')}. ${t('mapHint')}`);
   const picked = useEffectEvent((p: LatLng) => onChange(p));
   const initial = useEffectEvent(() => value ?? undefined);
 
@@ -34,7 +34,7 @@ export function LocationPicker({ value, onChange, error }: LocationPickerProps) 
     if (state !== 'ready' || !m) return;
     m.onPicked(picked);
     m.startPicking(initial());
-  }, [state, map]);
+  }, [state, map, mounted]);
 
   return (
     <div className="picker">

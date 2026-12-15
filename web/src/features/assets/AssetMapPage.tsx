@@ -32,7 +32,7 @@ export function AssetMapPage({ canAdd }: { canAdd: boolean }) {
   const data = useApiQuery((signal) => assetsApi.map(query, signal), [query]);
   const cats = useApiQuery((signal) => assetsApi.categories(signal));
   const el = useRef<HTMLDivElement>(null);
-  const { state, map, retry } = useAssetMap(el, 'view', `${t('assets')} — ${t('vMap')}`, {
+  const { state, map, mounted, retry } = useAssetMap(el, 'view', `${t('assets')} — ${t('vMap')}`, {
     status: { GOOD: t('good'), NEEDS_MAINTENANCE: t('maint'), OUT_OF_SERVICE: t('out') },
     cluster: (n) => t('count', { n }),
   });
@@ -51,7 +51,7 @@ export function AssetMapPage({ canAdd }: { canAdd: boolean }) {
   // Markers follow the map state, the loaded data and the language (category names).
   useEffect(() => {
     if (state === 'ready') show();
-  }, [state, map, data.state, cats.state, i18n.language]);
+  }, [state, map, mounted, data.state, cats.state, i18n.language]);
 
   // C-36 popup: one at a time; the element that had focus (the marker button) gets it back on Escape.
   const [popup, setPopup] = useState<{ item: MapItem; at: ScreenPoint } | null>(null);
@@ -67,7 +67,7 @@ export function AssetMapPage({ canAdd }: { canAdd: boolean }) {
     if (state !== 'ready') return;
     map.current?.onAssetOpen((id, at) => open(id, at));
     map.current?.onViewChange(() => moved());
-  }, [state, map]);
+  }, [state, map, mounted]);
   const popupEl = useRef<HTMLDivElement>(null);
   // From 600 px: beside the marker (the side with room), vertically centred on it, always inside the map; measured
   // after render (its height depends on the name). Phones: a bottom sheet (CSS), the position is ignored.

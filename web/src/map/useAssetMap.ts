@@ -16,6 +16,9 @@ export function useAssetMap(
   const [state, setState] = useState<MapState>('loading');
   const [attempt, setAttempt] = useState(0);
   const map = useRef<AssetMap | null>(null);
+  // BUG-07: number of the current mount. A language switch or "Try again" mounts a new map while the state stays
+  // 'ready'; screens re-run their "show markers / pin" effects on this number, so the new map is never left empty.
+  const [mounted, setMounted] = useState(0);
   const language = i18n.language === 'ar' ? 'ar' : 'en';
   // Names follow the language, which already mounts the map again; read at mount time.
   const namesRef = useRef(names);
@@ -36,6 +39,7 @@ export function useAssetMap(
         if (cancelled) return;
         map.current = m;
         setState('ready');
+        setMounted((n) => n + 1);
       })
       .catch(() => {
         if (!cancelled) setState('error');
@@ -52,5 +56,5 @@ export function useAssetMap(
     setAttempt((n) => n + 1);
   }, []);
 
-  return { state, map, retry };
+  return { state, map, mounted, retry };
 }

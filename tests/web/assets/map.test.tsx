@@ -16,14 +16,18 @@ const fake = vi.hoisted(() => ({
   mounted: null as MountOptions | null,
   open: null as ((id: number, at: ScreenPoint) => void) | null,
   move: null as (() => void) | null,
+  maps: [] as object[],
+  shownBy: [] as object[],
 }));
 class FakeMap implements AssetMap {
   mount(_el: HTMLElement, o: MountOptions) {
     fake.mounted = o;
+    fake.maps.push(this);
     return Promise.resolve();
   }
   showAssets(items: MapAsset[]) {
     fake.shown.push(items);
+    fake.shownBy.push(this);
   }
   onAssetOpen(cb: (id: number, at: ScreenPoint) => void) {
     fake.open = cb;
@@ -69,6 +73,8 @@ beforeEach(async () => {
   fake.mounted = null;
   fake.open = null;
   fake.move = null;
+  fake.maps = [];
+  fake.shownBy = [];
 });
 afterEach(() => {
   cleanup();
@@ -116,6 +122,17 @@ describe('SCR-04 map view', () => {
     expect(await screen.findByText('The map could not be loaded. Try again, or use the list.')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Try again' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Use the list' }).getAttribute('href')).toBe('/assets?q=x');
+  });
+
+  test('BUG-07: after a language switch the new map gets the markers too (not only the first map)', async () => {
+    start('/assets/map', { 'GET /api/map/assets': () => [200, data] });
+    await waitFor(() => expect(fake.shownBy).toContain(fake.maps[0]));
+    await act(async () => {
+      await setLang('ar');
+    });
+    await waitFor(() => expect(fake.maps).toHaveLength(2));
+    await waitFor(() => expect(fake.shownBy).toContain(fake.maps[1]));
+    expect(fake.mounted?.language).toBe('ar');
   });
 
   test('map data error → MSG-28 with Try again', async () => {

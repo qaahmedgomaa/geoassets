@@ -11,12 +11,12 @@ export function SmallMap({ at }: { at: LatLng }) {
   const { t } = useTranslation();
   const el = useRef<HTMLDivElement>(null);
   const coords = formatLatLng(at) ?? '';
-  const { state, map, retry } = useAssetMap(el, 'view', `${t('location')}: ${coords}`);
+  const { state, map, mounted, retry } = useAssetMap(el, 'view', `${t('location')}: ${coords}`);
   const show = useEffectEvent((m: NonNullable<typeof map.current>) => m.showLocation(at));
 
   useEffect(() => {
     if (state === 'ready' && map.current) show(map.current);
-  }, [state, map, at.lat, at.lng]);
+  }, [state, map, mounted, at.lat, at.lng]);
 
   return (
     <>

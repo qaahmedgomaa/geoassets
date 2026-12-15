@@ -66,6 +66,7 @@ export function DateField({ id, label, value, onChange, invalid = false, describ
           aria-hidden="true"
           lang={i18n.language === 'ar' ? 'ar-SA-u-ca-gregory' : 'en-GB'}
           onChange={(e) => {
+            if (e.target.value === '') return onChange('');          // BUG-09: the calendar's "Clear" empties the field
             const shown = isoToDisplay(e.target.value);
             if (shown) onChange(shown);
           }}

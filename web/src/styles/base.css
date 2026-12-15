@@ -324,7 +324,7 @@ tr.click, .item.click { cursor: pointer; }
   display: flex; align-items: center; justify-content: center; color: var(--color-placeholder-text);
   overflow: hidden; margin-bottom: var(--space-3);
 }
-.photo img { width: 100%; height: 100%; object-fit: cover; }
+.photo img { width: 100%; height: 100%; object-fit: contain; } /* BUG-08: the whole photo, never cropped */
 .bottom-actions { margin-top: var(--space-3); }
 @media (max-width: 599px) {
   .dl { grid-template-columns: minmax(0, 1fr); }

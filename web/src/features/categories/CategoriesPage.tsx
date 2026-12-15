@@ -24,6 +24,16 @@ export function CategoriesPage({ canManage }: { canManage: boolean }) {
   const [open, setOpen] = useState<Open>(null);
   const ar = i18n.language === 'ar';
   const local = (c: CategoryItem) => (ar ? c.nameAr : c.nameEn);
+  const arCell = (c: CategoryItem) => (
+    <td key="ar">
+      <bdi lang="ar" dir="rtl">{c.nameAr}</bdi>
+    </td>
+  );
+  const enCell = (c: CategoryItem) => (
+    <td key="en">
+      <bdi lang="en" dir="ltr">{c.nameEn}</bdi>
+    </td>
+  );
 
   const actions = (c: CategoryItem) =>
     canManage && (
@@ -59,20 +69,17 @@ export function CategoriesPage({ canManage }: { canManage: boolean }) {
           <table className="only-desktop">
             <thead>
               <tr>
-                <th scope="col">{t('nameAr')}</th>
-                <th scope="col">{t('nameEn')}</th>
+                {/* BUG-11: the name in the page language first, as on mobile */}
+                {ar ? <th scope="col">{t('nameAr')}</th> : <th scope="col">{t('nameEn')}</th>}
+                {ar ? <th scope="col">{t('nameEn')}</th> : <th scope="col">{t('nameAr')}</th>}
                 {canManage && <th scope="col">{t('actions')}</th>}
               </tr>
             </thead>
             <tbody>
               {state.data.map((c) => (
                 <tr key={c.id}>
-                  <td>
-                    <bdi lang="ar" dir="rtl">{c.nameAr}</bdi>
-                  </td>
-                  <td>
-                    <bdi lang="en" dir="ltr">{c.nameEn}</bdi>
-                  </td>
+                  {ar ? arCell(c) : enCell(c)}
+                  {ar ? enCell(c) : arCell(c)}
                   {canManage && <td>{actions(c)}</td>}
                 </tr>
               ))}

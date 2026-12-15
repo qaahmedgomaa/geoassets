@@ -275,6 +275,7 @@ export class ArcGisAssetMap implements AssetMap {
     this.assets = null;
     this.watchers.forEach((w) => w.remove());
     this.watchers = [];
+    this.overlay?.remove();                                // BUG-07: no buttons of a destroyed map stay on the page
     this.overlay = null;
     this.opened = null;
     this.moved = null;

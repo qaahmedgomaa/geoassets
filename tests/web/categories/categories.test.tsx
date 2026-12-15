@@ -57,6 +57,17 @@ describe('SCR-07 categories', () => {
     expect(document.title).toBe('Categories — GeoAssets');
   });
 
+  test('BUG-11: on desktop the name in the page language comes first, as on mobile', async () => {
+    start(viewer);
+    await screen.findByRole('table');
+    const heads = () => screen.getAllByRole('columnheader').map((h) => h.textContent);
+    expect(heads()).toEqual(['English name', 'Arabic name']);
+    await act(async () => {
+      await setLang('ar');
+    });
+    expect(heads()).toEqual(['الاسم بالعربية', 'الاسم بالإنجليزية']);
+  });
+
   test('Viewer: same list, no actions at all (BR-12)', async () => {
     start(viewer);
     await screen.findByRole('table');

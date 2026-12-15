@@ -37,3 +37,12 @@ test('opening the calendar pre-sets the typed date; a picked date is written as 
   fireEvent.change(native, { target: { value: '2026-12-03' } });
   expect((screen.getByLabelText('From date') as HTMLInputElement).value).toBe('03/12/2026');
 });
+
+test('BUG-09: the calendar\'s "Clear" empties the field', () => {
+  render(<Harness />);
+  const native = document.querySelector('input[type=date]') as HTMLInputElement;
+  fireEvent.change(native, { target: { value: '2026-12-03' } });
+  expect((screen.getByLabelText('From date') as HTMLInputElement).value).toBe('03/12/2026');
+  fireEvent.change(native, { target: { value: '' } });
+  expect((screen.getByLabelText('From date') as HTMLInputElement).value).toBe('');
+});
