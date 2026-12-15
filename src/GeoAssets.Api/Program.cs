@@ -62,6 +62,13 @@ builder.Services.AddHostedService<UploadCleanupService>();
 builder.Services.AddSingleton<IBoundary>(NtsBoundary.LoadSaudiArabia()); // loaded at start; missing / invalid file stops start-up (ADR-03)
 builder.Services.AddGeoAssetsAuth(builder.Configuration, dataDir);
 
+// gzip only for the map data (NFR-06, technical-spec 5.7): one large response with no secrets. Other API responses
+// stay uncompressed (some carry the CSRF token; compressing secrets next to reflected input invites BREACH-style attacks).
+builder.Services.AddResponseCompression(o =>
+{
+    o.EnableForHttps = true;
+    o.Providers.Add<Microsoft.AspNetCore.ResponseCompression.GzipCompressionProvider>();
+});
 builder.Services.AddControllers(o =>
     {
         o.Filters.Add<CsrfFilter>(); // every POST/PUT/PATCH/DELETE (ADR-05)
@@ -93,6 +100,7 @@ app.UseMiddleware<ErrorHandlingMiddleware>();
 app.UseSerilogRequestLogging();
 app.UseDefaultFiles();
 app.UseStaticFiles();
+app.UseWhen(c => c.Request.Path.StartsWithSegments("/api/map", StringComparison.OrdinalIgnoreCase), b => b.UseResponseCompression());
 app.UseMiddleware<OriginCheckMiddleware>();
 app.UseAuthentication();
 app.UseAuthorization();

@@ -62,7 +62,14 @@ export interface NearbyHit {
   distanceM: number;
 }
 
+/** GET /api/map/assets (technical-spec 5.7): compact markers; c = category id, s = status. */
+export interface MapData {
+  total: number;
+  items: { id: number; n: string; name: string; c: number; s: AssetStatus; lat: number; lng: number; img: boolean }[];
+}
+
 export const assetsApi = {
+  map: (query: string, signal?: AbortSignal) => api.get<MapData>(`/api/map/assets${query}`, { signal }),
   create: (input: AssetInput) => api.post<AssetDetails>('/api/assets', input),
   update: (id: number, input: AssetInput) => api.put<AssetDetails>(`/api/assets/${id}`, input),
   /** F-05: validated and re-encoded by the server, kept 1 h until an asset is saved with it. */

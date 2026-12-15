@@ -8,6 +8,12 @@ namespace GeoAssets.Data.Repositories;
 
 public sealed class AssetRepository(GeoAssetsDbContext db) : IAssetRepository
 {
+    public async Task<IReadOnlyList<MapPoint>> ListMapAsync(AssetFilter filter, CancellationToken ct = default) =>
+        await db.Assets.AsNoTracking().ApplyFilter(filter)
+            .OrderBy(a => a.Id)
+            .Select(a => new MapPoint(a.Id, a.AssetNumber, a.Name, a.CategoryId, a.Status, a.Latitude, a.Longitude, a.ImageKey != null))
+            .ToListAsync(ct);
+
     public Task<int> CountAsync(AssetFilter filter, CancellationToken ct = default) =>
         db.Assets.AsNoTracking().ApplyFilter(filter).CountAsync(ct);
 

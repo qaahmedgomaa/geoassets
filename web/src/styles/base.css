@@ -343,3 +343,8 @@ textarea { min-height: calc(var(--size-touch) * 3); resize: vertical; }
 .form-actions { margin-top: var(--space-2); }
 .dialog table.nearby { margin-top: var(--space-2); }
 .dialog table.nearby th, .dialog table.nearby td { text-align: start; }
+
+/* SCR-04 Map view (T-22): the map fills the content area; MSG-13 / MSG-14 lie over it (C-27 overlay). */
+.map.full { height: calc(100vh - 220px); min-height: 360px; }
+.map-overlay { position: absolute; inset: var(--space-4) var(--space-4) auto; z-index: 1; max-width: 480px; margin-inline: auto; }
+.map-error { display: grid; gap: var(--space-2); justify-items: start; }

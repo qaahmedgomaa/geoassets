@@ -7,8 +7,15 @@ namespace GeoAssets.Application.Abstractions;
 /// <summary>An active asset of the same category inside the nearby box (ADR-04 step 2).</summary>
 public sealed record NearbyCandidate(int Id, string AssetNumber, string Name, double Latitude, double Longitude);
 
+/// <summary>One marker on the map (technical-spec 5.7): compact, no notes or dates.</summary>
+public sealed record MapPoint(int Id, string AssetNumber, string Name, int CategoryId, AssetStatus Status, double Latitude,
+    double Longitude, bool HasImage);
+
 public interface IAssetRepository
 {
+    /// <summary>All active assets matching the filter, as map points (F-08; same filter as the list, BR-04).</summary>
+    Task<IReadOnlyList<MapPoint>> ListMapAsync(AssetFilter filter, CancellationToken ct = default);
+
     /// <summary>Number of active assets matching the filter (BR-04).</summary>
     Task<int> CountAsync(AssetFilter filter, CancellationToken ct = default);
 

@@ -31,6 +31,10 @@ public sealed class AssetService(
     /// F-07 list (REQ-AST-03, -08, -09): active assets matching the filter, 20 per page, newest first (DQ-02).
     /// A page that is not a number or below 1 gives page 1; a page after the last gives the last page.
     /// </summary>
+    /// <summary>F-08 map data: every matching active asset, no paging (REQ-MAP-02, REQ-MAP-05; NFR-06 measured in Phase 05).</summary>
+    public Task<IReadOnlyList<MapPoint>> MapAsync(AssetFilter filter, CancellationToken ct = default) =>
+        assets.ListMapAsync(filter, ct);
+
     public async Task<AssetPage> ListAsync(AssetFilter filter, string? page, CancellationToken ct = default)
     {
         var total = await assets.CountAsync(filter, ct);

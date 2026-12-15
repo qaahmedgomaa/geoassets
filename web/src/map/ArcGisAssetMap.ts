@@ -10,6 +10,11 @@ import Extent from '@arcgis/core/geometry/Extent.js';
 import Point from '@arcgis/core/geometry/Point.js';
 import Graphic from '@arcgis/core/Graphic.js';
 import SimpleMarkerSymbol from '@arcgis/core/symbols/SimpleMarkerSymbol.js';
+import TextSymbol from '@arcgis/core/symbols/TextSymbol.js';
+import FeatureLayer from '@arcgis/core/layers/FeatureLayer.js';
+import FeatureReductionCluster from '@arcgis/core/layers/support/FeatureReductionCluster.js';
+import LabelClass from '@arcgis/core/layers/support/LabelClass.js';
+import UniqueValueRenderer from '@arcgis/core/renderers/UniqueValueRenderer.js';
 import type { AssetMap, LatLng, MapAsset, MountOptions } from './types';
 import type { TileBasemap } from './basemap';
 
@@ -30,6 +35,40 @@ const pinSymbol = () =>
     outline: { color: '#FFFFFF', width: 1.5 },
     yoffset: PIN_SIZE / 2,
   });
+// C-34 MapMarker (design-system 2.3, REQ-MAP-03): status by colour AND shape, white outline (DR-46);
+// good ● circle, needs maintenance ▲ triangle, out of service ■ square.
+const STATUS_SYMBOLS: Record<string, { color: string; style: 'circle' | 'triangle' | 'square'; size: number }> = {
+  GOOD: { color: '#2E7D32', style: 'circle', size: 14 },
+  NEEDS_MAINTENANCE: { color: '#B26A00', style: 'triangle', size: 16 },
+  OUT_OF_SERVICE: { color: '#C62828', style: 'square', size: 13 },
+};
+const OUTLINE = { color: '#FFFFFF', width: 1.5 };
+const CLUSTER_COLOR = '#1F5F8B';                         // color-primary; the count is white on it (6.84:1)
+const markerRenderer = () =>
+  new UniqueValueRenderer({
+    field: 's',
+    uniqueValueInfos: Object.entries(STATUS_SYMBOLS).map(([value, v]) => ({
+      value,
+      symbol: new SimpleMarkerSymbol({ style: v.style, color: v.color, size: v.size, outline: OUTLINE }),
+    })),
+  });
+// REQ-MAP-02 AC2: close markers are grouped into a cluster with a count when zoomed out (SDK, in the browser).
+const clusters = () =>
+  new FeatureReductionCluster({
+    clusterRadius: '60px',
+    clusterMinSize: '24px',
+    clusterMaxSize: '44px',
+    popupEnabled: false,
+    symbol: new SimpleMarkerSymbol({ style: 'circle', color: CLUSTER_COLOR, outline: { color: '#FFFFFF', width: 2 } }),
+    labelingInfo: [
+      new LabelClass({
+        deconflictionStrategy: 'none',
+        labelExpressionInfo: { expression: "Text($feature.cluster_count, '#,###')" },
+        labelPlacement: 'center-center',
+        symbol: new TextSymbol({ color: '#FFFFFF', font: { size: 11, weight: 'bold' } }),
+      }),
+    ],
+  });
 /** Coordinates as saved: 6 decimals (≈ 0.1 m, spec 5.6). */
 const round6 = (n: number) => Math.round(n * 1e6) / 1e6;
 
@@ -38,6 +77,8 @@ export class ArcGisAssetMap implements AssetMap {
   private pin: Graphic | null = null;
   private picked: ((p: LatLng) => void) | null = null;
   private picking = false;
+  private assets: FeatureLayer | null = null;
+  private clusterZoom = false;
 
   constructor(private readonly basemap: TileBasemap) {}
 
@@ -61,8 +102,46 @@ export class ArcGisAssetMap implements AssetMap {
     el.querySelector('.esri-view-surface')?.setAttribute('aria-label', opts.label);
   }
 
-  showAssets(_items: MapAsset[]): void {
-    throw new Error('showAssets is built in T-22');
+  // F-08 (REQ-MAP-02, -03): one marker per asset, clustered when zoomed out. A new call replaces the markers
+  // (new filters); the view does not move. A click on a cluster zooms in on it.
+  showAssets(items: MapAsset[]): void {
+    const view = this.requireView();
+    if (this.assets) view.map?.remove(this.assets);
+    this.assets = new FeatureLayer({
+      title: 'assets',
+      objectIdField: 'oid',
+      geometryType: 'point',
+      spatialReference: { wkid: 4326 },
+      fields: [
+        { name: 'oid', type: 'oid' },
+        { name: 'id', type: 'integer' },
+        { name: 'n', type: 'string' },
+        { name: 'name', type: 'string' },
+        { name: 'c', type: 'string' },
+        { name: 's', type: 'string' },
+      ],
+      outFields: ['*'],
+      popupEnabled: false,
+      source: items.map(
+        (a, i) =>
+          new Graphic({
+            geometry: new Point({ longitude: a.lng, latitude: a.lat }),
+            attributes: { oid: i + 1, id: a.id, n: a.assetNumber, name: a.name, c: a.categoryName, s: a.status },
+          }),
+      ),
+      renderer: markerRenderer(),
+      featureReduction: clusters(),
+    });
+    view.map?.add(this.assets);
+    if (!this.clusterZoom) {
+      this.clusterZoom = true;
+      view.on('click', (e) => {
+        void view.hitTest(e, { include: this.assets ? [this.assets] : [] }).then((hit) => {
+          const g = hit.results.find((r) => r.type === 'graphic')?.graphic;
+          if (g?.isAggregate && g.geometry) void view.goTo({ target: g.geometry, zoom: view.zoom + 2 });
+        });
+      });
+    }
   }
 
   onAssetOpen(_cb: (id: number) => void): void {
@@ -123,6 +202,8 @@ export class ArcGisAssetMap implements AssetMap {
     this.pin = null;
     this.picked = null;
     this.picking = false;
+    this.assets = null;
+    this.clusterZoom = false;
   }
 
   private requireView(): MapView {
