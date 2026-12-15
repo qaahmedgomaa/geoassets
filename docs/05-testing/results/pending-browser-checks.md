@@ -22,5 +22,6 @@ Not run until it is checked.
 **All dialogs:** Esc and Cancel close without changes, Tab stays inside, focus returns to the opener, and on a phone
 the dialog opens from the bottom. Toasts appear at the top centre and close after about 5 s.
 
-**Retests (same session):** BUG-02 to BUG-06 (#61–#63, #66, #67): steps are in each issue. BUG-05: a long Arabic
-title at 360 px gives no sideways scroll. BUG-06: names inside confirmation messages read in the right order.
+**Retest (same session):** MSG-02 (#68): typing over the limit in asset name (101), notes (1,001), user full name (101),
+username (51) and category names (51) shows "الحد الأقصى لعدد الأحرف: {n}" / "Maximum characters: {n}". (BUG-02 … BUG-06
+and DC-05 were retested and closed by the user, 2026-12-15.)
