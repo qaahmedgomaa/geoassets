@@ -185,7 +185,9 @@ ul.cards { list-style: none; margin: 0; padding: 0; }
 }
 .item .row + .hint, .item .hint + .row { margin-top: var(--space-2); }
 .title-row { margin-bottom: var(--space-4); }
-.title-row h1 { margin: 0; flex: 1 0 auto; } /* the title never breaks inside a word; the actions wrap */
+.title-row h1 { margin: 0; flex: 1 1 auto; min-width: fit-content; }
+/* A short title is never narrower than itself (never breaks inside a word; the actions wrap). A long title is never
+   wider than the row (fit-content = the row's width then): it wraps instead of scrolling the page (BUG-05, NFR-03). */
 
 /* C-13 UserStatusBadge (DR-27) */
 .ustat {

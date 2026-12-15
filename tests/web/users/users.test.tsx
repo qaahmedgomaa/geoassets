@@ -145,7 +145,7 @@ describe('SCR-08 users', () => {
     const opener = within(row('Viewer Two')).getByRole('button', { name: 'Deactivate Viewer Two' });
     opener.focus();
     await click(opener);
-    expect(within(dialog()).getByText('Deactivate Viewer Two? They will not be able to log in.')).toBeTruthy();
+    expect(within(dialog()).getByText('Deactivate \u2068Viewer Two\u2069? They will not be able to log in.')).toBeTruthy();   // BUG-06
     expect(document.activeElement).toBe(within(dialog()).getByRole('button', { name: 'Cancel' }));
     act(() => {
       fireEvent.keyDown(document, { key: 'Escape' });

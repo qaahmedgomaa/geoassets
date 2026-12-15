@@ -119,7 +119,8 @@ describe('DLG-02 delete asset', () => {
     await screen.findByRole('heading', { name: 'Palm tree 7' });
     await click(screen.getAllByRole('button', { name: 'Delete' })[0]!);
     const dialog = screen.getByRole('dialog', { name: 'Delete asset' });
-    expect(dialog.textContent).toContain('Delete asset GA-000007 – Palm tree 7? It will no longer appear in the list, map or dashboard.');
+    // BUG-06 (#67): number and name are isolated for direction (FSI … PDI, design-system rule 6).
+    expect(dialog.textContent).toContain('Delete asset \u2068GA-000007\u2069 – \u2068Palm tree 7\u2069? It will no longer appear in the list, map or dashboard.');
     expect(document.activeElement).toBe(within(dialog).getByRole('button', { name: 'Cancel' }));
     await click(within(dialog).getByRole('button', { name: 'Cancel' }));
     expect(screen.queryByRole('dialog')).toBeNull();

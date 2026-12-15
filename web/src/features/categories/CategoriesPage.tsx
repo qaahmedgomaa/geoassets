@@ -9,6 +9,7 @@ import { useToast } from '../../components/Toast';
 import { usePageTitle } from '../../components/usePageTitle';
 import { categoriesApi, type CategoryItem } from './api';
 import { CategoryFormDialog } from './CategoryFormDialog';
+import { isolate } from '../../lib/bidi';
 
 // SCR-07 Categories (REQ-CAT-01 ... 04): Admin adds (DLG-03), renames (DLG-03 filled), deletes (DLG-04, MSG-19 when in
 // use, BR-11); the Viewer only reads (no buttons, BR-12). Table on >= 600 px: Arabic name · English name · actions;
@@ -104,7 +105,7 @@ export function CategoriesPage({ canManage }: { canManage: boolean }) {
       {open?.kind === 'delete' && (
         <ConfirmDialog
           title={t('delCatTitle')}
-          message={t('MSG-20', { name: local(open.category) })}
+          message={t('MSG-20', { name: isolate(local(open.category)) })}
           confirmLabel={t('del')}
           ruleCodes={['MSG-19']}
           onClose={() => setOpen(null)}

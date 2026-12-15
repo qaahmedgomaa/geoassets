@@ -14,6 +14,7 @@ import { useToast } from '../../components/Toast';
 import { usePageTitle } from '../../components/usePageTitle';
 import { isoToDisplay } from '../../lib/dates';
 import { assetsApi, type AssetDetails } from './api';
+import { isolate } from '../../lib/bidi';
 
 /** Router state from the list: where "Back to assets" goes (the list with its search and filters). */
 export interface AssetsBackState {
@@ -121,7 +122,7 @@ function View({ asset: a, isAdmin, back }: { asset: AssetDetails; isAdmin: boole
       {deleting && (
         <ConfirmDialog
           title={t('delAssetTitle')}
-          message={t('MSG-11', { number: a.assetNumber, name: a.name })}
+          message={t('MSG-11', { number: isolate(a.assetNumber), name: isolate(a.name) })}
           confirmLabel={t('del')}
           ruleCodes={['MSG-16']}
           onConfirm={async () => {

@@ -6,7 +6,8 @@ export const adminPassword = process.env.GEOASSETS_E2E_PASSWORD;
 export const noCredentials = !adminUser || !adminPassword;
 
 export async function login(page: Page, user = adminUser!, password = adminPassword!) {
-  await page.addInitScript(() => localStorage.setItem('geoassets.lang', 'en'));
+  // English unless the test chose a language already (the sweep switches languages itself).
+  await page.addInitScript(() => { if (!localStorage.getItem('geoassets.lang')) localStorage.setItem('geoassets.lang', 'en'); });
   await page.goto('/login');
   await page.getByLabel(/^Username/).fill(user);
   await page.getByLabel(/^Password/).fill(password);

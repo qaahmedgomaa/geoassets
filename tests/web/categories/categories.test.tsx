@@ -132,7 +132,7 @@ describe('SCR-07 categories', () => {
     });
     await screen.findByRole('table');
     await click(within(row('Trees')).getByRole('button', { name: 'Delete Trees' }));
-    expect(within(dialog()).getByText('Delete category Trees?')).toBeTruthy();
+    expect(within(dialog()).getByText('Delete category \u2068Trees\u2069?')).toBeTruthy();   // BUG-06: isolated name
     expect(document.activeElement).toBe(within(dialog()).getByRole('button', { name: 'Cancel' }));
     await click(within(dialog()).getByRole('button', { name: 'Delete' }));
     expect(within(dialog()).getByRole('alert').textContent).toBe('This category cannot be deleted because it is linked to assets.');
