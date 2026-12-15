@@ -33,6 +33,16 @@ the accounts above, plus `fahad` / `fahad1234` (Admin) and `khalid` / `khalid123
 load it again or change data. To start fresh, stop the app and delete `out/app/data`. Demo mode refuses to start on
 any address other than `localhost` / `127.0.0.1` / `[::1]`, and never runs in IIS.
 
+**Run the latest code for a manual check or retest** (your own data in `src\GeoAssets.Api\data`, no tests, no demo
+data). Stop a running back end first (Ctrl+C), then:
+```powershell
+git pull
+powershell -ExecutionPolicy Bypass -File scripts\run-latest.ps1
+```
+It puts Node 22 (the version in `.nvmrc`, from nvm's folder) first in `PATH` **for this run only**, so the web build
+does not fall back to another installed Node; builds the web app; starts the back end on **http://localhost:5000**.
+Press Ctrl+F5 once in the browser. Options: `-Node <folder of node.exe>`, `-Urls http://localhost:<port>`.
+
 **Other commands** (run from `out/app`, or `dotnet run --project src/GeoAssets.Api -- <command>`):
 
 | Command | What it does |
