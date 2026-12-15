@@ -16,7 +16,8 @@ const catalog = (lang: string) =>
 test('@visual capture the app screens under the baseline names', async ({ page, browser }, info) => {
   test.skip(noCredentials, 'GEOASSETS_E2E_USER / GEOASSETS_E2E_PASSWORD not set');
   test.setTimeout(300_000);
-  const lang = info.project.name.endsWith('ar') ? 'ar' : 'en';
+  // VISUAL_LANG=ar|en overrides the project's language: the T-43 review page needs AR / EN at both widths.
+  const lang = process.env.VISUAL_LANG ?? (info.project.name.endsWith('ar') ? 'ar' : 'en');
   const width = page.viewportSize()!.width;
   const t = catalog(lang);
   mkdirSync(OUT, { recursive: true });

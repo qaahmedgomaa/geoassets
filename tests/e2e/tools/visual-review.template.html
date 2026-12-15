@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoAssets — Visual review (TC-81a)</title>
+<style>
+  :root { --ink:#1B1F24; --muted:#5A6470; --line:#D5DAE0; --bg:#F4F6F8; --card:#FFFFFF; --primary:#1F5F8B;
+          --bug:#B3261E; --ok:#2E7D32; --dc:#8A5A00; --diff:#DC003C; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  header { position:sticky; top:0; z-index:5; background:var(--card); border-bottom:1px solid var(--line); padding:12px 20px; }
+  h1 { font-size:18px; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:13px; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; margin-top:10px; }
+  .bar label { display:inline-flex; gap:6px; align-items:center; }
+  select, input[type=text], button { font:inherit; }
+  select, input[type=text] { border:1px solid var(--line); border-radius:6px; padding:4px 8px; background:#fff; }
+  button { border:1px solid var(--primary); color:var(--primary); background:#fff; border-radius:6px; padding:5px 12px; cursor:pointer; }
+  button.primary { background:var(--primary); color:#fff; }
+  .counts span { margin-inline-end:12px; }
+  .key { display:inline-flex; gap:6px; align-items:center; margin-inline-end:12px; }
+  .sw { width:12px; height:12px; border-radius:2px; display:inline-block; }
+  main { padding:16px 20px 60px; display:grid; gap:18px; }
+  .note { background:#FFF8E1; border:1px solid #F0D58C; border-radius:8px; padding:10px 14px; color:#4A3B00; }
+  section.pair { background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  section.pair > .head { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; padding:10px 14px; border-bottom:1px solid var(--line); }
+  .id { font-weight:650; }
+  .tag { font-size:12px; border:1px solid var(--line); border-radius:999px; padding:1px 8px; color:var(--muted); }
+  .pct { font-variant-numeric:tabular-nums; font-weight:600; }
+  .pct.hi { color:var(--diff); }
+  .cls { margin-inline-start:auto; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .cls label { display:inline-flex; gap:4px; align-items:center; font-size:13px; }
+  .cls input[type=text] { width:260px; }
+  section.pair[data-c=bug] { border-color:var(--bug); box-shadow:inset 4px 0 0 var(--bug); }
+  section.pair[data-c=accepted] { box-shadow:inset 4px 0 0 var(--ok); }
+  section.pair[data-c=dc] { box-shadow:inset 4px 0 0 var(--dc); }
+  .cols { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); }
+  .col { border-inline-end:1px solid var(--line); min-width:0; }
+  .col:last-child { border-inline-end:0; }
+  .col h3 { margin:0; font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); padding:6px 10px; background:#FAFBFC; border-bottom:1px solid var(--line); }
+  .view { max-height:70vh; overflow:auto; background:#E9ECEF; }
+  .view img { display:block; width:100%; height:auto; }
+  .w360 .view img { width:360px; max-width:100%; margin:0 auto; }
+  .missing { padding:24px 14px; color:var(--muted); }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Visual review — approved prototype vs built app (TC-81a, T-43)</h1>
+  <div class="sub" id="meta"></div>
+  <div class="bar">
+    <label>Language <select id="f-lang"><option value="">All</option><option>ar</option><option>en</option></select></label>
+    <label>Width <select id="f-w"><option value="">All</option><option>360</option><option>1366</option></select></label>
+    <label>Status <select id="f-c"><option value="">All</option><option value="none">Not reviewed</option><option value="accepted">Accepted</option><option value="bug">Bug</option><option value="dc">DC</option></select></label>
+    <label>Sort <select id="sort"><option value="screen">By screen</option><option value="pct">Most changed first</option></select></label>
+    <label><input type="checkbox" id="sync" checked> Scroll the three columns together</label>
+    <button class="primary" id="copy">Copy results (Markdown)</button>
+    <button id="reset">Clear my classifications</button>
+  </div>
+  <div class="bar counts" id="counts"></div>
+</header>
+<main id="main">
+  <div class="note">
+    <strong>How to read the differences.</strong>
+    <span class="key"><span class="sw" style="background:#DC003C"></span>pixel differs</span>
+    <span class="key"><span class="sw" style="background:#FFAA00"></span>only in the new app (page longer)</span>
+    <span class="key"><span class="sw" style="background:#FFD278"></span>only in the baseline (page shorter)</span>
+    The comparison is per pixel: it also marks <em>expected</em> differences — other data (names, numbers, dates, counts),
+    the real map instead of the prototype's placeholder, and anything below a change that moves the layout. The
+    prototype's dark "tools" bar is removed from the baseline before comparing. The pictures are full-page: a fixed overlay (dialog
+    backdrop, sticky top bar) covers only the first screen height in them — a screenshot effect, not a layout fault. <strong>You decide</strong> per pair:
+    Accepted (expected), Bug (file it), or DC (a design change to record). Choices stay in this browser until you copy them.
+  </div>
+</main>
+<script>
+const DATA = /*DATA*/[];
+const META = /*META*/{};
+const BASE = '%BASE%';
+const KEY = 'geoassets.visual-review.v1';
+const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+const save = () => localStorage.setItem(KEY, JSON.stringify(saved));
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+$('#meta').textContent = `Built ${META.built ? new Date(META.built).toLocaleString('en-GB') : ''}` +
+  (META.commit ? ` · app commit ${META.commit}` : '') + (META.source ? ` · ${META.source}` : '') +
+  ` · baselines: docs/02-product-design/screens`;
+
+const main = $('#main');
+for (const r of DATA) {
+  const s = document.createElement('section');
+  s.className = `pair w${r.w}`;
+  s.dataset.name = r.name; s.dataset.lang = r.lang; s.dataset.w = r.w; s.dataset.pct = r.pct ?? -1; s.dataset.id = r.id;
+  const cmp = r.base && r.cap;
+  const pct = cmp ? `<span class="pct ${r.pct >= 15 ? 'hi' : ''}">${r.pct.toFixed(1)} % of pixels differ</span>` +
+    `<span class="tag">height ${r.hBase} → ${r.hNew} px</span>` : '';
+  s.innerHTML = `<div class="head"><span class="id">${esc(r.id)}</span><span class="tag">${r.lang.toUpperCase()}</span>` +
+    `<span class="tag">${r.w} px</span>${pct}` +
+    `<div class="cls" role="radiogroup" aria-label="Classification of ${esc(r.name)}">` +
+    ['none:Not reviewed', 'accepted:Accepted', 'bug:Bug', 'dc:DC'].map((o) => { const [v, t] = o.split(':');
+      return `<label><input type="radio" name="c-${esc(r.name)}" value="${v}">${t}</label>`; }).join('') +
+    `<input type="text" placeholder="Note (what differs, bug / DC id)" aria-label="Note for ${esc(r.name)}"></div></div>` +
+    (cmp ? `<div class="cols">` +
+      `<div class="col"><h3>Baseline (approved prototype)</h3><div class="view"><img loading="lazy" alt="Baseline ${esc(r.name)}" src="${BASE}/${r.name}.png"></div></div>` +
+      `<div class="col"><h3>New (built app)</h3><div class="view"><img loading="lazy" alt="New ${esc(r.name)}" src="new/${r.name}.jpg"></div></div>` +
+      `<div class="col"><h3>Differences</h3><div class="view"><img loading="lazy" alt="Differences ${esc(r.name)}" src="diff/${r.name}.jpg"></div></div></div>`
+      : `<div class="missing">${r.base ? 'Not captured from the running app (cannot be produced with data, or prototype only) — review this view by hand against the baseline: ' +
+        `<a href="${BASE}/${r.name}.png" target="_blank">open baseline</a>.` : 'No baseline for this combination.'}</div>`);
+  const st = saved[r.name] || { c: 'none', note: '' };
+  s.dataset.c = st.c;
+  s.querySelector(`input[value=${st.c}]`).checked = true;
+  s.querySelector('input[type=text]').value = st.note;
+  s.addEventListener('change', (e) => {
+    if (e.target.type === 'radio') { st.c = e.target.value; s.dataset.c = st.c; }
+    saved[r.name] = st; save(); counts(); apply();
+  });
+  s.querySelector('input[type=text]').addEventListener('input', (e) => { st.note = e.target.value; saved[r.name] = st; save(); });
+  const views = [...s.querySelectorAll('.view')];
+  views.forEach((v) => v.addEventListener('scroll', () => {
+    if (!$('#sync').checked || v.dataset.lock) return;
+    views.forEach((o) => { if (o !== v) { o.dataset.lock = 1; o.scrollTop = v.scrollTop * (o.scrollHeight / Math.max(1, v.scrollHeight)); requestAnimationFrame(() => delete o.dataset.lock); } });
+  }));
+  views.forEach((v) => v.querySelector('img').addEventListener('click', (e) => window.open(e.target.src, '_blank')));
+  main.append(s);
+}
+
+function apply() {
+  const L = $('#f-lang').value, W = $('#f-w').value, C = $('#f-c').value;
+  const all = [...main.querySelectorAll('section.pair')];
+  all.forEach((s) => s.classList.toggle('hidden', (L && s.dataset.lang !== L) || (W && s.dataset.w !== W) || (C && s.dataset.c !== C)));
+  const sorted = $('#sort').value === 'pct'
+    ? all.sort((a, b) => b.dataset.pct - a.dataset.pct)
+    : all.sort((a, b) => DATA.findIndex((r) => r.name === a.dataset.name) - DATA.findIndex((r) => r.name === b.dataset.name));
+  sorted.forEach((s) => main.append(s));
+}
+function counts() {
+  const n = { none: 0, accepted: 0, bug: 0, dc: 0 };
+  main.querySelectorAll('section.pair').forEach((s) => n[s.dataset.c]++);
+  const cmp = DATA.filter((r) => r.base && r.cap).length;
+  $('#counts').innerHTML = `<span><strong>${DATA.length}</strong> pairs (${cmp} compared, ${DATA.length - cmp} by hand)</span>` +
+    `<span>Not reviewed ${n.none}</span><span style="color:var(--ok)">Accepted ${n.accepted}</span>` +
+    `<span style="color:var(--bug)">Bug ${n.bug}</span><span style="color:var(--dc)">DC ${n.dc}</span>`;
+}
+['#f-lang', '#f-w', '#f-c', '#sort'].forEach((id) => $(id).addEventListener('change', apply));
+$('#copy').addEventListener('click', async () => {
+  const label = { none: 'Not reviewed', accepted: 'Accepted', bug: 'Bug', dc: 'DC' };
+  const rows = DATA.map((r) => { const st = saved[r.name] || { c: 'none', note: '' };
+    return `| ${r.id} | ${r.lang.toUpperCase()} | ${r.w} | ${r.base && r.cap ? r.pct.toFixed(1) + ' %' : 'by hand'} | ${label[st.c]} | ${(st.note || '').replace(/\|/g, '/')} |`; });
+  const md = `| Screen | Lang | Width | Pixels differ | Classification | Note |\n|---|---|---|---|---|---|\n${rows.join('\n')}\n`;
+  try { await navigator.clipboard.writeText(md); $('#copy').textContent = 'Copied ✓'; }
+  catch { const t = document.createElement('textarea'); t.value = md; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); $('#copy').textContent = 'Copied ✓'; }
+  setTimeout(() => ($('#copy').textContent = 'Copy results (Markdown)'), 2000);
+});
+$('#reset').addEventListener('click', () => { if (confirm('Clear all classifications and notes in this browser?')) { localStorage.removeItem(KEY); location.reload(); } });
+counts(); apply();
+</script>
+</body>
+</html>
