@@ -36,6 +36,7 @@ Must work for them.
 | PRO-16 | **Several photos per asset / photo history** (before / after repair) | Evidence of condition and of work done. Now 1 photo (Q-02) | Future | Low | S–M · storage grows (5 MB each) | Proposed |
 | PRO-17 | **Public (citizen) reporting** — residents report a broken light or a fallen sign on a public page or app | Many more eyes in the field; better public service | Future (long term, after PRO-01 / PRO-03) | Low | L · public access, abuse protection, privacy, possibly SMS cost | Proposed |
 | PRO-18 | **Asset value and lifecycle data** (install date, expected life, cost) | Budget planning and replacement planning; asset-management reporting | Future | Low | M | Proposed |
+| PRO-19 | **Language button in the header on mobile from 768 px** (today it is inside the ☰ drawer below 1024 px) | Faster language switch on tablets and large phones; raised by the user in the browser checks (2026-12-15) | After feature freeze (BO list) | Low | S · header layout at 768–1023 px, responsive checks | Proposed |
 
 ## 2. Recommended order (analyst view — the BO decides)
 1. **PRO-02 audit trail** and **PRO-01 fault reports** — the largest business value for a public-utilities
