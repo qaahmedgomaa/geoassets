@@ -457,7 +457,9 @@ Riyadh dates) · always `is_archived = false`.
 |---|---|---|---|---|
 | `GET /api/map/assets` | Admin, Viewer | same filters as F-07 | **200** `{ total, items: [{ id, n, name, c, s, lat, lng, img }] }` — all matching active assets, compact, compressed | 400 · 401 |
 Popups use `GET /api/assets/:id/thumbnail`. No edit/delete on the map for any role.
-`c` is the category id (names come from `GET /api/categories`, in the UI language). gzip (`Content-Encoding: gzip` when
+`c` is the category id (names come from `GET /api/categories`, in the UI language). `img` is the photo's version
+(the same value as `imageVersion` of the details, D-84; left out when there is no photo): the popup thumbnail URL
+`/api/assets/:id/thumbnail?v=<img>` changes when the photo changes (T-23). gzip (`Content-Encoding: gzip` when
 asked) is on for `/api/map/*` only: other API responses stay uncompressed because some carry the CSRF token (T-22).
 
 ### 5.8 F-09 Dashboard (REQ-DSH-01 … 03)

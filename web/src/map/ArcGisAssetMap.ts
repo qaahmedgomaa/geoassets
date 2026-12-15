@@ -15,7 +15,7 @@ import FeatureReductionCluster from '@arcgis/core/layers/support/FeatureReductio
 import UniqueValueRenderer from '@arcgis/core/renderers/UniqueValueRenderer.js';
 import * as reactiveUtils from '@arcgis/core/core/reactiveUtils.js';
 import type FeatureLayerView from '@arcgis/core/views/layers/FeatureLayerView.js';
-import type { AssetMap, AssetStatusCode, LatLng, MapAsset, MountOptions } from './types';
+import type { AssetMap, AssetStatusCode, LatLng, MapAsset, MountOptions, ScreenPoint } from './types';
 import type { TileBasemap } from './basemap';
 import './map-buttons.css';
 
@@ -77,7 +77,8 @@ export class ArcGisAssetMap implements AssetMap {
   private overlay: HTMLDivElement | null = null;
   private watchers: { remove(): void }[] = [];
   private refreshRun = 0;
-  private opened: ((id: number) => void) | null = null;
+  private opened: ((id: number, at: ScreenPoint) => void) | null = null;
+  private moved: (() => void) | null = null;
 
   constructor(private readonly basemap: TileBasemap) {}
 
@@ -142,14 +143,21 @@ export class ArcGisAssetMap implements AssetMap {
       if (this.assets !== layer) return;
       const refresh = () => {
         if (view.stationary && !lv.updating) void this.refreshButtons(view, lv);
-        else this.overlay?.classList.add('moving');
+        else {
+          this.overlay?.classList.add('moving');
+          if (!view.stationary) this.moved?.();
+        }
       };
       this.watchers.push(reactiveUtils.watch(() => [view.stationary, lv.updating, view.width, view.height], refresh, { initial: true }));
     });
   }
 
-  onAssetOpen(cb: (id: number) => void): void {
+  onAssetOpen(cb: (id: number, at: ScreenPoint) => void): void {
     this.opened = cb;
+  }
+
+  onViewChange(cb: () => void): void {
+    this.moved = cb;
   }
 
   /** The layer of buttons, inside the map container, above the canvas. */
@@ -174,10 +182,10 @@ export class ArcGisAssetMap implements AssetMap {
     const buttons: HTMLButtonElement[] = [];
     const place = (b: HTMLButtonElement, g: Point) => {
       const at = view.toScreen(g);
-      if (!at) return false;
+      if (!at) return null;
       b.style.left = `${Math.round(at.x)}px`;                  // CSSOM, allowed by the CSP (no inline style attribute)
       b.style.top = `${Math.round(at.y)}px`;
-      return true;
+      return { x: Math.round(at.x), y: Math.round(at.y) };
     };
     for (const a of aggregates) {
       const count = Number(a.attributes.cluster_count);
@@ -197,8 +205,10 @@ export class ArcGisAssetMap implements AssetMap {
       const status = this.names?.status[f.attributes.s as AssetStatusCode] ?? String(f.attributes.s);
       b.setAttribute('aria-label', `${String(f.attributes.n)} — ${status}`);
       const id = Number(f.attributes.id);
-      b.addEventListener('click', () => this.opened?.(id));
-      if (place(b, f.geometry as Point)) buttons.push(b);
+      const at = place(b, f.geometry as Point);
+      if (!at) continue;
+      b.addEventListener('click', () => this.opened?.(id, at));
+      buttons.push(b);
     }
     // Reading order: top to bottom, then along the line (the map is not mirrored, design 5.7).
     buttons.sort((x, y) => parseFloat(x.style.top) - parseFloat(y.style.top) || parseFloat(x.style.left) - parseFloat(y.style.left));
@@ -267,6 +277,7 @@ export class ArcGisAssetMap implements AssetMap {
     this.watchers = [];
     this.overlay = null;
     this.opened = null;
+    this.moved = null;
   }
 
   private requireView(): MapView {

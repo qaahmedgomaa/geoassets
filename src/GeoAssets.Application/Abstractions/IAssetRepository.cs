@@ -9,7 +9,7 @@ public sealed record NearbyCandidate(int Id, string AssetNumber, string Name, do
 
 /// <summary>One marker on the map (technical-spec 5.7): compact, no notes or dates.</summary>
 public sealed record MapPoint(int Id, string AssetNumber, string Name, int CategoryId, AssetStatus Status, double Latitude,
-    double Longitude, bool HasImage);
+    double Longitude, Guid? ImageKey);
 
 public interface IAssetRepository
 {

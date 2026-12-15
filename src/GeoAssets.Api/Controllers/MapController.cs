@@ -22,6 +22,6 @@ public sealed class MapController(AssetService service) : ControllerBase
         var points = await service.MapAsync(AssetFilter.Parse(q, categoryId, status, from, to), ct);
         return Ok(new MapDataDto(points.Count,
             [.. points.Select(p => new MapItemDto(p.Id, p.AssetNumber, p.Name, p.CategoryId, StatusText.Of(p.Status),
-                p.Latitude, p.Longitude, p.HasImage))]));
+                p.Latitude, p.Longitude, ImageVersion.Of(p.ImageKey)))]));
     }
 }

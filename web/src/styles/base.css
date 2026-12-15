@@ -345,6 +345,30 @@ textarea { min-height: calc(var(--size-touch) * 3); resize: vertical; }
 .dialog table.nearby th, .dialog table.nearby td { text-align: start; }
 
 /* SCR-04 Map view (T-22): the map fills the content area; MSG-13 / MSG-14 lie over it (C-27 overlay). */
-.map.full { height: calc(100vh - 220px); min-height: 360px; }
+.map.full { height: calc(100vh - 390px); min-height: 360px; }   /* under the header, title, filter bar, count and legend (T-23) */
 .map-overlay { position: absolute; inset: var(--space-4) var(--space-4) auto; z-index: 1; max-width: 480px; margin-inline: auto; }
 .map-error { display: grid; gap: var(--space-2); justify-items: start; }
+
+/* SCR-04 (T-23): C-35 legend — a row above the map, wraps, never cut (DR-06); C-36 popup — next to the marker from
+   600 px, a bottom sheet on phones; "View details" is a 44 px target (DR-30). */
+.legend {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-4); margin-bottom: var(--space-2);
+  padding: var(--space-2) var(--space-3); background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); font-size: var(--font-size-sm);
+}
+.popup {
+  position: absolute; z-index: var(--z-map-popup); width: 240px; max-height: calc(100% - 16px); overflow-y: auto;
+  padding: var(--space-3); display: grid; gap: 2px;
+  justify-items: start; background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); box-shadow: var(--elevation-1); font-size: var(--font-size-sm); overflow-wrap: anywhere;
+}
+.popup:focus-visible { outline: var(--size-focus-ring) solid var(--color-focus); outline-offset: 2px; }
+.popup a { display: inline-flex; align-items: center; min-height: var(--size-touch); }
+.popup .thumb {
+  width: 100%; height: 90px; margin-bottom: var(--space-1); display: flex; align-items: center; justify-content: center;
+  overflow: hidden; background: var(--color-placeholder-bg); color: var(--color-placeholder-text); border-radius: var(--radius-sm);
+}
+.popup .thumb img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 599px) {
+  .popup { left: 0 !important; right: 0; bottom: 0; top: auto !important; max-height: 70%; overflow-y: auto; width: auto; border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+}

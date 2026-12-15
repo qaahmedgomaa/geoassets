@@ -20,6 +20,7 @@ class FakeMap implements AssetMap {
   }
   showAssets() {}
   onAssetOpen() {}
+  onViewChange() {}
   fitSaudiArabia() {}
   showLocation() {}
   startPicking() {}

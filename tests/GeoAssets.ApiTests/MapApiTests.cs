@@ -3,6 +3,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using GeoAssets.Application.Domain;
+using GeoAssets.Tests.Fixtures;
 
 namespace GeoAssets.ApiTests;
 
@@ -84,7 +85,7 @@ public sealed class MapApiTests : IAsyncLifetime
         Assert.Equal(30, (await Map()).GetProperty("total").GetInt32()); // the archived one is not there
     }
 
-    [Fact] // TC-51: compact items: id, n (number), name, c (category id), s (status), lat, lng, img
+    [Fact] // TC-51: compact items: id, n (number), name, c (category id), s (status), lat, lng; img only with a photo
     public async Task Items_are_compact_with_status_and_location()
     {
         var id = await TestData.AddAssetAsync(_f, _lights, "Lamp 1", Day(0), AssetStatus.OutOfService);
@@ -96,8 +97,25 @@ public sealed class MapApiTests : IAsyncLifetime
         Assert.Equal("OUT_OF_SERVICE", item.GetProperty("s").GetString());
         Assert.InRange(item.GetProperty("lat").GetDouble(), 16, 33);
         Assert.InRange(item.GetProperty("lng").GetDouble(), 34, 56);
-        Assert.False(item.GetProperty("img").GetBoolean());
-        Assert.Equal(["id", "n", "name", "c", "s", "lat", "lng", "img"], item.EnumerateObject().Select(p => p.Name).ToArray());
+        Assert.Equal(["id", "n", "name", "c", "s", "lat", "lng"], item.EnumerateObject().Select(p => p.Name).ToArray());
+    }
+
+    [Fact] // T-23 popup thumbnail (#27, D-84): img = the photo's version, the same as the details' imageVersion
+    public async Task Img_is_the_image_version_of_the_details()
+    {
+        using var content = new MultipartFormDataContent();
+        var part = new ByteArrayContent(ImageFixtures.Jpeg());
+        part.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("image/jpeg");
+        content.Add(part, "file", "photo.jpg");
+        using var up = await _admin.SendRawAsync(HttpMethod.Post, "/api/uploads/images", content);
+        var uploadId = (await up.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("uploadId").GetString();
+        using var created = await _admin.PostAsync("/api/assets",
+            new { name = "Palm", categoryId = _trees, status = "GOOD", latitude = 24.7136, longitude = 46.6753, imageUploadId = uploadId });
+        var details = await created.Content.ReadFromJsonAsync<JsonElement>();
+
+        var item = (await Map()).GetProperty("items").EnumerateArray().Single();
+        Assert.Matches("^[0-9a-f]{12}$", item.GetProperty("img").GetString());
+        Assert.Equal(details.GetProperty("imageVersion").GetString(), item.GetProperty("img").GetString());
     }
 
     [Fact] // NFR-06: one compressed response; JSON elsewhere stays uncompressed (no secrets in compressed bodies)

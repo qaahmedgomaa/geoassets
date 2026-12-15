@@ -1,0 +1,53 @@
+import { expect, type Page } from '@playwright/test';
+
+// Shared E2E helpers (T-23). Credentials of an Admin of the app under test come from the environment, never the repo.
+export const adminUser = process.env.GEOASSETS_E2E_USER;
+export const adminPassword = process.env.GEOASSETS_E2E_PASSWORD;
+export const noCredentials = !adminUser || !adminPassword;
+
+export async function login(page: Page, user = adminUser!, password = adminPassword!) {
+  await page.addInitScript(() => localStorage.setItem('geoassets.lang', 'en'));
+  await page.goto('/login');
+  await page.getByLabel(/^Username/).fill(user);
+  await page.getByLabel(/^Password/).fill(password);
+  await page.getByRole('button', { name: 'Log in' }).click();
+  await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
+}
+
+/** JSON call with the session cookie and CSRF token of the logged-in page. */
+export async function api<T>(page: Page, method: string, url: string, body?: unknown): Promise<{ status: number; body: T }> {
+  return page.evaluate(async ({ method, url, body }) => {
+    const me = await (await fetch('/api/auth/me')).json();
+    const r = await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': me.csrfToken },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    return { status: r.status, body: r.status === 204 ? null : await r.json() };
+  }, { method, url, body }) as Promise<{ status: number; body: T }>;
+}
+
+/** Unique across runs and parallel projects (TD-04). */
+export const stamp = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+/** Phones and tablets keep the filters behind "Filters" (C-20, DR-35). */
+export async function openFilters(page: Page) {
+  const toggle = page.locator('.filters-toggle');
+  if (await toggle.isVisible() && (await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
+}
+
+/** A category and assets far apart (single markers at the Saudi view), created through the API. */
+export async function seedAssets(page: Page, tag: string, statuses: string[]) {
+  const places = [[24.7136, 46.6753], [21.5433, 39.1728], [28.3835, 36.5662], [18.2164, 42.5053], [26.4300, 50.0900]];
+  const cat = await api<{ id: number }>(page, 'POST', '/api/categories', { nameAr: `فئة ${tag}`, nameEn: `Cat ${tag}` });
+  expect(cat.status).toBe(201);
+  const ids: number[] = [];
+  for (const [i, status] of statuses.entries()) {
+    const [latitude, longitude] = places[i];
+    const r = await api<{ id: number }>(page, 'POST', '/api/assets',
+      { name: `${tag} asset ${i + 1}`, categoryId: cat.body.id, status, latitude, longitude });
+    expect(r.status).toBe(201);
+    ids.push(r.body.id);
+  }
+  return { categoryId: cat.body.id, ids };
+}

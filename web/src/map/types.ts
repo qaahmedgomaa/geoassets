@@ -1,5 +1,6 @@
 // The single map module (ADR-02): screens use only this interface and never import the map SDK.
 export interface LatLng { lat: number; lng: number }
+export interface ScreenPoint { x: number; y: number }
 
 export type AssetStatusCode = 'GOOD' | 'NEEDS_MAINTENANCE' | 'OUT_OF_SERVICE';
 
@@ -24,7 +25,10 @@ export interface MountOptions {
 export interface AssetMap {
   mount(el: HTMLElement, opts: MountOptions): Promise<void>;
   showAssets(items: MapAsset[]): void;         // T-22: markers by status colour + shape, clustered (REQ-MAP-02/03)
-  onAssetOpen(cb: (id: number) => void): void; // T-23: popup "View details" (REQ-MAP-04)
+  /** A marker was chosen (click, tap, Enter); `at` = its position in the map element, px (T-23 popup, REQ-MAP-04). */
+  onAssetOpen(cb: (id: number, at: ScreenPoint) => void): void;
+  /** The view starts to move (pan, zoom, resize): an open popup closes (T-23). */
+  onViewChange(cb: () => void): void;
   fitSaudiArabia(): void;                       // initial view (NFR-04)
   showLocation(p: LatLng): void;                // T-33: one pin, centred (small map on SCR-05, picker start)
   startPicking(initial?: LatLng): void;         // T-33: click / tap places, drag moves the pin, Enter = centre (DQ-04, DR-18)

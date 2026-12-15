@@ -65,7 +65,7 @@ export interface NearbyHit {
 /** GET /api/map/assets (technical-spec 5.7): compact markers; c = category id, s = status. */
 export interface MapData {
   total: number;
-  items: { id: number; n: string; name: string; c: number; s: AssetStatus; lat: number; lng: number; img: boolean }[];
+  items: { id: number; n: string; name: string; c: number; s: AssetStatus; lat: number; lng: number; img?: string }[];   // img = image version (D-84), absent = no photo
 }
 
 export const assetsApi = {

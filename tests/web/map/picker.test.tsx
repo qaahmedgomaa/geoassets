@@ -23,6 +23,7 @@ class FakeMap implements AssetMap {
   }
   showAssets() {}
   onAssetOpen() {}
+  onViewChange() {}
   fitSaudiArabia() {}
   showLocation(p: LatLng) {
     this.shown = p;
