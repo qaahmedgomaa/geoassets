@@ -21,7 +21,7 @@ const admin: SessionUser = { id: 1, fullName: 'Admin', role: 'ADMIN' };
 const viewer: SessionUser = { id: 2, fullName: 'Viewer', role: 'VIEWER' };
 const asset = {
   id: 7, assetNumber: 'GA-000007', name: 'Palm tree 7', category: { id: 1, nameAr: 'أشجار', nameEn: 'Trees' },
-  status: 'NEEDS_MAINTENANCE', latitude: 24.7136, longitude: 46.6753, notes: 'Line 1\nLine 2', hasImage: true,
+  status: 'NEEDS_MAINTENANCE', latitude: 24.7136, longitude: 46.6753, notes: 'Line 1\nLine 2', hasImage: true, imageVersion: '3fa9c1d2e4b5',
   registrationDate: '2026-11-30', updatedAt: '2026-12-14T08:00:00Z',
 };
 const notFound = (): [number, unknown] => [404, { error: { type: 'not_found', code: 'MSG-16', fields: [] } }];
@@ -61,7 +61,7 @@ describe('SCR-05 asset details', () => {
     expect(value('Notes').textContent).toBe('Line 1\nLine 2');
     expect(value('Registration date').textContent).toBe('30/11/2026');
     const img = screen.getByRole('img', { name: 'Photo of Palm tree 7' });
-    expect(img.getAttribute('src')).toBe('/api/assets/7/image?v=2026-12-14T08%3A00%3A00Z');
+    expect(img.getAttribute('src')).toBe('/api/assets/7/image?v=3fa9c1d2e4b5'); // #27: version of the photo, not of the record
     await waitFor(() => expect(document.title).toContain('Palm tree 7')); // set in an effect (same race as T-09's login test)
   });
 

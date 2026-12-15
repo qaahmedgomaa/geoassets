@@ -97,11 +97,11 @@ public sealed class ImagesApiTests
             Assert.Equal(HttpStatusCode.OK, img.StatusCode);
             Assert.Equal("image/jpeg", img.Content.Headers.ContentType!.MediaType);
             Assert.Equal("nosniff", img.Headers.GetValues("X-Content-Type-Options").Single());
-            // ADR-06 "Cache-Control: private, max-age=3600" is pending: the C1 security-headers middleware sets no-store
-            // on every /api response (C1 code frozen; decision asked from the user, T-17 #27).
+            AssertImageCaching(img);                                                         // ADR-06, #27
         }
         using (var thumb = await admin.GetAsync($"/api/assets/{id}/thumbnail"))
         {
+            AssertImageCaching(thumb);
             using var bmp = SkiaSharp.SKBitmap.Decode(await thumb.Content.ReadAsByteArrayAsync());
             Assert.Equal(320, bmp.Width);
         }
@@ -115,6 +115,58 @@ public sealed class ImagesApiTests
             Assert.False((await r.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("hasImage").GetBoolean());
         Assert.Empty(Files(f, "images"));
         using (var img = await admin.GetAsync($"/api/assets/{id}/image")) Assert.Equal(HttpStatusCode.NotFound, img.StatusCode);
+    }
+
+    // #27 (user decision 2026-12-15, ADR-06): images may be cached privately for an hour; everything else under /api
+    // keeps no-store (the middleware sets it only when the controller set no Cache-Control).
+    private static void AssertImageCaching(HttpResponseMessage r)
+    {
+        var cc = r.Headers.CacheControl!;
+        Assert.True(cc.Private);
+        Assert.Equal(TimeSpan.FromHours(1), cc.MaxAge);
+        Assert.False(cc.NoStore);
+    }
+
+    [Fact] // #27: the image URL changes exactly when the photo is replaced (imageVersion), so a cached old photo is never shown
+    public async Task Image_version_changes_only_when_the_photo_changes()
+    {
+        var (f, admin, cat) = await StartAsync();
+        await using var _f = f; using var _a = admin;
+        // Null properties are left out of the JSON (API setting), so "no version" = absent.
+        static string? Version(JsonElement a) => a.TryGetProperty("imageVersion", out var v) ? v.GetString() : null;
+
+        using var plain = await admin.PostAsync("/api/assets", Asset(cat, lat: 24.70));
+        Assert.Null(Version(await plain.Content.ReadFromJsonAsync<JsonElement>()));          // no photo → no version
+
+        using var created = await admin.PostAsync("/api/assets", Asset(cat, await UploadId(admin, ImageFixtures.Jpeg())));
+        var a1 = await created.Content.ReadFromJsonAsync<JsonElement>();
+        var id = a1.GetProperty("id").GetInt32();
+        var v1 = Version(a1);
+        Assert.Matches("^[0-9a-f]{12}$", v1!);
+
+        using (var same = await admin.PutAsync($"/api/assets/{id}", new { name = "Renamed", categoryId = cat, status = "GOOD", latitude = 24.7136, longitude = 46.6753 }))
+            Assert.Equal(v1, Version(await same.Content.ReadFromJsonAsync<JsonElement>()));   // other edit: same URL
+
+        using (var replaced = await admin.PutAsync($"/api/assets/{id}", Asset(cat, await UploadId(admin, ImageFixtures.Png(), "new.png"))))
+        {
+            var v2 = Version(await replaced.Content.ReadFromJsonAsync<JsonElement>());
+            Assert.NotEqual(v1, v2);                                                          // new photo: new URL
+            using var get = await admin.GetAsync($"/api/assets/{id}");
+            Assert.Equal(v2, Version(await get.Content.ReadFromJsonAsync<JsonElement>()));
+        }
+    }
+
+    [Fact] // #27: JSON, errors and a missing image keep no-store
+    public async Task Json_and_errors_keep_no_store()
+    {
+        var (f, admin, cat) = await StartAsync();
+        await using var _f = f; using var _a = admin;
+        using var created = await admin.PostAsync("/api/assets", Asset(cat));
+        var id = (await created.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("id").GetInt32();
+        using var json = await admin.GetAsync($"/api/assets/{id}");
+        using var noImage = await admin.GetAsync($"/api/assets/{id}/image");
+        Assert.Equal(HttpStatusCode.NotFound, noImage.StatusCode);
+        foreach (var r in new[] { json, noImage }) Assert.True(r.Headers.CacheControl?.NoStore);
     }
 
     [Fact] // TC-47: image routes need login; archived → 404, image kept on disk (BR-04); Viewer cannot upload (BR-12)

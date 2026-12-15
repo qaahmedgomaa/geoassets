@@ -75,6 +75,10 @@
 **Storage: option A** — files in the data folder (outside `wwwroot`), served only through authenticated routes
 `GET /api/assets/:id/image` and `/thumbnail` (any logged-in role; 401 otherwise; 404 for archived assets). Response
 headers: stored `Content-Type`, `X-Content-Type-Options: nosniff`, `Cache-Control: private, max-age=3600`.
+*Implemented (2026-12-15, #27, user decision D-84):* the security-headers middleware sets `no-store` on `/api` only
+when the endpoint set no `Cache-Control`; the image routes set the value above. Asset details return `imageVersion`
+(12 hex of a SHA-256 of the image key — the storage name is not shown); the front end puts it in the image URL
+(`?v=`), so a replaced photo always has a new URL and an old cached copy is never shown. Tests: `ImagesApiTests`.
 
 **Upload:** `POST /api/uploads/images` (multipart, one field `file`) with built-in limits:
 `[RequestSizeLimit]` on the action (5,242,880 bytes + small multipart overhead) and

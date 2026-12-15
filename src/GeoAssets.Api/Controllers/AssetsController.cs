@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using System.Globalization;
 using GeoAssets.Api.Contracts;
 using GeoAssets.Application.Domain;
@@ -75,8 +76,15 @@ public sealed class AssetsController(AssetService service) : ControllerBase
     private ObjectResult Nearby(NearbyException e) =>
         new(new { error = new { type = "nearby", code = e.Code, nearby = e.Hits } }) { StatusCode = StatusCodes.Status409Conflict };
 
+    /// <summary>
+    /// #27: changes exactly when the photo changes (each photo has a new key); 12 hex characters of a SHA-256 of the
+    /// key, so the storage name is not shown. The front end puts it in the image URL (?v=).
+    /// </summary>
+    private static string? ImageVersion(Guid? key) =>
+        key is { } k ? Convert.ToHexStringLower(SHA256.HashData(k.ToByteArray()))[..12] : null;
+
     private static AssetDetailsDto ToDto(Asset a) => new(
         a.Id, a.AssetNumber, a.Name, new CategoryDto(a.Category.Id, a.Category.NameAr, a.Category.NameEn), StatusText.Of(a.Status),
-        a.Latitude, a.Longitude, a.Notes, a.ImageKey is not null, a.RegistrationDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+        a.Latitude, a.Longitude, a.Notes, a.ImageKey is not null, ImageVersion(a.ImageKey), a.RegistrationDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
         DateTime.SpecifyKind(a.UpdatedAtUtc, DateTimeKind.Utc));
 }

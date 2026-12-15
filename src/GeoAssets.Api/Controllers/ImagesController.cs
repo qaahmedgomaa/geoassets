@@ -60,9 +60,10 @@ public sealed class ImagesController(ImageService images) : ControllerBase
     private async Task<IActionResult> Send(int id, bool thumbnail, CancellationToken ct)
     {
         var (path, type) = await images.FindAsync(id, thumbnail, ct);
-        // ADR-06 asks for "Cache-Control: private, max-age=3600" here; the security-headers middleware currently sets
-        // no-store on every /api response (pending the user's decision, T-17 #27).
         Response.Headers.XContentTypeOptions = "nosniff";
+        // ADR-06 (#27): the browser may keep it privately for an hour; the URL carries the image version, so a replaced
+        // photo gets a new URL and is never served from an old cache entry.
+        Response.Headers.CacheControl = "private, max-age=3600";
         return PhysicalFile(path, type == ImageType.Png ? "image/png" : "image/jpeg");
     }
 

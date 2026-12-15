@@ -42,7 +42,8 @@ public sealed class SecurityHeadersMiddleware
             h["Referrer-Policy"] = "strict-origin"; // BUG-02: tile servers need the origin (OSMF tile policy 3.1); no paths
             h["Permissions-Policy"] = "geolocation=(self), camera=(), microphone=()"; // ADR-05
             h.ContentSecurityPolicy = _csp;
-            if (context.Request.Path.StartsWithSegments("/api", StringComparison.OrdinalIgnoreCase))
+            // no-store on /api unless the endpoint chose its own caching (#27: images are private, max-age=3600, ADR-06)
+            if (context.Request.Path.StartsWithSegments("/api", StringComparison.OrdinalIgnoreCase) && string.IsNullOrEmpty(h.CacheControl))
             {
                 h.CacheControl = "no-store";
             }

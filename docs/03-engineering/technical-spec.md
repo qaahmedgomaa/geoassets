@@ -11,6 +11,7 @@
 ## Change log
 | Version | Date | Change |
 |---|---|---|
+| 1.4 | 2026-12-15 | #27 (user decision D-84): images `private, max-age=3600`; the headers middleware sets `no-store` on `/api` only when the endpoint set no `Cache-Control`; `imageVersion` in asset details. |
 | 1.3 | 2026-12-14 | Section 7 headers: `Referrer-Policy: strict-origin` (D-83, BUG-02 #61). |
 | **1.2** | **2026-12-13** | **Manager review 3 (D-70):** Oracle wording everywhere — "designed to allow Oracle" in this delivery; "implemented and tested on Oracle" only after **T-34** (D-67). Oracle migration project and CI job marked T-34; risks R-17, R-20 and review point P-15 updated. |
 | 0.1 – 0.3 | 2026-12-10 | First versions (Node.js / Fastify stack); user review fixes; Arabic search, 5 MB, tests. |
@@ -444,7 +445,7 @@ meanwhile → 404 MSG-16; (c) category deleted meanwhile → 400 MSG-01 on Categ
 | Method & path | Roles | Request | Success | Errors |
 |---|---|---|---|---|
 | `GET /api/assets` | Admin, Viewer | filters + `page` | **200** `{ items: [{ id, assetNumber, name, category, status, registrationDate }], page, pageSize: 20, total, totalPages }`, newest first | 400 MSG-15 / MSG-39 · 401 |
-| `GET /api/assets/:id` | Admin, Viewer | — | **200** `{ id, assetNumber, name, category, status, latitude, longitude, notes, hasImage, registrationDate, updatedAt }` | 404 MSG-16 (unknown or archived) |
+| `GET /api/assets/:id` | Admin, Viewer | — | **200** `{ id, assetNumber, name, category, status, latitude, longitude, notes, hasImage, imageVersion, registrationDate, updatedAt }` — `imageVersion` (12 hex, absent without a photo) changes exactly when the photo is replaced; image URLs carry it as `?v=` (#27) | 404 MSG-16 (unknown or archived) |
 | `GET /api/assets/:id/image`, `/thumbnail` | Admin, Viewer | — | **200** bytes, stored content type, `nosniff`, `private, max-age=3600` | 404 · 401 |
 
 **Filters** (shared with F-08): `q` (≤ 100; `name_key LIKE %key(q)%` with the **same normalization** as `name_key`, BR-23;
