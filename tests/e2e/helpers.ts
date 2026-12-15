@@ -35,6 +35,9 @@ export const stamp = () => Date.now().toString(36) + Math.random().toString(36).
 
 /** Phones and tablets keep the filters behind "Filters" (C-20, DR-35). */
 export async function openFilters(page: Page) {
+  // TD-06: isVisible() does not wait. Called while the app still shows its loading state (session check), it saw no
+  // toggle and skipped the click (flaky TC-62, CI #86). Wait for the page heading first: it renders with the filter bar.
+  await page.locator('main h1').first().waitFor();
   const toggle = page.locator('.filters-toggle');
   if (await toggle.isVisible() && (await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
 }
