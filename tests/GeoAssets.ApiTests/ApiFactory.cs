@@ -10,10 +10,26 @@ using System.Reflection;
 
 namespace GeoAssets.ApiTests;
 
-/// <summary>Test host: the real app plus test-only controllers, its own DataDir and a controllable clock.</summary>
+/// <summary>
+/// Test host: the real app plus test-only controllers, its own DataDir and a controllable clock.
+/// The clock starts at a fixed instant (never the real "now"), so no API test depends on the day it runs, and a test
+/// that needs another time passes it here instead of moving the clock backwards (FakeTimeProvider cannot go back;
+/// test defect TD-01: a fixed earlier date failed on every later day).
+/// </summary>
 public class ApiFactory : WebApplicationFactory<Program>
 {
-    public FakeTimeProvider Clock { get; } = new(DateTimeOffset.UtcNow);
+    /// <summary>Default start: 2026-12-01 09:00 in Riyadh (06:00 UTC).</summary>
+    public static readonly DateTimeOffset DefaultStart = new(2026, 12, 1, 6, 0, 0, TimeSpan.Zero);
+
+    /// <summary>Starts at <see cref="DefaultStart"/>. The only public constructor (xUnit class fixtures need that).</summary>
+    public ApiFactory() : this(null) { }
+
+    protected ApiFactory(DateTimeOffset? start) => Clock = new FakeTimeProvider(start ?? DefaultStart);
+
+    /// <summary>A test host whose clock starts at <paramref name="start"/>.</summary>
+    public static ApiFactory StartingAt(DateTimeOffset start) => new(start);
+
+    public FakeTimeProvider Clock { get; }
 
     /// <summary>The test host's data folder (database, images, tmp, keys, logs).</summary>
     public string DataDir { get; } = Path.Combine(Path.GetTempPath(), "geoassets-api-tests", Guid.NewGuid().ToString("N"));

@@ -22,8 +22,7 @@ public sealed class AssetsApiTests
 
     private static async Task<Ctx> StartAsync(DateTimeOffset? now = null)
     {
-        var f = new ApiFactory();
-        if (now is { } t) f.Clock.SetUtcNow(t); // before login: moving the clock later would end the session (idle 30 min)
+        var f = now is { } t ? ApiFactory.StartingAt(t) : new ApiFactory(); // the clock starts there; never moved backwards (TD-01)
         await TestData.AddUserAsync(f, "admin", Pw, Role.Admin);
         var admin = await ApiSession.LoginAsync(f, "admin", Pw);
         return new Ctx(f, admin, await Category(admin, "أشجار", "Trees"), await Category(admin, "إنارة", "Lights"));
