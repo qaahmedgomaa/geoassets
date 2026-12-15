@@ -124,6 +124,9 @@ input:disabled, select:disabled, textarea:disabled {
   background: var(--color-surface-muted); color: var(--color-text-secondary); cursor: not-allowed;
 }
 input.invalid, select.invalid, textarea.invalid { border-color: var(--color-danger); }
+/* C-08 (BUG-03): a native select grows with the font's line height (Noto Sans Arabic); single-line fields are all
+   exactly one touch target high. Text inside stays centred. */
+select { height: var(--size-touch); padding-block: 0; }
 .pw { position: relative; }
 .pw input { padding-inline-end: 52px; }
 .pw-toggle {

@@ -4,6 +4,8 @@ import { FieldError, type FieldErrorValue } from './FieldError';
 
 // C-06 PasswordField (design 5.6c, DR-19): masked by default; the toggle at the field's end shows / hides it, its
 // name follows the action (Show / Hide password) with aria-pressed. maskSignal: change it to mask again (after submit).
+// Direction follows the language like the prototype (BUG-04 #63): never force LTR here, or the padding and the toggle
+// end up on opposite sides in Arabic.
 export interface PasswordFieldProps extends Omit<ComponentPropsWithRef<'input'>, 'id' | 'type'> {
   id: string;
   label: string;
@@ -41,7 +43,6 @@ export function PasswordField({ id, label, error, required, maskSignal = 0, ...r
           {...rest}
           id={id}
           type={shown ? 'text' : 'password'}
-          dir="ltr"
           className={error ? 'invalid' : undefined}
           aria-required={required || undefined}
           aria-invalid={error ? true : undefined}
