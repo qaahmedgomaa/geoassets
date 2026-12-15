@@ -229,6 +229,33 @@ describe('SCR-06 add', () => {
     expect(screen.queryByRole('img', { name: /Photo/ })).toBeNull();
   });
 
+  // DR-50 (T-27): busy and server-error states of the save and the upload.
+  test('double save while saving: one request; Save is busy (disabled) until the answer', async () => {
+    let answer: (v: [number, unknown]) => void = () => {};
+    const { s } = start(admin, '/assets/new', {
+      'POST /api/assets': () => new Promise((r) => { answer = r; }),
+      'GET /api/assets/9': () => [200, saved],
+    });
+    await screen.findByRole('heading', { name: 'Add asset' });
+    await fillValid();
+    const save = screen.getByRole('button', { name: 'Save' }) as HTMLButtonElement;
+    await click(save);
+    await click(save);
+    expect(s.calls.filter((c) => c.method === 'POST' && c.path === '/api/assets')).toHaveLength(1);
+    expect(save.disabled).toBe(true);
+    expect(save.getAttribute('aria-busy')).toBe('true');
+    await act(async () => answer([201, saved]));
+  });
+
+  test('upload server error → MSG-28 at the image field; no preview; the form stays usable', async () => {
+    start(admin, '/assets/new', { 'POST /api/uploads/images': () => [500] });
+    await screen.findByRole('heading', { name: 'Add asset' });
+    await choose(file('p.png', 'image/png'));
+    expect(await screen.findByText('Something went wrong. Try again.')).toBeTruthy();
+    expect(screen.queryByRole('img', { name: /Photo/ })).toBeNull();
+    expect((screen.getByRole('button', { name: 'Save' }) as HTMLButtonElement).disabled).toBe(false);
+  });
+
   test('no categories → MSG-27 with a link to Categories instead of the form (DQ-09)', async () => {
     start(admin, '/assets/new', { 'GET /api/categories': () => [200, []] });
     expect(await screen.findByText('Add a category first.')).toBeTruthy();

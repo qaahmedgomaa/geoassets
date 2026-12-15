@@ -9,10 +9,12 @@ export async function login(page: Page, user = adminUser!, password = adminPassw
   // English unless the test chose a language already (the sweep switches languages itself).
   await page.addInitScript(() => { if (!localStorage.getItem('geoassets.lang')) localStorage.setItem('geoassets.lang', 'en'); });
   await page.goto('/login');
-  await page.getByLabel(/^Username/).fill(user);
-  await page.getByLabel(/^Password/).fill(password);
-  await page.getByRole('button', { name: 'Log in' }).click();
-  await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
+  // By attributes, not label texts: the login also runs in Arabic (visual capture, sweep).
+  await page.locator('input[autocomplete=username]').fill(user);
+  await page.locator('input[type=password]').fill(password);
+  await page.locator('button[type=submit]').click();
+  await page.waitForURL((u) => !u.pathname.startsWith('/login'));
+  await expect(page.locator('main h1')).toBeVisible();
 }
 
 /** JSON call with the session cookie and CSRF token of the logged-in page. */

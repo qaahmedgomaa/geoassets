@@ -47,6 +47,39 @@ describe('login and session', () => {
     expect(s.calls.filter((c) => c.path === '/api/auth/login')).toHaveLength(0);
   });
 
+  // DR-50 (T-27): busy and server-error states of the login.
+  test('double submit while checking: one request; the button is busy (disabled) until the answer', async () => {
+    let answer: (v: [number, unknown]) => void = () => {};
+    const s = fakeServer({
+      'GET /api/auth/me': () => unauthorized,
+      'POST /api/auth/login': () => new Promise((r) => { answer = r; }),
+    });
+    render(<App />);
+    await screen.findByRole('heading', { name: 'Log in' });
+    type('Username', 'admin');
+    type('Password', 'Riyadh2026');
+    await submit();
+    await submit();
+    expect(s.calls.filter((c) => c.path === '/api/auth/login')).toHaveLength(1);
+    const button = screen.getByRole('button', { name: 'Log in' }) as HTMLButtonElement;
+    expect(button.disabled).toBe(true);
+    expect(button.getAttribute('aria-busy')).toBe('true');
+    await act(async () => answer([401, { error: { type: 'login', code: 'MSG-03' } }]));
+    expect((screen.getByRole('button', { name: 'Log in' }) as HTMLButtonElement).disabled).toBe(false);
+  });
+
+  test('server error at login: MSG-28, the form stays usable', async () => {
+    fakeServer({ 'GET /api/auth/me': () => unauthorized, 'POST /api/auth/login': () => [500] });
+    render(<App />);
+    await screen.findByRole('heading', { name: 'Log in' });
+    type('Username', 'admin');
+    type('Password', 'Riyadh2026');
+    await submit();
+    expect(await screen.findByText('Something went wrong. Try again.')).toBeTruthy();
+    expect(field('Username').value).toBe('admin');
+    expect((screen.getByRole('button', { name: 'Log in' }) as HTMLButtonElement).disabled).toBe(false);
+  });
+
   test('wrong credentials: MSG-03 banner, username kept, password cleared', async () => {
     fakeServer({
       'GET /api/auth/me': () => unauthorized,

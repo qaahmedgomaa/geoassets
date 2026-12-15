@@ -12,6 +12,7 @@
 | 0.1 | First version (Step 3). |
 | 0.2 | User review: XSS (TC-19, TC-65), boundary pairs for every limit (TC-87), security negatives (TC-88), Arabic search normalization (TC-89, TQ-11), load test with autocannon in TC-74; defects tracked as GitHub Issues (7.2). |
 | 0.3 | Stack corrected to ASP.NET Core (ADR-01 rev 3, ADR-08 rev 4): server unit + API tests with **xUnit + `WebApplicationFactory` on SQLite + coverlet**; front-end unit tests with Vitest; Playwright and autocannon unchanged. Tools, environments, CI and a few TC wordings updated (TC-03, TC-04, TC-13, TC-21, TC-26, TC-74). **All TC IDs, scope and gates unchanged.** |
+| **1.5** | **2026-12-15** | **T-27 (D-92):** gate without live tiles, per-run E2E Admin, nightly `live-osm.yml`, visual capture artifact (section 11); DR-50 states covered by Vitest. |
 | **1.4** | **2026-12-15** | **D-90 (user):** tests that depend on live OSM tiles leave the CI gate (tag `@live-osm`, manual / nightly check); the gate keeps fixture-based map tests (section 11). TD-05: `map-check` timeout 90 s. |
 | **1.3** | **2026-12-13** | **Reviewer feedback (D-77) and bug-evidence rule (D-78):** new **2.1 test-level matrix** (unit, integration, API, E2E — tool, why, when it runs; why Playwright and not Cypress / Selenium here); 6.2 bug and retest evidence (`docs/evidence/bugs/BUG-NN/`); 11 Playwright settings `screenshot: 'only-on-failure'`, `trace: 'retain-on-failure'`. Scope, TC IDs and gates unchanged. |
 | **1.2** | **2026-12-13** | **Manager review 3 (D-70):** Plan A scope (v1.1) now written into every section (E2E 2 projects, TC-90 by hand, Oracle only in T-34); **Oracle wording:** tests run on SQLite in this delivery, Oracle is "designed for, not tested" until T-34; **result values** Passed / Failed / Blocked / Not run — a cut never makes a test Passed; Feature and system gates fail on a mandatory test Not run / Failed or a Must requirement not met; **bugs never closed by a commit or PR** (`Refs #N`, Fixed → Retest → Closed by the tester with evidence); actual time and AI usage recorded. |
@@ -424,8 +425,14 @@ server (an external service the project does not control) must not block a merge
 | CI gate | Unit, API, Vitest, and E2E map tests that do **not** need live tiles: they use fixtures (the map module with test data on the check page; the app with a local fixture tile source — `Map` provider `custom` → a local tile server with fixture PNGs, set up in T-27) | Every push / pull request; red blocks merging |
 | Live-tile check | Tests tagged **`@live-osm`** in their title — now `map-check.spec.ts` (real OSM tiles load with the origin `Referer`, are real map images, no Esri request, CSP) | Separate **manual / nightly** check: `npx playwright test --grep @live-osm`; the CI gate runs `--grep-invert @live-osm`. A failure is triaged (OSM down vs our defect) and never blocks a merge |
 
-T-27 wires both (E2E job with `--grep-invert @live-osm` and the fixture tile source; a scheduled / manual workflow
-for `@live-osm`) and checks with live tiles blocked that every gate test still passes.
+**Built in T-27 (D-92, user's choice: block live tiles, no fixture tile server):**
+
+| Item | How |
+|---|---|
+| Gate | `npm run test:gate` = `--grep-invert "@live-osm|@visual"`, with `GEOASSETS_BLOCK_LIVE_TILES=1`: Chromium resolves `tile.openstreetmap.org` to nothing, so a gate test that needs live tiles fails at once (checked: the `@live-osm` test fails under it; all gate tests pass). Maps in the gate show markers, clusters and the picker on a grey background |
+| E2E credentials in CI | The e2e job creates the Admin `e2eadmin` with a **random password per run** (`openssl rand`, masked with `::add-mask::`), passed to Playwright through the job environment — never stored in the repo or in GitHub secrets |
+| Live-tile check | `.github/workflows/live-osm.yml`: nightly 01:30 UTC and by hand; `npm run test:live-osm` |
+| Visual capture | `npm run test:visual` (`visual-capture.spec.ts`, tag `@visual`): the built app under the baseline names (20 views × 360-ar / 1366-en); CI artifact `visual-capture` for the person's side-by-side review (design.md 10.2). Not captured: SCR-03-empty-state, SCR-04-map-error, GALLERY-components — by hand |
 
 **Playwright settings (D-78), set when the config is created in T-27** (no `playwright.config.ts` exists yet —
 Phase 04 has not started):

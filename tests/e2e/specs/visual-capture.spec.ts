@@ -8,6 +8,8 @@ import { api, login, noCredentials, stamp } from '../helpers';
 // two combinations by hand. Not captured (cannot be produced on a running app with data, or prototype only):
 // SCR-03-empty-state, SCR-04-map-error, GALLERY-components — reviewed by hand.
 const OUT = 'visual-out';
+// One screen that cannot be opened is recorded and the run goes on (no action may wait for the whole test time).
+test.use({ actionTimeout: 15_000, navigationTimeout: 20_000 });
 const catalog = (lang: string) =>
   JSON.parse(readFileSync(new URL(`../../../web/src/i18n/${lang}.json`, import.meta.url), 'utf8')) as Record<string, string>;
 
@@ -87,9 +89,10 @@ test('@visual capture the app screens under the baseline names', async ({ page, 
   });
   await shot(page, 'SCR-06-asset-form-edit', () => go(page, `/assets/${ids[1]}/edit`));
   await shot(page, 'DLG-07-unsaved-changes', async () => {
-    await go(page, `/assets/${ids[1]}/edit`);
+    await go(page, `/assets/${ids[1]}`);                             // then Edit inside the app, so Back stays in it
+    await main.getByRole('link', { name: t.edit, exact: true }).click();
     await page.locator('#f-name').fill('عمود إنارة – حي النخيل 2');
-    await page.getByRole('link', { name: t.mDash }).first().click();
+    await page.goBack();                                             // leaving by Back: the same at every width
     await page.getByRole('dialog').waitFor();
   });
   await shot(page, 'DLG-01-nearby-warning', async () => {

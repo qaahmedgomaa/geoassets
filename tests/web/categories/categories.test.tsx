@@ -71,6 +71,19 @@ describe('SCR-07 categories', () => {
     expect(screen.getByRole('button', { name: 'Add category' })).toBeTruthy();
   });
 
+  // DR-50 (T-27): server error inside a dialog.
+  test('server error while saving in the dialog: MSG-28 in the dialog, which stays open with the data', async () => {
+    start(admin, { 'POST /api/categories': () => [500] });
+    await screen.findByRole('table');
+    await click(screen.getByRole('button', { name: 'Add category' }));
+    fireEvent.change(input(/^Arabic name/), { target: { value: 'لوحات' } });
+    fireEvent.change(input(/^English name/), { target: { value: 'Signs' } });
+    await click(within(dialog()).getByRole('button', { name: 'Save' }));
+    expect(await within(dialog()).findByText('Something went wrong. Try again.')).toBeTruthy();
+    expect(input(/^English name/).value).toBe('Signs');
+    expect((within(dialog()).getByRole('button', { name: 'Save' }) as HTMLButtonElement).disabled).toBe(false);
+  });
+
   test('add: MSG-01 for both; MSG-02 over 50; MSG-18 from the server; saved -> MSG-33', async () => {
     let n = 0;
     const s = start(admin, {
