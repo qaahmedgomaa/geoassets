@@ -1,0 +1,37 @@
+# Live map tiles check (D-90): tests that depend on the live OSM tile server (tag @live-osm) run here, nightly and by
+# hand — never in the merge gate (ci.yml). A failure is triaged: OSM down or blocked vs our defect (BUG-02 history).
+name: live-osm
+on:
+  schedule:
+    - cron: '30 1 * * *'        # 01:30 UTC = 04:30 Riyadh
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live-osm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Build and publish (no tests)
+        run: bash scripts/build.sh --skip-tests
+      - name: Install Chromium for Playwright
+        run: npx --workspace tests/e2e playwright install --with-deps chromium
+      - name: Live OSM tile checks
+        run: npm run test:live-osm --workspace tests/e2e
+        env:
+          CI: 'true'
+      - name: Playwright report, screenshots and traces of failures (D-78)
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: live-osm-evidence
+          path: |
+            tests/e2e/playwright-report
+            tests/e2e/test-results

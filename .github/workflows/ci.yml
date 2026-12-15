@@ -51,10 +51,34 @@ jobs:
         run: bash scripts/build.sh --skip-tests
       - name: Install Chromium for Playwright
         run: npx --workspace tests/e2e playwright install --with-deps chromium
-      - name: E2E smoke (360 px AR, 1366 px EN)
-        run: npm test --workspace tests/e2e
+      - name: E2E Admin for this run (random password, masked, never stored)
+        run: |
+          PW="E2e-$(openssl rand -hex 16)"
+          echo "::add-mask::$PW"
+          echo "GEOASSETS_E2E_USER=e2eadmin" >> "$GITHUB_ENV"
+          echo "GEOASSETS_E2E_PASSWORD=$PW" >> "$GITHUB_ENV"
+          cd out/app
+          GEOASSETS_ADMIN_USERNAME=e2eadmin GEOASSETS_ADMIN_FULLNAME='E2E Admin' GEOASSETS_ADMIN_PASSWORD="$PW" dotnet GeoAssets.Api.dll setup
+      # Gate (D-90, D-92): no @live-osm tests, and the live tile server is unreachable for the browser.
+      - name: E2E smoke (360 px AR, 1366 px EN), live tiles blocked
+        run: npm run test:gate --workspace tests/e2e
         env:
           CI: 'true'
+          GEOASSETS_BLOCK_LIVE_TILES: '1'
+      # design.md 10.2 / D-52: screenshots of the built app for a person's side-by-side review (not a gate).
+      - name: Visual capture for human review
+        if: success()
+        run: npm run test:visual --workspace tests/e2e
+        env:
+          CI: 'true'
+          GEOASSETS_BLOCK_LIVE_TILES: '1'
+      - name: Visual capture artifact
+        if: success()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-capture
+          path: tests/e2e/visual-out
+          if-no-files-found: error
       - name: Playwright report, screenshots and traces of failures (D-78)
         if: failure()
         uses: actions/upload-artifact@v7

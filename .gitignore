@@ -18,3 +18,4 @@ coverage/
 # Runtime data (technical-spec section 3)
 data/
 tests/e2e/map-check/dist/
+tests/e2e/visual-out/

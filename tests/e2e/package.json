@@ -2,6 +2,11 @@
   "name": "geoassets-e2e",
   "private": true,
   "type": "module",
-  "scripts": { "test": "playwright test" },
+  "scripts": {
+    "test": "playwright test",
+    "test:gate": "playwright test --grep-invert \"@live-osm|@visual\"",
+    "test:live-osm": "playwright test --grep @live-osm",
+    "test:visual": "playwright test --grep @visual"
+  },
   "devDependencies": { "@playwright/test": "1.66.0" }
 }
