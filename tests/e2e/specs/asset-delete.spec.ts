@@ -48,7 +48,8 @@ test('TC-63 delete an asset with confirmation; gone from the list; its URL shows
   // Cancel keeps the asset.
   await page.getByRole('button', { name: 'Delete' }).filter({ visible: true }).first().click();
   const dialog = page.getByRole('dialog', { name: 'Delete asset' });
-  await expect(dialog).toContainText(`Delete asset ${asset.assetNumber} – ${name}?`);
+  // BUG-06 (#67): number and name are isolated for direction (FSI … PDI).
+  await expect(dialog).toContainText(`Delete asset \u2068${asset.assetNumber}\u2069 – \u2068${name}\u2069?`);
   await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeFocused();
   await dialog.getByRole('button', { name: 'Cancel' }).click();
   await expect(dialog).toHaveCount(0);
