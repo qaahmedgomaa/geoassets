@@ -56,3 +56,13 @@ diacritics; stored data is unchanged. One detail is not covered by that decision
 | ID | Area | Question | Why it matters | Proposed default | Answer (Business Owner) | Status |
 |---|---|---|---|---|---|---|
 | Q-23 | Search (BR-23) | Should search also ignore the Arabic **tatweel / kashida** (ـ), so "شـــجرة" is found by "شجرة"? | Names copied from documents often contain tatweel; it is a stretching mark, not a letter | Yes — ignore it in search only; stored data unchanged | | Open |
+
+## Round 4 — 2026-12-15 (found during Phase 04 by the user)
+
+The category "English name" field accepts Arabic letters (and "Arabic name" accepts Latin letters). No rule covers
+this: BR-15 and REQ-CAT-02 only say both names are required, unique within the same language and at most 50
+characters, and TC-35 accepts the same text in both fields. No change until the BO answers.
+
+| ID | Area | Question | Why it matters | Proposed default | Answer (Business Owner) | Status |
+|---|---|---|---|---|---|---|
+| Q-24 | Categories / Language (BR-15, REQ-CAT-02) | Must the **English name** of a category contain no Arabic letters, and the **Arabic name** contain Arabic letters? | An English screen could show an Arabic category name (or the reverse) by mistake; names such as "LED", "5G" or a brand may be needed in both fields | English name: no Arabic letters (digits, Latin letters, spaces and punctuation allowed). Arabic name: any letters, so terms like "LED" stay possible. Field error if broken (new message). Existing categories are not changed | | Open |
