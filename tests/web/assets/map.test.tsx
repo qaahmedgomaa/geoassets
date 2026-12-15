@@ -88,8 +88,8 @@ describe('SCR-04 map view', () => {
     expect(fake.mounted).toMatchObject({ mode: 'view', language: 'en' });
     // Names of the marker / cluster buttons (DR-45, D-88).
     expect(fake.mounted?.names?.status).toEqual({ GOOD: 'Good', NEEDS_MAINTENANCE: 'Needs maintenance', OUT_OF_SERVICE: 'Out of service' });
-    expect(fake.mounted?.names?.cluster(1234)).toBe('1234 assets');
-    expect(screen.getByText('2 assets')).toBeTruthy();
+    expect(fake.mounted?.names?.cluster(1234)).toBe('Assets: 1234');
+    expect(screen.getByText('Assets: 2')).toBeTruthy();
     // View switch: Map is current; List keeps the filters.
     expect(screen.getByRole('link', { name: 'List' }).getAttribute('href')).toBe('/assets?q=palm&status=GOOD');
     expect(screen.getByRole('link', { name: 'Map' }).getAttribute('aria-current')).toBe('page');
@@ -121,6 +121,13 @@ describe('SCR-04 map view', () => {
   test('map data error → MSG-28 with Try again', async () => {
     start('/assets/map', { 'GET /api/map/assets': () => [500] });
     expect(await screen.findByText('Something went wrong. Try again.')).toBeTruthy();
+  });
+
+  test('count line in Arabic is count-neutral (DC-05)', async () => {
+    await setLang('ar');
+    start('/assets/map', { 'GET /api/map/assets': () => [200, data] });
+    expect(await screen.findByText('عدد الأصول: 2')).toBeTruthy();
+    expect(fake.mounted?.names?.cluster(11)).toBe('عدد الأصول: 11');
   });
 
   // T-23 (Refs #38)

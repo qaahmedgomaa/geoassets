@@ -24,7 +24,9 @@ async function yellowShare(page: Page, png: Buffer): Promise<number> {
 
 // T-20 / TC-18 (Refs #15): ArcGIS SDK + OSM tiles render without any key under the approved CSP (D-81);
 // attribution visible; only the approved exception is used.
-test('map renders OSM tiles without a key under the approved CSP', async ({ page }) => {
+test('map renders OSM tiles without a key under the approved CSP @live-osm', async ({ page }) => {
+  // TD-05 (D-90): every loaded live tile is decoded below; 30 s was too short on a busy machine.
+  test.setTimeout(90_000);
   const violations: string[] = [];
   await page.exposeFunction('reportViolation', (v: string) => violations.push(v));
   await page.addInitScript(() => {

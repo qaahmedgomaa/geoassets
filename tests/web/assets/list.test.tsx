@@ -60,7 +60,7 @@ describe('SCR-03 asset list', () => {
   test('table: number link, name, category in the language, status badge, DD/MM/YYYY; count and pager', async () => {
     start(admin, '/assets', () => page(Array.from({ length: 20 }, (_, i) => item(i + 1)), 1, 45));
     const table = await screen.findByRole('table');
-    expect(screen.getByText('45 assets')).toBeTruthy();
+    expect(screen.getByText('Assets: 45')).toBeTruthy();
     const first = within(table).getAllByRole('row')[1]!;
     expect(within(first).getByRole('link', { name: 'GA-000001' }).getAttribute('href')).toBe('/assets/1');
     expect(within(first).getByText('Lights')).toBeTruthy();

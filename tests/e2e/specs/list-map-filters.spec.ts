@@ -14,7 +14,7 @@ test('TC-62 search + status filter in the list, switch to the map: same set; Cle
   await page.getByLabel('Search by asset name or number').fill(tag);
   await page.getByLabel('Status', { exact: true }).selectOption('GOOD');
   await page.getByRole('button', { name: 'Apply' }).click();
-  await expect(page.getByText('2 assets')).toBeVisible();
+  await expect(page.getByText('Assets: 2')).toBeVisible();
   const listNames = (await page.locator('main').getByText(new RegExp(`^${tag} asset \\d$`)).allTextContents()).sort();
   expect(new Set(listNames)).toEqual(new Set([`${tag} asset 1`, `${tag} asset 2`]));
 
@@ -25,7 +25,7 @@ test('TC-62 search + status filter in the list, switch to the map: same set; Cle
   const body = await (await mapData).json() as { total: number; items: { id: number; name: string }[] };
   expect(body.total).toBe(2);
   expect(body.items.map((i) => i.id).sort()).toEqual(ids.slice(0, 2).sort());
-  await expect(page.getByText('2 assets')).toBeVisible();
+  await expect(page.getByText('Assets: 2')).toBeVisible();
   await openFilters(page);
   await expect(page.getByLabel('Search by asset name or number')).toHaveValue(tag);
   await expect(page.getByLabel('Status', { exact: true })).toHaveValue('GOOD');

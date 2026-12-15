@@ -32,7 +32,7 @@ test('TC-64 Viewer: read only; /users and /assets/new denied; map popup without 
 
   // Map: the one matching asset is a single marker; Enter opens the popup.
   await viewer.goto(`/assets/map?q=${encodeURIComponent(tag)}`);
-  await expect(viewer.getByText(/^1 assets?$/)).toBeVisible();          // catalog text "{n} assets" (see the T-23 note)
+  await expect(viewer.getByText('Assets: 1')).toBeVisible();          // count-neutral text (DC-05)
   await expect(viewer.getByRole('link', { name: 'Add asset' })).toHaveCount(0);
   const marker = viewer.locator('.map-buttons .mk').first();
   await expect(marker).toHaveAttribute('aria-label', /^GA-\d{6} — Needs maintenance$/, { timeout: 30_000 });

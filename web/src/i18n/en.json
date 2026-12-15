@@ -73,7 +73,7 @@
   "to": "To date",
   "apply": "Apply",
   "clear": "Clear filters",
-  "count": "{n} assets",
+  "count": "Assets: {n}",
   "number": "Asset number",
   "name": "Asset name",
   "regDate": "Registration date",
