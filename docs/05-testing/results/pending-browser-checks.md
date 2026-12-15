@@ -1,0 +1,26 @@
+# Pending browser checks — one page (user, 2026-12-15)
+
+Open `http://localhost:5000`. Do each row in **AR and EN** (language button at the top right). For phone width, use
+DevTools at **360 px**. Record each result in the "Runs" table of the source file named in the row. A ☐ row stays
+Not run until it is checked.
+
+| # | Source | URL | Check in AR and EN | ✓ |
+|---|---|---|---|---|
+| 1 | C2 · T-08 | any page | All texts in the chosen language; AR right to left, EN left to right; 360 px: menu is a ☰ drawer, no sideways scroll; first Tab = "Skip to content"; the language survives a reload | ☐ |
+| 2 | C2 · T-09 | `/login` (logged out) | Wrong password → MSG-03; the eye button never covers text; username in capitals works; Log out then Back shows no data; back end stopped → "Something went wrong" | ☐ |
+| 3 | C2 · T-24 (TC-79) | `/` | Total counts active assets only; statuses show shape and text (● ▲ ■); every category is listed, including 0; bars start at the right in AR, at the left in EN; nothing is clickable | ☐ |
+| 4 | C2 · T-10 (TC-76) | `/users` | Empty Save → MSG-01 ×3; 7-character password → MSG-22; "ADMIN" → MSG-21; your own row has no Deactivate; Deactivate → MSG-25, then MSG-37; last Admin → MSG-24 | ☐ |
+| 5 | C2 · T-12 (TC-77) | `/categories` | Empty Save → MSG-01 ×2; 51 characters → MSG-02; "TREES" duplicate → MSG-18; add / rename / delete → MSG-33 / 34 / 35; category in use → MSG-19 | ☐ |
+| 6 | C2 · T-18 | `/assets` | 20 rows per page, newest first; نخله finds نخلة; number search works in lower case; filters stay in the URL; From after To → MSG-15; count line reads "عدد الأصول: n" / "Assets: n" (DC-05) | ☐ |
+| 7 | C2 · T-19 | `/assets/<id>` | All data; date DD/MM/YYYY; photo or "No image"; the small map shows streets; Delete → MSG-11 with focus on Cancel; confirming returns to the list | ☐ |
+| 8 | TC-78 form | `/assets/new`, `/assets/<id>/edit` | No number or date when adding (read-only when editing); empty Save shows all errors and focuses the first; counters n/100 and n/1000; bad image → MSG-08; preview and Remove work; same category within 10 m → DLG-01; changing a field then leaving → DLG-07 (Stay / Discard); Save → MSG-10 / MSG-30; Viewer gets no permission | ☐ |
+| 9 | TC-73 keyboard | `/assets/new` (no mouse) | Tab to the map shows a focus ring; arrow keys pan; + / − zoom; Enter or "Set location here" puts the pin at the crosshair; Save without a location → MSG-07; a point in Amman → MSG-06; the password eye works with Tab and Enter | ☐ |
+| 10 | TC-75 map | `/assets/map` | Saudi Arabia in view; ● ▲ ■ markers with a white outline; legend above the map; clusters show counts, and click or Enter zooms in; Tab reaches the markers; the popup shows photo, number, name, category, status and "View details" with no Edit or Delete; beside the marker at 1366 px, a bottom sheet at 360 px; Esc closes it and focus returns; the map is not mirrored in AR | ☐ |
+| 11 | TC-71 widths | every screen at 360 / 768 / 1366 / 1920 | No sideways scroll; a 100-character name and a 1,000-character note wrap everywhere; GA-numbers and dates never break inside; buttons are at least 44 px high on a phone | ☐ |
+| 12 | TC-72 languages | every screen | No untranslated text, including tab titles; statuses and categories are in the chosen language everywhere; Western digits; DD/MM/YYYY; switching language keeps the page and filters; "Back" arrows point the right way | ☐ |
+
+**All dialogs:** Esc and Cancel close without changes, Tab stays inside, focus returns to the opener, and on a phone
+the dialog opens from the bottom. Toasts appear at the top centre and close after about 5 s.
+
+**Retests (same session):** BUG-02 to BUG-06 (#61–#63, #66, #67): steps are in each issue. BUG-05: a long Arabic
+title at 360 px gives no sideways scroll. BUG-06: names inside confirmation messages read in the right order.
