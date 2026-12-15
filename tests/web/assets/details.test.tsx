@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { AppRoutes } from '../../../web/src/app/routes';
@@ -62,7 +62,7 @@ describe('SCR-05 asset details', () => {
     expect(value('Registration date').textContent).toBe('30/11/2026');
     const img = screen.getByRole('img', { name: 'Photo of Palm tree 7' });
     expect(img.getAttribute('src')).toBe('/api/assets/7/image?v=2026-12-14T08%3A00%3A00Z');
-    expect(document.title).toContain('Palm tree 7');
+    await waitFor(() => expect(document.title).toContain('Palm tree 7')); // set in an effect (same race as T-09's login test)
   });
 
   test('no image → "No image"; no notes → "—"', async () => {

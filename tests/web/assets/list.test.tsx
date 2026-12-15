@@ -26,6 +26,10 @@ function start(user: SessionUser, path: string, respond: (query: string) => unkn
   s.fetchMock.mockImplementation(async (input: RequestInfo | URL) => {
     const url = String(input);
     if (url === '/api/categories') return new Response(JSON.stringify(cats), { status: 200 });
+    if (!/^\/api\/assets(\?|$)/.test(url)) {
+      // Only list requests get a list page; anything else (e.g. details after a row click) is not part of these tests.
+      return new Response(JSON.stringify({ error: { type: 'not_found', code: 'MSG-16', fields: [] } }), { status: 404 });
+    }
     lastQuery = url.replace('/api/assets', '');
     s.calls.push({ method: 'GET', path: url, headers: {}, body: undefined });
     return new Response(JSON.stringify(await respond(lastQuery)), { status: 200 });
