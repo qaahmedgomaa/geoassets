@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useSearchParams } from 'react-router';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import { useApiQuery } from '../../api/useApiQuery';
 import { Button } from '../../components/Button';
 import { EmptyState } from '../../components/EmptyState';
@@ -25,7 +25,10 @@ export function AssetMapPage({ canAdd }: { canAdd: boolean }) {
   const data = useApiQuery((signal) => assetsApi.map(query, signal), [query]);
   const cats = useApiQuery((signal) => assetsApi.categories(signal));
   const el = useRef<HTMLDivElement>(null);
-  const { state, map, retry } = useAssetMap(el, 'view', `${t('assets')} — ${t('vMap')}`);
+  const { state, map, retry } = useAssetMap(el, 'view', `${t('assets')} — ${t('vMap')}`, {
+    status: { GOOD: t('good'), NEEDS_MAINTENANCE: t('maint'), OUT_OF_SERVICE: t('out') },
+    cluster: (n) => t('count', { n }),
+  });
 
   const items: MapAsset[] | null =
     data.state.status === 'success' && cats.state.status !== 'loading'
@@ -42,6 +45,12 @@ export function AssetMapPage({ canAdd }: { canAdd: boolean }) {
   useEffect(() => {
     if (state === 'ready') show();
   }, [state, map, data.state, cats.state, i18n.language]);
+  // T-23 replaces this with the popup (REQ-MAP-04); until then a marker opens the details page.
+  const navigate = useNavigate();
+  const open = useEffectEvent((id: number) => void navigate(`/assets/${id}`, { state: { back: `/assets/map${query}` } }));
+  useEffect(() => {
+    if (state === 'ready') map.current?.onAssetOpen((id) => open(id));
+  }, [state, map]);
 
   const total = data.state.status === 'success' ? data.state.data.total : null;
   return (

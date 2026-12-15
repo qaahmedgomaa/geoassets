@@ -10,13 +10,14 @@ import Extent from '@arcgis/core/geometry/Extent.js';
 import Point from '@arcgis/core/geometry/Point.js';
 import Graphic from '@arcgis/core/Graphic.js';
 import SimpleMarkerSymbol from '@arcgis/core/symbols/SimpleMarkerSymbol.js';
-import TextSymbol from '@arcgis/core/symbols/TextSymbol.js';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer.js';
 import FeatureReductionCluster from '@arcgis/core/layers/support/FeatureReductionCluster.js';
-import LabelClass from '@arcgis/core/layers/support/LabelClass.js';
 import UniqueValueRenderer from '@arcgis/core/renderers/UniqueValueRenderer.js';
-import type { AssetMap, LatLng, MapAsset, MountOptions } from './types';
+import * as reactiveUtils from '@arcgis/core/core/reactiveUtils.js';
+import type FeatureLayerView from '@arcgis/core/views/layers/FeatureLayerView.js';
+import type { AssetMap, AssetStatusCode, LatLng, MapAsset, MountOptions } from './types';
 import type { TileBasemap } from './basemap';
+import './map-buttons.css';
 
 export const ARCGIS_ASSETS_PATH = '/arcgis/assets';
 
@@ -52,23 +53,17 @@ const markerRenderer = () =>
       symbol: new SimpleMarkerSymbol({ style: v.style, color: v.color, size: v.size, outline: OUTLINE }),
     })),
   });
-// REQ-MAP-02 AC2: close markers are grouped into a cluster with a count when zoomed out (SDK, in the browser).
+// REQ-MAP-02 AC2: close markers are grouped into a cluster when zoomed out (SDK, in the browser). The count is not an
+// SDK label (those need Esri fonts from a host the CSP blocks): it is the text of our cluster button (D-88).
 const clusters = () =>
   new FeatureReductionCluster({
     clusterRadius: '60px',
-    clusterMinSize: '24px',
+    clusterMinSize: '30px',
     clusterMaxSize: '44px',
     popupEnabled: false,
     symbol: new SimpleMarkerSymbol({ style: 'circle', color: CLUSTER_COLOR, outline: { color: '#FFFFFF', width: 2 } }),
-    labelingInfo: [
-      new LabelClass({
-        deconflictionStrategy: 'none',
-        labelExpressionInfo: { expression: "Text($feature.cluster_count, '#,###')" },
-        labelPlacement: 'center-center',
-        symbol: new TextSymbol({ color: '#FFFFFF', font: { size: 11, weight: 'bold' } }),
-      }),
-    ],
   });
+const MAX_MARKER_BUTTONS = 400;                          // single-marker buttons per view (clusters are always all)
 /** Coordinates as saved: 6 decimals (≈ 0.1 m, spec 5.6). */
 const round6 = (n: number) => Math.round(n * 1e6) / 1e6;
 
@@ -78,7 +73,11 @@ export class ArcGisAssetMap implements AssetMap {
   private picked: ((p: LatLng) => void) | null = null;
   private picking = false;
   private assets: FeatureLayer | null = null;
-  private clusterZoom = false;
+  private names: MountOptions['names'];
+  private overlay: HTMLDivElement | null = null;
+  private watchers: { remove(): void }[] = [];
+  private refreshRun = 0;
+  private opened: ((id: number) => void) | null = null;
 
   constructor(private readonly basemap: TileBasemap) {}
 
@@ -96,6 +95,7 @@ export class ArcGisAssetMap implements AssetMap {
       extent: new Extent({ ...SAUDI_EXTENT, spatialReference: { wkid: 4326 } }),
     });
     el.dataset.mapMode = opts.mode;
+    this.names = opts.names;
     el.lang = opts.language;
     await this.view.when();
     // The focusable map surface gets the screen's own name (the SDK's default name is English only).
@@ -103,10 +103,13 @@ export class ArcGisAssetMap implements AssetMap {
   }
 
   // F-08 (REQ-MAP-02, -03): one marker per asset, clustered when zoomed out. A new call replaces the markers
-  // (new filters); the view does not move. A click on a cluster zooms in on it.
+  // (new filters); the view does not move. Over the canvas lies a layer of buttons (D-88, DR-45): one per cluster
+  // (count shown, Enter / click zooms in) and one per single marker in view (Enter / click opens the asset, T-23).
   showAssets(items: MapAsset[]): void {
     const view = this.requireView();
     if (this.assets) view.map?.remove(this.assets);
+    this.watchers.forEach((w) => w.remove());
+    this.watchers = [];
     this.assets = new FeatureLayer({
       title: 'assets',
       objectIdField: 'oid',
@@ -133,19 +136,76 @@ export class ArcGisAssetMap implements AssetMap {
       featureReduction: clusters(),
     });
     view.map?.add(this.assets);
-    if (!this.clusterZoom) {
-      this.clusterZoom = true;
-      view.on('click', (e) => {
-        void view.hitTest(e, { include: this.assets ? [this.assets] : [] }).then((hit) => {
-          const g = hit.results.find((r) => r.type === 'graphic')?.graphic;
-          if (g?.isAggregate && g.geometry) void view.goTo({ target: g.geometry, zoom: view.zoom + 2 });
-        });
-      });
-    }
+    const layer = this.assets;
+    this.ensureOverlay(view);
+    void view.whenLayerView(layer).then((lv) => {
+      if (this.assets !== layer) return;
+      const refresh = () => {
+        if (view.stationary && !lv.updating) void this.refreshButtons(view, lv);
+        else this.overlay?.classList.add('moving');
+      };
+      this.watchers.push(reactiveUtils.watch(() => [view.stationary, lv.updating, view.width, view.height], refresh, { initial: true }));
+    });
   }
 
-  onAssetOpen(_cb: (id: number) => void): void {
-    throw new Error('onAssetOpen is built in T-23');
+  onAssetOpen(cb: (id: number) => void): void {
+    this.opened = cb;
+  }
+
+  /** The layer of buttons, inside the map container, above the canvas. */
+  private ensureOverlay(view: MapView): void {
+    if (this.overlay) return;
+    const container = view.container as HTMLDivElement;
+    this.overlay = document.createElement('div');
+    this.overlay.className = 'map-buttons';
+    container.append(this.overlay);
+  }
+
+  private async refreshButtons(view: MapView, lv: FeatureLayerView): Promise<void> {
+    const run = ++this.refreshRun;
+    // The SDK also reports a lone marker as an aggregate of 1: only groups of 2+ are clusters.
+    const aggregates = (await lv.queryAggregates()).features.filter((a) => Number(a.attributes.cluster_count) > 1);
+    const ids = aggregates.map((a) => a.getObjectId()).filter((x): x is number | string => x != null);
+    const inClusters = new Set(ids.length ? await lv.queryObjectIds({ aggregateIds: ids }) : []);
+    const singles = (await lv.queryFeatures({ geometry: view.extent, outFields: ['oid', 'id', 'n', 's'], returnGeometry: true }))
+      .features.filter((f) => !inClusters.has(f.attributes.oid as number));
+    if (run !== this.refreshRun || !this.overlay) return;
+
+    const buttons: HTMLButtonElement[] = [];
+    const place = (b: HTMLButtonElement, g: Point) => {
+      const at = view.toScreen(g);
+      if (!at) return false;
+      b.style.left = `${Math.round(at.x)}px`;                  // CSSOM, allowed by the CSP (no inline style attribute)
+      b.style.top = `${Math.round(at.y)}px`;
+      return true;
+    };
+    for (const a of aggregates) {
+      const count = Number(a.attributes.cluster_count);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'mk-cluster';
+      b.textContent = count.toLocaleString(view.container?.lang === 'ar' ? 'ar-SA-u-nu-latn' : 'en');
+      b.setAttribute('aria-label', this.names?.cluster(count) ?? String(count));
+      const g = a.geometry as Point;
+      b.addEventListener('click', () => void view.goTo({ target: g, zoom: Math.min(view.zoom + 2, 20) }));
+      if (place(b, g)) buttons.push(b);
+    }
+    for (const f of singles.slice(0, MAX_MARKER_BUTTONS)) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'mk';
+      const status = this.names?.status[f.attributes.s as AssetStatusCode] ?? String(f.attributes.s);
+      b.setAttribute('aria-label', `${String(f.attributes.n)} — ${status}`);
+      const id = Number(f.attributes.id);
+      b.addEventListener('click', () => this.opened?.(id));
+      if (place(b, f.geometry as Point)) buttons.push(b);
+    }
+    // Reading order: top to bottom, then along the line (the map is not mirrored, design 5.7).
+    buttons.sort((x, y) => parseFloat(x.style.top) - parseFloat(y.style.top) || parseFloat(x.style.left) - parseFloat(y.style.left));
+    const focused = this.overlay.contains(document.activeElement) ? document.activeElement?.getAttribute('aria-label') : null;
+    this.overlay.replaceChildren(...buttons);
+    this.overlay.classList.remove('moving');
+    if (focused) buttons.find((b) => b.getAttribute('aria-label') === focused)?.focus();
   }
 
   fitSaudiArabia(): void {
@@ -203,7 +263,10 @@ export class ArcGisAssetMap implements AssetMap {
     this.picked = null;
     this.picking = false;
     this.assets = null;
-    this.clusterZoom = false;
+    this.watchers.forEach((w) => w.remove());
+    this.watchers = [];
+    this.overlay = null;
+    this.opened = null;
   }
 
   private requireView(): MapView {

@@ -97,7 +97,16 @@ Required: text 4.5:1 (large text 3:1) — WCAG 1.4.3; control borders, focus rin
 | `color-placeholder-text` | `color-placeholder-bg` | 8.59 | 4.5 | Pass |
 | `color-focus` ring | `color-surface` / `color-bg` | 6.84 / 6.33 | 3 | Pass |
 
-Real map tiles are not known yet: marker and legend contrast on the chosen base map is checked in Phase 04 (DR-46, T-22).
+**On the real base map (OSM, DR-46 checked in T-22, accepted by the user — D-89):**
+
+| Marker fill | OSM land `#F2EFE9` | water `#AAD3DF` | forest `#ADD19E` | road `#FFFFFF` | motorway `#E892A2` | Result |
+|---|---|---|---|---|---|---|
+| good ● `#2E7D32` | 4.47 | 3.20 | 3.03 | 5.13 | 2.21 | Pass except motorway |
+| maint ▲ `#B26A00` | 3.69 | **2.64** | **2.50** | 4.24 | 1.83 | Accepted: white outline (4.24:1 against the fill) |
+| out ■ `#C62828` | 4.90 | 3.51 | 3.32 | 5.62 | 2.43 | Pass except motorway |
+| cluster `#1F5F8B` (white count 6.84) | 5.96 | 4.27 | 4.04 | 6.84 | 2.95 | Pass except motorway |
+
+Water measured from an OSM tile; the other OSM colours are OSM-Carto values not checked at the source (UNVERIFIED).
 
 ### 2.5 Typography
 | Token | Value | Use |
@@ -453,7 +462,9 @@ C-28 ErrorState · C-29 MessagePage — **Navigation and overlays** C-30 TopBar 
 - **Purpose:** one active asset on the map. **Class:** `button.mk.s-*`.
 - **Variants:** good ● / maint ▲ / out ■ (2.3), white outline; **cluster** with a count when zoomed out (REQ-MAP-02 AC2 — Phase 04).
 - **States:** default · hover · focus (ring) · selected (popup open). Disabled, error n/a.
-- **SR:** name = "asset number + status".
+- **SR:** name = "asset number + status"; cluster name = "N assets".
+- **Implementation (T-22, D-88):** the shapes are drawn on the map canvas; each visible cluster and single marker has
+  a real `<button>` over it (Tab stop, focus ring, Enter / click), placed by the map module (`map/map-buttons.css`).
 - **Features:** F-08.
 
 ### C-35 MapLegend

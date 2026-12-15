@@ -1,0 +1,17 @@
+/* C-34 marker / cluster buttons over the map canvas (D-88, DR-45), owned by the map module: the shapes are drawn by
+   the map; the buttons give the count, the keyboard stop and the name. Placed with CSSOM (left / top), centred on the
+   point. Token fallbacks keep the check page (tests/e2e/map-check) the same without the app's CSS. */
+.map-buttons { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.map-buttons.moving { visibility: hidden; }
+.map-buttons button {
+  position: absolute; transform: translate(-50%, -50%); pointer-events: auto; padding: 0; border: 0; background: none;
+  border-radius: 50%; cursor: pointer; font: inherit; line-height: 1;
+}
+.map-buttons .mk { width: 24px; height: 24px; }
+.map-buttons .mk-cluster {
+  min-width: 32px; height: 32px; color: #FFFFFF;
+  font-size: var(--font-size-sm, 14px); font-weight: var(--font-weight-bold, 700);
+}
+.map-buttons button:focus-visible {
+  outline: var(--size-focus-ring, 3px) solid var(--color-focus, #1F5F8B); outline-offset: 2px; box-shadow: 0 0 0 2px #FFFFFF;
+}

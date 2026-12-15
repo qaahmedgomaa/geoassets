@@ -17,6 +17,8 @@ export interface MountOptions {
   language: 'ar' | 'en';
   mode: 'view' | 'pick';
   label: string;                                // accessible name of the map surface (NFR-09)
+  /** Names of the marker / cluster buttons (DR-45, D-88), in the screen's language. */
+  names?: { status: Record<AssetStatusCode, string>; cluster: (count: number) => string };
 }
 
 export interface AssetMap {

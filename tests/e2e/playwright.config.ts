@@ -8,6 +8,9 @@ export default defineConfig({
   testDir: './specs',
   forbidOnly: !!process.env.CI,
   retries: 0,
+  // Map pages draw WebGL in software in headless Chromium: many at once overload the CPU (map timeouts seen with 10
+  // workers on 20 logical processors, T-22). CI keeps Playwright's default.
+  workers: process.env.CI ? undefined : 4,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL,

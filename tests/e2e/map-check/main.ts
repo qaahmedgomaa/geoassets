@@ -22,7 +22,7 @@ Object.assign(window, {
     const m = map as unknown as { view: { whenLayerView(l: unknown): Promise<LayerViewLike>; goTo(t: unknown): Promise<void> }; assets: unknown };
     const lv = await m.view.whenLayerView(m.assets);
     for (let i = 0; i < 200 && lv.updating; i++) await new Promise((r) => setTimeout(r, 100));
-    const aggregates = (await lv.queryAggregates()).features;
+    const aggregates = (await lv.queryAggregates()).features.filter((a) => a.attributes.cluster_count > 1); // 1 = a lone marker
     return { features: await lv.queryFeatureCount(), clusters: aggregates.length,
       clustered: aggregates.reduce((n, a) => n + a.attributes.cluster_count, 0) };
   },
@@ -30,7 +30,10 @@ Object.assign(window, {
     (map as unknown as { view: { goTo(t: unknown, o: unknown): Promise<void> } }).view.goTo({ center: [lng, lat], zoom }, { animate: false }),
 });
 
-map.mount(el, { language: 'ar', mode: pick ? 'pick' : 'view', label: 'Location' })
+map.mount(el, {
+  language: 'ar', mode: pick ? 'pick' : 'view', label: 'Location',
+  names: { status: { GOOD: 'Good', NEEDS_MAINTENANCE: 'Needs maintenance', OUT_OF_SERVICE: 'Out of service' }, cluster: (n) => `${n} assets` },
+})
   .then(() => {
     if (pick) {
       map.onPicked((p) => { document.body.dataset.picked = `${p.lat},${p.lng}`; });
@@ -54,6 +57,7 @@ map.mount(el, { language: 'ar', mode: pick ? 'pick' : 'view', label: 'Location' 
       });
       const t0 = performance.now();
       map.showAssets(items);
+      map.onAssetOpen((id) => { document.body.dataset.opened = String(id); });
       document.body.dataset.showMs = String(Math.round(performance.now() - t0));
     }
     document.body.dataset.mapReady = 'true';
