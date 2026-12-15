@@ -1,0 +1,45 @@
+﻿C2 review against http://localhost:5000 (run 125903)
+PASS  BUG-02 Referrer-Policy: strict-origin (OSM tiles get the origin as Referer)
+PASS  T-11   Demo category created -> 201
+PASS  T-13   Asset in Amman (Jordan) -> 400 MSG-06
+PASS  T-13   Asset in Manama (Bahrain) -> 400 MSG-06
+PASS  T-13   Asset in Kuwait City -> 400 MSG-06
+PASS  T-13   Asset in Sana'a (Yemen) -> 400 MSG-06
+PASS  T-13   Asset in Jeddah -> 201 (inside Saudi Arabia)
+FAIL  T-13   Asset in Dammam -> 201 (inside Saudi Arabia)  -> got: 400 {"error":{"type":"validation","fields":[{"field":"location","code":"MSG-06","params":null}]}}
+PASS  T-13   Asset in Tabuk -> 201 (inside Saudi Arabia)
+PASS  T-13   Asset in Abha -> 201 (inside Saudi Arabia)
+PASS  T-16   Create -> 201, number GA-NNNNNN, notes trimmed
+PASS  T-16   Registration date = today in Riyadh (2026-12-15, BR-14)
+PASS  T-16   Name of 101 characters -> 400 MSG-02
+PASS  T-16   No location -> 400 MSG-07
+PASS  T-16   Viewer creates an asset -> 403 (BR-12)
+PASS  T-16   Viewer reads the details -> 200
+PASS  T-14   Same category about 5 m away -> 409 MSG-09 with the nearby asset
+PASS  T-14   Same point with confirmNearby -> 201 (Save anyway)
+PASS  T-14   Other category at the same point -> 201, no warning (BR-08)
+PASS  T-14   Same category about 15 m away -> 201, no warning
+PASS  T-17   Text file named .jpg -> 400 MSG-08 (type by content)
+PASS  T-17   Viewer uploads -> 403
+PASS  T-17   PNG upload -> 201 uploadId
+PASS  T-17   Attach the photo -> 200 hasImage, imageVersion set
+PASS  #27    Image (Viewer) -> 200 image/png, nosniff, Cache-Control private, max-age=3600
+PASS  #27    Asset JSON keeps Cache-Control no-store
+PASS  #27    Replace the photo -> new imageVersion (new image URL)
+PASS  T-18   List (Viewer) -> 200, pageSize 20, at most 20 items
+PASS  T-18   Search with Arabic letter variants finds the asset (BR-23)
+PASS  T-18   Search by asset number in lower case -> found
+PASS  T-18   Category + status + date range (today) -> only that asset
+PASS  T-15   From after To -> 400 MSG-15
+PASS  T-15   Not a real date -> 400 MSG-39
+PASS  T-24   Dashboard total +1 after a new asset
+PASS  T-19   Viewer deletes an asset -> 403
+PASS  T-19   Admin deletes -> 204
+PASS  T-19   Archived asset URL -> 404 MSG-16
+PASS  T-19   Dashboard total back to the value before
+PASS  T-11   Category used only by an archived asset can still not be deleted -> 409 MSG-19 (BR-11)
+PASS  Clean  Other test assets archived; demo Viewer deactivated
+
+Demo asset kept for the BUG-02 (#61) retest: GA-000004 - open http://localhost:5000/assets/4 and check that the small map shows streets (not 'Access blocked').
+Not checked through the API: the screens and dialogs (TC-73, TC-76, TC-77, TC-79 checklists; Playwright E2E TC-60, TC-63, ui-fields, map-check, map-pick).
+Result: 39 passed, 1 failed. Demo user left (inactive): c2-viewer-125903.

@@ -1,0 +1,59 @@
+C2 review against http://localhost:5055 (run 130831)
+PASS  BUG-02 Referrer-Policy: strict-origin (OSM tiles get the origin as Referer)
+PASS  T-11   Demo category created -> 201
+PASS  T-13   Asset in Amman (Jordan) -> 400 MSG-06
+PASS  T-13   Asset in Manama (Bahrain) -> 400 MSG-06
+PASS  T-13   Asset in Kuwait City -> 400 MSG-06
+PASS  T-13   Asset in Sana'a (Yemen) -> 400 MSG-06
+PASS  T-13   Asset in sea: Tarout Bay -> 400 MSG-06
+PASS  T-13   Asset in sea: Tarout Bay, TD-03 point -> 400 MSG-06
+PASS  T-13   Asset in sea: Gulf off Dammam -> 400 MSG-06
+PASS  T-13   Asset in sea: Gulf off Jubail -> 400 MSG-06
+PASS  T-13   Asset in sea: Red Sea off Jeddah -> 400 MSG-06
+PASS  T-13   Asset in sea: Red Sea off Yanbu -> 400 MSG-06
+PASS  T-13   Asset in Dammam centre (26.43, 50.09) -> 201 (inside Saudi Arabia)
+PASS  T-13   Asset in Dammam corniche (26.446, 50.117) -> 201 (inside Saudi Arabia)
+PASS  T-13   Asset in Khobar centre (26.2794, 50.2083) -> 201 (inside Saudi Arabia)
+PASS  T-13   Asset in Khobar corniche (26.29, 50.219) -> 201 (inside Saudi Arabia)
+PASS  T-13   Asset in Jubail (27.0046, 49.646) -> 201 (inside Saudi Arabia)
+PASS  T-13   Asset in Qatif (26.556, 50.008) -> 201 (inside Saudi Arabia)
+PASS  T-13   Asset in Tarout island (26.57, 50.065) -> 201 (inside Saudi Arabia)
+PASS  T-13   Asset in Jeddah corniche (21.59, 39.11) -> 201 (inside Saudi Arabia)
+PASS  T-13   Asset in Jeddah Al-Balad (21.4858, 39.1925) -> 201 (inside Saudi Arabia)
+PASS  T-13   Asset in Yanbu (24.0895, 38.0618) -> 201 (inside Saudi Arabia)
+PASS  T-13   Asset in Tabuk (28.3835, 36.5662) -> 201 (inside Saudi Arabia)
+PASS  T-13   Asset in Abha (18.2164, 42.5053) -> 201 (inside Saudi Arabia)
+PASS  T-16   Create -> 201, number GA-NNNNNN, notes trimmed
+PASS  T-16   Registration date = today in Riyadh (2026-12-15, BR-14)
+PASS  T-16   Name of 101 characters -> 400 MSG-02
+PASS  T-16   No location -> 400 MSG-07
+PASS  T-16   Viewer creates an asset -> 403 (BR-12)
+PASS  T-16   Viewer reads the details -> 200
+PASS  T-14   Same category about 5 m away -> 409 MSG-09 with the nearby asset
+PASS  T-14   Same point with confirmNearby -> 201 (Save anyway)
+PASS  T-14   Other category at the same point -> 201, no warning (BR-08)
+PASS  T-14   Same category about 15 m away -> 201, no warning
+PASS  T-17   Text file named .jpg -> 400 MSG-08 (type by content)
+PASS  T-17   Viewer uploads -> 403
+PASS  T-17   PNG upload -> 201 uploadId
+PASS  T-17   Attach the photo -> 200 hasImage, imageVersion set
+PASS  #27    Image (Viewer) -> 200 image/png, nosniff, Cache-Control private, max-age=3600
+PASS  #27    Asset JSON keeps Cache-Control no-store
+PASS  #27    Replace the photo -> new imageVersion (new image URL)
+PASS  T-18   List (Viewer) -> 200, pageSize 20, at most 20 items
+PASS  T-18   Search with Arabic letter variants finds the asset (BR-23)
+PASS  T-18   Search by asset number in lower case -> found
+PASS  T-18   Category + status + date range (today) -> only that asset
+PASS  T-15   From after To -> 400 MSG-15
+PASS  T-15   Not a real date -> 400 MSG-39
+PASS  T-24   Dashboard total +1 after a new asset
+PASS  T-19   Viewer deletes an asset -> 403
+PASS  T-19   Admin deletes -> 204
+PASS  T-19   Archived asset URL -> 404 MSG-16
+PASS  T-19   Dashboard total back to the value before
+PASS  T-11   Category used only by an archived asset can still not be deleted -> 409 MSG-19 (BR-11)
+PASS  Clean  Other test assets archived; demo Viewer deactivated
+
+Demo asset kept for the BUG-02 (#61) retest: GA-000047 - open http://localhost:5055/assets/47 and check that the small map shows streets (not 'Access blocked').
+Not checked through the API: the screens and dialogs (TC-73, TC-76, TC-77, TC-79 checklists; Playwright E2E TC-60, TC-63, ui-fields, map-check, map-pick).
+Result: 54 passed, 0 failed. Demo user left (inactive): c2-viewer-130831.

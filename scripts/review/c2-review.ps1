@@ -117,9 +117,8 @@ $r = Send $admin POST '/api/users' @{ fullName = 'C2 Viewer'; username = $viewer
 $viewerId = (Json $r).id
 $viewer = New-Session; Login $viewer $viewerName $pw | Out-Null
 
-# Points: a small offset per run, so assets of earlier runs never meet the 10 m rule
-$off = ([int]$run % 997) * 0.0003
-$riyadh = @{ lat = [math]::Round(24.7136 + $off, 6); lon = 46.6753 }
+# Riyadh demo point (fixed). Earlier runs' assets have other categories, so the 10 m rule never meets them.
+$riyadh = @{ lat = 24.7136; lon = 46.6753 }
 $created = New-Object System.Collections.ArrayList
 function Asset([string]$Name, [int]$Category, [double]$Lat, [double]$Lon, [string]$Status = 'GOOD', $Extra = @{}) {
   $b = @{ name = $Name; categoryId = $Category; status = $Status; latitude = $Lat; longitude = $Lon }
@@ -129,14 +128,29 @@ function Asset([string]$Name, [int]$Category, [double]$Lat, [double]$Lon, [strin
   $r
 }
 
-# T-13 #23 boundary through the assets API (TC-05, TC-06; BR-16)
-foreach ($pt in @(@{ n = 'Amman (Jordan)'; lat = 31.9454; lon = 35.9284 }, @{ n = 'Manama (Bahrain)'; lat = 26.2285; lon = 50.586 }, @{ n = 'Kuwait City'; lat = 29.3759; lon = 47.9774 }, @{ n = "Sana'a (Yemen)"; lat = 15.3694; lon = 44.191 })) {
+# T-13 #23 boundary through the assets API (TC-05, TC-06; BR-16). Fixed points, never moved per run (TD-03: a per-run
+# offset once moved "Dammam" 9 km north into Tarout Bay). Repeated runs never meet the 10 m rule: each run has its own
+# category. Coastal land points are 0.4 - 2 km from the boundary line; sea points are clearly offshore.
+$outside = @(
+  @{ n = 'Amman (Jordan)'; lat = 31.9454; lon = 35.9284 }, @{ n = 'Manama (Bahrain)'; lat = 26.2285; lon = 50.586 },
+  @{ n = 'Kuwait City'; lat = 29.3759; lon = 47.9774 }, @{ n = "Sana'a (Yemen)"; lat = 15.3694; lon = 44.191 },
+  @{ n = 'sea: Tarout Bay'; lat = 26.5200; lon = 50.0900 }, @{ n = 'sea: Tarout Bay, TD-03 point'; lat = 26.5050; lon = 50.0888 }, @{ n = 'sea: Gulf off Dammam'; lat = 26.6000; lon = 50.3000 },
+  @{ n = 'sea: Gulf off Jubail'; lat = 27.2000; lon = 49.9000 }, @{ n = 'sea: Red Sea off Jeddah'; lat = 21.5000; lon = 38.9000 },
+  @{ n = 'sea: Red Sea off Yanbu'; lat = 24.0000; lon = 37.9000 })
+foreach ($pt in $outside) {
   $r = Asset "Boundary out $run" $cat $pt.lat $pt.lon
   Check 'T-13' "Asset in $($pt.n) -> 400 MSG-06" (Has $r 400 '"field":"location","code":"MSG-06"') (Show $r)
 }
-foreach ($pt in @(@{ n = 'Jeddah'; lat = 21.4858; lon = 39.1925 }, @{ n = 'Dammam'; lat = 26.4207; lon = 50.0888 }, @{ n = 'Tabuk'; lat = 28.3835; lon = 36.5662 }, @{ n = 'Abha'; lat = 18.2164; lon = 42.5053 })) {
-  $r = Asset "Boundary in $($pt.n) $run" $cat ($pt.lat + $off) $pt.lon
-  Check 'T-13' "Asset in $($pt.n) -> 201 (inside Saudi Arabia)" ($r.Status -eq 201) (Show $r)
+$inside = @(
+  @{ n = 'Dammam centre'; lat = 26.4300; lon = 50.0900 }, @{ n = 'Dammam corniche'; lat = 26.4460; lon = 50.1170 },
+  @{ n = 'Khobar centre'; lat = 26.2794; lon = 50.2083 }, @{ n = 'Khobar corniche'; lat = 26.2900; lon = 50.2190 },
+  @{ n = 'Jubail'; lat = 27.0046; lon = 49.6460 }, @{ n = 'Qatif'; lat = 26.5560; lon = 50.0080 },
+  @{ n = 'Tarout island'; lat = 26.5700; lon = 50.0650 }, @{ n = 'Jeddah corniche'; lat = 21.5900; lon = 39.1100 },
+  @{ n = 'Jeddah Al-Balad'; lat = 21.4858; lon = 39.1925 }, @{ n = 'Yanbu'; lat = 24.0895; lon = 38.0618 },
+  @{ n = 'Tabuk'; lat = 28.3835; lon = 36.5662 }, @{ n = 'Abha'; lat = 18.2164; lon = 42.5053 })
+foreach ($pt in $inside) {
+  $r = Asset "Boundary in $($pt.n) $run" $cat $pt.lat $pt.lon
+  Check 'T-13' "Asset in $($pt.n) ($($pt.lat), $($pt.lon)) -> 201 (inside Saudi Arabia)" ($r.Status -eq 201) (Show $r)
 }
 
 # T-16 #26 assets API: create, rules, details
