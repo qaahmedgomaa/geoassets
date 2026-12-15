@@ -1,6 +1,6 @@
 {
   "MSG-01": "This field is required.",
-  "MSG-02": "Maximum {n} characters.",
+  "MSG-02": "Maximum characters: {n}",
   "MSG-03": "Invalid username or password.",
   "MSG-04": "This account is inactive. Contact the system administrator.",
   "MSG-05": "Your session has ended. Please log in again.",

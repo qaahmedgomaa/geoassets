@@ -102,7 +102,7 @@ describe('SCR-07 categories', () => {
     fireEvent.change(input(/^Arabic name/), { target: { value: 'لوحات' } });
     fireEvent.change(input(/^English name/), { target: { value: 'x'.repeat(51) } });
     await click(within(dialog()).getByRole('button', { name: 'Save' }));
-    expect(within(dialog()).getByText('Maximum 50 characters.')).toBeTruthy();
+    expect(within(dialog()).getByText('Maximum characters: 50')).toBeTruthy();
     expect(s.calls.filter((c) => c.method === 'POST')).toHaveLength(0);
 
     fireEvent.change(input(/^English name/), { target: { value: 'trees' } });

@@ -134,8 +134,8 @@ describe('SCR-06 add', () => {
     await type(/^Asset name/, 'n'.repeat(101));
     await type(/^Notes/, 'n'.repeat(1001));
     await click(screen.getByRole('button', { name: 'Save' }));
-    expect(screen.getByText('Maximum 100 characters.')).toBeTruthy();
-    expect(screen.getByText('Maximum 1000 characters.')).toBeTruthy();
+    expect(screen.getByText('Maximum characters: 100')).toBeTruthy();
+    expect(screen.getByText('Maximum characters: 1000')).toBeTruthy();
     expect(s.calls.filter((c) => c.method === 'POST')).toHaveLength(0);
   });
 
