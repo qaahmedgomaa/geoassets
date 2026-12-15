@@ -21,7 +21,7 @@ reached the repository); a defect found after commit is filed as `BUG-NN` with e
 | 05 Testing & QA | Filed bugs | 0 | — |
 | 06 Release | Filed bugs | 0 | — |
 
-Usage (Claude usage page): start 18:34 weekly 75 % / session 61 % · Checkpoint 1 weekly 82 % / session 11 % (session reset 20:00) · PAUSE 20:56 weekly 17 % / session 83 % (as given by the user) · RESUME 2026-12-14 09:38 weekly 3 % / session 83 % (as given by the user). · Start of T-28 2026-12-15 16:45 weekly 15 % · **End of C3 2026-12-15 17:30 weekly 17 % / session 19 %** (as given by the user). T-28 → C3 used 2 % of the weekly limit.
+Usage (Claude usage page): start 18:34 weekly 75 % / session 61 % · Checkpoint 1 weekly 82 % / session 11 % (session reset 20:00) · PAUSE 20:56 weekly 17 % / session 83 % (as given by the user) · RESUME 2026-12-14 09:38 weekly 3 % / session 83 % (as given by the user). · Start of T-28 2026-12-15 16:45 weekly 15 % · **End of C3 2026-12-15 17:30 weekly 17 % / session 19 %** (as given by the user). T-28 → C3 used 2 % of the weekly limit. · After the BUG-07 … BUG-11 retests 2026-12-15 ≈20:10 **weekly 21 % / session 49 %** (user).
 
 ## Log
 
