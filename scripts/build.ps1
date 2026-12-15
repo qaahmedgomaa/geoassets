@@ -1,7 +1,8 @@
-# Build, test and publish GeoAssets (ADR-09). Usage: scripts/build.ps1 [-Run] [-SkipBuild] [-SkipTests]
+# Build, test and publish GeoAssets (ADR-09). Usage: scripts/build.ps1 [-Run] [-Demo] [-SkipBuild] [-SkipTests]
 #   -Run        start the published app on http://localhost:5000 after building
+#   -Demo       with -Run: demo mode (first start on an empty database loads the demo data; localhost only)
 #   -SkipBuild  only start the already published app (used by Playwright's webServer)
-param([switch]$Run, [switch]$SkipBuild, [switch]$SkipTests)
+param([switch]$Run, [switch]$Demo, [switch]$SkipBuild, [switch]$SkipTests)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
@@ -23,5 +24,6 @@ if (-not $SkipBuild) {
 }
 if ($Run) {
   Set-Location (Join-Path $root 'out/app')
+  if ($Demo) { $env:Demo__Enabled = 'true' }
   & dotnet GeoAssets.Api.dll --urls http://localhost:5000
 }

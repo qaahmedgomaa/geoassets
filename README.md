@@ -11,8 +11,7 @@ See `CLAUDE.md` for the working methodology and `docs/` for phase outputs.
 
 ## Run in 2 minutes
 
-> **Status:** planned in Phase 03 (ADR-09). Path (a) works from the first GitHub Release (Phase 06); path (b) works once
-> Phase 04 has started. Until then this section describes the target.
+> **Status (2026-12-15, T-28):** path (b) works. Path (a) works from the first GitHub Release (Phase 06).
 
 **(a) Download and run — nothing to install (Windows 10/11, 64-bit)**
 1. Open the repository's **Releases** page and download `GeoAssets-<version>-win-x64.zip`.
@@ -29,6 +28,18 @@ powershell -ExecutionPolicy Bypass -File scripts\build.ps1 -Run -Demo
 ```
 The script builds the React app into the ASP.NET Core `wwwroot`, so one process serves the app and the API on
 **http://localhost:5000**. On Linux / macOS: `./scripts/build.sh --run --demo`.
+The first start in demo mode, on an empty database, loads the demo data: 5 categories, 45 assets (+ 1 archived) and
+the accounts above, plus `fahad` / `fahad1234` (Admin) and `khalid` / `khalid1234` (inactive). Later starts never
+load it again or change data. To start fresh, stop the app and delete `out/app/data`. Demo mode refuses to start on
+any address other than `localhost` / `127.0.0.1` / `[::1]`, and never runs in IIS.
+
+**Other commands** (run from `out/app`, or `dotnet run --project src/GeoAssets.Api -- <command>`):
+
+| Command | What it does |
+|---|---|
+| `dotnet GeoAssets.Api.dll setup` | Real installation without demo data: creates the first Admin (asks, or reads `GEOASSETS_ADMIN_USERNAME` / `_FULLNAME` / `_PASSWORD`) |
+| `dotnet GeoAssets.Api.dll seed-demo` | Loads the demo data into an empty database; refused unless demo mode is on (`Demo__Enabled=true`) |
+| `dotnet GeoAssets.Api.dll seed-10k` | Volume data (NFR-05): 10,000 active + 200 archived assets, 50 users `vol01` … `vol50` (`vol01`–`vol05` Admin) into an **empty** database; password from `GEOASSETS_SEED_PASSWORD`, or a random one shown once. Use its own data folder: `DataDir=<folder>` |
 
 ## Joint review of Phases 01–03
 Start here: **[docs/REVIEW-GUIDE.md](docs/REVIEW-GUIDE.md)** — where every output is, a one-page summary per phase,

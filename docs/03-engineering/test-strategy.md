@@ -12,6 +12,7 @@
 | 0.1 | First version (Step 3). |
 | 0.2 | User review: XSS (TC-19, TC-65), boundary pairs for every limit (TC-87), security negatives (TC-88), Arabic search normalization (TC-89, TQ-11), load test with autocannon in TC-74; defects tracked as GitHub Issues (7.2). |
 | 0.3 | Stack corrected to ASP.NET Core (ADR-01 rev 3, ADR-08 rev 4): server unit + API tests with **xUnit + `WebApplicationFactory` on SQLite + coverlet**; front-end unit tests with Vitest; Playwright and autocannon unchanged. Tools, environments, CI and a few TC wordings updated (TC-03, TC-04, TC-13, TC-21, TC-26, TC-74). **All TC IDs, scope and gates unchanged.** |
+| **1.6** | **2026-12-15** | **T-28:** `seed-10k`, `seed-demo`, demo mode guard built; TC-91 automated (`DemoModeTests`); first 10k server timings (section 13). |
 | **1.5** | **2026-12-15** | **T-27 (D-92):** gate without live tiles, per-run E2E Admin, nightly `live-osm.yml`, visual capture artifact (section 11); DR-50 states covered by Vitest. |
 | **1.4** | **2026-12-15** | **D-90 (user):** tests that depend on live OSM tiles leave the CI gate (tag `@live-osm`, manual / nightly check); the gate keeps fixture-based map tests (section 11). TD-05: `map-check` timeout 90 s. |
 | **1.3** | **2026-12-13** | **Reviewer feedback (D-77) and bug-evidence rule (D-78):** new **2.1 test-level matrix** (unit, integration, API, E2E — tool, why, when it runs; why Playwright and not Cypress / Selenium here); 6.2 bug and retest evidence (`docs/evidence/bugs/BUG-NN/`); 11 Playwright settings `screenshot: 'only-on-failure'`, `trace: 'retain-on-failure'`. Scope, TC IDs and gates unchanged. |
@@ -453,3 +454,29 @@ SHA-256) → GitHub Release asset; the clean-machine check TC-90 is then done by
 ## 12. Regression
 Every fixed defect gets a test at the lowest level that can show it (unit → API → E2E), referenced in the bug report.
 Before release (Phase 06) the full automated suite and the manual checklists TC-70 … TC-83 are re-run on the release build.
+
+## 13. First timings with the initial volume (T-28, informative — not TC-74)
+
+TC-74 (browser timings, Phase 05) is the measurement of record for NFR-06. These are first **server** timings, as a check
+that nothing is far off.
+
+| Condition | Value |
+|---|---|
+| Date / commit | 2026-12-15, T-28 (Refs #42) |
+| Machine | Developer laptop (Windows 11 Pro); Debug build; SQLite; app and `curl` on the same machine (no network) |
+| Data | `seed-10k` on an empty data folder: 10,000 active + 200 archived assets, 50 users, 5 categories; loading took 2.0 s |
+| Method | `curl` with a logged-in session, 3 calls each; first call (cold) and then warm calls |
+
+| Request | Cold | Warm | Size |
+|---|---|---|---|
+| List, first page `/api/assets?page=1` | 0.12 s | 0.015 s | 4.2 KB |
+| Search, Arabic word (1,000 matches) | 0.04 s | 0.02 s | 4.4 KB |
+| Search by number `GA-0099` | 0.03 s | 0.009 s | 4.2 KB |
+| Filters status + category | 0.02 s | 0.01 s | 3.9 KB |
+| Map data, all 10,000 (gzip) | 0.08 s | 0.15 s | 290 KB |
+| Map data, status Good (gzip) | 0.09 s | 0.08 s | 154 KB |
+| Dashboard | 0.11 s | 0.03 s | 0.5 KB |
+
+All are far below the NFR-06 limits (3 s / 2 s). The browser timings still need the rendering time (map drawing
+with 10,000 points is measured by `map-markers.spec.ts` and in TC-74).
+

@@ -5,6 +5,7 @@ using GeoAssets.Api.Errors;
 using Microsoft.AspNetCore.Mvc;
 using GeoAssets.Api.Middleware;
 using GeoAssets.Api.Security;
+using GeoAssets.Api.Seeding;
 using GeoAssets.Application.Abstractions;
 using GeoAssets.Application.Services;
 using GeoAssets.Data;
@@ -93,6 +94,28 @@ await using (var scope = app.Services.CreateAsyncScope())
 if (args.Length > 0 && args[0] == "setup")
 {
     return await SetupCommand.RunAsync(app.Services);
+}
+
+// Demo mode and data sets (ADR-09, TC-91, TC-74).
+var demo = app.Configuration.GetValue<bool>(DemoMode.Setting);
+if (args.Length > 0 && args[0] == "seed-demo") return await SeedCommands.SeedDemoAsync(app.Services, demo);
+if (args.Length > 0 && args[0] == "seed-10k") return await SeedCommands.Seed10kAsync(app.Services);
+if (demo)
+{
+    var refusal = DemoMode.Refusal(
+        app.Configuration["urls"],
+        app.Configuration.GetSection("Kestrel:Endpoints").GetChildren().Select(e => e["Url"]).OfType<string>(),
+        !string.IsNullOrEmpty(app.Configuration["http_ports"]) || !string.IsNullOrEmpty(app.Configuration["https_ports"]),
+        Environment.GetEnvironmentVariable("APP_POOL_ID") is not null);
+    if (refusal is not null)
+    {
+        app.Logger.LogCritical("Start refused: {Reason}", refusal);
+        await Console.Error.WriteLineAsync(refusal);
+        return 3;
+    }
+    app.Logger.LogWarning("{Banner}", DemoMode.Banner);
+    var loaded = await SeedCommands.LoadDemoIfEmptyAsync(app.Services);
+    if (loaded > 0) app.Logger.LogInformation("Demo data loaded on first start: {Count} assets", loaded);
 }
 
 app.UseMiddleware<SecurityHeadersMiddleware>();
