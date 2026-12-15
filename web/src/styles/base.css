@@ -328,3 +328,18 @@ tr.click, .item.click { cursor: pointer; }
   .dl { grid-template-columns: minmax(0, 1fr); }
   .dl dt { margin-top: var(--space-2); }
 }
+
+/* SCR-06 asset form (T-21, design 4.8) */
+.form-grid { margin-bottom: var(--space-4); }
+.counter { margin-top: var(--space-1); text-align: end; }
+textarea { min-height: calc(var(--size-touch) * 3); resize: vertical; }
+.form-photo { height: 180px; }
+/* C-11 ImageField: the native file input stays in the tab order (visually hidden); its label is the button. */
+.file-row { margin-top: var(--space-2); }
+.file-input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); border: 0; }
+.file-btn { margin: 0; font-weight: var(--font-weight-regular); display: inline-flex; align-items: center; }
+.file-input:focus-visible + .file-btn { outline: var(--size-focus-ring) solid var(--color-focus); outline-offset: 2px; }
+.file-input:disabled + .file-btn { opacity: .5; cursor: not-allowed; }
+.form-actions { margin-top: var(--space-2); }
+.dialog table.nearby { margin-top: var(--space-2); }
+.dialog table.nearby th, .dialog table.nearby td { text-align: start; }

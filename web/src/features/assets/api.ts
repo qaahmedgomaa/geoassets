@@ -41,7 +41,36 @@ export interface AssetDetails {
   updatedAt: string;
 }
 
+/** POST / PUT body (technical-spec 5.x): the server decides every rule; confirmNearby after DLG-01 (BR-09). */
+export interface AssetInput {
+  name: string;
+  categoryId: number;
+  status: AssetStatus;
+  latitude: number;
+  longitude: number;
+  notes: string | null;
+  imageUploadId?: string;
+  removeImage?: boolean;
+  confirmNearby?: boolean;
+}
+
+/** 409 nearby (BR-07, BR-08, BR-21): the assets of the same category within 10 m. */
+export interface NearbyHit {
+  id: number;
+  assetNumber: string;
+  name: string;
+  distanceM: number;
+}
+
 export const assetsApi = {
+  create: (input: AssetInput) => api.post<AssetDetails>('/api/assets', input),
+  update: (id: number, input: AssetInput) => api.put<AssetDetails>(`/api/assets/${id}`, input),
+  /** F-05: validated and re-encoded by the server, kept 1 h until an asset is saved with it. */
+  upload: (file: File) => {
+    const form = new FormData();
+    form.append('file', file);
+    return api.post<{ uploadId: string }>('/api/uploads/images', form);
+  },
   get: (id: number, signal?: AbortSignal) => api.get<AssetDetails>(`/api/assets/${id}`, { signal }),
   remove: (id: number) => api.delete<void>(`/api/assets/${id}`),
   /** Full image. The version is part of the URL: a replaced photo gets a new URL, so a cached old one is never shown (#27). */

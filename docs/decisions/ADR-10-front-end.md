@@ -48,7 +48,7 @@
 - `strict: true` in `tsconfig.json`; `tsc --noEmit` in CI and in `scripts/build.*` (build fails on a type error).
 - **API types written once** in `web/src/api/types.ts` from the API specification (technical-spec section 5). No code
   generator now (keeps the toolchain small); revisit trigger below.
-- React Router for routes; **no global state library** — session in one React context, server data per page through
+- React Router for routes (a *data router*, `createBrowserRouter`, since T-21: it lets a form with unsaved changes ask before it is left — `useBlocker`, DLG-07, DQ-05; same library and version); **no global state library** — session in one React context, server data per page through
   the API layer (technical-spec 1.3); URL holds search and filters (FLOW-05).
 - Design-system components (design-system.md) as typed React components in `web/src/components/`.
 - The map is one module behind a typed interface (ADR-02).

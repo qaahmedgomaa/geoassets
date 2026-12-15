@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef } from 'react';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
 import { FieldError, type FieldErrorValue } from './FieldError';
 
 // C-05 FormField + TextField: label (with * when required) linked to the input, error under it (aria-invalid,
@@ -7,10 +7,14 @@ export interface TextFieldProps extends Omit<ComponentPropsWithRef<'input'>, 'id
   id: string;
   label: string;
   error?: FieldErrorValue | null;
+  /** Shown under the field, before the error (e.g. the C-09 counter "n / 100"); read with the field. */
+  hint?: ReactNode;
 }
 
-export function TextField({ id, label, error, required, className, ...rest }: TextFieldProps) {
+export function TextField({ id, label, error, hint, required, className, ...rest }: TextFieldProps) {
   const errId = `${id}-err`;
+  const hintId = `${id}-hint`;
+  const describedBy = [hint ? hintId : '', error ? errId : ''].filter(Boolean).join(' ') || undefined;
   return (
     <>
       <label htmlFor={id}>
@@ -23,8 +27,13 @@ export function TextField({ id, label, error, required, className, ...rest }: Te
         className={[error ? 'invalid' : '', className ?? ''].filter(Boolean).join(' ') || undefined}
         aria-required={required || undefined}
         aria-invalid={error ? true : undefined}
-        aria-describedby={error ? errId : undefined}
+        aria-describedby={describedBy}
       />
+      {hint && (
+        <div className="hint counter" id={hintId}>
+          {hint}
+        </div>
+      )}
       <FieldError id={errId} error={error} />
     </>
   );

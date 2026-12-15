@@ -24,7 +24,8 @@ async function createAsset(page: Page, name: string) {
       const r = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body) });
       return { status: r.status, body: await r.json() };
     };
-    const stamp = Date.now().toString(36);
+    // Random part: both projects run this test at the same moment; one millisecond stamp made equal names (TD-04).
+    const stamp = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     const cat = await post('/api/categories', { nameAr: `فئة ${stamp}`, nameEn: `TC-63 ${stamp}` });
     // A random point in central Riyadh, so repeated runs do not meet the 10 m nearby rule.
     const lat = 24.6 + Math.random() * 0.1, lng = 46.6 + Math.random() * 0.1;
@@ -36,7 +37,7 @@ async function createAsset(page: Page, name: string) {
 test('TC-63 delete an asset with confirmation; gone from the list; its URL shows "Asset not found"', async ({ page }) => {
   test.skip(!user || !password, 'GEOASSETS_E2E_USER / GEOASSETS_E2E_PASSWORD not set (CI set-up in T-27)');
   await login(page);
-  const name = `TC-63 asset ${Date.now()}`;
+  const name = `TC-63 asset ${Date.now()}${Math.random().toString(36).slice(2, 6)}`;
   const asset = await createAsset(page, name);
 
   await page.goto(`/assets?q=${encodeURIComponent(name)}`);

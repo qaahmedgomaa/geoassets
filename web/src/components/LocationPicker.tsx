@@ -11,6 +11,7 @@ import { ReadOnlyField } from './ReadOnlyField';
 // a second click moves it, the pin can be dragged; keyboard: arrows pan, + / − zoom, Enter or "Set location here"
 // puts the pin under the centre crosshair. Coordinates are shown read-only (6 decimals). Errors: MSG-07 (no location),
 // MSG-06 (outside Saudi Arabia, from the server, BR-16); map not loaded: MSG-29 + Try again (cannot save, C-33).
+// #loc-map takes the focus when the location is the first field with an error (SCR-06).
 export interface LocationPickerProps {
   value: LatLng | null;
   onChange: (p: LatLng) => void;
@@ -44,6 +45,8 @@ export function LocationPicker({ value, onChange, error }: LocationPickerProps) 
       <div className={state === 'error' ? 'map-wrap hidden' : 'map-wrap'}>
         <div
           ref={el}
+          id="loc-map"
+          tabIndex={-1}
           className={error ? 'map pick invalid' : 'map pick'}
           role="group"
           aria-labelledby="loc-label"

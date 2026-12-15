@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Route, Routes } from 'react-router';
 import { MessagePage } from '../components/MessagePage';
 import { AssetDetailsPage } from '../features/assets/AssetDetailsPage';
+import { AssetFormPage } from '../features/assets/AssetFormPage';
 import { AssetListPage } from '../features/assets/AssetListPage';
 import { CategoriesPage } from '../features/categories/CategoriesPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
@@ -17,6 +18,8 @@ export function AppRoutes({ user }: { user: SessionUser }) {
     <Routes>
       <Route path="/" element={<DashboardPage />} />
       <Route path="/assets" element={<AssetListPage canAdd={user.role === 'ADMIN'} />} />
+      <Route path="/assets/new" element={adminOnly(<AssetFormPage />)} />
+      <Route path="/assets/:id/edit" element={adminOnly(<AssetFormPage />)} />
       <Route path="/assets/:id" element={<AssetDetailsPage isAdmin={user.role === 'ADMIN'} />} />
       <Route path="/categories" element={<CategoriesPage canManage={user.role === 'ADMIN'} />} />
       <Route path="/users" element={adminOnly(<UsersPage ownId={user.id} />)} />

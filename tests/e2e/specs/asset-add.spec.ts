@@ -33,7 +33,7 @@ async function api<T>(page: Page, method: string, url: string, body?: unknown): 
 test('TC-61 add an asset 6 m from a same-category asset: DLG-01, Cancel keeps data, "Save anyway" -> details + MSG-10', async ({ page }) => {
   test.skip(!user || !password, 'GEOASSETS_E2E_USER / GEOASSETS_E2E_PASSWORD not set (CI set-up in T-27)');
   await login(page);
-  const stamp = Date.now().toString(36);
+  const stamp = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); // unique across projects (TD-04)
   const cat = await api<{ id: number }>(page, 'POST', '/api/categories', { nameAr: `فئة ${stamp}`, nameEn: `TC-61 ${stamp}` });
   expect(cat.status).toBe(201);
   const catName = `TC-61 ${stamp}`;
@@ -67,8 +67,9 @@ test('TC-61 add an asset 6 m from a same-category asset: DLG-01, Cancel keeps da
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: 'Similar asset nearby' });
   await expect(dialog).toContainText('There are assets of the same category within 10 m. Is this a different asset?');
-  await expect(dialog).toContainText(near.body.assetNumber);
-  await expect(dialog).toContainText(/\b[5-7] m\b/);
+  const row = dialog.getByRole('row').filter({ hasText: near.body.assetNumber });
+  await expect(row).toContainText(`TC-61 existing ${stamp}`);
+  await expect(row.getByRole('cell').last()).toHaveText(/^[5-7] m$/);
   await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeFocused();
   await dialog.getByRole('button', { name: 'Cancel' }).click();
   await expect(dialog).toHaveCount(0);

@@ -14,7 +14,7 @@ export function fakeServer(routes: Record<string, Handler>) {
   const fetchMock = vi.fn(async (input: RequestInfo | URL, init: RequestInit = {}) => {
     const path = typeof input === 'string' ? input : input.toString();
     const method = init.method ?? 'GET';
-    calls.push({ method, path, headers: (init.headers ?? {}) as Record<string, string>, body: init.body ? JSON.parse(String(init.body)) : undefined });
+    calls.push({ method, path, headers: (init.headers ?? {}) as Record<string, string>, body: init.body instanceof FormData ? init.body : init.body ? JSON.parse(String(init.body)) : undefined });
     const handler = routes[`${method} ${path}`];
     if (!handler) return new Response(JSON.stringify({ error: { type: 'notFound', code: 'MSG-40' } }), { status: 404 });
     const [status, body] = await handler(init);
