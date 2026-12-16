@@ -151,7 +151,8 @@
   th,td{text-align:start;padding:10px;border-bottom:1px solid var(--color-border)}
   th{background:#EEF0F3;font-size:14px}
   tr.click{cursor:pointer} tr.click:hover,tr.is-hover{background:var(--color-row-hover)}
-  .rowlink{color:inherit;text-decoration:none} .rowlink:hover{text-decoration:underline}   /* DR-23: keyboard link in each row */
+  .rowlink{color:var(--color-primary);text-decoration:underline}   /* DR-23: keyboard link in each row; shown as a link (DC-06, D-96) */
+  .counter{text-align:end}   /* C-09 counter at the end of the line, apart from errors (DC-07, D-96) */
   .only-mobile{display:none}
   .item{background:var(--color-surface);border:1px solid var(--color-border);border-radius:8px;padding:12px;margin-bottom:8px;cursor:pointer}
   .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
@@ -714,7 +715,7 @@ function setPw(id, show){ const i=document.getElementById(id), b=document.getEle
   if (b){ const l=t(show?'hidePw':'showPw'); b.setAttribute('aria-pressed', String(show)); b.setAttribute('aria-label', l); b.title=l; b.innerHTML = show ? EYE_OFF : EYE; } }
 function maskPw(id){ setPw(id, false); }
 
-function msgPage(m,h,k){ return `<div class="card"><h1>${t(m)}</h1><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="${h}">${t(k)}</a></div>`; }
+function msgPage(m,h,k){ return `<div class="card"><h1>${t(m)}</h1><a class="btn primary" style="display:inline-flex;align-items:center;text-decoration:none" href="${h}">${t(k)}</a></div>`; }   // single action = primary (DC-09, D-96)
 function errTxt(code, id){ if(!code) return ''; const [k,n]=code.split(':'); return `<div class="err" ${id?`id="${id}-err"`:''}>${t(k,{n})}</div>`; }
 // DR-23 (forms): required state and error text are announced with the field
 function ar(code, id, req=true){ return `${req?'aria-required="true"':''} ${code?`aria-invalid="true" aria-describedby="${id}-err"`:''}`; }
@@ -852,14 +853,14 @@ function vForm(){
       <label>${t('regDate')}</label><div class="ro"><span class="ltr">${fmtDate(f.date)}</span></div>` : ''}<!-- DR-10: hidden on Add, read-only on Edit -->
       <label for="fn">${t('name')} <span class="req">*</span></label>
       <input type="text" id="fn" maxlength="200" value="${esc(f.name)}" oninput="A.setF('name',this.value)" class="${fld('name')}" ${ar(e.name,'fn')}>
-      <div class="hint" id="fncount">${t('chars',{n:f.name.length,max:100})}</div>${errTxt(e.name,'fn')}
+      <div class="hint counter" id="fncount">${t('chars',{n:f.name.length,max:100})}</div>${errTxt(e.name,'fn')}
       <label for="fcat">${t('category')} <span class="req">*</span></label>
       <select id="fcat" onchange="A.setF('cat',this.value)" class="${fld('cat')}" ${ar(e.cat,'fcat')}><option value="">${t('choose')}</option>${catOpts}</select>${errTxt(e.cat,'fcat')}
       <label for="fst">${t('status')} <span class="req">*</span></label>
       <select id="fst" onchange="A.setF('status',this.value)" class="${fld('status')}" ${ar(e.status,'fst')}><option value="">${t('choose')}</option>${stOpts}</select>${errTxt(e.status,'fst')}
       <label for="fno">${t('notes')}</label>
       <textarea id="fno" oninput="A.setF('notes',this.value)" class="${fld('notes')}" ${ar(e.notes,'fno',false)}>${esc(f.notes)}</textarea>
-      <div class="hint" id="ncount">${t('chars',{n:f.notes.length,max:1000})}</div>${errTxt(e.notes,'fno')}
+      <div class="hint counter" id="ncount">${t('chars',{n:f.notes.length,max:1000})}</div>${errTxt(e.notes,'fno')}
     </div>
     <div class="card">
       <label>${t('location')} <span class="req">*</span></label>

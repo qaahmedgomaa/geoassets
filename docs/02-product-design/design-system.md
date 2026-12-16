@@ -2,12 +2,12 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.1 |
-| Date | 2026-12-13 |
+| Version | 1.2 |
+| Date | 2026-12-16 |
 | Inputs | `features.md` v1.0 · `requirements.md` v1.4 · `design.md` v1.6 (screens, flows, message catalog MSG-01 … MSG-40) · `decisions-log.md` (DQ-01 … DQ-10) |
 | Prototype | `prototype/index.html` — the CSS variables are these tokens (same names); each component has one prototype class. Component gallery: open the prototype and press **Component gallery** (or `#/gallery`). |
 | Status | **Approved** — Manager (Business Owner of this assignment), 2026-12-13 (decisions-log D-80). Includes the visual approval. |
-| Changes | **1.1 (2026-12-13, user's visual review, D-72):** C-07 DateField gets a calendar picker (DC-02, BUG-01 / VR-01); C-09 TextArea never grows wider than its column (BUG-02 / VR-04); C-21 Toast is compact, ~5 s, with a close button (DC-01 / VR-02); **position changed to top center by DC-03** (user decision, D-73). |
+| Changes | **1.1 (2026-12-13, user's visual review, D-72):** C-07 DateField gets a calendar picker (DC-02, BUG-01 / VR-01); C-09 TextArea never grows wider than its column (BUG-02 / VR-04); C-21 Toast is compact, ~5 s, with a close button (DC-01 / VR-02); **position changed to top center by DC-03** (user decision, D-73). **1.2 (2026-12-16, user's decisions on the visual review TC-81a, D-96 — BO approval pending):** C-01 rule "single action = primary; equal alternatives = secondary" (DC-09); C-17 / C-18 row link shown as a link (DC-06); C-05 / C-09 counter at the end of the line (DC-07); C-29 single action primary (DC-09). |
 
 **Rules of use.** Every screen is built **only** from the components and patterns below (design.md section 4 lists
 them per screen). A new component, variant or state is a **design change** (`DC-NN`, design.md section 10): it is
@@ -197,7 +197,7 @@ C-28 ErrorState · C-29 MessagePage — **Navigation and overlays** C-30 TopBar 
   Enter in a field submits.
 - **RTL/LTR:** content centred (DR-05); in a button row the primary action comes first in reading order.
 - **Content:** verb first, 1–3 words ("Save", "Save anyway"); never "OK"/"Yes".
-- **Do:** one primary per area; danger only for destructive actions. **Don't:** disable a button to show a permission
+- **Do:** one primary per area; danger only for destructive actions. **A page or card with a single action uses a primary button; equal alternative actions (e.g. the map error card, C-33: Try again · Use the list) use secondary buttons** (D-96, DC-09). **Don't:** disable a button to show a permission
   (hide it, BR-12); use a link for an action that changes data.
 - **Features:** all (F-01 … F-11).
 
@@ -232,7 +232,7 @@ C-28 ErrorState · C-29 MessagePage — **Navigation and overlays** C-30 TopBar 
 
 ### C-05 FormField + TextField
 - **Purpose:** label + one-line text input; wrapper used by C-05 … C-09. **Class:** `label` + `input[type=text]` + `.err`.
-- **Anatomy:** label (with `*` when required) · control · hint or counter (optional) · FieldError (C-23).
+- **Anatomy:** label (with `*` when required) · control · hint or counter (optional; the **counter sits at the end of the line**, hints and errors at the start, DC-07) · FieldError (C-23).
 - **Variants:** text (name, username, full name, category names) · search (SCR-03/04, label "Search by asset name or number").
 - **States:** empty · filled · hover (border `color-text`) · focus (ring) · disabled (muted background) · error (red
   border + C-23 text, `aria-invalid`, `aria-describedby`, DR-42) · loading n/a.
@@ -276,7 +276,7 @@ C-28 ErrorState · C-29 MessagePage — **Navigation and overlays** C-30 TopBar 
 - **Features:** F-02, F-03 (names), F-04, F-07, F-08.
 
 ### C-09 TextArea + CharCounter
-- **Purpose:** multi-line notes; the counter shows "n / max". **Class:** `textarea` + `.hint#ncount`.
+- **Purpose:** multi-line notes; the counter shows "n / max". **Class:** `textarea` + `.hint.counter#ncount`, aligned to the **end** of the line (right in English, left in Arabic) so it stays apart from the error text at the start (DC-07, D-96).
 - **Variants:** notes (max 1,000); the CharCounter alone is also used under Asset name (max 100, DR-26).
 - **States:** empty ("0 / 1000") · long text (wraps) · focus · error (MSG-02 with limit) · disabled · loading n/a.
 - **Long text without spaces** (URL, codes, Arabic without spaces) wraps inside the field; the field is never wider
@@ -335,7 +335,7 @@ C-28 ErrorState · C-29 MessagePage — **Navigation and overlays** C-30 TopBar 
 ### C-17 DataTable
 - **Purpose:** rows of records on screens ≥ 600 px. **Class:** `table`, `tr.click`, `.rowlink`.
 - **Anatomy:** header row (`th`) · body rows · in the asset list each row has a **link on the asset number** (keyboard
-  access, DR-23); the whole row is also clickable with a mouse.
+  access, DR-23), shown as a link: primary colour, underlined (DC-06, D-96; colour alone would fail WCAG 1.4.1 — 2.49 : 1 to body text); the whole row is also clickable with a mouse.
 - **Variants:** asset list (SCR-03), categories (SCR-07, actions column for Admin), users (SCR-08), nearby list (DLG-01, not clickable).
 - **States:** default · hover (`color-row-hover`) · focus (on the row link) · long text (wraps) · empty → C-27 ·
   loading → C-26 · error → C-28 · disabled n/a.
@@ -345,7 +345,7 @@ C-28 ErrorState · C-29 MessagePage — **Navigation and overlays** C-30 TopBar 
 
 ### C-18 ListCard
 - **Purpose:** the phone (< 600 px) form of one table row. **Class:** `.item`, `.rowlink`.
-- **Anatomy:** title (name, linked) + badge · secondary line (number · category · date) · actions row (Admin, categories / users).
+- **Anatomy:** title (name, linked — shown as a link: primary colour, underlined, DC-06) + badge · secondary line (number · category · date) · actions row (Admin, categories / users).
 - **States:** default · hover · focus (title link) · long text · empty/loading/error as C-17 · disabled n/a.
 - **Features:** F-02, F-03, F-07.
 
@@ -419,7 +419,7 @@ C-28 ErrorState · C-29 MessagePage — **Navigation and overlays** C-30 TopBar 
 
 ### C-29 MessagePage
 - **Purpose:** a whole page for a stop: "Asset not found" (MSG-16 → "Back to assets"), "Access denied" (MSG-17 →
-  "Back to dashboard"), **"Page not found" (MSG-40 → "Back to dashboard", DR-51, P-10)**. **Class:** `.card` + h1 + C-01.
+  "Back to dashboard"), **"Page not found" (MSG-40 → "Back to dashboard", DR-51, P-10)**. **Class:** `.card` + h1 + C-01 — the single action is a **primary** button (DC-09, D-96).
 - **Features:** F-01 (BR-12), F-07 (REQ-AST-04 AC3).
 
 ### C-30 TopBar
