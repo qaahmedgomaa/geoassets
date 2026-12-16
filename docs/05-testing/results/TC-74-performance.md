@@ -9,7 +9,7 @@
 | Server-side first timings | test-strategy section 13 (T-28, informative): all API calls < 0.2 s |
 | Result values | Passed · Failed · Blocked · Not run |
 
-## How to run (human part)
+## How to run (human part, used by the user)
 1. Stop the app. Start a volume instance on its own data folder:
    `$env:DataDir="$env:TEMP\geoassets-10k"; $env:GEOASSETS_SEED_PASSWORD="<choose one>"; dotnet run --project src\GeoAssets.Api -- seed-10k`,
    then `dotnet run --project src\GeoAssets.Api` (same window, same `DataDir`).
@@ -18,26 +18,28 @@
    stopwatch; write which). Do each 3 times; record the slowest.
 4. Check that every view works with this data (paging, clusters, counts).
 
-## Conditions (fill in)
+## User run — measurement of record (2026-12-16) — **Passed** (the user's decision)
+
 | Condition | Value |
 |---|---|
-| Date / build | |
-| Machine (CPU, RAM) | |
-| OS / browser + version | |
-| Server | Kestrel on the same machine, SQLite, Release / Debug: |
-| Network | localhost |
+| Date / tester | 2026-12-16, the user |
+| Data | 10k instance (`seed-10k`), port 5059 |
+| Browser | Chrome 138.0.7204.184, DevTools Network, **Disable cache** on |
+| Machine / server | The user's machine; **server and browser on the same machine — no real network latency** (the result does not show times over a real network) |
+| Method | DevTools Network timings per view (map: "Finish") |
 
-## Measurements
-| # | View / action | Limit | Run 1 | Run 2 | Run 3 | Slowest | Result |
-|---|---|---|---|---|---|---|---|
-| 1 | Asset list, first page (`/assets`) | 3 s | | | | | |
-| 2 | Map, all assets (`/assets/map`), markers and clusters shown | 3 s | | | | | |
-| 3 | Dashboard (`/`) | 3 s | | | | | |
-| 4 | Search by name (Arabic word, e.g. نخيل) → results | 2 s | | | | | |
-| 5 | Search by number (`GA-0099`) → results | 2 s | | | | | |
-| 6 | Filter status + category → list | 2 s | | | | | |
-| 7 | Same filter, switch to the map → markers | 3 s | | | | | |
-| 8 | Last page of the list (page 500) | 3 s | | | | | |
+| # | View / action | Limit | User time | Result |
+|---|---|---|---|---|
+| 1 | Asset list, first page | 3 s | 0.35 s | Passed |
+| 2 | Map, all assets | 3 s | **1.88 s** (Finish; slowest request `/api/config` 333 ms; tiles ≈ 0.11 s each); pan / zoom / clusters smooth | Passed |
+| 3 | Dashboard | 3 s | 0.15 s | Passed |
+| 4 | Search | 2 s | 0.03 s | Passed |
+| 6 | Filter | 2 s | 0.05 s | Passed |
+| 5, 7, 8 | Search by number; filter → map; last page | — | not measured by the user | AI run only (below): all within the limits with tiles blocked |
+
+**Reading of the AI's > 3 s map runs (user, 2026-12-16):** the over-3 s map times in the AI's live-tile runs **did not
+reproduce on the user's machine** (map 1.88 s with live tiles). No bug. NFR-06 is met under the documented conditions
+above (NFR-06: targets, measured under documented conditions).
 
 ## AI run — T-37 AI part (2026-12-16 09:56–10:02) — informative, not the measurement of record
 
@@ -81,5 +83,5 @@ measurement below.
 ## Runs
 | Date | Tester | Build / commit | Browser + version | Device | Result | Notes |
 |---|---|---|---|---|---|---|
-| 2026-12-16 | AI (automated, informative) | 432065b Release | Chromium 160.0.8195.19 headless | i7-13650HX laptop | — (see AI run; classification is the user's) | Map over 3 s in some live-tile runs |
-| — | User | — | — | — | **Not run** | T-37 |
+| 2026-12-16 | AI (automated, informative) | 432065b Release | Chromium 160.0.8195.19 headless | i7-13650HX laptop | Informative | Map over 3 s in some live-tile runs — not reproduced by the user |
+| 2026-12-16 | User (measurement of record) | 10k instance, port 5059 | Chrome 138.0.7204.184 | User's machine (server + browser same machine) | **Passed** | All under the targets; map 1.88 s |
