@@ -1,0 +1,30 @@
+BUG-12 — reproduction and tests by the AI, 2026-12-16 (port 5055, own instance)
+
+Browsers: Chromium 138.0.7204.23 (from Playwright 1.53.2, scratch folder only — not a project dependency),
+Chrome 158.0.8127.108 (installed), Playwright Chromium 160.0.8195.19 (project). Blocking: DevTools protocol
+Network.setBlockedURLs ['*ArcGis*'] (same as DevTools request blocking).
+
+1. Reproduction BEFORE the fix (Chromium 138):
+   requests after Try again: 1 [ '/assets/ArcGisAssetMap-BxF02I8Y.css' ]   <- the map module (.js) is NOT requested
+   console errors: 0 | still error: true
+   Chrome 158 / Chromium 160: the map module is requested again and the map loads (why the AI could not reproduce first).
+
+2. New E2E test tests/e2e/specs/map-retry.spec.ts — waits for a NEW request for the map module after "Try again":
+   BEFORE the fix, Chromium 138 (GEOASSETS_CHROMIUM_PATH):
+     TimeoutError: page.waitForRequest: Timeout 10000ms exceeded while waiting for event "request"   -> FAILED
+   BEFORE the fix, Chromium 160: passed (newer browsers retry by themselves)
+   AFTER the fix: Chromium 138 passed, Chromium 160 passed.
+
+3. First fix attempt (rejected): load the module under a new URL (?retry=1). The module was requested, but the
+   map still failed: "Failed to fetch dynamically imported module: .../assets/webglDeps-*.js" — that SDK file imports
+   from the original ArcGisAssetMap chunk, which Chrome 138 keeps as failed. Only a page reload clears it.
+
+4. Fix: "Try again" retries in place first; if that fails with a module-load error and GET /api/health answers,
+   the page is reloaded through the unsaved-changes guard (DLG-07). Vitest tests/web/map/retry.test.tsx: 3 of 5
+   red before the fix (reload / server down / unsaved form), 5 / 5 after.
+
+5. After the fix, Chromium 138, user's steps: requests after Try again: 319 | still error: false (screenshot 03).
+   Asset form with a typed name: Try again -> DLG-07 "Discard unsaved changes?" (screenshot 04);
+   Stay -> name kept, no reload; Discard -> reload, map loaded (screenshot 05).
+
+6. Full checks: Vitest 154 passed; E2E gate 37 passed, 3 skipped (local, port 5055).
