@@ -6,7 +6,7 @@
 | Tool | `docs/05-testing/visual-review/index.html` — approved prototype baseline vs built app, per screen, AR / EN × 360 / 1366, pixel differences highlighted (generated from app commit 3398c50 on the demo data set; Chromium, live tiles blocked) |
 | By hand | GALLERY-components (prototype-only page: components checked on the real screens, browser checklist 2026-12-15); SCR-03-empty-state (on an empty instance, port 5058, own data folder); SCR-04-map-error (DevTools request blocking `*ArcGis*`) |
 | Result | 92 pairs: **58 Accepted**, **28 DC** (4 design changes: DC-06 … DC-09), **6 Bug** (4 × SCR-04-map-error → BUG-12, BUG-13; 2 × SCR-07-categories 360 → BUG-15); BUG-14 (favicon) found in the same review |
-| TC result | **Failed until the BUG-16 retest passes** (D-94); BUG-12 … BUG-15 closed. The review page keeps the baselines that were reviewed; the 32 baselines re-captured for DC-06 / -07 / -09 are in `docs/02-product-design/screens/` |
+| TC result | **Passed (2026-12-16)** — BUG-16 retest passed and closed by the user; BUG-12 … BUG-16 all closed (D-94: was Failed until then). The review page keeps the baselines that were reviewed; the 32 baselines re-captured for DC-06 / -07 / -09 are in `docs/02-product-design/screens/` |
 | Done when (T-43) | Results with evidence; visual differences classified (bug / accepted / DC) — **met** |
 
 ## Outcome
@@ -19,7 +19,7 @@
 | BUG-15 categories phone cards: second name on the wrong side (Low) | SCR-07-categories AR / EN 360 | [#77](https://github.com/qaahmedgomaa/geoassets/issues/77) | Fixed, retested, closed by the user |
 | DC-06 links styled as links in the asset list | SCR-03-asset-list | [#78](https://github.com/qaahmedgomaa/geoassets/issues/78) | Accepted by the user (D-96); design system, prototype, baselines updated (0e3bbb6); BO approval pending |
 | DC-07 character counter at the end of the line | SCR-06-asset-form-add / -edit | [#79](https://github.com/qaahmedgomaa/geoassets/issues/79) | Accepted by the user (D-96); updated (0e3bbb6); BO approval pending |
-| DC-08 location error under Coordinates | SCR-06-asset-form-errors (also add / edit notes) | [#80](https://github.com/qaahmedgomaa/geoassets/issues/80) | Rejected by the user (D-96) → **BUG-16** [#82](https://github.com/qaahmedgomaa/geoassets/issues/82) (Low), fixed test-first (0adb584) → Retest |
+| DC-08 location error under Coordinates | SCR-06-asset-form-errors (also add / edit notes) | [#80](https://github.com/qaahmedgomaa/geoassets/issues/80) | Rejected by the user (D-96) → **BUG-16** [#82](https://github.com/qaahmedgomaa/geoassets/issues/82) (Low), fixed test-first (0adb584), retested and closed by the user |
 | DC-09 primary button on single-action message pages | SCR-09-access-denied, -asset-not-found, -page-not-found | [#81](https://github.com/qaahmedgomaa/geoassets/issues/81) | Accepted by the user with the C-01 rule "single action = primary; equal alternatives = secondary" (D-96); updated (0e3bbb6); BO approval pending |
 
 Accepted differences named by the user (no change): offset from the prototype's tools bar; different data; full-page

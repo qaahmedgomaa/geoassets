@@ -3,10 +3,10 @@
 | Item | Value |
 |---|---|
 | Task | T-40 (Refs #49) |
-| Version | 0.1 — **draft**: written before the last manual runs (section 8). Final when they are recorded |
+| Version | **1.0** — final for Phase 05 (0.1 draft 2026-12-16 1a8bb5e; 1.0 adds the user's runs of 2026-12-16: BUG-16 retest, TC-70, TC-80, TC-81, TC-83) |
 | Date | 2026-12-16 |
 | Author | AI (Claude), for the user (tester) and the Business Owner |
-| Build under test | `main` at `0e3bbb6` (RC-1 `432065b` + fixes BUG-12 … BUG-16 + DC-06 / -07 / -09 documents). CI [#119](https://github.com/qaahmedgomaa/geoassets/actions/runs/49798808546) green |
+| Build under test | `main` at `0e3bbb6` (RC-1 `432065b` + fixes BUG-12 … BUG-16 + DC-06 / -07 / -09 documents). CI [#119](https://github.com/qaahmedgomaa/geoassets/actions/runs/49798808546) green. Later commits change documents only (no app code) |
 | Database | SQLite only. **Oracle: designed for, not yet tested** (T-34, after delivery, ADR-11) |
 | Related | [`feature-acceptance.md`](feature-acceptance.md) (gate per Feature, 139 ACs) · [`results/`](results/) (runs, evidence) · [`results/known-issues.md`](results/known-issues.md) |
 
@@ -23,7 +23,7 @@
 | Unit, repository, API | .NET 10, SQLite, GitHub Actions `ubuntu-latest` (CI) |
 | Web unit (Vitest) | Node 22, jsdom (CI and local) |
 | E2E gate | Playwright Chromium, projects `360-ar` and `1366-en`, live map tiles blocked (D-90, D-92); nightly `live-osm.yml` checks real tiles outside the gate |
-| Manual (user) | Windows 11, Chrome 138.0.7204.184, localhost:5000, AR and EN, widths 360 / 400 / 768 / 1366 / 1920 (browser checklist 2026-12-15, retests 2026-12-15 / 16) |
+| Manual (user) | Windows 11, Chrome 138.0.7204.184, localhost:5000, AR and EN, widths 360 / 400 / 768 / 1366 / 1920 (browser checklist 2026-12-15, retests 2026-12-15 / 16). TC-70 also on **Edge 140.0.3485.94** and **Firefox 159.0.1**. **Safari not tested** (no Mac or iPhone) |
 | Volume (TC-74) | `seed-10k` (10,000 active + 200 archived, 50 users), port 5059, Chrome 138, DevTools "Disable cache". **Server and browser on the same machine — no real network latency** |
 
 ## 3. Results per test case
@@ -47,7 +47,7 @@ Every automated TC of the traceability matrix (TC-01 … TC-64, TC-87 … TC-89,
 
 | TC | Title (short) | Result | Run / evidence |
 |---|---|---|---|
-| TC-70 | Main flows on Chrome, Edge, Firefox, Safari (NFR-01) | **Not run** | T-36 #44 — needs the user |
+| TC-70 | Main flows on Chrome, Edge, Firefox, Safari (NFR-01) | Passed on Chrome, Edge, Firefox · **Safari Not run (gap)** | [TC-70](results/TC-70.md), 2026-12-16 |
 | TC-71 | Widths 360 … 1920, long text, touch targets | Passed | [TC-71](results/TC-71.md), 2026-12-15 |
 | TC-72 | Every screen AR / EN, dates, digits | Passed | [TC-72](results/TC-72.md), 2026-12-15 |
 | TC-73 | Keyboard: picker, dialogs, password toggle | Passed | [TC-73](results/TC-73.md), 2026-12-15 |
@@ -57,11 +57,11 @@ Every automated TC of the traceability matrix (TC-01 … TC-64, TC-87 … TC-89,
 | TC-77 | Categories screen | Passed (after BUG-11 retest) | [TC-77](results/TC-77.md) |
 | TC-78 | Asset form | Passed (after BUG-08 retest) | [TC-78](results/TC-78.md) |
 | TC-79 | Dashboard look | Passed | [TC-79](results/TC-79.md) |
-| TC-80 | Usability: one click from the menu; every error says what to do (NFR-09) | **Not run** | Mandatory for F-10 — needs the user |
-| TC-81a | Visual review against the approved prototype | **Failed until BUG-16 retest** (D-94) | [TC-81a](results/TC-81a-visual-review.md): 92 pairs, 58 Accepted, 28 DC, 6 Bug |
-| TC-81 | Data protection (NFR-07, NFR-08) | **Not run** (manual part) | Automated part Passed: TC-20 permission matrix, TC-30 … TC-34 (CI #119); T-26 Viewer checks by the user (D-95) |
-| TC-82 | Map licence: attribution visible; no API key in package | **Not run** | Attribution: TC-75 / TC-81a screens show "Powered by Esri"; key search of the package belongs to T-32 (Phase 06); automated `AuthEndpointTests` checks `/api/config` has no `apiKey` |
-| TC-83 | Unknown route → "Page not found" (MSG-40) | **Not run** (manual) | Automated equivalent Passed: `frame.test.tsx` "unknown page shows MSG-40" (CI #119); SCR-09-page-not-found reviewed in TC-81a |
+| TC-80 | Usability: one click from the menu; every error says what to do (NFR-09) | Passed | [TC-80](results/TC-80.md), 2026-12-16 |
+| TC-81a | Visual review against the approved prototype | Passed (after the BUG-12 … BUG-16 retests, D-94) | [TC-81a](results/TC-81a-visual-review.md): 92 pairs, 58 Accepted, 28 DC, 6 Bug |
+| TC-81 | Data protection (NFR-07, NFR-08) | Passed | [TC-81](results/TC-81.md), 2026-12-16 (manual part); automated part: TC-20 permission matrix, TC-30 … TC-34 (CI #119) |
+| TC-82 | Map licence: attribution visible; no API key in package | **Not run — moved to the release gate** | Attribution: TC-75 / TC-81a screens show "Powered by Esri"; key search of the package belongs to T-32 (Phase 06); automated `AuthEndpointTests` checks `/api/config` has no `apiKey` |
+| TC-83 | Unknown route → "Page not found" (MSG-40) | Passed | [TC-83](results/TC-83.md), 2026-12-16, AR and EN; automated: `frame.test.tsx` (CI #119) |
 | TC-84 | Postman exploratory | Not run (optional) | — |
 | TC-85 | Field-capture helpers (Could) | Not run | F-11 deferred (D-75) |
 | TC-86 | Login lockout | Not applicable | Only if TQ-05 is confirmed |
@@ -76,13 +76,13 @@ Details and evidence per AC: [`feature-acceptance.md`](feature-acceptance.md).
 | F-01 Sign-in and session | ✓ | ✓ | ✓ 9 / 9 | ✓ | — | Ready for BO acceptance |
 | F-02 User management | ✓ | ✓ | ✓ | ✓ | — | Ready for BO acceptance |
 | F-03 Asset categories | ✓ | ✓ | ✓ | ✓ | — | Ready for BO acceptance |
-| F-04 Asset records | ✓ | ✓ | ✓ (1 Could AC not run) | ✓ (open Low: BUG-16, Retest) | — | Ready after BUG-16 retest |
+| F-04 Asset records | ✓ | ✓ | ✓ (1 Could AC not run) | ✓ | — | Ready for BO acceptance |
 | F-05 Asset photo | ✓ | ✓ | ✓ (1 Could AC not run) | ✓ | — | Ready for BO acceptance |
 | F-06 Nearby-asset warning | ✓ | ✓ | ✓ | ✓ | — | Ready for BO acceptance |
 | F-07 List, details, search, filters | ✓ | ✓ | ✓ | ✓ | — | Ready for BO acceptance |
 | F-08 Interactive map | ✓ | ✓ | ✓ | ✓ | — | Ready for BO acceptance |
 | F-09 Dashboard | ✓ | ✓ | ✓ | ✓ | — | Ready for BO acceptance |
-| F-10 Bilingual, Saudi context | ✓ | **✗ TC-80 Not run** | ✓ | ✓ | — | **In Test** until TC-80 Passed |
+| F-10 Bilingual, Saudi context | ✓ | ✓ (TC-80 Passed 2026-12-16) | ✓ | ✓ | — | Ready for BO acceptance |
 | F-11 Field-capture helpers (Could) | — | — | — | — | — | Deferred (D-75); does not block |
 
 How ACs were ticked: 137 of 139 ACs have a Passed TC. Where a TC's catalogue row names the AC, the row says
@@ -98,8 +98,8 @@ are the Could ACs of F-11. The user may spot-check REQ-level rows.
 | Critical | 0 | 0 | — |
 | High | 2 | 0 | BUG-02 #61 (OSM tiles blocked), BUG-05 #66 (sideways scroll on long title) |
 | Medium | 4 | 0 | BUG-01 #60, BUG-04 #63, BUG-07 #69, BUG-12 #74 |
-| Low | 10 | **1** | BUG-03 #62, BUG-06 #67, BUG-08 #70, BUG-09 #71, BUG-10 #72, BUG-11 #73, BUG-13 #75, BUG-14 #76, BUG-15 #77, **BUG-16 #82 (Fixed → Retest)** |
-| **Total** | **16** | **1** | |
+| Low | 10 | 0 | BUG-03 #62, BUG-06 #67, BUG-08 #70, BUG-09 #71, BUG-10 #72, BUG-11 #73, BUG-13 #75, BUG-14 #76, BUG-15 #77, BUG-16 #82 |
+| **Total** | **16** | **0** | |
 
 Phase 02 design-review bugs (#55 VR-01, #58 VR-04, both Medium, closed) are counted in Phase 02, not here.
 
@@ -111,7 +111,15 @@ Phase 02 design-review bugs (#55 VR-01, #58 VR-04, both Medium, closed) are coun
 | 05 Testing & QA | 5 (BUG-12 … BUG-16) | TC-81a visual review (BUG-12, -13, -15, -16 via DC-08), console check (BUG-14) |
 
 Every bug was fixed test-first (a test that failed before the fix), retested by the user with evidence and closed
-by the user — except BUG-16, which waits for the retest.
+by the user. **No bug is open** (GitHub, 2026-12-16).
+
+### 5.3 Documentation defects and test-data hygiene (Phase 05)
+
+| Item | Severity | Found by | State |
+|---|---|---|---|
+| `technical-spec.md` header said version 1.2 while its change log had 1.3 and 1.4 | Low (document) | User's review | Fixed: header 1.5, log entry 1.5 |
+| `technical-spec.md` section 13: stray `---|---|---|---|` line and 7 leftover duplicate rows P-13 … P-19 (old wording) | Low (document) | User's review | Fixed: removed; the decided table stays |
+| 2 leftover active test accounts (`demo-viewer-095847`, `demo-viewer-100415`) from the early C1 review script on the tester's instance; `tc81user` from TC-81 | Hygiene (test data, not a product defect) | User, TC-81 | Deactivated by the user. Test scripts must clean up the accounts they create — note for future scripts |
 
 ## 6. Design changes from testing
 
@@ -119,7 +127,7 @@ by the user — except BUG-16, which waits for the retest.
 |---|---|---|
 | DC-06 row links shown as links #78 | Accepted | **BO approval** (visible change) |
 | DC-07 counter at the end of the line #79 | Accepted | **BO approval** |
-| DC-08 location error under Coordinates #80 | Rejected → BUG-16 | Retest |
+| DC-08 location error under Coordinates #80 | Rejected → BUG-16 | BUG-16 fixed, retested, closed |
 | DC-09 single action = primary button #81 | Accepted, with a C-01 rule | **BO approval** |
 
 ## 7. Known issues
@@ -131,36 +139,37 @@ by the user — except BUG-16, which waits for the retest.
 
 ## 8. Gaps
 
-| Gap | Why | Effect on the gate |
+| Gap | Why | Effect |
 |---|---|---|
-| TC-70 Edge, Firefox, Safari | Not run yet (T-36). **Safari needs a Mac or iPhone; none is available** (UNVERIFIED that the user has one) | NFR-01 not verified → gate item 2 open; a browser not tested must not be claimed as supported |
-| TC-80 usability | Not run yet | F-10 stays In Test |
-| TC-81, TC-83 manual parts | Not run yet; automated parts Passed | Gate item 2 (NFR-07 / NFR-08) open until run |
-| TC-82 package key search | Needs the reviewer package (T-32, Phase 06) | Moves to the release gate (9.2 item 3) |
+| **Safari** (TC-70) | No Mac or iPhone available to the tester | NFR-01 met for Chrome, Edge and Firefox only. **Safari support is not claimed** (test report, release notes). Needs the BO's written acceptance of this gap (test-strategy 7.3 exit) |
+| TC-82 package key search | Needs the reviewer package (T-32, Phase 06) | Release gate 9.2 item 3. Attribution "Powered by Esri" is visible on every map screen (TC-75, TC-81a); `/api/config` returns no key (automated) |
+| TC-84 Postman, TC-86 lockout, TC-85 (Could) | Optional / conditional (TQ-05 not confirmed) / F-11 deferred | None |
 | Oracle | T-34 after delivery (D-67) | Release notes: "designed for, not yet tested" |
+| TC-74 network | Server and browser on one machine | Timings exclude real network latency |
 
 ## 9. Planned vs actual test time (Phase 05)
 
 | Task | Estimate (min) | Actual (min) | Source |
 |---|---|---|---|
 | T-35 start, RC-1, templates | 10 | 25 (AI) | WORKLOG 2026-12-15 |
-| T-36 browsers, widths | 35 | TC-71 done in the browser checklist; TC-70 open | — |
+| T-36 browsers, widths | 35 | TC-71 in the browser checklist (2026-12-15); TC-70 3 browsers (2026-12-16) — user's time not logged | WORKLOG |
 | T-37 volume TC-74 | 20 | 22 (AI) + user's measurement | WORKLOG 2026-12-16 |
 | T-38 exploratory | 20 | 14 (user) | WORKLOG 2026-12-16 |
-| T-39 bug fixing, retest | 60 | 113 (AI: BUG-12 … BUG-15, findings) + 8 (DC analysis) + ≈ 20 (BUG-16) | WORKLOG 2026-12-16 |
-| T-40 report, Feature evidence, gate | 20 | ≈ 30 (AI, this draft) | WORKLOG 2026-12-16 |
-| T-43 manual TCs, visual review | 45 | Review page built by the AI; user's review time not logged | WORKLOG 2026-12-15 / 16 |
-| **Total** | **210** | **≈ 230 AI + user time** | T-39 over its budget by ≈ 2× (BUG-12 needed a second fix after it was reproduced on Chrome 138) |
+| T-39 bug fixing, retest | 60 | 141 (AI: 113 BUG-12 … BUG-15 and findings, 8 DC analysis, ≈ 20 BUG-16) | WORKLOG 2026-12-16 |
+| T-40 report, Feature evidence, gate | 20 | ≈ 50 (AI: draft ≈ 30, 1.0 ≈ 20) | WORKLOG 2026-12-16 |
+| T-43 manual TCs, visual review | 45 | **150 (user's visual review, 10:00–12:30)** + manual TC runs; review page built by the AI (in T-35 time) | WORKLOG 2026-12-16 |
+| **Total** | **210** | **≈ 250 AI + ≥ 164 user (150 visual review + 14 exploratory; other manual runs not timed)** | ≈ 2× the plan. Causes: T-39 (BUG-12 needed a second fix after it was reproduced on Chrome 138) and T-43 (the visual review of 92 pairs took 150 min against 45 planned) |
 
-## 10. System acceptance gate (test-strategy 9.1) — checked by the AI, 2026-12-16
+## 10. System acceptance gate (test-strategy 9.1) — re-checked by the AI, 2026-12-16
 
 | # | Condition | State |
 |---|---|---|
-| 1 | All Must Features Done (F-01 … F-10) | **Not met** — F-10 needs TC-80; F-04 needs the BUG-16 retest; then **the BO accepts each Feature** |
-| 2 | NFR checks under documented conditions | **Partly** — Met: NFR-02, -03, -04 (TC-71, -72, -75), NFR-05, -06 (TC-74), NFR-07 / -08 automated part (TC-20, TC-30 … TC-34). Open: NFR-01 (TC-70), NFR-07 / -08 manual part (TC-81), NFR-09 (TC-80), NFR-10 (TC-82 → Phase 06) |
-| 3 | No open Critical or High bug; open Medium / Low only with BO agreement | **Met** for Critical / High. One open Low (BUG-16, Retest) — closes with the retest, or needs BO agreement |
+| 1 | All Must Features Done (F-01 … F-10) | **Ready, waiting for the BO:** gate items 1–4 met for all ten Features (`feature-acceptance.md`); item 5 (BO accepts each Feature) open |
+| 2 | NFR checks under documented conditions | **Met with one gap:** NFR-01 Chrome, Edge, Firefox (TC-70) — **Safari not tested**; NFR-02, -03, -04 (TC-71, -72, -75); NFR-05, -06 (TC-74, one machine); NFR-07, -08 (TC-20, TC-30 … TC-34, TC-81); NFR-09 (TC-80); NFR-10 attribution (TC-75, TC-81a) — **package key search (TC-82) in the release gate** |
+| 3 | No open Critical or High bug; open Medium / Low only with BO agreement | **Met** — no open bug at all |
 | 4 | Known issues listed | **Met** (section 7) |
-| 5 | Test report written | **Draft** (this document) — final after section 8 items are run |
+| 5 | Test report written | **Met** (this document, 1.0) |
 | 6 | BO accepts the system | **Pending** — the AI never marks it accepted |
 
-**Phase 05 exit** (test-strategy 7.3) = the gate above, or the BO accepts the listed gaps in writing.
+**Phase 05 exit** (test-strategy 7.3) = the gate above, or the BO accepts the listed gaps in writing. What the BO is
+asked to decide: accept F-01 … F-10; accept the Safari gap; approve DC-06, DC-07, DC-09; accept the system.

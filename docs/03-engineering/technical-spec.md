@@ -2,8 +2,8 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.2 |
-| Date | 2026-12-13 |
+| Version | 1.5 |
+| Date | 2026-12-16 |
 | Inputs | `requirements.md` v1.4 · `features.md` v1.0 · `design.md` v1.6, `design-system.md` v1.0, `edge-cases.md` · `context.md` v1.1 · ADR-01 … ADR-14 · prototype |
 | Status | **Complete — reviewed by the user (2026-12-13, D-58 … D-62); approved** — Manager (Business Owner of this assignment), 2026-12-13 (D-80). |
 | Stack | **.NET 10 LTS** · ASP.NET Core Web API (C#) · EF Core 10 with **SQLite (dev/demo, tested)**; **Oracle = production target, designed for but not tested until T-34** · **React + TypeScript** (Vite) · **ArcGIS Maps SDK for JavaScript** behind one map module (Leaflet fallback) — ADR-01, ADR-10, ADR-11, ADR-02 |
@@ -11,6 +11,7 @@
 ## Change log
 | Version | Date | Change |
 |---|---|---|
+| 1.5 | 2026-12-16 | Document defects found by the user in Phase 05 (Low): header version said 1.2 while the log had 1.3 and 1.4 → header now matches the log; section 13: removed a stray `---|---|---|---|` line and 7 leftover duplicate rows P-13 … P-19 (pre-decision wording, replaced by the decided table above it). No content change. |
 | 1.4 | 2026-12-15 | #27 (user decision D-84): images `private, max-age=3600`; the headers middleware sets `no-store` on `/api` only when the endpoint set no `Cache-Control`; `imageVersion` in asset details. |
 | 1.3 | 2026-12-14 | Section 7 headers: `Referrer-Policy: strict-origin` (D-83, BUG-02 #61). |
 | **1.2** | **2026-12-13** | **Manager review 3 (D-70):** Oracle wording everywhere — "designed to allow Oracle" in this delivery; "implemented and tested on Oracle" only after **T-34** (D-67). Oracle migration project and CI job marked T-34; risks R-17, R-20 and review point P-15 updated. |
@@ -793,15 +794,6 @@ Technical choices for the **user / manager** (v1.0 → decided in v1.1):
 | P-17 | No global state / data-fetching library | Accepted with ADR-10 (D-46) |
 | P-18 | Topology | **D-59, D-60** |
 | P-19 | 12 scalability questions | **D-62:** the manager's exact questions, answered in section 11 |
-
----|---|---|---|
-| P-13 | Reviewer package basemap | OSM via `WebTileLayer` (no personal Esri key shipped); Esri basemap only in development | ADR-02 |
-| P-14 | Leaflet fallback built now or only when triggered | Only when triggered (~3 h estimate) — keeps the time box | ADR-02 |
-| P-15 | Oracle tests on every pull request or nightly | Decided: Oracle job deferred to T-34 (D-67); then every PR, nightly if > 10 min | ADR-08 |
-| P-16 | Project split (Api / Application / Data / two migration projects) | As in section 3 — enforces dependency direction at low cost | 1.2 |
-| P-17 | No global state library, no data-fetching library | As in 1.3 | ADR-10 |
-| P-18 | Repository topology, deployment, network | ADR-12, ADR-13, ADR-14 recommendations | section 2 |
-| P-19 | 12 scalability questions = skill step 2.4 list | Confirm, or give the manager's exact list | section 11 |
 
 ---
 
