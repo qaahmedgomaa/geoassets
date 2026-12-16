@@ -68,6 +68,25 @@ describe('SCR-07 categories', () => {
     expect(heads()).toEqual(['الاسم بالعربية', 'الاسم بالإنجليزية']);
   });
 
+  test('BUG-15: phone cards — the second name follows the page side; only its text is isolated (<bdi>)', async () => {
+    start(viewer);
+    await screen.findByRole('table');
+    const second = () => [...document.querySelectorAll('.cards .item .hint')] as HTMLElement[];
+    // English page: the Arabic name sits under the English name on the left; RTL only inside its <bdi>.
+    expect(second()).toHaveLength(2);
+    for (const h of second()) expect(h.hasAttribute('dir')).toBe(false);
+    expect(second().map((h) => h.querySelector('bdi')?.getAttribute('dir'))).toEqual(['rtl', 'rtl']);
+    expect(second()[0]?.querySelector('bdi')?.getAttribute('lang')).toBe('ar');
+    expect(second()[0]?.textContent).toBe('أشجار');
+    await act(async () => {
+      await setLang('ar');
+    });
+    // Arabic page: the English name sits under the Arabic name on the right; LTR only inside its <bdi>.
+    for (const h of second()) expect(h.hasAttribute('dir')).toBe(false);
+    expect(second().map((h) => h.querySelector('bdi')?.getAttribute('dir'))).toEqual(['ltr', 'ltr']);
+    expect(second()[0]?.textContent).toBe('Trees');
+  });
+
   test('Viewer: same list, no actions at all (BR-12)', async () => {
     start(viewer);
     await screen.findByRole('table');

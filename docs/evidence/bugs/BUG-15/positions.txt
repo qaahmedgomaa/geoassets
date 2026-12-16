@@ -1,0 +1,6 @@
+BUG-15 text positions (first 3 cards, 360 px, Chromium 160, port 5055)
+before ar: name 141-331 | other 29-191 ; name 139-331 | other 29-192 ; name 131-331 | other 29-199
+before en: name 29-223 | other 173-331 ; name 29-225 | other 172-331 ; name 29-233 | other 165-331
+after  ar: name 141-331 | other 169-331 ; name 139-331 | other 168-331 ; name 131-331 | other 162-331
+after  en: name 29-223 | other 29-187 ; name 29-225 | other 29-188 ; name 29-233 | other 29-195
+Vitest categories.test "BUG-15 ..." red before (expected true to be false: hint had dir), green after; 155/155 passed.

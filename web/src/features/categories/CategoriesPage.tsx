@@ -89,8 +89,11 @@ export function CategoriesPage({ canManage }: { canManage: boolean }) {
             {state.data.map((c) => (
               <li key={c.id} className="item">
                 <strong lang={ar ? 'ar' : 'en'}>{local(c)}</strong>
-                <div className="hint" lang={ar ? 'en' : 'ar'} dir={ar ? 'ltr' : 'rtl'}>
-                  {ar ? c.nameEn : c.nameAr}
+                {/* BUG-15: the line keeps the page side (under the first name); only the name's direction is isolated. */}
+                <div className="hint">
+                  <bdi lang={ar ? 'en' : 'ar'} dir={ar ? 'ltr' : 'rtl'}>
+                    {ar ? c.nameEn : c.nameAr}
+                  </bdi>
                 </div>
                 {actions(c)}
               </li>
