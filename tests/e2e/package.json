@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "test": "playwright test",
-    "test:gate": "playwright test --grep-invert \"@live-osm|@visual\"",
+    "test:gate": "playwright test --grep-invert \"@live-osm|@visual|@volume\"",
+    "test:volume": "playwright test --grep @volume --project=1366-en",
     "test:live-osm": "playwright test --grep @live-osm",
     "test:visual": "playwright test --grep @visual"
   },
