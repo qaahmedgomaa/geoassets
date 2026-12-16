@@ -119,6 +119,17 @@ describe('C-37 LocationPicker', () => {
     expect((screen.getByRole('button', { name: 'Set location here' }) as HTMLButtonElement).disabled).toBe(false);
   });
 
+  test('BUG-16: the location error is directly under the map and its hint (C-23, approved prototype), before "Set location here" and Coordinates', async () => {
+    render(<Harness error="MSG-07" />);
+    const err = await screen.findByText('Pick the location on the map.');
+    const errEl = err.closest('#loc-err') as HTMLElement;
+    expect(errEl).toBeTruthy();
+    expect(document.getElementById('loc-hint')?.nextElementSibling).toBe(errEl);
+    const setHere = screen.getByRole('button', { name: 'Set location here' });
+    expect(errEl.compareDocumentPosition(setHere) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(errEl.compareDocumentPosition(document.getElementById('loc-coords')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   test('BUG-13: picker map error is the card in the map frame (DR-07), without "Use the list" or a red banner', async () => {
     fake.fail = 1;
     render(<Harness />);

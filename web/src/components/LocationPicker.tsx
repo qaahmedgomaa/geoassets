@@ -58,13 +58,14 @@ export function LocationPicker({ value, onChange, error }: LocationPickerProps) 
       <p className="hint" id="loc-hint">
         {t('mapHint')} {t('mapKeys')}
       </p>
+      {/* BUG-16 (DC-08 rejected): the error directly under the map and its hint, as every other field (C-23). */}
+      <FieldError id="loc-err" error={error} />
       <div className="row">
         <Button onClick={() => map.current?.pickCentre()} disabled={state !== 'ready'}>
           {t('setHere')}
         </Button>
       </div>
       <ReadOnlyField id="loc-coords" label={t('coords')} value={formatLatLng(value) ?? t('none')} />
-      <FieldError id="loc-err" error={error} />
     </div>
   );
 }
