@@ -349,7 +349,15 @@ textarea { min-height: calc(var(--size-touch) * 3); resize: vertical; }
 /* SCR-04 Map view (T-22): the map fills the content area; MSG-13 / MSG-14 lie over it (C-27 overlay). */
 .map.full { height: calc(100vh - 390px); min-height: 360px; }   /* under the header, title, filter bar, count and legend (T-23) */
 .map-overlay { position: absolute; inset: var(--space-4) var(--space-4) auto; z-index: 1; max-width: 480px; margin-inline: auto; }
-.map-error { display: grid; gap: var(--space-2); justify-items: start; }
+.map-failed {                                                    /* C-33 error state (DR-07, BUG-13): frame + card */
+  background: repeating-linear-gradient(45deg, var(--color-placeholder-bg) 0 10px, var(--color-surface-muted) 10px 20px);
+}
+.overlay-msg {
+  position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); max-width: 80%;
+  background: var(--color-surface); color: var(--color-text); text-align: center; overflow-wrap: anywhere;
+  padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md);
+}
+.overlay-msg .actions { justify-content: center; }
 
 /* SCR-04 (T-23): C-35 legend — a row above the map, wraps, never cut (DR-06); C-36 popup — next to the marker from
    600 px, a bottom sheet on phones; "View details" is a 44 px target (DR-30). */

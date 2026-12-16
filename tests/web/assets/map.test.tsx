@@ -124,6 +124,23 @@ describe('SCR-04 map view', () => {
     expect(screen.getByRole('link', { name: 'Use the list' }).getAttribute('href')).toBe('/assets?q=x');
   });
 
+  test('BUG-13: map error as the prototype (DR-07): card in the map frame, two equal buttons, no banner, count or legend', async () => {
+    fake.fail = 1;
+    start('/assets/map?q=x', { 'GET /api/map/assets?q=x': () => [200, data] });
+    const msg = await screen.findByText('The map could not be loaded. Try again, or use the list.');
+    const card = msg.closest('.overlay-msg');
+    expect(card).toBeTruthy();
+    expect(card!.closest('.map.full.map-failed')).toBeTruthy();                 // inside the map frame, full size
+    const retry = within(card as HTMLElement).getByRole('button', { name: 'Try again' });
+    const list = within(card as HTMLElement).getByRole('link', { name: 'Use the list' });
+    expect(retry.className).toBe('btn');                                         // two equal (secondary) buttons
+    expect(list.className).toBe('btn');
+    expect(list.getAttribute('href')).toBe('/assets?q=x');
+    expect(document.querySelector('main .banner')).toBeNull();                   // not the red C-28 banner
+    expect(screen.queryByText('Assets: 2')).toBeNull();
+    expect(document.querySelector('.legend')).toBeNull();
+  });
+
   test('BUG-07: after a language switch the new map gets the markers too (not only the first map)', async () => {
     start('/assets/map', { 'GET /api/map/assets': () => [200, data] });
     await waitFor(() => expect(fake.shownBy).toContain(fake.maps[0]));

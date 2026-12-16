@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, within, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { LocationPicker } from '../../../web/src/components/LocationPicker';
@@ -117,6 +117,17 @@ describe('C-37 LocationPicker', () => {
     await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Try again' })));
     expect(screen.queryByText('The map could not be loaded. Try again, or use the list.')).toBeNull();
     expect((screen.getByRole('button', { name: 'Set location here' }) as HTMLButtonElement).disabled).toBe(false);
+  });
+
+  test('BUG-13: picker map error is the card in the map frame (DR-07), without "Use the list" or a red banner', async () => {
+    fake.fail = 1;
+    render(<Harness />);
+    const msg = await screen.findByText('The map could not be loaded. Try again, or use the list.');
+    const card = msg.closest('.overlay-msg') as HTMLElement;
+    expect(card?.closest('.map.pick.map-failed')).toBeTruthy();
+    expect(within(card).getByRole('button', { name: 'Try again' }).className).toBe('btn');
+    expect(within(card).queryByRole('link')).toBeNull();
+    expect(document.querySelector('.banner')).toBeNull();
   });
 
   test('leaving the screen destroys the map', async () => {

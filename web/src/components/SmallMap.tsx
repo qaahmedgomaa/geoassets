@@ -2,8 +2,8 @@ import { useEffect, useEffectEvent, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { LatLng } from '../map/types';
 import { useAssetMap } from '../map/useAssetMap';
-import { ErrorState } from './ErrorState';
 import { formatLatLng } from './LocationPicker';
+import { MapError } from './MapError';
 
 // C-33 MapView, small variant (SCR-05): one pin at the asset's location, read-only (no picking). Map not loaded:
 // MSG-29 + Try again; the coordinates are shown as text either way.
@@ -20,7 +20,7 @@ export function SmallMap({ at }: { at: LatLng }) {
 
   return (
     <>
-      {state === 'error' && <ErrorState message="MSG-29" onRetry={retry} />}
+      {state === 'error' && <MapError variant="small" onRetry={retry} />}
       <div ref={el} className={state === 'error' ? 'map small hidden' : 'map small'} aria-busy={state === 'loading' || undefined} />
     </>
   );

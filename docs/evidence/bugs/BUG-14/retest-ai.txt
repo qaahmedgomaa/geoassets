@@ -1,0 +1,4 @@
+BUG-14 retest by the AI, 2026-12-16, build of the fix, port 5055 (curl, no session)
+favicon.ico anon 200 image/x-icon
+favicon.svg anon 200 image/svg+xml
+E2E smoke "app icon" (360-ar, 1366-en): 2 passed - red before the fix: Expected 200, Received 401

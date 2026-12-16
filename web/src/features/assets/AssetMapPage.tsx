@@ -5,6 +5,7 @@ import { useApiQuery } from '../../api/useApiQuery';
 import { Button } from '../../components/Button';
 import { EmptyState } from '../../components/EmptyState';
 import { ErrorState } from '../../components/ErrorState';
+import { MapError } from '../../components/MapError';
 import { FilterBar } from '../../components/FilterBar';
 import { SegmentedControl } from '../../components/SegmentedControl';
 import { STATUSES, StatusBadge } from '../../components/StatusBadge';
@@ -117,16 +118,21 @@ export function AssetMapPage({ canAdd }: { canAdd: boolean }) {
       </div>
       <FilterBar key={query} filters={filters} categories={cats.state.status === 'success' ? cats.state.data : []} onApply={go} />
       {data.state.status === 'error' && <ErrorState onRetry={data.reload} />}
-      {total !== null && total > 0 && (
+      {state !== 'error' && total !== null && total > 0 && (
         <p className="hint" aria-live="polite">
           {t('count', { n: total })}
         </p>
       )}
       {state === 'error' && (
-        <div className="map-error">
-          <ErrorState message="MSG-29" onRetry={retry} />
-          <Link to={`/assets${query}`}>{t('useList')}</Link>
-        </div>
+        <MapError
+          variant="full"
+          onRetry={retry}
+          list={
+            <Link className="btn" to={`/assets${query}`}>
+              {t('useList')}
+            </Link>
+          }
+        />
       )}
       {state !== 'error' && (
         <div className="legend" role="group" aria-labelledby="legend-title">

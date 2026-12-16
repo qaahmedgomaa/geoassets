@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { LatLng } from '../map/types';
 import { useAssetMap } from '../map/useAssetMap';
 import { Button } from './Button';
-import { ErrorState } from './ErrorState';
+import { MapError } from './MapError';
 import { FieldError, type FieldErrorValue } from './FieldError';
 import { ReadOnlyField } from './ReadOnlyField';
 
@@ -41,7 +41,7 @@ export function LocationPicker({ value, onChange, error }: LocationPickerProps) 
       <div className="label" id="loc-label">
         {t('location')} <span className="req">*</span>
       </div>
-      {state === 'error' && <ErrorState message="MSG-29" onRetry={retry} />}
+      {state === 'error' && <MapError variant="pick" onRetry={retry} />}
       <div className={state === 'error' ? 'map-wrap hidden' : 'map-wrap'}>
         <div
           ref={el}

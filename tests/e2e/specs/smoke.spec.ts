@@ -21,3 +21,17 @@ test('health endpoint answers', async ({ request }) => {
   expect(res.status()).toBe(200);
   expect(await res.json()).toEqual({ status: 'ok' });
 });
+
+// BUG-14 (Refs #76): the browser asks for /favicon.ico on every page; it must exist (no 404 / 401 console error), also
+// before login, and the page names its icon.
+test('app icon: /favicon.ico and the linked SVG icon are served, also before login', async ({ page, request }) => {
+  const ico = await request.get('/favicon.ico');
+  expect(ico.status()).toBe(200);
+  expect(ico.headers()['content-type']).toMatch(/image\/(x-icon|vnd\.microsoft\.icon)/);
+  await page.goto('/login');
+  const href = await page.locator('link[rel="icon"]').getAttribute('href');
+  expect(href).toBe('/favicon.svg');
+  const svg = await request.get(href!);
+  expect(svg.status()).toBe(200);
+  expect(svg.headers()['content-type']).toContain('image/svg+xml');
+});

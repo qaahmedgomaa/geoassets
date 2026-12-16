@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- GeoAssets app icon (BUG-14): map pin in color-on-primary on color-primary (tokens.css) -->
+  <rect width="64" height="64" rx="12" fill="#1F5F8B"/>
+  <path d="M32 9c-9.9 0-18 7.8-18 17.5C14 39.6 32 56 32 56s18-16.4 18-29.5C50 16.8 41.9 9 32 9z" fill="#FFFFFF"/>
+  <circle cx="32" cy="26.5" r="7" fill="#1F5F8B"/>
+</svg>
