@@ -102,12 +102,12 @@ AI and human minutes per task; times assume an 08:00 start and 8 productive hour
 | 30 | **T-28** Seeds (demo, 10k), publish, run notes, first 10k timing | 10 | 15 | D2 | 10:20 | 10:45 |
 | 31 | **T-35** Phase 05 start: RC build, results folder, templates | 5 | 5 | D2 | 10:45 | 10:55 |
 | 32 | **T-36** Manual TC-70, TC-71: browsers, widths | 0 | 35 | D2 | 10:55 | 11:30 |
-| 33 | **T-43** Manual TC-72, 73, 75–83 + visual human review (TC-81a) | 0 | 45 | D2 | 11:30 | 12:15 |
+| 33 | **T-43** Manual TC-72, 73, 75–81, 83 + visual human review (TC-81a) — TC-82 moved to T-32 (D-97) | 0 | 45 | D2 | 11:30 | 12:15 |
 | 34 | **T-37** Volume / performance TC-74 (SQLite) | 5 | 15 | D2 | 12:15 | 12:35 |
 | 35 | **T-38** Exploratory sessions F-02, F-04, F-06, F-08 | 0 | 20 | D2 | 12:35 | 12:55 |
 | 36 | **T-39** Bug fixing + retest + regression tests (budget) | 20 | 40 | D2 | 12:55 | 13:55 |
 | 37 | **T-40** Test report, Feature evidence, acceptance gate | 10 | 10 | D2 | 13:55 | 14:15 |
-| 38 | **T-32** Reviewer package (no key) + clean-machine check by hand (O5) | 5 | 20 | D2 | 14:15 | 14:40 |
+| 38 | **T-32** Reviewer package (no key) + clean-machine check by hand (O5) + **TC-82** map licence on the package (D-97) | 5 | 20 | D2 | 14:15 | 14:40 |
 | 39 | **T-41** Release notes | 10 | 5 | D2 | 14:40 | 14:55 |
 | 40 | **T-42** Final report | 10 | 5 | D2 | 14:55 | 15:10 |
 

@@ -60,7 +60,7 @@ Every automated TC of the traceability matrix (TC-01 … TC-64, TC-87 … TC-89,
 | TC-80 | Usability: one click from the menu; every error says what to do (NFR-09) | Passed | [TC-80](results/TC-80.md), 2026-12-16 |
 | TC-81a | Visual review against the approved prototype | Passed (after the BUG-12 … BUG-16 retests, D-94) | [TC-81a](results/TC-81a-visual-review.md): 92 pairs, 58 Accepted, 28 DC, 6 Bug |
 | TC-81 | Data protection (NFR-07, NFR-08) | Passed | [TC-81](results/TC-81.md), 2026-12-16 (manual part); automated part: TC-20 permission matrix, TC-30 … TC-34 (CI #119) |
-| TC-82 | Map licence: attribution visible; no API key in package | **Not run — moved to the release gate** | Attribution: TC-75 / TC-81a screens show "Powered by Esri"; key search of the package belongs to T-32 (Phase 06); automated `AuthEndpointTests` checks `/api/config` has no `apiKey` |
+| TC-82 | Map licence: attribution visible; no API key in package | **Not run — moved to T-32, Phase 06 (D-97)** | Attribution: TC-75 / TC-81a screens show "Powered by Esri"; key search of the package belongs to T-32 (Phase 06); automated `AuthEndpointTests` checks `/api/config` has no `apiKey` |
 | TC-83 | Unknown route → "Page not found" (MSG-40) | Passed | [TC-83](results/TC-83.md), 2026-12-16, AR and EN; automated: `frame.test.tsx` (CI #119) |
 | TC-84 | Postman exploratory | Not run (optional) | — |
 | TC-85 | Field-capture helpers (Could) | Not run | F-11 deferred (D-75) |
