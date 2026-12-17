@@ -1,0 +1,40 @@
+# Release (ADR-09, test-strategy 11, T-32): on a version tag v*, build and test on Windows, build the reviewer package
+# (self-contained win-x64 zip + START-HERE.txt + SHA-256), check it (TC-82 and hygiene, D-104) and attach it to a
+# **draft** GitHub Release. The draft is published by the user after the clean-machine check TC-90 passes (by hand,
+# D-67 O5). E2E runs in ci.yml on the same commit of main. No third-party action; the release uses gh + GITHUB_TOKEN.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Build, lint, test, package
+        shell: pwsh
+        run: ./scripts/build.ps1 -Package -Version "${{ github.ref_name }}"
+      - name: Check the package (TC-82, no secrets / personal data / test data)
+        shell: pwsh
+        run: |
+          ./scripts/release/check-package.ps1 -Path "out/package/GeoAssets-${{ github.ref_name }}-win-x64" *> out/package-check.txt
+          $code = $LASTEXITCODE
+          Get-Content out/package-check.txt
+          exit $code
+      - name: Draft GitHub Release with the package
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = "${{ github.ref_name }}"
+          gh release create $v --draft --verify-tag --title "GeoAssets $v" --notes-file docs/06-release/release-notes.md `
+            "out/GeoAssets-$v-win-x64.zip" "out/GeoAssets-$v-win-x64.zip.sha256" "out/package-check.txt"

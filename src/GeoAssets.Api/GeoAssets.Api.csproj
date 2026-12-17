@@ -8,4 +8,10 @@
     <PackageReference Include="Serilog.AspNetCore" />
     <PackageReference Include="Serilog.Sinks.File" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- The local data folder (database, images, keys, logs; DataDir default "data") is runtime data, never build
+         output: without this the Web SDK publishes its *.json log files (found by the package check, T-32). -->
+    <Content Remove="data/**" />
+    <None Remove="data/**" />
+  </ItemGroup>
 </Project>

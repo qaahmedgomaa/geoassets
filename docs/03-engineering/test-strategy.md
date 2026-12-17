@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Version | 1.3 |
+| Version | 1.7 |
 | Date | 2026-12-13 |
 | Inputs | `requirements.md` v1.4 · `features.md` v1.0 · `design.md` v1.6 · `technical-spec.md` v1.2 · ADR-08 rev 7 · ADR-11 · `plan.md` v2.1 · qa-testing skill |
 | Status | **Approved** — Manager (Business Owner of this assignment), 2026-12-13 (decisions-log D-80). |
@@ -12,6 +12,7 @@
 | 0.1 | First version (Step 3). |
 | 0.2 | User review: XSS (TC-19, TC-65), boundary pairs for every limit (TC-87), security negatives (TC-88), Arabic search normalization (TC-89, TQ-11), load test with autocannon in TC-74; defects tracked as GitHub Issues (7.2). |
 | 0.3 | Stack corrected to ASP.NET Core (ADR-01 rev 3, ADR-08 rev 4): server unit + API tests with **xUnit + `WebApplicationFactory` on SQLite + coverlet**; front-end unit tests with Vitest; Playwright and autocannon unchanged. Tools, environments, CI and a few TC wordings updated (TC-03, TC-04, TC-13, TC-21, TC-26, TC-74). **All TC IDs, scope and gates unchanged.** |
+| **1.7** | **2026-12-17** | TC-90 exe name corrected to `GeoAssets.Api.exe` (the assembly name; the docs said `GeoAssets.exe`, T-32, 2026-12-17); TC-82 runs on the package in T-32 (D-97). Header version corrected from 1.3 to 1.7 (it was not raised with 1.4 … 1.6). |
 | **1.6** | **2026-12-15** | **T-28:** `seed-10k`, `seed-demo`, demo mode guard built; TC-91 automated (`DemoModeTests`); first 10k server timings (section 13). |
 | **1.5** | **2026-12-15** | **T-27 (D-92):** gate without live tiles, per-run E2E Admin, nightly `live-osm.yml`, visual capture artifact (section 11); DR-50 states covered by Vitest. |
 | **1.4** | **2026-12-15** | **D-90 (user):** tests that depend on live OSM tiles leave the CI gate (tag `@live-osm`, manual / nightly check); the gate keeps fixture-based map tests (section 11). TD-05: `map-check` timeout 90 s. |
@@ -406,7 +407,7 @@ Type: **U** unit · **A** API · **E** E2E smoke · **M** manual (Phase 05). Tas
 
 | TC | Title | Covers | Task |
 |---|---|---|---|
-| TC-90 | **Clean-machine check** (by hand on another Windows PC without .NET / Node, D-67 O5; a `release.yml` job is the later option): download `GeoAssets-<version>-win-x64.zip` from the GitHub Release, verify SHA-256, unzip, start `GeoAssets.exe` with no `dotnet` / `node` on PATH and an empty `DOTNET_ROOT`; `/api/health` 200 `{"status":"ok"}` within 60 s; `/login` 200 with the app root and its script file 200; demo `admin` and `viewer` log in (200, correct role) and `/api/auth/me` with the cookie 200; console log and screenshots kept as evidence | Phase 06 gate "runs from a clean setup", NFR-01, ADR-09 | T-32 |
+| TC-90 | **Clean-machine check** (by hand on another Windows PC without .NET / Node, D-67 O5; a `release.yml` job is the later option): download `GeoAssets-<version>-win-x64.zip` from the GitHub Release, verify SHA-256, unzip, start `GeoAssets.Api.exe` with no `dotnet` / `node` on PATH and an empty `DOTNET_ROOT`; `/api/health` 200 `{"status":"ok"}` within 60 s; `/login` 200 with the app root and its script file 200; demo `admin` and `viewer` log in (200, correct role) and `/api/auth/me` with the cookie 200; console log and screenshots kept as evidence | Phase 06 gate "runs from a clean setup", NFR-01, ADR-09 | T-32 |
 
 ## 11. Continuous integration
 GitHub Actions `ci.yml` on every push and pull request to `main` (build steps through `scripts/build.sh`): `dotnet restore` → `dotnet format --verify-no-changes` →

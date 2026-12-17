@@ -14,6 +14,7 @@
 | 2 | 2026-12-10 | Local run with Node.js LTS and npm scripts; container optional (Docker Engine / Podman, not Docker Desktop). |
 | 3 | 2026-12-10 | **ASP.NET Core stack (ADR-01 rev 3).** **Kestrel** locally; **IIS on Windows** with the ASP.NET Core Hosting Bundle for the organization; **Jenkins-compatible build steps** documented; **GitHub Actions** for this repository; **no Docker** (the organization does not use it). |
 | 4 | 2026-12-10 | **Simple, reliable delivery** (user request): one-command developer build/run (`scripts/build.ps1`, `scripts/build.sh`) that builds the React app into `wwwroot` (one process, one URL); **reviewer package** = self-contained single-folder `win-x64` publish, zipped with `START-HERE.txt`, built by GitHub Actions and attached to a **GitHub Release**; **demo mode** (demo data on first run only); **clean-machine check** on a fresh `windows-latest` runner = Phase 06 gate "runs from a clean setup". Local URL changed to `http://localhost:5000`. |
+| 7 | 2026-12-17 | T-32 facts: exe name corrected to `GeoAssets.Api.exe` (the assembly name; the docs said `GeoAssets.exe`, T-32, 2026-12-17); the `backup` command named here was **not built** (no requirement or task; release notes describe copying the `data` folder); `-Package` is in `scripts/build.ps1`; package checked by `scripts/release/check-package.ps1` (D-104). |
 | 6 | 2026-12-13 | **D-67 O5, D-70:** for this delivery the clean-machine check TC-90 is done **by hand** on another Windows PC without .NET / Node (the `windows-latest` job below is the later option). The reviewer package and release notes state **"Oracle: designed for, not yet tested (T-34)"**; the Oracle SQL script exists only after T-34. Never an API key in the package (D-61). |
 | 5 | 2026-12-13 | Batch 3: **.NET 10 SDK / Hosting Bundle** (ADR-01 rev 4); build script adds `npm run typecheck` (ADR-10); CI produces the **Oracle idempotent migration script** as an artefact (ADR-11); the reviewer package stays **SQLite**, and uses the map setting of ADR-02 rev 4 (**P-13:** OSM via `WebTileLayer`, no personal Esri key in the zip — to confirm). The "Options — hosting for the organization" table and section 4 (IIS) are now **ADR-13 (deployment architecture)**; HTTPS, proxy and firewall points are **ADR-14 (network configuration)**. This ADR keeps: developer build/run, demo mode, reviewer package, clean-machine check, Jenkins steps, settings. |
 
@@ -39,7 +40,7 @@
 | Criterion | A. Clone + build (needs .NET SDK + Node) | B. Framework-dependent publish (needs the .NET runtime) | **C. Self-contained single-folder publish, `win-x64`, zipped** | D. Self-contained **single-file** exe |
 |---|---|---|---|---|
 | What the reviewer installs | .NET SDK, Node.js LTS | .NET runtime of the right version | **Nothing** (Windows 10/11 x64) | Nothing |
-| Steps | clone → build script | install runtime → unzip → run | **unzip → double-click `GeoAssets.exe`** | download → run |
+| Steps | clone → build script | install runtime → unzip → run | **unzip → double-click `GeoAssets.Api.exe`** | download → run |
 | Native parts (SQLite, SkiaSharp) | from NuGet | in the folder | **in the folder, loaded normally** | must be extracted to a temp folder at start (`IncludeNativeLibrariesForSelfExtract`); more antivirus false alarms |
 | Size | — | ~15 MB | ~80–100 MB unzipped, ~40 MB zip | similar |
 | Risk | Version mismatch on the reviewer PC | Wrong runtime installed | Low; Windows SmartScreen warning for an unsigned exe (documented in START-HERE) | Higher (temp extraction, antivirus) |
@@ -68,12 +69,12 @@ Decision: **A for developers** (one command) and **C for reviewers** (download a
    - Development: `dotnet watch` for the API and `npm run dev` for Vite (proxies `/api` to Kestrel).
 2. **Reviewer package — self-contained, no install (option C):**
    - `dotnet publish src/GeoAssets.Api -c Release -r win-x64 --self-contained true -o GeoAssets` (after `npm run build`),
-     **single folder**, not single-file. The folder contains `GeoAssets.exe`, the .NET runtime, the native SQLite and
+     **single folder**, not single-file. The folder contains `GeoAssets.Api.exe`, the .NET runtime, the native SQLite and
      SkiaSharp libraries, `wwwroot` and an `appsettings.json` with **`Demo:Enabled = true`** and
      **`Urls = http://localhost:5000`**.
    - Zipped as `GeoAssets-<version>-win-x64.zip` with **`START-HERE.txt`** at the top:
      1. Unzip to a folder you can write to (e.g. Desktop or Downloads — not `C:\Program Files`).
-     2. Double-click `GeoAssets.exe` (if Windows SmartScreen appears: "More info" → "Run anyway"; the exe is not code-signed).
+     2. Double-click `GeoAssets.Api.exe` (if Windows SmartScreen appears: "More info" → "Run anyway"; the exe is not code-signed).
      3. Open **http://localhost:5000** in Chrome, Edge or Firefox.
      4. Demo accounts: `admin` / `admin1234` (Admin), `viewer` / `viewer1234` (Viewer) — same as the prototype; demo only.
      5. Close the console window to stop. Data is kept in the `data` folder next to the exe; delete it to start fresh.
@@ -89,7 +90,7 @@ Decision: **A for developers** (one command) and **C for reviewers** (download a
 3. **Clean-machine check — Phase 06 gate "runs from a clean setup":** *(this delivery: by hand on another Windows
    PC with the same steps, D-67 O5; the automated job below is the later option)*
    - A second job in the release workflow runs on a **fresh `windows-latest` runner** (new VM, no repository checkout,
-     no build): downloads the zip **from the Release**, checks the SHA-256, unzips, starts `GeoAssets.exe` with a PATH
+     no build): downloads the zip **from the Release**, checks the SHA-256, unzips, starts `GeoAssets.Api.exe` with a PATH
      **without** `dotnet` and `node` and `DOTNET_ROOT` pointing to an empty folder (so a preinstalled SDK cannot be used),
      then a PowerShell smoke check (TC-90): `GET /api/health` → 200 `{"status":"ok"}` within 60 s; `GET /login` → 200
      HTML with the app root and its script file → 200; `POST /api/auth/login` as demo `admin` → 200 role `ADMIN` and

@@ -1,0 +1,30 @@
+GeoAssets {VERSION} - reviewer package (Windows 10/11, 64-bit)
+=================================================================
+
+Nothing to install: this folder contains the app and the .NET runtime it needs.
+
+1. Unzip the whole folder to a place you can write to (e.g. Desktop or Downloads - not C:\Program Files).
+2. Open the folder and double-click GeoAssets.Api.exe.
+   If Windows SmartScreen appears: "More info" -> "Run anyway" (the exe is not code-signed).
+   A console window opens and shows "DEMO MODE - not for real data". Keep it open while you use the app.
+3. Open http://localhost:5000 in Chrome, Edge or Firefox.
+4. Demo accounts (demo only, fictional people):
+     admin  / admin1234   (Admin)
+     viewer / viewer1234  (Viewer)
+     fahad  / fahad1234   (Admin)
+     khalid / khalid1234  (Viewer, deactivated - shows the refused login)
+5. To stop: close the console window.
+   Data (database, images, logs) is kept in the "data" folder next to the exe.
+   To start again with the demo data: stop the app and delete the "data" folder.
+
+If port 5000 is already used on this computer, start it from a command prompt in this folder:
+   GeoAssets.Api.exe --urls http://localhost:5070
+and open http://localhost:5070 instead.
+
+Notes
+- Demo mode only listens on this computer (localhost); it cannot be reached from the network.
+- Map background: OpenStreetMap tiles from the internet. Without internet the map shows the asset markers on a grey
+  background; everything else works.
+- Database: SQLite in this package. Oracle: designed for, not yet tested.
+- Tested on Chrome, Edge and Firefox. Safari was not tested.
+- Release notes, known issues and test results: see the GitHub Release page of this version.
