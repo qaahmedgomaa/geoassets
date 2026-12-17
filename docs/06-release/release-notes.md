@@ -92,4 +92,13 @@ ArcGIS Maps SDK for JavaScript © Esri (Esri Master License Agreement, redistrib
 
 ## Clean-machine check (TC-90)
 
-Filled after the check: date, machine, Windows version, result, evidence link.
+**Passed** — 2026-12-17, by the tester, on **this release's zip** (SHA-256
+`a82273115dcecd8c4f42063ed2ae2c0e795a09c381beda20e9bdb15b3d252004`, matched), in **Windows Sandbox** (Windows 11 Pro):
+a fresh Windows with no .NET and no Node.js (`Get-Command dotnet, node` printed nothing).
+
+All 11 steps as expected: hash checked; extracted; console showed DEMO MODE with no error; `/api/health` ok; admin
+login in Arabic with demo data; viewer without admin actions; deactivated user refused; an asset with location and photo
+saved and shown on the map; the asset still there after restarting the app; only a new `data` folder created.
+
+Steps and results: [TC-90-clean-machine.md](https://github.com/qaahmedgomaa/geoassets/blob/f0429c6/docs/06-release/TC-90-clean-machine.md) ·
+screenshots: [evidence/TC-90](https://github.com/qaahmedgomaa/geoassets/blob/c5278d4/docs/06-release/evidence/TC-90/README.md)
