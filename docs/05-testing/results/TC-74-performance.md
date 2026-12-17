@@ -71,7 +71,7 @@ Evidence: `evidence/TC-74/` (one table per run; run A's rows 4–8 were not kept
 **Diagnosis of the map time** (6 extra loads of `/assets/map`, live tiles, response timings): the map data API answers in
 ≈ 0.06 s (one 0.40 s); the first OSM tile arrives at 0.35–0.77 s; markers are shown at 1.35–1.63 s. Most of the map
 time is the map library loading and grouping 10,000 points (≈ 1.3–1.8 s, also with tiles blocked); the runs over 3 s
-happened only with live tiles (5 of 36 map timings over the limit with live tiles; 0 of 6 with tiles blocked).
+happened only with live tiles (**6 of 27** map timings over the limit with live tiles; 0 of 6 with tiles blocked — corrected 2026-12-17, was written as "5 of 36"; see the section below).
 
 **AI reading (not a result of record):** list, dashboard, search and filter are far inside NFR-06 in every run. The
 map meets 3 s without the internet tile server, but with live OSM tiles it went over 3 s in some runs, and the slowest-
@@ -79,6 +79,55 @@ of-3 rule fails in 3 of 4 live runs. NFR-06 says the targets are "not absolute g
 internet speed" and are verified "under suitable test conditions that are documented". **Whether these live-tile runs
 count as a failure (→ bug) or as an internet condition is the user's decision**, together with the user's own browser
 measurement below.
+
+## Map runs over the target — kept (BO decision D-101, 2026-12-17)
+
+The BO accepted the performance results within the documented conditions and asked to **keep** every run where the map
+went over the target and to explain the effect of external map services and the internet. No re-engineering and no
+extra tests (D-101). All values are from the AI's automated runs on 2026-12-16 (Chromium 160 headless, server and
+browser on one laptop, home internet), above.
+
+| # | View | Run | Tiles | Time (s) | Limit | Evidence |
+|---|---|---|---|---|---|---|
+| 1 | Map, all 10,000 | A (first run, cold) | live | **5.22** | 3 s | Table above (run A's file was not kept: console output cut) |
+| 2 | Map, all 10,000 | A (first run, cold) | live | **4.82** | 3 s | Table above (same) |
+| 3 | Map, all 10,000 | B | live | **3.19** | 3 s | [live-tiles-run-B](evidence/TC-74/live-tiles-run-B.md) |
+| 4 | Map, all 10,000 | B | live | **3.92** | 3 s | [live-tiles-run-B](evidence/TC-74/live-tiles-run-B.md) |
+| 5 | Filter → map | D | live | **4.06** | 3 s | [live-tiles-run-D](evidence/TC-74/live-tiles-run-D.md) |
+| 6 | Filter → map | D | live | **3.53** | 3 s | [live-tiles-run-D](evidence/TC-74/live-tiles-run-D.md) |
+
+Count: 27 map timings with live tiles (runs A row 2: 3, B / C / D rows 2 and 7: 18, diagnosis loads: 6) → **6 over
+3 s**; 6 map timings with tiles blocked → **0 over** (slowest 2.77 s). The user's browser measurement of record:
+**1.88 s** (Passed).
+
+### Effect of external map services and the internet on map load
+
+What the map page loads, and from where (code: `web/src/map/basemap.ts`, `ArcGisAssetMap.ts`; CSP in
+`SecurityHeadersMiddleware.cs`):
+
+| Part | Source | Needs the internet? |
+|---|---|---|
+| App page, map library (ArcGIS Maps SDK, bundled with its assets) | GeoAssets server | No |
+| Asset points (`/api/assets/map`), settings (`/api/config`) | GeoAssets server | No |
+| **Basemap tiles** (streets, the background picture) | **`tile.openstreetmap.org`** in the reviewer package; an organization basemap only by configuration | **Yes** |
+
+1. **Most of the map time is local:** loading the map library and grouping 10,000 points takes ≈ 1.3–1.8 s, with or
+   without tiles (tiles blocked: 1.6–2.8 s, never over 3 s).
+2. **The runs over 3 s all had live tiles.** Each view asks the external tile server for many images. Their speed
+   depends on the internet connection (DNS, TLS, bandwidth, latency) and on the tile server's load. While they load,
+   they share the network and the browser with the map drawing. The **first, cold** run was the slowest (5.22 s): no
+   cached tiles and a new connection.
+3. **The tile server is outside our control.** The OpenStreetMap tile policy says: "Availability is best-effort: there is
+   no SLA or guarantee", and access may be "blocked without prior notice"
+   ([policy](https://operations.osmfoundation.org/policies/tiles/), checked 2026-12-17). A slow or blocked tile server
+   makes the background slow or grey; the **asset markers, filters and popups still work** (they come from the
+   GeoAssets server — this is how the tiles-blocked runs and the E2E gate run).
+4. **No internet:** the map shows markers on a grey background; the rest of the app is not affected.
+5. **In the organization:** with an internal basemap server on the same network (configuration, ADR-02), the external
+   internet would no longer be on the map's path. Not measured here (D-101: no extra tests).
+
+NFR-06 states the targets are not absolute guarantees for every environment or internet speed and are verified under
+documented conditions; the BO accepted the results on that basis (D-101).
 
 ## Runs
 | Date | Tester | Build / commit | Browser + version | Device | Result | Notes |
