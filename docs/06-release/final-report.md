@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Version | **0.2** — Phase 06 results added (2026-12-17, after v1.0.0 was published). 0.1 — draft of the factual parts by the AI (2026-12-17). **Sections 8 and 9 are written by the user** (D-112) |
+| Version | **0.3** — sections 8 and 9 written by the user (2026-12-17, inserted unchanged). 0.2 — Phase 06 results added (2026-12-17, after v1.0.0 was published). 0.1 — draft of the factual parts by the AI (2026-12-17) |
 | Author | User (Ahmed), with the AI (Claude) drafting sections 1–7 from the records |
 | Sources | `WORKLOG.md` (112 log rows), GitHub Project "GeoAssets" (Estimate / Actual per task), `docs/decisions-log.md` (D-01 … D-112), GitHub Issues (bugs, CRs), `docs/05-testing/test-report.md` |
 | Rule | Only the actual experience (D-105). Where the records have no number, the report says so — no estimate is presented as a measurement |
@@ -126,6 +126,38 @@ How mistakes were caught: the user's own testing on their browser (most importan
 failing tests, the reviewers, automated checks on the real output (the package check found BUG-17), and the AI
 re-checking its claims against the source (code, commit times, files, the downloaded zip's hash).
 
-## 8. What I learned (user)
+## 8. ما تعلمته من التجربة
 
-## 9. What I would do differently next time (user)
+<div dir="rtl">
+
+**الذكاء الاصطناعي يحتاج من يراجعه ويوجهه.**
+أكثر لحظة شعرت فيها بذلك كانت في مرحلة الـ Technical specs. الـ AI بنى اختياراته التقنية على أساس مشروع سابق للشركة: "الشركة تعمل بـ React، إذن نعمل بـ React". ولم ينبهني إلى أن هذا ليس مقياساً كافياً، وأن القرار الصحيح يبدأ بسؤال الـ Business Owner وجمع المعلومات: النظام لمن، وأين سيعمل، وما القيود. اكتشفت هذا في المناقشة مع م. جودة، وهو درس مهم: الـ AI لا يسأل الأسئلة الصحيحة دائماً من نفسه.
+
+**الـ Skills تتحسن بالتجربة نفسها.**
+الـ Skills التي بنيتها كانت مفيدة جداً في تنظيم العمل: الـ AI كان يتوقف ويسألني في القرارات المهمة (الـ CSP، ومحرك الخريطة، وتجاوز الوقت)، والتستات كانت تُكتب قبل الكود، وكل شيء كان يُسجَّل على الـ Tracker. لكنها لم تكن كاملة من البداية. كل مراجعة كانت تكشف ثغرة:
+
+- skill الـ Business Analysis لم يكن فيه Features في البداية.
+- skill الـ Tracking كان يستخدم Closes #N، وهذا كان سيقفل الـ Bugs قبل أن يختبرها أحد.
+- skill الـ Solution design لم يكن يطلب أسئلة للـ BO قبل القرارات التقنية.
+- skill الـ QA أضفنا له قاعدة "ما لم يُنفَّذ = Not run وليس Passed"، والصور كـ Evidence.
+
+وفي كل مرة كنا نصلح الـ Skill نفسه، وليس المشروع فقط، حتى لا يتكرر الخطأ.
+
+**كـ QA: الاختبار ليس مرحلة واحدة.**
+أهم شيء سآخذه معي لعملي: الاختبار يحدث في مراحل مختلفة، وكلها مهمة: اختبار متطلبات البزنس، واختبار التصميم (المراجعة البصرية للـ Prototype)، وكتابة الـ Test cases قبل الـ Implementation. كلما اكتُشف الخطأ مبكراً، كان إصلاحه أسهل وأرخص.
+
+**حدود الاستهلاك جزء من التخطيط.**
+حصة الاستخدام أوقفت العمل أكثر من مرة، واضطررنا للانتظار. تعلمت أنها ليست تفصيلة جانبية، بل قيد حقيقي يجب حسابه مثل الوقت.
+
+</div>
+
+## 9. ما سأفعله بصورة مختلفة في مشروع جديد
+
+<div dir="rtl">
+
+1. أبدأ بجمع المعلومات من الـ Business Owner: المطلوب، واللغات والتقنيات المناسبة لهذا المشروع تحديداً، وليس قياساً على مشروع سابق.
+2. أجعل المشروع يعمل من البداية كما سيعمل في الإنتاج. في هذا المشروع استخدمنا SQLite وتركنا Oracle "مصمماً له" لما بعد. في المرة القادمة سأبني على بيئة الإنتاج الحقيقية من البداية.
+3. أخطط مع الـ AI للوقت والاستهلاك معاً: كم سننجز، وفي كم وقت، وبكم توكنز، قبل البدء.
+4. أقرأ كل رد مهم من الـ AI خطوة بخطوة حتى أكون فاهماً لكل قرار، ولا أعتمد على أن الـ AI "يعرف".
+
+</div>
