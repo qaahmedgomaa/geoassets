@@ -23,11 +23,15 @@ Report 'no data, database, key, log, symbol or dev-settings files' @($bad)
 # Text files we produced (our assemblies are binary; the web app, settings and docs are text).
 $text = $files | Where-Object { $_.Extension -in '.json', '.js', '.html', '.css', '.txt', '.config', '.xml', '.svg', '.mjs' }
 
-# 2. TC-82: no API key. Esri keys start with AAPK / AAPT; Google AIza; GitHub ghp_ / github_pat_; generic key fields
-#    with a value; private keys.
-$keyPatterns = 'AAPK[A-Za-z0-9_\-]{20,}', 'AAPT[A-Za-z0-9_\-]{20,}', 'AIza[0-9A-Za-z_\-]{30,}', 'ghp_[A-Za-z0-9]{30,}',
-  'github_pat_[A-Za-z0-9_]{30,}', '-----BEGIN [A-Z ]*PRIVATE KEY-----', '"(EsriApiKey|ApiKey|apiKey|api_key|token|Token|secret|Secret|password|Password)"\s*:\s*"[^"]{6,}"'
-$keyHits = foreach ($f in $text) { foreach ($p in $keyPatterns) { Select-String -Path $f.FullName -Pattern $p -CaseSensitive | ForEach-Object { "$(& $rel $f):$($_.LineNumber) [$p]" } } }
+# 2. TC-82: no API key. Key formats are searched in every text file: Esri AAPK / AAPT, Google AIza, GitHub ghp_ /
+#    github_pat_, private keys. Key-like fields with a value ("token": "...") are searched in every text file except the
+#    map SDK's translation files (t9n/messages.*.json hold the translated WORD "Password", e.g. "password":"Kennwort").
+$keyFormats = 'AAPK[A-Za-z0-9_\-]{20,}', 'AAPT[A-Za-z0-9_\-]{20,}', 'AIza[0-9A-Za-z_\-]{30,}', 'ghp_[A-Za-z0-9]{30,}',
+  'github_pat_[A-Za-z0-9_]{30,}', '-----BEGIN [A-Z ]*PRIVATE KEY-----'
+$keyField = '"(EsriApiKey|ApiKey|apiKey|api_key|token|Token|secret|Secret|password|Password)"\s*:\s*"[^"]{6,}"'
+$keyHits = foreach ($f in $text) {
+  foreach ($p in $keyFormats) { Select-String -Path $f.FullName -Pattern $p -CaseSensitive | ForEach-Object { "$(& $rel $f):$($_.LineNumber) [$p]" } }
+  if ($f.FullName -notmatch '[\\/]t9n[\\/]') { Select-String -Path $f.FullName -Pattern $keyField -CaseSensitive | ForEach-Object { "$(& $rel $f):$($_.LineNumber) [key field]" } } }
 Report 'TC-82: no API key, token, private key or password value in settings or web files' @($keyHits)
 
 # 3. The settings shipped: demo on, localhost only, no connection string, no map key.
@@ -39,17 +43,23 @@ if ($settings.ConnectionStrings) { $set += 'ConnectionStrings present' }
 if ($settings.Map.EsriApiKey) { $set += 'Map.EsriApiKey present' }
 Report 'settings: demo mode, localhost:5000, no connection string, no map key' @($set)
 
-# 4. Personal data and machine paths: e-mail addresses, Windows / Linux user folders (/home/web_user is the map SDK's
-#    built-in Emscripten virtual folder, not a real path).
-$personal = 'C:\\Users\\', '/home/(?!web_user)[a-z]', '[A-Za-z0-9._%+-]+@(gmail|outlook|hotmail|yahoo)\.com'
-$pHits = foreach ($f in $text) { foreach ($p in $personal) { Select-String -Path $f.FullName -Pattern $p | ForEach-Object { "$(& $rel $f):$($_.LineNumber) [$p]" } } }
-Report 'no personal e-mail, user folder or developer account name in text files' @($pHits)
+# 4. Personal data and machine paths: Windows user folders (C:\Users\<name>), Linux user folders (/home/<name>/ — not
+#    the map SDK's Emscripten folder /home/web_user/ nor ArcGIS Online page paths like /home/item.html), and personal
+#    e-mail addresses. Third-party LICENSE notices are skipped for e-mail only: their authors' addresses must stay.
+#    Paths are matched case-sensitively: the SDK has a "widgets/Home/" folder.
+$paths = 'C:\\Users\\[A-Za-z]', '/home/(?!web_user/)[a-z][a-z0-9._-]{0,30}/'
+$email = '[A-Za-z0-9._%+-]+@(gmail|outlook|hotmail|yahoo)\.com'
+$pHits = foreach ($f in $text) {
+  foreach ($p in $paths) { Select-String -Path $f.FullName -Pattern $p -CaseSensitive | ForEach-Object { "$(& $rel $f):$($_.LineNumber) [$p]" } }
+  if ($f.Name -notmatch 'LICEN[CS]E') { Select-String -Path $f.FullName -Pattern $email | ForEach-Object { "$(& $rel $f):$($_.LineNumber) [e-mail]" } } }
+Report 'no personal e-mail or user folder path in text files' @($pHits)
 
-# 5. Unintended test data: names used by test scripts (e2e users, C1 / C2 review accounts, random-suffix names).
-$testData = 'demo-viewer-\d', 'e2eadmin', 'E2e-Check', 'tc81user', 'GEOASSETS_E2E', 'Cat[- ]?\d{6}', '-\d{6}\b'
-$tHits = foreach ($f in ($text | Where-Object { $_.Name -notlike '*.js' -or $_.FullName -notmatch '[\\/]arcgis[\\/]' })) {
+# 5. Unintended test data: the names our test scripts create (tests/e2e/specs, scripts/review): C1 accounts
+#    demo-viewer-<digits>, E2E admin, TC-81 user, "TC-61 <stamp>" / "TC-63 asset <time>" style names, "Viewer <tag>".
+$testData = 'demo-viewer-\d', 'e2eadmin', 'E2e-Check', 'tc81user', 'GEOASSETS_E2E', '\bTC-\d{2}a? (asset )?\d{6,}', '\bViewer [0-9a-f]{6,}\b'
+$tHits = foreach ($f in $text) {
   foreach ($p in $testData) { Select-String -Path $f.FullName -Pattern $p | ForEach-Object { "$(& $rel $f):$($_.LineNumber) [$p]" } } }
-Report 'no test accounts or random-suffix test names in text files' @($tHits)
+Report 'no test accounts or test-script names in text files' @($tHits)
 
 # 6. Binaries of our own code: no developer paths or test names compiled in.
 $ours = $files | Where-Object { $_.Name -like 'GeoAssets*.dll' -or $_.Name -like 'GeoAssets*.exe' }

@@ -25,3 +25,23 @@ created by the app on its first start — it is not a file in the package.
 
 | Date | Package | Where | Result | Notes |
 |---|---|---|---|---|
+| 2026-12-17 | `v1.0.0-local` (before the fix) | Development PC | **Failed** | `data/logs/*.json` with test-account names in the package → **BUG-17** #83; 100 MB `libSkiaSharp.pdb` |
+| 2026-12-17 | `v1.0.0-local` | Development PC | Failed (false alarms) | Only third-party SDK text: translations of the word "Password", ArcGIS page paths `/home/…`, the "Home" widget folder, a licence author's e-mail, numbers matched by a too-broad pattern. Check tightened (patterns named in the script); a planted bad folder still fails all 6 checks |
+| 2026-12-17 | `v1.0.0-local`, zip 138,920,459 bytes, SHA-256 `0bc14eab…9094707`, 35,456 files, 318 MB unzipped | Development PC | **Passed — 6 / 6**, incl. **TC-82** | Built from 68bb906 (`scripts/build.ps1 -SkipBuild -Package`) |
+
+## Clean start of the zip (AI, development PC — not TC-90)
+
+Unzipped to an empty folder and started `GeoAssets.Api.exe --urls http://localhost:5058` with `PATH = C:\Windows\System32;C:\Windows`
+and an empty `DOTNET_ROOT` (no `dotnet` / `node` reachable), 2026-12-17:
+
+| Check | Result |
+|---|---|
+| `/api/health` | `{"status":"ok"}` after **6.4 s** |
+| `/login` | 200 |
+| `admin` / `admin1234` | Logged in, role ADMIN, list "45" active demo assets (+1 archived), Arabic by default, Add asset shown |
+| `viewer` / `viewer1234` | Logged in, role VIEWER, no Add asset |
+| `khalid` / `khalid1234` | Refused (`/api/auth/me` 401) |
+| `data` folder | Created by the app next to the exe on first start |
+
+This is not TC-90: the PC has the development tools installed (only hidden from the process). TC-90 is run by the user
+on a clean machine (`TC-90-clean-machine.md`).

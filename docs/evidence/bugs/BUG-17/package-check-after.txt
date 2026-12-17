@@ -1,0 +1,10 @@
+Package check output, 2026-12-17, local package v1.0.0-local, SHA-256 0bc14eabded82bfd29ebf824c19b05c9d0900bed3b8b92e85ab7e969c9094707 (after the fix).
+
+PASS  no data, database, key, log, symbol or dev-settings files
+PASS  TC-82: no API key, token, private key or password value in settings or web files
+PASS  settings: demo mode, localhost:5000, no connection string, no map key
+PASS  no personal e-mail or user folder path in text files
+PASS  no test accounts or test-script names in text files
+PASS  our assemblies: no developer path or test account names
+Files: 35456; size: 318.1 MB
+All package checks passed
