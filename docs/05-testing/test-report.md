@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Task | T-40 (Refs #49) |
-| Version | **1.1** — BO decisions recorded (2026-12-17, D-98 … D-106). 1.0 — final for Phase 05 (0.1 draft 2026-12-16 1a8bb5e; 1.0 adds the user's runs of 2026-12-16: BUG-16 retest, TC-70, TC-80, TC-81, TC-83) |
+| Version | **1.2** — release regression for v1.0.0 accepted (D-110, 2026-12-17; section 11); TC-82 passed in T-32. 1.1 — BO decisions recorded (2026-12-17, D-98 … D-106). 1.0 — final for Phase 05 (0.1 draft 2026-12-16 1a8bb5e; 1.0 adds the user's runs of 2026-12-16: BUG-16 retest, TC-70, TC-80, TC-81, TC-83) |
 | Date | 2026-12-16 |
 | Author | AI (Claude), for the user (tester) and the Business Owner |
 | Build under test | `main` at `0e3bbb6` (RC-1 `432065b` + fixes BUG-12 … BUG-16 + DC-06 / -07 / -09 documents). CI [#119](https://github.com/qaahmedgomaa/geoassets/actions/runs/49798808546) green. Later commits change documents only (no app code) |
@@ -60,7 +60,7 @@ Every automated TC of the traceability matrix (TC-01 … TC-64, TC-87 … TC-89,
 | TC-80 | Usability: one click from the menu; every error says what to do (NFR-09) | Passed | [TC-80](results/TC-80.md), 2026-12-16 |
 | TC-81a | Visual review against the approved prototype | Passed (after the BUG-12 … BUG-16 retests, D-94) | [TC-81a](results/TC-81a-visual-review.md): 92 pairs, 58 Accepted, 28 DC, 6 Bug |
 | TC-81 | Data protection (NFR-07, NFR-08) | Passed | [TC-81](results/TC-81.md), 2026-12-16 (manual part); automated part: TC-20 permission matrix, TC-30 … TC-34 (CI #119) |
-| TC-82 | Map licence: attribution visible; no API key in package | **Not run — moved to T-32, Phase 06 (D-97)** | Attribution: TC-75 / TC-81a screens show "Powered by Esri"; key search of the package belongs to T-32 (Phase 06); automated `AuthEndpointTests` checks `/api/config` has no `apiKey` |
+| TC-82 | Map licence: attribution visible; no API key in package | **Passed — in T-32 (Phase 06, D-97):** package check 6 / 6 on the v1.0.0 release zip (`release.yml` run 50033839310) | Attribution: TC-75 / TC-81a screens show "Powered by Esri"; key search of the package belongs to T-32 (Phase 06); automated `AuthEndpointTests` checks `/api/config` has no `apiKey` |
 | TC-83 | Unknown route → "Page not found" (MSG-40) | Passed | [TC-83](results/TC-83.md), 2026-12-16, AR and EN; automated: `frame.test.tsx` (CI #119) |
 | TC-84 | Postman exploratory | Not run (optional) | — |
 | TC-85 | Field-capture helpers (Could) | Not run | F-11 deferred (D-75) |
@@ -142,7 +142,7 @@ by the user. **No bug is open** (GitHub, 2026-12-16).
 | Gap | Why | Effect |
 |---|---|---|
 | **Safari** (TC-70) | No Mac or iPhone available to the tester | NFR-01 met for Chrome, Edge and Firefox only. **Safari support is not claimed** (test report, release notes). Needs the BO's written acceptance of this gap (test-strategy 7.3 exit) |
-| TC-82 package key search | Needs the reviewer package (T-32, Phase 06) | Release gate 9.2 item 3. Attribution "Powered by Esri" is visible on every map screen (TC-75, TC-81a); `/api/config` returns no key (automated) |
+| TC-82 package key search | ~~Needed the reviewer package~~ — **closed: passed in T-32** (section 11) | None |
 | TC-84 Postman, TC-86 lockout, TC-85 (Could) | Optional / conditional (TQ-05 not confirmed) / F-11 deferred | None |
 | Oracle | T-34 after delivery (D-67) | Release notes: "designed for, not yet tested" |
 | TC-74 network | Server and browser on one machine | Timings exclude real network latency |
@@ -172,3 +172,20 @@ by the user. **No bug is open** (GitHub, 2026-12-16).
 | 6 | BO accepts the system | **Met for Release & Delivery** (D-98 … D-104, 2026-12-17). **Final project acceptance pending** (D-106): after the BO tries the release and the personal discussion |
 
 **Phase 05 exit** (test-strategy 7.3) = the gate above, or the BO accepts the listed gaps in writing. **BO decisions 2026-12-17:** D-98 … D-106 (`docs/reviews/review-04-2026-12-17.md`). Phase 05 is **closed**.
+
+## 11. Release regression — v1.0.0 (Phase 06, test-strategy 9.2 item 5) — added 2026-12-17
+
+**Scope decided by the BO (D-110):** full automated suite + package check + TC-90. Manual checklists TC-70 … TC-83 are
+not repeated: since their last pass the only app-side change is BUG-17's fix (a045143, 6 lines in
+`GeoAssets.Api.csproj`: the local `data` folder is no longer published), which changes how the package is built, not
+the app's code or behaviour.
+
+| Check | Build | Result | Evidence |
+|---|---|---|---|
+| Full automated suite (build, lint, unit, integration, E2E), NuGet vulnerable-package check, `npm audit` (high+) | Tag `v1.0.0` = 34f305c | **Passed** | `ci.yml` run [50033822454](https://github.com/qaahmedgomaa/geoassets/actions/runs/50033822454) (jobs build-test and e2e) and `release.yml` run [50033839310](https://github.com/qaahmedgomaa/geoassets/actions/runs/50033839310) green on 34f305c |
+| Package check incl. **TC-82** (no data / key / log files, no API key, demo + localhost settings, no personal data, no test data) | Release zip | **Passed 6 / 6** | `package-check.txt` on the release; [`package-check.md`](../06-release/package-check.md) |
+| **TC-90** clean machine (by the user, Windows Sandbox — accepted, D-109) | Draft release zip, SHA-256 `a8227311…3d252004` | **Passed**, steps 1–11 | [`TC-90-clean-machine.md`](../06-release/TC-90-clean-machine.md), [`evidence/TC-90/`](../06-release/evidence/TC-90/README.md) |
+| Published zip = tested zip (D-111) | Public release asset | **Same** SHA-256 and size (AI download without sign-in, 2026-12-17) | `decisions-log.md` D-111 |
+
+Bugs in Phase 06: **BUG-17** (#83, Medium) — found by the package check before any release, fixed, retested and closed
+by the user. No open bug.
