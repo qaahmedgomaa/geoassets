@@ -28,6 +28,7 @@ created by the app on its first start — it is not a file in the package.
 | 2026-12-17 | `v1.0.0-local` (before the fix) | Development PC | **Failed** | `data/logs/*.json` with test-account names in the package → **BUG-17** #83; 100 MB `libSkiaSharp.pdb` |
 | 2026-12-17 | `v1.0.0-local` | Development PC | Failed (false alarms) | Only third-party SDK text: translations of the word "Password", ArcGIS page paths `/home/…`, the "Home" widget folder, a licence author's e-mail, numbers matched by a too-broad pattern. Check tightened (patterns named in the script); a planted bad folder still fails all 6 checks |
 | 2026-12-17 | `v1.0.0-local`, zip 138,920,459 bytes, SHA-256 `0bc14eab…9094707`, 35,456 files, 318 MB unzipped | Development PC | **Passed — 6 / 6**, incl. **TC-82** | Built from 68bb906 (`scripts/build.ps1 -SkipBuild -Package`) |
+| 2026-12-17 | **`v1.0.0`** (tag on 34f305c), zip 140,691,164 bytes, SHA-256 `a82273115dcecd8c4f42063ed2ae2c0e795a09c381beda20e9bdb15b3d252004` | `release.yml` run [50033839310](https://github.com/qaahmedgomaa/geoassets/actions/runs/50033839310), `windows-latest` (build, lint, all tests, package) | **Passed — 6 / 6**, incl. **TC-82** | Draft GitHub Release `v1.0.0`; `package-check.txt` attached. AI downloaded the zip: SHA-256 recomputed = published value |
 
 ## Clean start of the zip (AI, development PC — not TC-90)
 
