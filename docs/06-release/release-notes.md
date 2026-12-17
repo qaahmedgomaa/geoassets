@@ -61,8 +61,8 @@ Proposals kept for later (D-103): PRO-20 keep form data on language switch; PRO-
 | Manual (tester) | TC-70 … TC-83 passed (browsers, widths, languages, keyboard, map, users, categories, form, dashboard, usability, data protection, page not found); exploratory session — no bugs |
 | Visual review | 92 screen pairs against the approved prototype; differences fixed or approved (DC-06, DC-07, DC-09) |
 | Volume | 10,000 assets: list 0.35 s, dashboard 0.15 s, search 0.03 s, filter 0.05 s, map 1.88 s (targets 3 s / 2 s) |
-| Bugs | 16 found (2 High, 4 Medium, 10 Low), all fixed, retested and closed; **none open** |
-| Package | TC-82 (no API key) and package hygiene check — see `package-check.txt` attached to this release; TC-90 clean-machine check — see section "Clean-machine check" |
+| Bugs | 17 found (2 High, 5 Medium, 10 Low): 16 in implementation and testing, 1 in the package check (BUG-17: local data folder copied into the package, found before any release); all fixed, retested and closed by the tester; **none open** |
+| Package | Package check **6 / 6 passed** (no data / key / log files; **TC-82: no API key**; demo + localhost settings; no personal data; no test data) — `package-check.txt` attached to this release. **TC-90** clean-machine check: run by the tester on this release's zip — result in the section below |
 
 ## Known limitations
 
