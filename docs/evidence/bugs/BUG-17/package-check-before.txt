@@ -1,0 +1,20 @@
+Package check output, 2026-12-17, local package v1.0.0-local (before the fix). Excerpt: findings in data\logs only.
+
+FAIL  no test accounts or random-suffix test names in text files
+      data\logs\geoassets-20261214.json:30 [demo-viewer-\d]
+      data\logs\geoassets-20261214.json:44 [demo-viewer-\d]
+      data\logs\geoassets-20261214.json:48 [demo-viewer-\d]
+      data\logs\geoassets-20261214.json:17 [-\d{6}\b]
+      data\logs\geoassets-20261214.json:30 [-\d{6}\b]
+      data\logs\geoassets-20261214.json:44 [-\d{6}\b]
+      data\logs\geoassets-20261214.json:48 [-\d{6}\b]
+      data\logs\geoassets-20261214_001.json:31 [demo-viewer-\d]
+      data\logs\geoassets-20261214_001.json:45 [demo-viewer-\d]
+      data\logs\geoassets-20261214_001.json:49 [demo-viewer-\d]
+      data\logs\geoassets-20261214_001.json:18 [-\d{6}\b]
+      data\logs\geoassets-20261214_001.json:31 [-\d{6}\b]
+      data\logs\geoassets-20261214_001.json:45 [-\d{6}\b]
+      data\logs\geoassets-20261214_001.json:49 [-\d{6}\b]
+      data\logs\geoassets-20261215.json:14 [-\d{6}\b]
+      data\logs\geoassets-20261216.json:1905 [tc81user]
+      data\logs\geoassets-20261216.json:1907 [tc81user]
