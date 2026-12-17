@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Task | T-40 (Refs #49) |
-| Version | **1.0** — final for Phase 05 (0.1 draft 2026-12-16 1a8bb5e; 1.0 adds the user's runs of 2026-12-16: BUG-16 retest, TC-70, TC-80, TC-81, TC-83) |
+| Version | **1.1** — BO decisions recorded (2026-12-17, D-98 … D-106). 1.0 — final for Phase 05 (0.1 draft 2026-12-16 1a8bb5e; 1.0 adds the user's runs of 2026-12-16: BUG-16 retest, TC-70, TC-80, TC-81, TC-83) |
 | Date | 2026-12-16 |
 | Author | AI (Claude), for the user (tester) and the Business Owner |
 | Build under test | `main` at `0e3bbb6` (RC-1 `432065b` + fixes BUG-12 … BUG-16 + DC-06 / -07 / -09 documents). CI [#119](https://github.com/qaahmedgomaa/geoassets/actions/runs/49798808546) green. Later commits change documents only (no app code) |
@@ -164,12 +164,11 @@ by the user. **No bug is open** (GitHub, 2026-12-16).
 
 | # | Condition | State |
 |---|---|---|
-| 1 | All Must Features Done (F-01 … F-10) | **Ready, waiting for the BO:** gate items 1–4 met for all ten Features (`feature-acceptance.md`); item 5 (BO accepts each Feature) open |
-| 2 | NFR checks under documented conditions | **Met with one gap:** NFR-01 Chrome, Edge, Firefox (TC-70) — **Safari not tested**; NFR-02, -03, -04 (TC-71, -72, -75); NFR-05, -06 (TC-74, one machine); NFR-07, -08 (TC-20, TC-30 … TC-34, TC-81); NFR-09 (TC-80); NFR-10 attribution (TC-75, TC-81a) — **package key search (TC-82) in the release gate** |
+| 1 | All Must Features Done (F-01 … F-10) | **Met** — gate items 1–4 met; **accepted by the BO (D-98, 2026-12-17)** |
+| 2 | NFR checks under documented conditions | **Met; Safari gap accepted by the BO (D-99); performance accepted within the documented conditions (D-101):** NFR-01 Chrome, Edge, Firefox (TC-70) — **Safari not tested**; NFR-02, -03, -04 (TC-71, -72, -75); NFR-05, -06 (TC-74, one machine); NFR-07, -08 (TC-20, TC-30 … TC-34, TC-81); NFR-09 (TC-80); NFR-10 attribution (TC-75, TC-81a) — **package key search (TC-82) in the release gate** |
 | 3 | No open Critical or High bug; open Medium / Low only with BO agreement | **Met** — no open bug at all |
 | 4 | Known issues listed | **Met** (section 7) |
 | 5 | Test report written | **Met** (this document, 1.0) |
-| 6 | BO accepts the system | **Pending** — the AI never marks it accepted |
+| 6 | BO accepts the system | **Met for Release & Delivery** (D-98 … D-104, 2026-12-17). **Final project acceptance pending** (D-106): after the BO tries the release and the personal discussion |
 
-**Phase 05 exit** (test-strategy 7.3) = the gate above, or the BO accepts the listed gaps in writing. What the BO is
-asked to decide: accept F-01 … F-10; accept the Safari gap; approve DC-06, DC-07, DC-09; accept the system.
+**Phase 05 exit** (test-strategy 7.3) = the gate above, or the BO accepts the listed gaps in writing. **BO decisions 2026-12-17:** D-98 … D-106 (`docs/reviews/review-04-2026-12-17.md`). Phase 05 is **closed**.

@@ -19,7 +19,7 @@ How to use: tick an AC only when a **Passed** test (automated in CI, or a manual
 | 2 Mandatory tests Passed with evidence: TC-01 U, TC-03 U, TC-17 U, TC-20 A, TC-22 A, TC-23 A, TC-24 A, TC-25 A, TC-27 A, TC-30 A, TC-31 A, TC-33 A, TC-60 E | ✓ | 13 automated Passed — [CI #119](https://github.com/qaahmedgomaa/geoassets/actions/runs/49798808546) (0e3bbb6) |
 | 3 Every AC verified (list below) | ✓ | 9 of 9 ACs ticked with a Passed TC |
 | 4 No open Critical / High bug linked | ✓ | No open bug at all (GitHub, 2026-12-16, after BUG-16 closed). |
-| 5 Business Owner accepts | — | decisions-log |
+| 5 Business Owner accepts | ✓ | **D-98**, Manager (= BO), 2026-12-17 (`docs/reviews/review-04-2026-12-17.md`) |
 
 **REQ-USR-01 — Log in**
 
@@ -48,7 +48,7 @@ How to use: tick an AC only when a **Passed** test (automated in CI, or a manual
 | 2 Mandatory tests Passed with evidence: TC-01 U, TC-03 U, TC-15 U, TC-17 U, TC-20 A, TC-21 A, TC-22 A, TC-23 A, TC-24 A, TC-27 A, TC-30 A, TC-31 A, TC-32 A, TC-33 A, TC-34 A, TC-60 E, TC-64 E, TC-76 M, TC-87 A | ✓ | 18 automated Passed — [CI #119](https://github.com/qaahmedgomaa/geoassets/actions/runs/49798808546) (0e3bbb6); manual Passed: TC-76 (`results/`) |
 | 3 Every AC verified (list below) | ✓ | 18 of 18 ACs ticked with a Passed TC |
 | 4 No open Critical / High bug linked | ✓ | No open bug at all (GitHub, 2026-12-16, after BUG-16 closed). |
-| 5 Business Owner accepts | — | decisions-log |
+| 5 Business Owner accepts | ✓ | **D-98**, Manager (= BO), 2026-12-17 (`docs/reviews/review-04-2026-12-17.md`) |
 
 **REQ-USR-03 — Create user account**
 
@@ -91,7 +91,7 @@ How to use: tick an AC only when a **Passed** test (automated in CI, or a manual
 | 2 Mandatory tests Passed with evidence: TC-17 U, TC-20 A, TC-21 A, TC-35 A, TC-36 A, TC-37 A, TC-64 E, TC-77 M, TC-87 A | ✓ | 8 automated Passed — [CI #119](https://github.com/qaahmedgomaa/geoassets/actions/runs/49798808546) (0e3bbb6); manual Passed: TC-77 (`results/`) |
 | 3 Every AC verified (list below) | ✓ | 10 of 10 ACs ticked with a Passed TC |
 | 4 No open Critical / High bug linked | ✓ | No open bug at all (GitHub, 2026-12-16, after BUG-16 closed). |
-| 5 Business Owner accepts | — | decisions-log |
+| 5 Business Owner accepts | ✓ | **D-98**, Manager (= BO), 2026-12-17 (`docs/reviews/review-04-2026-12-17.md`) |
 
 **REQ-CAT-01 — View categories**
 
@@ -131,7 +131,7 @@ How to use: tick an AC only when a **Passed** test (automated in CI, or a manual
 | 2 Mandatory tests Passed with evidence: TC-02 U, TC-05 U, TC-06 U, TC-08 U, TC-09 U, TC-10 U, TC-12 U, TC-16 U, TC-17 U, TC-20 A, TC-21 A, TC-38 A, TC-39 A, TC-40 A, TC-41 A, TC-43 A, TC-44 A, TC-45 A, TC-48 A, TC-49 A, TC-51 A, TC-52 A, TC-61 E, TC-63 E, TC-64 E, TC-73 M, TC-78 M, TC-87 A | ✓ | 26 automated Passed — [CI #119](https://github.com/qaahmedgomaa/geoassets/actions/runs/49798808546) (0e3bbb6); manual Passed: TC-73, TC-78 (`results/`) |
 | 3 Every AC verified (list below) | ✓ 22 of 23 | 22 of 23 ACs ticked with a Passed TC — the others are **Could** (F-11, deferred D-75) |
 | 4 No open Critical / High bug linked | ✓ | No open Critical / High bug (GitHub, 2026-12-16). BUG-16 [#82](https://github.com/qaahmedgomaa/geoassets/issues/82) (Low) retested and closed by the user 2026-12-16; no open bug. |
-| 5 Business Owner accepts | — | decisions-log |
+| 5 Business Owner accepts | ✓ | **D-98**, Manager (= BO), 2026-12-17 (`docs/reviews/review-04-2026-12-17.md`) |
 
 **REQ-AST-01 — Add asset**
 
@@ -189,7 +189,7 @@ How to use: tick an AC only when a **Passed** test (automated in CI, or a manual
 | 2 Mandatory tests Passed with evidence: TC-13 U, TC-20 A, TC-21 A, TC-47 A, TC-64 E, TC-78 M, TC-87 A, TC-88 A | ✓ | 7 automated Passed — [CI #119](https://github.com/qaahmedgomaa/geoassets/actions/runs/49798808546) (0e3bbb6); manual Passed: TC-78 (`results/`) |
 | 3 Every AC verified (list below) | ✓ 5 of 6 | 5 of 6 ACs ticked with a Passed TC — the others are **Could** (F-11, deferred D-75) |
 | 4 No open Critical / High bug linked | ✓ | No open bug at all (GitHub, 2026-12-16, after BUG-16 closed). |
-| 5 Business Owner accepts | — | decisions-log |
+| 5 Business Owner accepts | ✓ | **D-98**, Manager (= BO), 2026-12-17 (`docs/reviews/review-04-2026-12-17.md`) |
 
 **REQ-AST-07 — Asset image**
 
@@ -210,7 +210,7 @@ How to use: tick an AC only when a **Passed** test (automated in CI, or a manual
 | 2 Mandatory tests Passed with evidence: TC-07 U, TC-08 U, TC-09 U, TC-12 U, TC-42 A, TC-43 A, TC-45 A, TC-48 A, TC-49 A, TC-51 A, TC-52 A, TC-61 E, TC-63 E | ✓ | 13 automated Passed — [CI #119](https://github.com/qaahmedgomaa/geoassets/actions/runs/49798808546) (0e3bbb6) |
 | 3 Every AC verified (list below) | ✓ | 9 of 9 ACs ticked with a Passed TC |
 | 4 No open Critical / High bug linked | ✓ | No open bug at all (GitHub, 2026-12-16, after BUG-16 closed). |
-| 5 Business Owner accepts | — | decisions-log |
+| 5 Business Owner accepts | ✓ | **D-98**, Manager (= BO), 2026-12-17 (`docs/reviews/review-04-2026-12-17.md`) |
 
 **REQ-MAP-06 — Warn about nearby assets**
 
@@ -234,7 +234,7 @@ How to use: tick an AC only when a **Passed** test (automated in CI, or a manual
 | 2 Mandatory tests Passed with evidence: TC-08 U, TC-10 U, TC-11 U, TC-12 U, TC-17 U, TC-38 A, TC-39 A, TC-40 A, TC-45 A, TC-46 A, TC-48 A, TC-49 A, TC-50 A, TC-51 A, TC-52 A, TC-62 E, TC-63 E, TC-74 M, TC-88 A, TC-89 U | ✓ | 19 automated Passed — [CI #119](https://github.com/qaahmedgomaa/geoassets/actions/runs/49798808546) (0e3bbb6); manual Passed: TC-74 (`results/`) |
 | 3 Every AC verified (list below) | ✓ | 21 of 21 ACs ticked with a Passed TC |
 | 4 No open Critical / High bug linked | ✓ | No open bug at all (GitHub, 2026-12-16, after BUG-16 closed). |
-| 5 Business Owner accepts | — | decisions-log |
+| 5 Business Owner accepts | ✓ | **D-98**, Manager (= BO), 2026-12-17 (`docs/reviews/review-04-2026-12-17.md`) |
 
 **REQ-AST-03 — Asset list**
 
@@ -285,7 +285,7 @@ How to use: tick an AC only when a **Passed** test (automated in CI, or a manual
 | 2 Mandatory tests Passed with evidence: TC-08 U, TC-12 U, TC-17 U, TC-20 A, TC-21 A, TC-39 A, TC-45 A, TC-48 A, TC-49 A, TC-51 A, TC-52 A, TC-62 E, TC-63 E, TC-64 E, TC-74 M, TC-75 M, TC-89 U | ✓ | 15 automated Passed — [CI #119](https://github.com/qaahmedgomaa/geoassets/actions/runs/49798808546) (0e3bbb6); manual Passed: TC-74, TC-75 (`results/`) |
 | 3 Every AC verified (list below) | ✓ | 9 of 9 ACs ticked with a Passed TC |
 | 4 No open Critical / High bug linked | ✓ | No open bug at all (GitHub, 2026-12-16, after BUG-16 closed). |
-| 5 Business Owner accepts | — | decisions-log |
+| 5 Business Owner accepts | ✓ | **D-98**, Manager (= BO), 2026-12-17 (`docs/reviews/review-04-2026-12-17.md`) |
 
 **REQ-MAP-02 — Show all assets on map**
 
@@ -324,7 +324,7 @@ How to use: tick an AC only when a **Passed** test (automated in CI, or a manual
 | 2 Mandatory tests Passed with evidence: TC-08 U, TC-12 U, TC-17 U, TC-39 A, TC-45 A, TC-48 A, TC-49 A, TC-51 A, TC-52 A, TC-63 E, TC-79 M | ✓ | 10 automated Passed — [CI #119](https://github.com/qaahmedgomaa/geoassets/actions/runs/49798808546) (0e3bbb6); manual Passed: TC-79 (`results/`) |
 | 3 Every AC verified (list below) | ✓ | 7 of 7 ACs ticked with a Passed TC |
 | 4 No open Critical / High bug linked | ✓ | No open bug at all (GitHub, 2026-12-16, after BUG-16 closed). |
-| 5 Business Owner accepts | — | decisions-log |
+| 5 Business Owner accepts | ✓ | **D-98**, Manager (= BO), 2026-12-17 (`docs/reviews/review-04-2026-12-17.md`) |
 
 **REQ-DSH-01 — Total assets**
 
@@ -356,7 +356,7 @@ How to use: tick an AC only when a **Passed** test (automated in CI, or a manual
 | 2 Mandatory tests Passed with evidence: TC-10 U, TC-11 U, TC-14 U, TC-60 E, TC-64 E, TC-71 M, TC-72 M, TC-73 M, TC-75 M, TC-80 M | ✓ | 5 automated Passed — [CI #119](https://github.com/qaahmedgomaa/geoassets/actions/runs/49798808546) (0e3bbb6); manual Passed: TC-71, TC-72, TC-73, TC-75 (`results/`), [TC-80](results/TC-80.md) (2026-12-16) |
 | 3 Every AC verified (list below) | ✓ | 0 of 0 ACs ticked with a Passed TC |
 | 4 No open Critical / High bug linked | ✓ | No open bug at all (GitHub, 2026-12-16, after BUG-16 closed). |
-| 5 Business Owner accepts | — | decisions-log |
+| 5 Business Owner accepts | ✓ | **D-98**, Manager (= BO), 2026-12-17 (`docs/reviews/review-04-2026-12-17.md`) |
 
 No own REQ: the Feature delivers NFR-02, NFR-03, NFR-04, NFR-09 (checked by its tests above).
 
