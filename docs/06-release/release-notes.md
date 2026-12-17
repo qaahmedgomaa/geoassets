@@ -73,7 +73,7 @@ Proposals kept for later (D-103): PRO-20 keep form data on language switch; PRO-
 | 3 | **KI-01:** two console messages "Refused to apply inline style … style-src 'self'" from the map SDK on map pages | No visible or functional effect; the security policy (CSP) stays strict | D-81, D-102 |
 | 4 | **Performance conditions:** timings measured with server and browser on one machine. The map background comes from the internet (OpenStreetMap, best-effort, no SLA); in some automated runs with live tiles the map took 3.2–5.2 s (target 3 s); the tester's measurement was 1.88 s | A slow or missing internet connection slows the map background or leaves it grey; markers, filters and popups still work | D-101, `TC-74-performance.md` |
 | 5 | No login lockout after repeated failures (slow password hashing and logging instead) | Only if TQ-05 is decided later | technical-spec R-11 |
-| 6 | Backup: no backup command in this release | Stop the app and copy the whole `data` folder (database, images, keys); restore = put the folder back | — |
+| 6 | Backup: no backup command in this release | Stop the app and copy the whole `data` folder (database, images, keys); restore = put the folder back | D-107; command proposed for later (PRO-22) |
 
 ## Hosting in the organization (not needed to try the package)
 
