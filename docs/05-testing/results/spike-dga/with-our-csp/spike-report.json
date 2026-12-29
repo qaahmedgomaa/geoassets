@@ -1,0 +1,733 @@
+{
+ "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://tile.openstreetmap.org; worker-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+ "runs": [
+  {
+   "lang": "ar",
+   "width": 1366,
+   "cspViolations": [
+    {
+     "directive": "style-src-elem",
+     "blocked": "inline",
+     "sample": "",
+     "source": "spike-fvzj3yer.js:25"
+    },
+    {
+     "directive": "style-src-elem",
+     "blocked": "inline",
+     "sample": "",
+     "source": "spike-fvzj3yer.js:25"
+    },
+    {
+     "directive": "style-src-elem",
+     "blocked": "inline",
+     "sample": "",
+     "source": "spike-fvzj3yer.js:25"
+    },
+    {
+     "directive": "style-src-elem",
+     "blocked": "inline",
+     "sample": "",
+     "source": "spike-fvzj3yer.js:25"
+    },
+    {
+     "directive": "style-src-elem",
+     "blocked": "inline",
+     "sample": "",
+     "source": "spike-fvzj3yer.js:25"
+    }
+   ],
+   "consoleErrors": [
+    "[error] TypeError: Class constructors cannot be invoked without 'new'\n    at R (http://127.0.0.1:5059/assets/spike-fvzj3yer.js:25:2125)\n    at B.config.render (http://127.0.0.1:5059/assets/spike-fvzj3yer.js:924:602092)\n    at Ot (http://127.0.0.1:5059/assets/spike-fvzj3yer.js:25:12062)\n    at Dt (http://127",
+    "[error] Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-895QVhTRzL1Idz2+nE0S6VaBRJbhUM7ZSjLQOtCWn3M='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"trade-up\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"arrow-up-02\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[error] Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-J35Sh8XmL4rc5/cnUjw69ossOrKsNRPbIRx0TvER7b0='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"help-circle\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"multiplication-sign\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[error] Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-vt/cxYs9CM9fgpd7CyuwUUJlQatxKk2i0yv2WgIUg/I='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "[error] Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "[error] Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-wZLyM/7Vy9Fe3kxau0gRLnYNbSqtVSDhXn6Ke8Xt0Ys='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"checkmark-circle-02\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"trade-up\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"more-vertical\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"arrow-up-02\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"settings-02\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"help-circle\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"multiplication-sign\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[error] TypeError: Cannot read properties of undefined (reading 'name')\n    at B.size.render (http://127.0.0.1:5059/assets/spike-fvzj3yer.js:912:411586)\n    at Ot (http://127.0.0.1:5059/assets/spike-fvzj3yer.js:25:12062)\n    at Dt (http://127.0.0.1:5059/assets/spike-fvzj3yer.js:25:11883)\n    at http://127.0",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"multiplication-sign\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"checkmark-circle-02\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"more-vertical\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"settings-02\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"multiplication-sign\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node"
+   ],
+   "pageErrors": [],
+   "external": [],
+   "failedRequests": [],
+   "localRequests": 8,
+   "dir": "rtl",
+   "headStyles": [
+    "html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,img,ins,kbd,q,s,s",
+    "html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,img,ins,kbd,q,s,s",
+    "html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,img,ins,kbd,q,s,s"
+   ],
+   "components": [
+    {
+     "c": "header",
+     "tag": "dga-header",
+     "defined": true,
+     "shadow": false,
+     "size": "0x0"
+    },
+    {
+     "c": "button",
+     "tag": "dga-button",
+     "defined": true,
+     "shadow": true,
+     "size": "86x32"
+    },
+    {
+     "c": "text-input",
+     "tag": "dga-text-input",
+     "defined": true,
+     "shadow": false,
+     "size": "1366x90"
+    },
+    {
+     "c": "select",
+     "tag": "dga-dropdown",
+     "defined": true,
+     "shadow": true,
+     "size": "200x68"
+    },
+    {
+     "c": "table",
+     "tag": "dga-data-table",
+     "defined": true,
+     "shadow": false,
+     "size": "1366x177"
+    },
+    {
+     "c": "card",
+     "tag": "dga-card",
+     "defined": true,
+     "shadow": true,
+     "size": "347x230"
+    },
+    {
+     "c": "kpi",
+     "tag": "dga-metric",
+     "defined": true,
+     "shadow": false,
+     "size": "1366x240"
+    },
+    {
+     "c": "alert",
+     "tag": "dga-inline-alert",
+     "defined": true,
+     "shadow": false,
+     "size": "1366x116"
+    },
+    {
+     "c": "side-nav",
+     "tag": "dga-slideout-menu",
+     "defined": true,
+     "shadow": false,
+     "size": "1366x1"
+    },
+    {
+     "c": "dialog",
+     "tag": "dga-modal",
+     "defined": true,
+     "shadow": true,
+     "size": "0x0"
+    }
+   ],
+   "styleInfo": {
+    "shadowHosts": 19,
+    "withAdoptedSheets": 19,
+    "styleTagsInShadow": 0,
+    "headStyleTags": 3,
+    "elementsWithStyleAttr": 23
+   },
+   "axe": [
+    {
+     "id": "button-name",
+     "impact": "critical",
+     "nodes": 1,
+     "help": "Buttons must have discernible text"
+    },
+    {
+     "id": "empty-table-header",
+     "impact": "minor",
+     "nodes": 1,
+     "help": "Table header text should not be empty"
+    },
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1,
+     "help": "Heading levels should only increase by one"
+    },
+    {
+     "id": "label",
+     "impact": "critical",
+     "nodes": 4,
+     "help": "Form elements must have labels"
+    },
+    {
+     "id": "role-img-alt",
+     "impact": "serious",
+     "nodes": 6,
+     "help": "[role=\"img\"] and [role=\"image\"] elements must have alternative text"
+    }
+   ]
+  },
+  {
+   "lang": "ar",
+   "width": 360,
+   "cspViolations": [
+    {
+     "directive": "style-src-elem",
+     "blocked": "inline",
+     "sample": "",
+     "source": "spike-fvzj3yer.js:25"
+    },
+    {
+     "directive": "style-src-elem",
+     "blocked": "inline",
+     "sample": "",
+     "source": "spike-fvzj3yer.js:25"
+    },
+    {
+     "directive": "style-src-elem",
+     "blocked": "inline",
+     "sample": "",
+     "source": "spike-fvzj3yer.js:25"
+    },
+    {
+     "directive": "style-src-elem",
+     "blocked": "inline",
+     "sample": "",
+     "source": "spike-fvzj3yer.js:25"
+    },
+    {
+     "directive": "style-src-elem",
+     "blocked": "inline",
+     "sample": "",
+     "source": "spike-fvzj3yer.js:25"
+    }
+   ],
+   "consoleErrors": [
+    "[error] TypeError: Class constructors cannot be invoked without 'new'\n    at R (http://127.0.0.1:5059/assets/spike-fvzj3yer.js:25:2125)\n    at B.config.render (http://127.0.0.1:5059/assets/spike-fvzj3yer.js:924:602092)\n    at Ot (http://127.0.0.1:5059/assets/spike-fvzj3yer.js:25:12062)\n    at Dt (http://127",
+    "[error] Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-895QVhTRzL1Idz2+nE0S6VaBRJbhUM7ZSjLQOtCWn3M='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"trade-up\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"arrow-up-02\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[error] Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-J35Sh8XmL4rc5/cnUjw69ossOrKsNRPbIRx0TvER7b0='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"help-circle\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"multiplication-sign\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[error] Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-vt/cxYs9CM9fgpd7CyuwUUJlQatxKk2i0yv2WgIUg/I='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "[error] Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "[error] Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-wZLyM/7Vy9Fe3kxau0gRLnYNbSqtVSDhXn6Ke8Xt0Ys='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"checkmark-circle-02\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"trade-up\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"more-vertical\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"arrow-up-02\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"settings-02\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"help-circle\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"multiplication-sign\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[error] TypeError: Cannot read properties of undefined (reading 'name')\n    at B.size.render (http://127.0.0.1:5059/assets/spike-fvzj3yer.js:912:411586)\n    at Ot (http://127.0.0.1:5059/assets/spike-fvzj3yer.js:25:12062)\n    at Dt (http://127.0.0.1:5059/assets/spike-fvzj3yer.js:25:11883)\n    at http://127.0",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"multiplication-sign\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"checkmark-circle-02\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"more-vertical\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"settings-02\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"multiplication-sign\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node"
+   ],
+   "pageErrors": [],
+   "external": [],
+   "failedRequests": [],
+   "localRequests": 8,
+   "dir": "rtl",
+   "headStyles": [
+    "html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,img,ins,kbd,q,s,s",
+    "html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,img,ins,kbd,q,s,s",
+    "html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,img,ins,kbd,q,s,s"
+   ],
+   "components": [
+    {
+     "c": "header",
+     "tag": "dga-header",
+     "defined": true,
+     "shadow": false,
+     "size": "0x0"
+    },
+    {
+     "c": "button",
+     "tag": "dga-button",
+     "defined": true,
+     "shadow": true,
+     "size": "86x32"
+    },
+    {
+     "c": "text-input",
+     "tag": "dga-text-input",
+     "defined": true,
+     "shadow": false,
+     "size": "360x92"
+    },
+    {
+     "c": "select",
+     "tag": "dga-dropdown",
+     "defined": true,
+     "shadow": true,
+     "size": "200x68"
+    },
+    {
+     "c": "table",
+     "tag": "dga-data-table",
+     "defined": true,
+     "shadow": false,
+     "size": "360x177"
+    },
+    {
+     "c": "card",
+     "tag": "dga-card",
+     "defined": true,
+     "shadow": true,
+     "size": "347x214"
+    },
+    {
+     "c": "kpi",
+     "tag": "dga-metric",
+     "defined": true,
+     "shadow": false,
+     "size": "360x244"
+    },
+    {
+     "c": "alert",
+     "tag": "dga-inline-alert",
+     "defined": true,
+     "shadow": false,
+     "size": "360x116"
+    },
+    {
+     "c": "side-nav",
+     "tag": "dga-slideout-menu",
+     "defined": true,
+     "shadow": false,
+     "size": "360x1"
+    },
+    {
+     "c": "dialog",
+     "tag": "dga-modal",
+     "defined": true,
+     "shadow": true,
+     "size": "0x0"
+    }
+   ],
+   "styleInfo": {
+    "shadowHosts": 19,
+    "withAdoptedSheets": 19,
+    "styleTagsInShadow": 0,
+    "headStyleTags": 3,
+    "elementsWithStyleAttr": 23
+   },
+   "axe": [
+    {
+     "id": "button-name",
+     "impact": "critical",
+     "nodes": 1,
+     "help": "Buttons must have discernible text"
+    },
+    {
+     "id": "empty-table-header",
+     "impact": "minor",
+     "nodes": 1,
+     "help": "Table header text should not be empty"
+    },
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1,
+     "help": "Heading levels should only increase by one"
+    },
+    {
+     "id": "label",
+     "impact": "critical",
+     "nodes": 4,
+     "help": "Form elements must have labels"
+    },
+    {
+     "id": "role-img-alt",
+     "impact": "serious",
+     "nodes": 6,
+     "help": "[role=\"img\"] and [role=\"image\"] elements must have alternative text"
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "width": 1366,
+   "cspViolations": [
+    {
+     "directive": "style-src-elem",
+     "blocked": "inline",
+     "sample": "",
+     "source": "spike-fvzj3yer.js:25"
+    },
+    {
+     "directive": "style-src-elem",
+     "blocked": "inline",
+     "sample": "",
+     "source": "spike-fvzj3yer.js:25"
+    },
+    {
+     "directive": "style-src-elem",
+     "blocked": "inline",
+     "sample": "",
+     "source": "spike-fvzj3yer.js:25"
+    },
+    {
+     "directive": "style-src-elem",
+     "blocked": "inline",
+     "sample": "",
+     "source": "spike-fvzj3yer.js:25"
+    },
+    {
+     "directive": "style-src-elem",
+     "blocked": "inline",
+     "sample": "",
+     "source": "spike-fvzj3yer.js:25"
+    }
+   ],
+   "consoleErrors": [
+    "[error] TypeError: Class constructors cannot be invoked without 'new'\n    at R (http://127.0.0.1:5059/assets/spike-fvzj3yer.js:25:2125)\n    at B.config.render (http://127.0.0.1:5059/assets/spike-fvzj3yer.js:924:602092)\n    at Ot (http://127.0.0.1:5059/assets/spike-fvzj3yer.js:25:12062)\n    at Dt (http://127",
+    "[error] Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-895QVhTRzL1Idz2+nE0S6VaBRJbhUM7ZSjLQOtCWn3M='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"trade-up\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"arrow-up-02\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[error] Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-J35Sh8XmL4rc5/cnUjw69ossOrKsNRPbIRx0TvER7b0='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"help-circle\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"multiplication-sign\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[error] Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-vt/cxYs9CM9fgpd7CyuwUUJlQatxKk2i0yv2WgIUg/I='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "[error] Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "[error] Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-wZLyM/7Vy9Fe3kxau0gRLnYNbSqtVSDhXn6Ke8Xt0Ys='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"checkmark-circle-02\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"trade-up\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"more-vertical\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"arrow-up-02\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"settings-02\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"help-circle\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"multiplication-sign\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[error] TypeError: Cannot read properties of undefined (reading 'name')\n    at B.size.render (http://127.0.0.1:5059/assets/spike-fvzj3yer.js:912:411586)\n    at Ot (http://127.0.0.1:5059/assets/spike-fvzj3yer.js:25:12062)\n    at Dt (http://127.0.0.1:5059/assets/spike-fvzj3yer.js:25:11883)\n    at http://127.0",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"multiplication-sign\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"checkmark-circle-02\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"more-vertical\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"settings-02\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"multiplication-sign\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node"
+   ],
+   "pageErrors": [],
+   "external": [],
+   "failedRequests": [],
+   "localRequests": 8,
+   "dir": "ltr",
+   "headStyles": [
+    "html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,img,ins,kbd,q,s,s",
+    "html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,img,ins,kbd,q,s,s",
+    "html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,img,ins,kbd,q,s,s"
+   ],
+   "components": [
+    {
+     "c": "header",
+     "tag": "dga-header",
+     "defined": true,
+     "shadow": false,
+     "size": "0x0"
+    },
+    {
+     "c": "button",
+     "tag": "dga-button",
+     "defined": true,
+     "shadow": true,
+     "size": "87x32"
+    },
+    {
+     "c": "text-input",
+     "tag": "dga-text-input",
+     "defined": true,
+     "shadow": false,
+     "size": "1366x90"
+    },
+    {
+     "c": "select",
+     "tag": "dga-dropdown",
+     "defined": true,
+     "shadow": true,
+     "size": "200x68"
+    },
+    {
+     "c": "table",
+     "tag": "dga-data-table",
+     "defined": true,
+     "shadow": false,
+     "size": "1366x177"
+    },
+    {
+     "c": "card",
+     "tag": "dga-card",
+     "defined": true,
+     "shadow": true,
+     "size": "347x230"
+    },
+    {
+     "c": "kpi",
+     "tag": "dga-metric",
+     "defined": true,
+     "shadow": false,
+     "size": "1366x240"
+    },
+    {
+     "c": "alert",
+     "tag": "dga-inline-alert",
+     "defined": true,
+     "shadow": false,
+     "size": "1366x116"
+    },
+    {
+     "c": "side-nav",
+     "tag": "dga-slideout-menu",
+     "defined": true,
+     "shadow": false,
+     "size": "1366x1"
+    },
+    {
+     "c": "dialog",
+     "tag": "dga-modal",
+     "defined": true,
+     "shadow": true,
+     "size": "0x0"
+    }
+   ],
+   "styleInfo": {
+    "shadowHosts": 19,
+    "withAdoptedSheets": 19,
+    "styleTagsInShadow": 0,
+    "headStyleTags": 3,
+    "elementsWithStyleAttr": 23
+   },
+   "axe": [
+    {
+     "id": "button-name",
+     "impact": "critical",
+     "nodes": 1,
+     "help": "Buttons must have discernible text"
+    },
+    {
+     "id": "empty-table-header",
+     "impact": "minor",
+     "nodes": 1,
+     "help": "Table header text should not be empty"
+    },
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1,
+     "help": "Heading levels should only increase by one"
+    },
+    {
+     "id": "label",
+     "impact": "critical",
+     "nodes": 4,
+     "help": "Form elements must have labels"
+    },
+    {
+     "id": "role-img-alt",
+     "impact": "serious",
+     "nodes": 6,
+     "help": "[role=\"img\"] and [role=\"image\"] elements must have alternative text"
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "width": 360,
+   "cspViolations": [
+    {
+     "directive": "style-src-elem",
+     "blocked": "inline",
+     "sample": "",
+     "source": "spike-fvzj3yer.js:25"
+    },
+    {
+     "directive": "style-src-elem",
+     "blocked": "inline",
+     "sample": "",
+     "source": "spike-fvzj3yer.js:25"
+    },
+    {
+     "directive": "style-src-elem",
+     "blocked": "inline",
+     "sample": "",
+     "source": "spike-fvzj3yer.js:25"
+    },
+    {
+     "directive": "style-src-elem",
+     "blocked": "inline",
+     "sample": "",
+     "source": "spike-fvzj3yer.js:25"
+    },
+    {
+     "directive": "style-src-elem",
+     "blocked": "inline",
+     "sample": "",
+     "source": "spike-fvzj3yer.js:25"
+    }
+   ],
+   "consoleErrors": [
+    "[error] TypeError: Class constructors cannot be invoked without 'new'\n    at R (http://127.0.0.1:5059/assets/spike-fvzj3yer.js:25:2125)\n    at B.config.render (http://127.0.0.1:5059/assets/spike-fvzj3yer.js:924:602092)\n    at Ot (http://127.0.0.1:5059/assets/spike-fvzj3yer.js:25:12062)\n    at Dt (http://127",
+    "[error] Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-895QVhTRzL1Idz2+nE0S6VaBRJbhUM7ZSjLQOtCWn3M='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"trade-up\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"arrow-up-02\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[error] Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-J35Sh8XmL4rc5/cnUjw69ossOrKsNRPbIRx0TvER7b0='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"help-circle\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"multiplication-sign\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[error] Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-vt/cxYs9CM9fgpd7CyuwUUJlQatxKk2i0yv2WgIUg/I='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "[error] Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "[error] Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-wZLyM/7Vy9Fe3kxau0gRLnYNbSqtVSDhXn6Ke8Xt0Ys='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"checkmark-circle-02\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"trade-up\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"more-vertical\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"arrow-up-02\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"settings-02\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"help-circle\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"multiplication-sign\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[error] TypeError: Cannot read properties of undefined (reading 'name')\n    at B.size.render (http://127.0.0.1:5059/assets/spike-fvzj3yer.js:912:411586)\n    at Ot (http://127.0.0.1:5059/assets/spike-fvzj3yer.js:25:12062)\n    at Dt (http://127.0.0.1:5059/assets/spike-fvzj3yer.js:25:11883)\n    at http://127.0",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"multiplication-sign\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"checkmark-circle-02\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"more-vertical\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"settings-02\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node",
+    "[warning] [GDS Icons Warning]: Could not load icon with name \"multiplication-sign\". Ensure that the icon is registered using addIcons or that the icon SVG data is passed directly to the icon component. JSHandle@node"
+   ],
+   "pageErrors": [],
+   "external": [],
+   "failedRequests": [],
+   "localRequests": 8,
+   "dir": "ltr",
+   "headStyles": [
+    "html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,img,ins,kbd,q,s,s",
+    "html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,img,ins,kbd,q,s,s",
+    "html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,img,ins,kbd,q,s,s"
+   ],
+   "components": [
+    {
+     "c": "header",
+     "tag": "dga-header",
+     "defined": true,
+     "shadow": false,
+     "size": "0x0"
+    },
+    {
+     "c": "button",
+     "tag": "dga-button",
+     "defined": true,
+     "shadow": true,
+     "size": "87x32"
+    },
+    {
+     "c": "text-input",
+     "tag": "dga-text-input",
+     "defined": true,
+     "shadow": false,
+     "size": "360x92"
+    },
+    {
+     "c": "select",
+     "tag": "dga-dropdown",
+     "defined": true,
+     "shadow": true,
+     "size": "200x68"
+    },
+    {
+     "c": "table",
+     "tag": "dga-data-table",
+     "defined": true,
+     "shadow": false,
+     "size": "360x177"
+    },
+    {
+     "c": "card",
+     "tag": "dga-card",
+     "defined": true,
+     "shadow": true,
+     "size": "347x214"
+    },
+    {
+     "c": "kpi",
+     "tag": "dga-metric",
+     "defined": true,
+     "shadow": false,
+     "size": "360x244"
+    },
+    {
+     "c": "alert",
+     "tag": "dga-inline-alert",
+     "defined": true,
+     "shadow": false,
+     "size": "360x116"
+    },
+    {
+     "c": "side-nav",
+     "tag": "dga-slideout-menu",
+     "defined": true,
+     "shadow": false,
+     "size": "360x1"
+    },
+    {
+     "c": "dialog",
+     "tag": "dga-modal",
+     "defined": true,
+     "shadow": true,
+     "size": "0x0"
+    }
+   ],
+   "styleInfo": {
+    "shadowHosts": 19,
+    "withAdoptedSheets": 19,
+    "styleTagsInShadow": 0,
+    "headStyleTags": 3,
+    "elementsWithStyleAttr": 23
+   },
+   "axe": [
+    {
+     "id": "button-name",
+     "impact": "critical",
+     "nodes": 1,
+     "help": "Buttons must have discernible text"
+    },
+    {
+     "id": "empty-table-header",
+     "impact": "minor",
+     "nodes": 1,
+     "help": "Table header text should not be empty"
+    },
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1,
+     "help": "Heading levels should only increase by one"
+    },
+    {
+     "id": "label",
+     "impact": "critical",
+     "nodes": 4,
+     "help": "Form elements must have labels"
+    },
+    {
+     "id": "role-img-alt",
+     "impact": "serious",
+     "nodes": 6,
+     "help": "[role=\"img\"] and [role=\"image\"] elements must have alternative text"
+    }
+   ]
+  }
+ ]
+}
