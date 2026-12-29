@@ -3,9 +3,9 @@
 ## Resume point (kept current — updated at the end of every task)
 | Item | Value |
 |---|---|
-| Updated | 2026-12-29 20:59 — spike done (FAIL); waiting for the user's B1 / B2 decision |
-| Current task | Waiting for the user: B1 (package) or B2 (own components from official specs) — spike report on branch `spike/dga-package` |
-| Next step | B2: user sends official DGA component specs page by page → design-system 3.0 + prototype → stop for visual review. B1: decisions on CSP / a11y / header first |
+| Updated | 2026-12-29 21:10 — B2 chosen (D-121 … D-123); build started on `feature/cr05-dga-b2` |
+| Current task | CR-05 B2 build, end to end (D-121, D-122): DGA CSS port → components → screens → gates → baselines → before/after |
+| Next step | Finish all gates, then STOP for the user's visual review (no merge / tag / release) |
 | Plan order to Checkpoint 1 | T-00 ✔ → T-01 ✔ → T-20 ✔ → T-02 ✔ → T-03 ✔ → T-04 ✔ → T-05 ✔ → T-06 ✔ → T-07 ✔ → T-11 ✔ → T-13 ✔ (all In Review) → C1 report ✔ |
 | Tool notes | `dotnet` is in `C:\Program Files\dotnet` (add to PATH in Git Bash); board fields set with `gh project item-edit` (Status "In Progress" / "In Review"; Done only after the user's review); **the user's app runs from `src/GeoAssets.Api/bin/Debug` on port 5000 — build / test with `--artifacts-path <scratchpad>/artifacts` and run my app on port 5055, never stop the user's process** |
 
