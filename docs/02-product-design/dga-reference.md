@@ -4,7 +4,7 @@
 |---|---|
 | Purpose | Source of truth for the DGA look (D-114): only facts read at the official DGA site, each with its source |
 | Source | **design.dga.gov.sa, Platforms Code v4.0**, read by the **user** on 2026-12-29 (the AI's tools could not open the DGA sites: TLS error / HTTP 403, see #84). Pages: `/guidelines/foundations/color-system`, `/typography`, `/layout-and-spacing`, `/developing`, `/design-installation`, `/about-platforms-code` |
-| Status | **Incomplete** — the user's message ended at "container max 1280,": see section 6 |
+| Status | Complete for CR-05 (two messages from the user, 2026-12-29; section 6) |
 
 ## 1. Colours (the site's own CSS variables)
 
@@ -68,15 +68,16 @@ Consequence for the design system: input and control borders use **neutral 500**
 |---|---|
 | IBM Plex: "licensed under the SIL Open Font License, Version 1.1"; may be "bundled, redistributed … with any software, provided that each copy contains the above copyright notice and this license" | https://github.com/IBM/plex/blob/master/LICENSE.txt |
 | Official package `@ibm/plex-sans-arabic` 1.1.0, licence OFL-1.1, repository `github.com/ibm/plex`, published by IBM | IBM/plex README package table; `npm view @ibm/plex-sans-arabic` (2026-12-29) |
-| Whether the Arabic package also has Latin glyphs | **UNVERIFIED** — checked from the font files after the dependency is approved |
+| Whether the Arabic package also has Latin glyphs | **Yes** — checked by the chat AI (Claude, in the user's chat, outside this repository session) and by the AI in this repository session (browser rendering check of the Regular woff2, 2026-12-29) — **not by the user**; section 6 |
 
-## 6. Not received / not verified
+## 6. Facts received in the second message (user, design.dga.gov.sa, 2026-12-29) and decisions
 
-| Item | State |
-|---|---|
-| Rest of the layout section (grid, gutters, margins) | **Not received** (message cut at "container max 1280,") |
-| Icon library (name, source, licence) | **Not received** |
-| Official Figma library link (`/design-installation`) | **Not received** |
-| Official code package (`/developing`): name, publisher, CSP compatibility | **Not received** — until then **no** code package is used (D-114) |
-| Terms of use for a non-government platform (`/about-platforms-code`) | **Not received** |
-| Component styles (buttons, fields, tables, …) beyond the button colours | **Not received** |
+| Item | Fact (DGA) | Decision |
+|---|---|---|
+| Layout (`/layout-and-spacing`) | 12-column grid on desktop, 2–4 columns on small screens; margins = container padding 16 px mobile / 32 px desktop; container max 1280 px; **no gutter value** | Gutter 24 / 16 px = **our decision** (D-115) |
+| Icons (`/iconography`) | Own icon set (Figma + SVG for designers; for developers only inside the DGA packages); no separate licence stated | Keep our icons, no DGA icon files; DGA sizes 16 / 20 / 24 (default) / 32; `aria-label` on icon-only buttons (D-116) |
+| Figma (`/design-installation`) | 4 libraries: Foundations PC 1.0, Icons PC 1.0, Components Desktop, Components Mobile; no URL exposed | **N/A** for this CR (D-118) |
+| Code package (`/developing`) | `npm install platformscode-new-react` (v0.1.45, ISC, maintainers at azmx.sa), built on `@platformscode/core` 0.0.52 (MIT) | **Not used** in CR-05; future spike (D-118) |
+| Terms (`/about-platforms-code`) | "open-source design system by DGA"; no terms of use on the page; footer terms link → my.gov.sa general terms (not reviewed) | **ASSUMPTION**, open point for the BO (D-119) |
+| Component styles | None taken from DGA (Approach A) | Tokens applied to our components with the contrast rules of section 4 |
+| Font Latin coverage | Checked by the chat AI (Claude, in the user's chat) on the Regular woff2 — **not by the user** (corrected 2026-12-29) | **Verified by the AI in this repository session** too (2026-12-29): all A–Z, a–z, 0–9, punctuation and Arabic-Indic digits render from the font (browser check) |

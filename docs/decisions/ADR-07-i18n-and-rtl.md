@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Status | **Accepted — approved in the joint approval, 2026-12-13 (D-80)** |
-| Date | 2026-12-13 (revision 4 — TypeScript; ArcGIS map labels) |
+| Date | 2026-12-29 (revision 5 — font IBM Plex Sans Arabic, CR-05); rev 4 2026-12-13 |
 | Serves | NFR-02, NFR-03, NFR-04; Q-17, Q-19, Q-21; DQ-01; DR-12 (E-07); E-06; design.md 4.10, 5.3, 5.6b, 5.7 |
 | Related | ADR-01, ADR-02 |
 
@@ -14,6 +14,7 @@
 | 2 | 2026-12-10 | React front end (ADR-01 rev 2): **react-i18next** with the prototype catalog reused unchanged (same keys, same `{n}` placeholders). |
 | 3 | 2026-12-10 | Back end changed to ASP.NET Core (ADR-01 rev 3). **Front-end decision unchanged** (react-i18next). Only the server-side Riyadh date moves to C# (`TimeZoneInfo` + `TimeProvider`). |
 | 4 | 2026-12-13 | Batch 3: front end in **TypeScript** (ADR-10) — message keys typed from `en.json` so a wrong key fails the type check; map engine is the **ArcGIS SDK** (ADR-02 rev 4): map UI language and basemap label language follow the UI language where the SDK / basemap supports it (**UNVERIFIED**, checked in T-20); otherwise labels are as in the basemap (consequence unchanged). Decision unchanged. |
+| 5 | 2026-12-29 | **CR-05 (D-117):** font changed from Noto Sans Arabic + Noto Sans to **IBM Plex Sans Arabic** (the DGA Platforms Code font), official IBM package `@ibm/plex-sans-arabic` 1.1.0, SIL OFL 1.1, self-hosted; one family for Arabic and Latin (Latin letters, digits and punctuation checked in the Regular file, 2026-12-29), so `@ibm/plex-sans` is not needed. Approved by the user (D-117). Rest of the ADR unchanged. |
 
 ## Context
 - Arabic (RTL) is the default; English (LTR) can be chosen at any time; the choice is remembered on the device
@@ -52,7 +53,8 @@
   The front end shows DD/MM/YYYY. Date filter fields are **text fields with DD/MM/YYYY** (no browser date picker), validated
   as in the prototype (`MSG-39`); the server validates the ISO dates it receives (E-07).
 - **Digits:** Western digits (0–9) in both languages (design.md 5.3).
-- **Font (E-06):** **Noto Sans Arabic** + **Noto Sans** (SIL Open Font License 1.1), font files self-hosted with the
+- **Font (E-06):** **IBM Plex Sans Arabic** (SIL Open Font License 1.1; rev 5, CR-05 — was Noto Sans Arabic + Noto
+  Sans), font files self-hosted with the
   app (no external font service: works on a closed network and sends no user data to third parties).
 
 ## Reasons
@@ -76,4 +78,5 @@
 | i18next 27.2.12 | Translation core | MIT (verified 2026-12-14: npm registry licence field and the LICENSE file in the package) |
 | react-i18next 18.0.3 | React binding | MIT (verified 2026-12-14: npm registry licence field and the LICENSE file in the package) |
 | Intl (browsers), `TimeZoneInfo` / `TimeProvider` (.NET) | Dates, time zone | — (platform) |
-| Noto Sans Arabic, Noto Sans — via `@fontsource/noto-sans-arabic` 5.3.1 and `@fontsource/noto-sans` 5.3.1 (subsets arabic / latin, weights 400 / 600 / 700, bundled by Vite, served from our origin) | Fonts | SIL OFL 1.1 (verified 2026-12-14: npm registry licence field and the LICENSE file in the package; Noto Project Authors) — DR-47 |
+| **IBM Plex Sans Arabic** — via the official IBM package `@ibm/plex-sans-arabic` 1.1.0 (weights 400 / 600 / 700, woff2, bundled and served from our origin; rev 5, CR-05) | Font | SIL OFL 1.1 (verified 2026-12-29 at https://github.com/IBM/plex/blob/master/LICENSE.txt and the npm registry licence field; the package contains `LICENSE.txt`) |
+| ~~Noto Sans Arabic, Noto Sans (`@fontsource/*` 5.3.1)~~ | Font until rev 4 | Removed in Phase 04 of CR-05 |
