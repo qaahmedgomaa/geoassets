@@ -1,4 +1,4 @@
-import { readFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { api, login, noCredentials, stamp } from '../helpers';
 
@@ -10,6 +10,21 @@ import { api, login, noCredentials, stamp } from '../helpers';
 const OUT = 'visual-out';
 // One screen that cannot be opened is recorded and the run goes on (no action may wait for the whole test time).
 test.use({ actionTimeout: 15_000, navigationTimeout: 20_000 });
+// CR-05 gate (optional): AXE_PATH=<axe.min.js> also runs axe-core (WCAG 2.0 / 2.1 A + AA rules) on every screen and
+// records every CSP violation event and console error. axe-core is a test tool from a scratch folder, not a project
+// dependency; it is injected with page.evaluate (DevTools protocol), so the app's CSP stays unchanged. Results:
+// visual-out/audit_<lang>_<width>.json.
+const AXE = process.env.AXE_PATH ? readFileSync(process.env.AXE_PATH, 'utf8') : null;
+type Audit = { id: string; axe: { id: string; impact: string | null; nodes: number; targets: string[] }[]; csp: unknown[]; console: string[] };
+const watch = async (p: Page, sink: string[]) => {
+  await p.addInitScript(() => {
+    const w = window as unknown as { __csp: unknown[] };
+    w.__csp = [];
+    document.addEventListener('securitypolicyviolation', (e) =>
+      w.__csp.push({ directive: e.violatedDirective, blocked: e.blockedURI, source: e.sourceFile, line: e.lineNumber, sample: e.sample }));
+  });
+  p.on('console', (m) => { if (m.type() === 'error') sink.push(m.text().slice(0, 300)); });
+};
 const catalog = (lang: string) =>
   JSON.parse(readFileSync(new URL(`../../../web/src/i18n/${lang}.json`, import.meta.url), 'utf8')) as Record<string, string>;
 
@@ -22,11 +37,25 @@ test('@visual capture the app screens under the baseline names', async ({ page, 
   const t = catalog(lang);
   mkdirSync(OUT, { recursive: true });
   const failed: string[] = [];
+  const audits: Audit[] = [];
+  const consoleErrors: string[] = [];
+  const audit = async (p: Page, id: string) => {
+    if (!AXE) return;
+    await p.evaluate(AXE);
+    const axe = await p.evaluate(async () => {
+      const a = (window as unknown as { axe: { run: (c: Document, o: object) => Promise<{ violations: { id: string; impact: string | null; nodes: { target: string[] }[] }[] }> } }).axe;
+      const r = await a.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } });
+      return r.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, targets: v.nodes.slice(0, 5).map((n) => n.target.join(' ')) }));
+    });
+    const csp = await p.evaluate(() => (window as unknown as { __csp?: unknown[] }).__csp ?? []);
+    audits.push({ id, axe, csp, console: consoleErrors.splice(0) });
+  };
   const shot = async (p: Page, id: string, open: () => Promise<void>) => {
     try {
       await open();
       await p.waitForTimeout(400);                                   // fonts, late layout
       await p.screenshot({ path: `${OUT}/${id}_${lang}_${width}.png`, fullPage: true, animations: 'disabled' });
+      await audit(p, id);
     } catch (e) {
       failed.push(`${id}: ${(e as Error).message.split('\n')[0]}`);
     }
@@ -37,10 +66,12 @@ test('@visual capture the app screens under the baseline names', async ({ page, 
   // Logged out first.
   const outCtx = await browser.newContext({ viewport: page.viewportSize() ?? undefined });
   const out = await outCtx.newPage();
+  await watch(out, consoleErrors);
   await out.addInitScript((l) => localStorage.setItem('geoassets.lang', l), lang);
   await shot(out, 'SCR-01-login', () => go(out, '/login'));
   await outCtx.close();
 
+  await watch(page, consoleErrors);
   // Small, readable data set (each run its own; on a fresh CI database it is all there is).
   await page.addInitScript((l) => localStorage.setItem('geoassets.lang', l), lang);
   await login(page);
@@ -138,12 +169,14 @@ test('@visual capture the app screens under the baseline names', async ({ page, 
 
   const vCtx = await browser.newContext({ viewport: page.viewportSize() ?? undefined });
   const v = await vCtx.newPage();
+  await watch(v, consoleErrors);
   await v.addInitScript((l) => localStorage.setItem('geoassets.lang', l), lang);
   await login(v, viewerName, viewerPw);
   await shot(v, 'SCR-09-access-denied', () => go(v, '/users'));
   await vCtx.close();
   expect((await api(page, 'POST', `/api/users/${viewer.body.id}/deactivate`)).status).toBe(200);
 
+  if (AXE) writeFileSync(`${OUT}/audit_${lang}_${width}.json`, JSON.stringify(audits, null, 1));
   await info.attach('not captured', { body: failed.join('\n') || 'none', contentType: 'text/plain' });
   expect(failed).toEqual([]);
 });

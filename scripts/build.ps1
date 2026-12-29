@@ -41,6 +41,8 @@ if ($Package) {
   Get-ChildItem -Path $pkg -Recurse -Filter *.pdb | Remove-Item -Force
   (Get-Content (Join-Path $root 'scripts/release/START-HERE.txt') -Raw).Replace('{VERSION}', $Version) |
     Set-Content -Encoding utf8 (Join-Path $pkg 'START-HERE.txt')
+  # CR-05: licence notices of the ported DGA component CSS (MIT) and the IBM Plex font (OFL-1.1) go with every copy.
+  Copy-Item (Join-Path $root 'THIRD-PARTY-NOTICES.txt') (Join-Path $pkg 'THIRD-PARTY-NOTICES.txt')
   $zip = Join-Path $root "out/$name.zip"
   if (Test-Path $zip) { Remove-Item -Force $zip }
   # .NET ZipFile: much faster than Compress-Archive for the ~35,000 files of the map SDK; keeps the top folder.

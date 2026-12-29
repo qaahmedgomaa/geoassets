@@ -30,6 +30,8 @@ bdi, td, dd, dt, h1, h2, h3, .banner, .err, .hint, label, .card p, li { overflow
 .spacer { flex: 1; min-width: 0; }
 .full { width: 100%; }
 
+/* Desktop-only / phone-only blocks (after .row, so they win over its display) */
+.only-mobile { display: none; }
 @media (max-width: 599px) { .only-desktop { display: none; } .only-mobile { display: block; } }
 
 /* SCR-01 Login: one centred card, max 440 px, under the DGA header */
