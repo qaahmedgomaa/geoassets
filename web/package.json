@@ -15,8 +15,6 @@
   },
   "dependencies": {
     "@arcgis/core": "5.2.13",
-    "@fontsource/noto-sans": "5.3.1",
-    "@fontsource/noto-sans-arabic": "5.3.1",
     "i18next": "27.2.12",
     "react": "19.3.1",
     "react-dom": "19.3.1",

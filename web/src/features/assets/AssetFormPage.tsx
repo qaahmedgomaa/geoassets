@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { ApiError } from '../../api/client';
 import { useApiQuery } from '../../api/useApiQuery';
 import { useUnsavedChanges } from '../../app/unsaved';
+import { Breadcrumbs } from '../../components/Breadcrumbs';
 import { Banner } from '../../components/Banner';
 import { Button } from '../../components/Button';
 import { Dialog } from '../../components/Dialog';
@@ -81,6 +82,7 @@ function Loader({ id }: { id: number | null }) {
   if (id === null && cats.state.data.length === 0) {
     return (
       <>
+        <Breadcrumbs items={[{ label: t('assets'), to: back }, { label: t('addTitle') }]} />
         <h1>{t('addTitle')}</h1>
         <div className="card">
           <p>{t('MSG-27')}</p>
@@ -228,6 +230,13 @@ function AssetForm({ asset, categories, back, onRestart }: {
 
   return (
     <>
+      <Breadcrumbs
+        items={
+          asset
+            ? [{ label: t('assets'), to: back }, { label: asset.name, to: `/assets/${asset.id}` }, { label: t('editTitle') }]
+            : [{ label: t('assets'), to: back }, { label: t('addTitle') }]
+        }
+      />
       <h1>{t(asset ? 'editTitle' : 'addTitle')}</h1>
       {banner && <Banner kind="error">{t(banner)}</Banner>}
       <form onSubmit={submit} noValidate aria-busy={busy || undefined}>
@@ -274,6 +283,7 @@ function AssetForm({ asset, categories, back, onRestart }: {
                 </div>
               </>
             )}
+            <div className="file-upload">
             <div className="row file-row">
               <input ref={fileInput} type="file" id="f-img" className="file-input" accept="image/jpeg,image/png"
                 aria-describedby={errors.image ? 'f-img-hint f-img-err' : 'f-img-hint'} aria-invalid={errors.image ? true : undefined}
@@ -285,6 +295,7 @@ function AssetForm({ asset, categories, back, onRestart }: {
             <p className="hint" id="f-img-hint">
               {t('imgHint')}
             </p>
+            </div>
             <FieldError id="f-img-err" error={errors.image} />
           </div>
         </div>

@@ -1,0 +1,39 @@
+/* C-01 Button, C-02 IconButton — ported from @platformscode/core 0.0.52 dga-button.css (MIT, THIRD-PARTY-NOTICES):
+   .dga-btn, --primary-brand, --secondary-outline, --des-primary, --subtle, --transparent; text-md-medium 16/24.
+   Our class names kept (.btn, .primary, .danger, .link, .icon). Deviations (design-system 3.0, 4.2):
+   - height 44 px (our DR-30 / BUG-03), DGA lg = 40 px;
+   - secondary-outline border = neutral 500 (3:1 rule, dga-reference 4), DGA = neutral 200;
+   - focus: our 3 px ring + 2 px offset (DGA 2 px #161616); DGA's `outline: none` is not ported. */
+.btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--size-touch); padding: 0 var(--space-4); border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-control); background: transparent; color: var(--color-text);
+  font-weight: var(--font-weight-medium); font-size: var(--font-size-md); line-height: 1.5;
+  cursor: pointer; text-decoration: none; box-sizing: border-box;
+  transition: background-color var(--motion-fast), color var(--motion-fast);
+}
+.btn:hover { background: var(--dga-neutral-100); }
+.btn:active { background: var(--dga-neutral-200); }
+.btn.primary { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+.btn.primary:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
+.btn.primary:active { background: var(--dga-primary-800); border-color: var(--dga-primary-800); }
+.btn.danger { background: var(--color-danger-fill); border-color: var(--color-danger-fill); color: var(--color-on-primary); }
+.btn.danger:hover { background: var(--dga-error-700); border-color: var(--dga-error-700); }
+.btn.danger:active { background: var(--dga-error-800); border-color: var(--dga-error-800); }
+/* transparent / link: DGA link hover #54C08A is 2.1:1 on white -> hover uses primary 700 (6.6:1) */
+.btn.link { border-color: transparent; background: none; color: var(--color-primary); text-decoration: underline; padding: 0 var(--space-1); }
+.btn.link:hover { background: none; color: var(--color-primary-hover); }
+/* subtle (icon buttons, close): no border, neutral hover */
+.btn.icon { min-width: var(--size-touch); padding: 0; border-color: transparent; font-size: 20px; }
+.btn.icon:hover { background: var(--dga-neutral-100); }
+.btn:disabled, .btn[aria-disabled='true'] {
+  background: var(--dga-neutral-200); border-color: var(--dga-neutral-200); color: var(--dga-neutral-600); cursor: not-allowed;
+}
+.btn.link:disabled, .btn.icon:disabled { background: transparent; border-color: transparent; }
+.btn[aria-busy='true'] { cursor: progress; }
+.btn[aria-busy='true']::before {
+  content: ''; width: 16px; height: 16px; border: 2px solid currentColor; border-inline-end-color: transparent;
+  border-radius: 50%; animation: spin .8s linear infinite;
+}
+.btn:focus-visible { outline: var(--size-focus-ring) solid var(--color-focus); outline-offset: 2px; }
+@keyframes spin { to { transform: rotate(360deg); } }

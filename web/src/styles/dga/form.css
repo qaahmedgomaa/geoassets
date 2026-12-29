@@ -1,0 +1,96 @@
+/* Form controls — ported from @platformscode/core 0.0.52 (MIT): core.css .dga-label / .input / .dga-helper-text,
+   dga-dropdown.css (.dropdown__btn), dga-date-field.css, dga-checkbox.css, dga-switch.css, dga-file-upload.css.
+   Our native controls and class names are kept (no behaviour change). Deviations (design-system 3.0, 4.2):
+   - height 44 px (DGA 40), border neutral 500 (DGA neutral 400 = 2.51:1, fails WCAG 1.4.11);
+   - DGA focus underline kept as an inset 2 px line, plus our visible focus ring. */
+label, .label {
+  display: block; margin: var(--space-4) 0 var(--space-2); color: var(--color-text);
+  font-size: var(--font-size-md); line-height: 24px; font-weight: var(--font-weight-medium);
+}
+.req { color: var(--color-danger); }
+input[type='text'], input[type='password'], input[type='search'], select, textarea {
+  width: 100%; min-width: 0; max-width: 100%; min-height: var(--size-touch); padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-control); border-radius: var(--radius-sm);
+  background: var(--color-surface); color: var(--color-text); font-size: var(--font-size-md); line-height: 24px;
+  transition: box-shadow var(--motion-base) ease-in-out, border-color var(--motion-fast);
+}
+input::placeholder, textarea::placeholder { color: var(--dga-neutral-600); }
+input:hover, select:hover, textarea:hover { border-color: var(--color-border-hover); }
+input:focus, select:focus, textarea:focus { box-shadow: inset 0 -2px 0 var(--dga-neutral-950); }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: var(--size-focus-ring) solid var(--color-focus); outline-offset: 2px; }
+input:disabled, select:disabled, textarea:disabled {
+  background: var(--color-surface-muted); border-color: var(--dga-neutral-300); color: var(--dga-neutral-600); cursor: not-allowed;
+}
+input.invalid, select.invalid, textarea.invalid { border-color: var(--color-danger); }
+input.invalid:focus, select.invalid:focus, textarea.invalid:focus { box-shadow: inset 0 -2px 0 var(--color-danger); }
+/* C-08 Select = DGA dropdown look: padding 0 16, chevron 20 px (inline SVG data URI: same document, CSP img-src data:) */
+select {
+  appearance: none; height: var(--size-touch); padding-block: 0; padding-inline: var(--space-4) 44px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='%23161616' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-size: 20px 20px; background-position: right 12px center;
+}
+html[dir='rtl'] select { background-position: left 12px center; }
+textarea { min-height: calc(var(--size-touch) * 3); resize: vertical; }
+/* helper text and C-23 FieldError = .dga-helper-text (14/20; error #B42318) */
+.hint { color: var(--color-text-secondary); font-size: var(--font-size-sm); line-height: 20px; }
+.err { display: flex; gap: var(--space-2); align-items: flex-start; color: var(--color-danger); font-size: var(--font-size-sm); line-height: 20px; margin-top: var(--space-2); }
+.err::before { content: '⚠'; flex-shrink: 0; }
+.counter { margin-top: var(--space-1); text-align: end; }
+
+/* C-06 PasswordField */
+.pw { position: relative; }
+.pw input { padding-inline-end: 52px; }
+.pw-toggle {
+  position: absolute; top: 0; inset-inline-end: 0; width: 48px; height: var(--size-touch);
+  display: flex; align-items: center; justify-content: center; border: none; background: none;
+  color: var(--color-text-secondary); cursor: pointer; border-radius: var(--radius-sm);
+}
+.pw-toggle:hover { background: var(--dga-neutral-100); }
+.pw-toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+
+/* C-07 DateField (DC-02) = DGA date-field look: input + calendar button inside the field */
+.datefield { position: relative; display: flex; align-items: stretch; }
+.datefield input[type='text'] { padding-inline-end: 48px; cursor: pointer; }
+.datefield .date-native { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; border: 0; padding: 0; }
+.datefield .date-btn {
+  position: absolute; inset-inline-end: 2px; top: 2px; bottom: 2px; min-width: 40px; border: 0; border-radius: var(--radius-sm);
+  background: transparent; color: var(--color-text); cursor: pointer; font-size: 20px;
+}
+.datefield .date-btn:hover { background: var(--dga-neutral-100); }
+.datefield .date-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.datefield input:disabled ~ .date-btn { cursor: not-allowed; opacity: .5; }
+
+/* C-10 ReadOnlyField = DGA .input--readonly: border neutral 300, white */
+.ro {
+  min-height: var(--size-touch); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm);
+  border: 1px solid var(--dga-neutral-300); background: var(--color-surface-muted); overflow-wrap: anywhere;
+}
+
+/* Checkbox — dga-checkbox.css: 24 px box, border neutral 500, checked fill neutral 950, radius 2 */
+.checkbox { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--size-touch); cursor: pointer; margin: 0; font-weight: var(--font-weight-regular); }
+.checkbox input { appearance: none; width: 24px; height: 24px; min-width: 24px; margin: 0; border: 1px solid var(--color-border-control); border-radius: var(--radius-xs); background: var(--color-surface); display: grid; place-items: center; cursor: pointer; }
+.checkbox input:checked { background: var(--dga-neutral-950); border-color: var(--dga-neutral-950); }
+.checkbox input:checked::after { content: ''; width: 6px; height: 12px; border: solid #FFFFFF; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+.checkbox input:focus-visible { outline: var(--size-focus-ring) solid var(--color-focus); outline-offset: 2px; }
+.checkbox input:disabled { border-color: var(--dga-neutral-300); background: var(--dga-neutral-100); }
+
+/* Switch — dga-switch.css: 48 x 24 track, 16 px knob; on = primary 600, off = outline neutral 950 */
+.switch { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--size-touch); cursor: pointer; margin: 0; font-weight: var(--font-weight-regular); }
+.switch input { appearance: none; position: relative; width: 48px; min-width: 48px; height: 24px; margin: 0; border-radius: 34px; background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--dga-neutral-950); cursor: pointer; transition: background-color .2s; }
+.switch input::before { content: ''; position: absolute; top: 4px; inset-inline-start: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--dga-neutral-950); transition: inset-inline-start .2s, background-color .2s; }
+.switch input:checked { background: var(--color-primary); box-shadow: none; }
+.switch input:checked::before { inset-inline-start: 28px; background: #FFFFFF; }
+.switch input:hover { outline: 4px solid var(--dga-neutral-200); }
+.switch input:focus-visible { outline: var(--size-focus-ring) solid var(--color-focus); outline-offset: 2px; }
+
+/* C-11 ImageField = DGA file-upload drop-area look (no drag and drop: behaviour unchanged, the button chooses a file).
+   Dashed frame from dga-file-upload.css (inline SVG data URI). The native input stays in the tab order (hidden). */
+.file-upload {
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-3); padding: var(--space-5);
+  border-radius: var(--radius-sm); background-color: var(--dga-neutral-100); text-align: center;
+  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='4' ry='4' stroke='%236C727EFF' stroke-width='2' stroke-dasharray='12%2c6.5' stroke-dashoffset='5' stroke-linecap='square'/%3e%3c/svg%3e");
+}
+.file-input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); border: 0; }
+.file-btn { margin: 0; font-weight: var(--font-weight-medium); display: inline-flex; align-items: center; }
+.file-input:focus-visible + .file-btn { outline: var(--size-focus-ring) solid var(--color-focus); outline-offset: 2px; }
+.file-input:disabled + .file-btn { opacity: .5; cursor: not-allowed; }

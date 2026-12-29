@@ -2,6 +2,7 @@ import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 're
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
 import { useApiQuery } from '../../api/useApiQuery';
+import { Breadcrumbs } from '../../components/Breadcrumbs';
 import { Button } from '../../components/Button';
 import { EmptyState } from '../../components/EmptyState';
 import { ErrorState } from '../../components/ErrorState';
@@ -102,6 +103,7 @@ export function AssetMapPage({ canAdd }: { canAdd: boolean }) {
   const total = data.state.status === 'success' ? data.state.data.total : null;
   return (
     <>
+      <Breadcrumbs items={[{ label: t('assets') }]} />
       <div className="row title-row">
         <h1 className="spacer">{t('assets')}</h1>
         <SegmentedControl

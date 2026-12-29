@@ -24,9 +24,10 @@ test('BUG-10: the app name is equivalent in Arabic and English', async () => {
   fakeServer({ 'GET /api/auth/me': () => [200, session('ADMIN')] });
   await setLang('en');
   render(<App />);
-  expect(await screen.findByText('GeoAssets — Geographic Asset Management')).toBeTruthy();
+  // CR-05 (DGA layout): the name is shown twice, in the header and in the footer — both must follow the language.
+  expect(await screen.findAllByText('GeoAssets — Geographic Asset Management')).toHaveLength(2);
   await act(async () => {
     await setLang('ar');
   });
-  expect(screen.getByText('GeoAssets — إدارة الأصول الجغرافية')).toBeTruthy();
+  expect(screen.getAllByText('GeoAssets — إدارة الأصول الجغرافية')).toHaveLength(2);
 });

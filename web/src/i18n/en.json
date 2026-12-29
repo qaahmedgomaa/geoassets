@@ -150,5 +150,7 @@
   "photoOf": "Photo of {name}",
   "pageTitle": "{page} — GeoAssets",
   "setHere": "Set location here",
-  "mapKeys": "With the keyboard: move the map with the arrow keys, zoom with + and −, then press Enter or “Set location here”."
+  "mapKeys": "With the keyboard: move the map with the arrow keys, zoom with + and −, then press Enter or “Set location here”.",
+  "home": "Home",
+  "breadcrumb": "Breadcrumb"
 }

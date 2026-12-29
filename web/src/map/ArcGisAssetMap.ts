@@ -32,19 +32,20 @@ const pinSymbol = () =>
     style: 'path',
     path: PIN_PATH,
     size: PIN_SIZE,
-    color: '#C62828',
+    color: '#B42318',                                    // DGA error 700 (CR-05)
     outline: { color: '#FFFFFF', width: 1.5 },
     yoffset: PIN_SIZE / 2,
   });
 // C-34 MapMarker (design-system 2.3, REQ-MAP-03): status by colour AND shape, white outline (DR-46);
-// good ● circle, needs maintenance ▲ triangle, out of service ■ square.
+// good ● circle, needs maintenance ▲ triangle, out of service ■ square. CR-05: DGA success 700 / warning 600 / error 700
+// (design-system 3.0 2.3; white outline 1.5 px).
 const STATUS_SYMBOLS: Record<string, { color: string; style: 'circle' | 'triangle' | 'square'; size: number }> = {
-  GOOD: { color: '#2E7D32', style: 'circle', size: 14 },
-  NEEDS_MAINTENANCE: { color: '#B26A00', style: 'triangle', size: 16 },
-  OUT_OF_SERVICE: { color: '#C62828', style: 'square', size: 13 },
+  GOOD: { color: '#067647', style: 'circle', size: 14 },
+  NEEDS_MAINTENANCE: { color: '#DC6803', style: 'triangle', size: 16 },
+  OUT_OF_SERVICE: { color: '#B42318', style: 'square', size: 13 },
 };
 const OUTLINE = { color: '#FFFFFF', width: 1.5 };
-const CLUSTER_COLOR = '#1F5F8B';                         // color-primary; the count is white on it (6.84:1)
+const CLUSTER_COLOR = '#1B8354';                         // color-primary (DGA primary 600); the count is white on it (4.75:1)
 const markerRenderer = () =>
   new UniqueValueRenderer({
     field: 's',

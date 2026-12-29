@@ -1,0 +1,8 @@
+/* IBM Plex Sans Arabic, self-hosted (D-117, ADR-07 rev 5). Files copied unchanged from the official IBM package
+   @ibm/plex-sans-arabic 1.1.0 (fonts/complete/woff2), licence OFL-1.1 in fonts/IBM-Plex-LICENSE.txt.
+   The npm package itself is not a dependency (its post-install step runs IBM telemetry in CI). Latin letters, digits
+   and punctuation are in the Arabic files (dga-reference.md section 5). Same-origin files only (CSP font-src 'self'). */
+@font-face { font-family: 'IBM Plex Sans Arabic'; font-style: normal; font-weight: 400; font-display: swap; src: url('./fonts/IBMPlexSansArabic-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans Arabic'; font-style: normal; font-weight: 500; font-display: swap; src: url('./fonts/IBMPlexSansArabic-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans Arabic'; font-style: normal; font-weight: 600; font-display: swap; src: url('./fonts/IBMPlexSansArabic-SemiBold.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans Arabic'; font-style: normal; font-weight: 700; font-display: swap; src: url('./fonts/IBMPlexSansArabic-Bold.woff2') format('woff2'); }

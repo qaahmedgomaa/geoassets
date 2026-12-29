@@ -1,0 +1,5 @@
+/* App footer = DGA footer (light) — ported from @platformscode/core 0.0.52 footer.css (MIT): .footer neutral 100,
+   padding-inline 32, .footer-content max 1280, padding-block 24. Content: the app name only. Not ported: government
+   logos, registration number, social icons, nav-link columns (D-114; no new content or links). */
+.footer { background: var(--dga-neutral-100); border-top: 1px solid var(--dga-neutral-200); padding: var(--space-5) var(--size-margin); color: var(--color-text-secondary); font-size: var(--font-size-sm); line-height: 20px; }
+.footer-content { max-width: var(--size-container); margin-inline: auto; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); justify-content: space-between; }

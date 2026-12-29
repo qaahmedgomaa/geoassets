@@ -13,5 +13,5 @@
   font-size: var(--font-size-sm, 14px); font-weight: var(--font-weight-bold, 700);
 }
 .map-buttons button:focus-visible {
-  outline: var(--size-focus-ring, 3px) solid var(--color-focus, #1F5F8B); outline-offset: 2px; box-shadow: 0 0 0 2px #FFFFFF;
+  outline: var(--size-focus-ring, 3px) solid var(--color-focus, #161616); outline-offset: 2px; box-shadow: 0 0 0 2px #FFFFFF;
 }

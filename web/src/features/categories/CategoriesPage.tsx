@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useApiQuery } from '../../api/useApiQuery';
+import { Breadcrumbs } from '../../components/Breadcrumbs';
 import { Button } from '../../components/Button';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { ErrorState } from '../../components/ErrorState';
@@ -49,6 +50,7 @@ export function CategoriesPage({ canManage }: { canManage: boolean }) {
 
   return (
     <>
+      <Breadcrumbs items={[{ label: t('catsTitle') }]} />
       <div className="row title-row">
         <h1 className="spacer">{t('catsTitle')}</h1>
         {canManage && (

@@ -17,7 +17,9 @@ export function DashboardPage() {
 
   return (
     <>
-      <h1>{t('mDash')}</h1>
+      <div className="row title-row">
+        <h1 className="spacer">{t('mDash')}</h1>
+      </div>
       {state.status === 'loading' && <LoadingState />}
       {state.status === 'error' && <ErrorState onRetry={reload} />}
       {state.status === 'success' && (

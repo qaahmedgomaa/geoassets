@@ -1,0 +1,19 @@
+/* GeoAssets DGA style sheet (CR-05, design-system 3.0). Our own static CSS, ported from the component CSS of
+   @platformscode/core 0.0.52 (MIT, THIRD-PARTY-NOTICES); no reset, no `:focus { outline: 0 }`, no @import of external
+   files, no external url(). Vite bundles these files into one same-origin CSS file (CSP style-src 'self'). */
+@import './fonts.css';
+@import './tokens.css';
+@import './layout.css';
+@import './button.css';
+@import './form.css';
+@import './table.css';
+@import './tag.css';
+@import './card.css';
+@import './header.css';
+@import './drawer.css';
+@import './breadcrumbs.css';
+@import './tabs.css';
+@import './alert.css';
+@import './modal.css';
+@import './loading.css';
+@import './footer.css';

@@ -2,6 +2,7 @@ import { useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ApiError } from '../../api/client';
 import { Banner } from '../../components/Banner';
+import { Footer } from '../../components/Footer';
 import { Button } from '../../components/Button';
 import type { FieldErrorValue } from '../../components/FieldError';
 import { LanguageSwitch } from '../../components/LanguageSwitch';
@@ -73,13 +74,21 @@ export function LoginPage({ sessionEnded }: { sessionEnded: boolean }) {
   };
 
   return (
+    <>
+    <header className="topbar">
+      <span className="brand">
+        <span className="brand-mark" aria-hidden="true">
+          G
+        </span>
+        <span>{t('app')}</span>
+      </span>
+    </header>
     <main className="login-wrap" id="main" tabIndex={-1}>
       <div className="card">
-        <div className="row">
+        <div className="row title-row">
           <h1 className="spacer">{t('loginTitle')}</h1>
           <LanguageSwitch />
         </div>
-        <p className="hint">{t('app')}</p>
         {banner && <Banner kind={banner === 'MSG-05' ? 'info' : 'error'}>{t(banner)}</Banner>}
         <form onSubmit={submit} noValidate>
           <TextField
@@ -116,5 +125,7 @@ export function LoginPage({ sessionEnded }: { sessionEnded: boolean }) {
         </form>
       </div>
     </main>
+    <Footer />
+    </>
   );
 }

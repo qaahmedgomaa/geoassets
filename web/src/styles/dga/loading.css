@@ -1,0 +1,14 @@
+/* C-26 LoadingState = DGA loading (brand) + skeleton — ported from @platformscode/core 0.0.52 (MIT):
+   dga-loading.css (circle, 2 px neutral 100 ring, top primary 600, 36 px) and dga-skeleton style.css (lines radius 8,
+   neutral gradients at 20 %, pulse). Reduced motion: no animation (DR-31, tokens.css). */
+.loading { display: flex; align-items: center; gap: var(--space-3); color: var(--color-text-secondary); margin: var(--space-4) 0; }
+.spinner { width: 36px; height: 36px; flex-shrink: 0; border: 2px solid var(--dga-neutral-100); border-top-color: var(--color-primary); border-radius: 50%; animation: spin .5s linear infinite; }
+.spinner.tiny { width: 20px; height: 20px; }
+.skeleton { display: grid; gap: var(--space-3); }
+.skeleton-line {
+  height: 22px; border-radius: var(--radius-lg); animation: pulse 2s cubic-bezier(.4, 0, .6, 1) infinite;
+  background: linear-gradient(90deg, rgba(229, 231, 235, .6) 0%, rgba(210, 214, 219, .6) 50%, rgba(157, 164, 174, .4) 100%);
+}
+.skeleton-line.short { width: 40%; }
+.skeleton-line.sm { height: 14px; }
+@keyframes pulse { 50% { opacity: .5; } }

@@ -1,0 +1,30 @@
+/* C-14 Card, C-15 StatCard (KPI), C-16 BarRow, C-27 EmptyState — ported from @platformscode/core 0.0.52 (MIT):
+   dga-card.css (.card padding 16, radius 16, white, .card--stroke 1 px neutral 300) and dga-metric.css
+   (.dga-metric radius 16, shadow md; head 16 px, label neutral 700; value display, neutral 800). Not ported: chart,
+   trend arrows, card checkbox / image (no such data or behaviour in GeoAssets). */
+.card {
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl);
+  padding: var(--space-5); margin-bottom: var(--space-5); min-width: 0;
+}
+.card h2 { font-size: var(--font-size-xl); line-height: 30px; }
+.metric {
+  display: flex; flex-direction: column; gap: var(--space-5); background: var(--color-surface);
+  border-radius: var(--radius-xl); box-shadow: var(--elevation-1); border: 1px solid var(--dga-neutral-200);
+  padding: var(--space-4) var(--space-4) var(--space-5); margin-bottom: var(--space-5); min-width: 0;
+}
+.metric-head { display: flex; align-items: center; gap: var(--space-2); color: var(--color-text-secondary); font-size: var(--font-size-md); font-weight: var(--font-weight-medium); }
+.metric-icon { /* DGA featured icon: 40 px, primary 50 fill, primary 700 glyph (decoration) */
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-full);
+  background: var(--dga-primary-50); color: var(--dga-primary-700); font-size: 20px;
+}
+.big { font-size: var(--font-size-display-md); line-height: 44px; letter-spacing: -0.02em; font-weight: var(--font-weight-bold); color: var(--dga-neutral-800); }
+.bar-row {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(3ch, auto) minmax(0, 2fr);
+  gap: var(--space-3); align-items: center; margin: var(--space-3) 0;
+}
+.bar-row > span { min-width: 0; }
+.bar-row > b { text-align: end; font-weight: var(--font-weight-semibold); }
+.bar { height: 8px; background: var(--dga-primary-100); border-radius: var(--radius-full); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--color-primary); border-radius: var(--radius-full); }
+.empty { text-align: center; padding: var(--space-6) var(--space-5); }
+.empty p { color: var(--color-text-secondary); margin: 0 0 var(--space-4); }

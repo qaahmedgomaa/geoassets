@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { useApiQuery } from '../../api/useApiQuery';
+import { Breadcrumbs } from '../../components/Breadcrumbs';
 import { Button } from '../../components/Button';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { ErrorState } from '../../components/ErrorState';
@@ -66,6 +67,7 @@ function View({ asset: a, isAdmin, back }: { asset: AssetDetails; isAdmin: boole
 
   return (
     <>
+      <Breadcrumbs items={[{ label: t('assets'), to: back }, { label: a.name }]} />
       <Link to={back} className="back">
         <span aria-hidden="true">{arrow}</span> {t('back')}
       </Link>

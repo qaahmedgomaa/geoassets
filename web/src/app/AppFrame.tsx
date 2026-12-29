@@ -5,6 +5,7 @@ import type { MessageKey } from '../i18n';
 import { Button } from '../components/Button';
 import { IconButton } from '../components/IconButton';
 import { LanguageSwitch } from '../components/LanguageSwitch';
+import { Footer } from '../components/Footer';
 import { SkipLink } from '../components/SkipLink';
 import type { SessionUser } from './session';
 
@@ -30,7 +31,8 @@ export interface AppFrameProps {
   children: ReactNode;
 }
 
-// C-30 TopBar + C-31 SideNav / Drawer + C-25 SkipLink. Below 1024 px the menu is a drawer from the start side.
+// C-30 TopBar (DGA header) + C-31 SideNav / Drawer (DGA side panel) + C-25 SkipLink + C-39 Footer (CR-05).
+// Below 1024 px the menu is a drawer from the start side.
 export function AppFrame({ user, onLogout, children }: AppFrameProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -66,10 +68,16 @@ export function AppFrame({ user, onLogout, children }: AppFrameProps) {
           aria-controls="main-menu"
           onClick={() => setOpen(true)}
         />
-        <span className="brand">{t('app')}</span>
+        <span className="brand">
+          <span className="brand-mark" aria-hidden="true">
+            G
+          </span>
+          <span>{t('app')}</span>
+        </span>
         {user && (
           <span className="who">
-            <bdi>{user.fullName}</bdi> · {t(isAdmin ? 'rAdmin' : 'rViewer')}
+            <bdi>{user.fullName}</bdi>
+            <span>{t(isAdmin ? 'rAdmin' : 'rViewer')}</span>
           </span>
         )}
         <LanguageSwitch className="lang-top" />
@@ -104,9 +112,12 @@ export function AppFrame({ user, onLogout, children }: AppFrameProps) {
             )}
           </div>
         </nav>
-        <main className="content" id="main" tabIndex={-1}>
-          {children}
-        </main>
+        <div className="main-col">
+          <main className="content" id="main" tabIndex={-1}>
+            {children}
+          </main>
+          <Footer />
+        </div>
       </div>
     </>
   );

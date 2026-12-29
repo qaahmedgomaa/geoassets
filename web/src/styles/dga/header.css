@@ -1,0 +1,30 @@
+/* C-30 TopBar = DGA header — ported from @platformscode/core 0.0.52 dga-nav-header-sub-menu.css (MIT): .header
+   (72 px, white, sticky, .header--divider 1 px neutral 300), .header-nav--full (padding-inline 32), branding at the
+   start, actions at the end. Not ported: government logos, sub-menus, search (D-114: no government banner, number or
+   logo; no new features). The page links stay in the side navigation (one menu, NFR-09). */
+.topbar {
+  position: sticky; top: 0; z-index: var(--z-topbar); display: flex; align-items: center; gap: var(--space-3);
+  min-height: var(--size-header); padding: 0 var(--size-margin); background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+.topbar .brand {
+  display: flex; align-items: center; gap: var(--space-3); flex: 1; min-width: 0;
+  font-size: var(--font-size-lg); line-height: 28px; font-weight: var(--font-weight-bold); color: var(--color-text);
+}
+.topbar .brand-mark { /* our app mark: a primary square with the letter G (not a government logo) */
+  display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-lg);
+  background: var(--color-primary); color: var(--color-on-primary); font-size: 20px; font-weight: var(--font-weight-bold);
+}
+.topbar .who { display: flex; flex-direction: column; align-items: flex-end; color: var(--color-text-secondary); font-size: var(--font-size-sm); line-height: 20px; }
+.topbar .who bdi { color: var(--color-text); font-weight: var(--font-weight-medium); }
+.topbar .lang-top { border-color: transparent; }
+.btn.menu-btn { display: none; } /* DR-38: menu button only below 1024 px */
+@media (max-width: 1023px) {
+  .btn.menu-btn { display: inline-flex; }
+  .topbar .who, .topbar .lang-top, .topbar .logout-top { display: none; }
+}
+@media (max-width: 599px) {
+  .topbar { min-height: 64px; gap: var(--space-2); }
+  .topbar .brand { font-size: var(--font-size-md); line-height: 24px; }
+  .topbar .brand-mark { width: 32px; height: 32px; font-size: 16px; }
+}

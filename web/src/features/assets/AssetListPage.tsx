@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { useApiQuery } from '../../api/useApiQuery';
+import { Breadcrumbs } from '../../components/Breadcrumbs';
 import { Button } from '../../components/Button';
 import { EmptyState } from '../../components/EmptyState';
 import { ErrorState } from '../../components/ErrorState';
@@ -43,6 +44,7 @@ export function AssetListPage({ canAdd }: { canAdd: boolean }) {
 
   return (
     <>
+      <Breadcrumbs items={[{ label: t('assets') }]} />
       <div className="row title-row">
         <h1 className="spacer">{t('assets')}</h1>
         <SegmentedControl

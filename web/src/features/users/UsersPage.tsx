@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ApiError } from '../../api/client';
 import { useApiQuery } from '../../api/useApiQuery';
+import { Breadcrumbs } from '../../components/Breadcrumbs';
 import { Banner } from '../../components/Banner';
 import { Button } from '../../components/Button';
 import { ErrorState } from '../../components/ErrorState';
@@ -68,6 +69,7 @@ export function UsersPage({ ownId }: { ownId: number }) {
 
   return (
     <>
+      <Breadcrumbs items={[{ label: t('usersTitle') }]} />
       <div className="row title-row">
         <h1 className="spacer">{t('usersTitle')}</h1>
         <Button variant="primary" onClick={() => setOpen({ kind: 'form', user: null })}>
