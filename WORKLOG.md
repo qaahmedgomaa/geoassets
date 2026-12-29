@@ -3,8 +3,8 @@
 ## Resume point (kept current — updated at the end of every task)
 | Item | Value |
 |---|---|
-| Updated | 2026-12-29 20:15 — CR-05 recorded; blocked on official DGA sources |
-| Current task | CR-05 step 1 (Phase 02 DGA look) — **blocked**: official DGA facts not verified (#84) |
+| Updated | 2026-12-29 20:28 — DGA facts saved; waiting for the rest + font approval |
+| Current task | CR-05 step 1 — waiting: rest of the DGA facts (layout, icons, Figma, code package, terms of use) and approval of `@ibm/plex-sans-arabic` |
 | Next step | User gives access / the official facts (design.dga.gov.sa foundations, Figma library, terms of use, official package) → design-system 2.0 tokens + components, prototype, gallery, before / after page → stop for visual review |
 | Plan order to Checkpoint 1 | T-00 ✔ → T-01 ✔ → T-20 ✔ → T-02 ✔ → T-03 ✔ → T-04 ✔ → T-05 ✔ → T-06 ✔ → T-07 ✔ → T-11 ✔ → T-13 ✔ (all In Review) → C1 report ✔ |
 | Tool notes | `dotnet` is in `C:\Program Files\dotnet` (add to PATH in Git Bash); board fields set with `gh project item-edit` (Status "In Progress" / "In Review"; Done only after the user's review); **the user's app runs from `src/GeoAssets.Api/bin/Debug` on port 5000 — build / test with `--artifacts-path <scratchpad>/artifacts` and run my app on port 5055, never stop the user's process** |
@@ -152,3 +152,4 @@ Total active time on 2026-12-10: about 5h 15m (plus waiting for Business Owner r
 | 2026-12-17 14:07 | 06 Release — final report 0.3 | User's own sections 8–9 (Arabic) inserted unchanged in `final-report.md`; formatting only (bold headings, bullet / numbered lists, RTL block); word-for-word check against the user's text: 368 / 368 identical | ≈ 5 min | — |
 | 2026-12-29 20:10 | **RESUME** (user) — CR-05 | Usage weekly 8 % / session 7 % (user). BO Change Request after v1.0.0: DGA Platforms Code look | — | — |
 | 2026-12-29 20:10–20:15 | 02 Design — CR-05 record + impact | CR-05 #84 (type:cr), impact analysis, requirements 1.6 (12.2), D-113 / D-114; F-01 … F-10 re-opened. **Blocked:** official DGA sources unreadable by the AI (design.dga.gov.sa TLS error, dga.gov.sa / oss.dga.gov.sa 403 to the fetch tool; direct read from the PC blocked by the permission check); web search shows only community packages → all DGA values UNVERIFIED, no design work started | ≈ 5 min | Official sources needed from the user |
+| 2026-12-29 ≈20:35–20:28 | 02 Design — CR-05 DGA facts | User sent the official DGA facts (read by the user, design.dga.gov.sa v4.0): colours, typography, spacing, radius, shadows, breakpoints — **message cut off** at "container max 1280,". Saved in `dga-reference.md` with source; contrast check of the palette (warning / success text need 700; control borders need neutral 500; gold decorative only); IBM Plex OFL-1.1 verified at github.com/IBM/plex; official `@ibm/plex-sans-arabic` 1.1.0 found. Stopped: missing facts + new font dependency needs the user's approval (rule 5) | ≈ -7 min | — |
