@@ -1,70 +1,41 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مكوّنات DGA المستخدمة — GeoAssets</title><link rel="stylesheet" href="css/index.css"><script src="proto.js" defer></script></head>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>مكوّنات DGA المستخدمة — GeoAssets</title><link rel="stylesheet" href="css/index.css"><script src="proto.js" defer></script></head>
 <body><a class="skip" href="#main">تخطي إلى المحتوى</a>
-<header class="topbar">
-  <button type="button" class="btn icon menu-btn" aria-label="القائمة" title="القائمة" aria-expanded="false" aria-controls="main-menu"><span aria-hidden="true">☰</span></button>
-  <span class="brand"><span class="brand-mark" aria-hidden="true">G</span><span>GeoAssets — إدارة الأصول الجغرافية</span></span>
-  <span class="who"><bdi>سارة العتيبي</bdi><span>مدير النظام</span></span>
-  <a class="btn lang-top" href="components.en.html" lang="en">English</a>
-  <a class="btn logout-top" href="login.ar.html">تسجيل الخروج</a>
-</header>
-<div class="layout">
-  <div class="backdrop" aria-hidden="true"></div>
-  <nav id="main-menu" class="side" aria-label="القائمة">
-    <div class="drawer-close"><button type="button" class="btn icon" aria-label="إغلاق القائمة" title="إغلاق القائمة"><span aria-hidden="true">✕</span></button></div>
-    <a href="dashboard.ar.html">لوحة المؤشرات</a><a href="assets.ar.html">قائمة الأصول</a><a href="assets.ar.html">الخريطة</a><a href="#">إضافة أصل</a><a href="#">التصنيفات</a><a href="#">المستخدمون</a>
-    <div class="drawer-extra"><div class="hint"><bdi>سارة العتيبي</bdi></div>
-      <a class="side-action" href="components.en.html" lang="en">English</a>
-      <a class="side-action" href="login.ar.html">تسجيل الخروج</a></div>
-  </nav>
-  <div class="main-col">
-    <main class="content" id="main" tabindex="-1">
-      <nav class="breadcrumbs" aria-label="مسار التنقل"><ol><li><a href="dashboard.ar.html">الرئيسية</a></li><li aria-current="page">مكوّنات DGA المستخدمة</li></ol></nav>
-      <div class="row title-row"><h1 class="spacer">مكوّنات DGA المستخدمة</h1></div>
-      <div class="sheet">
-      <section><h2>Button — dga-button.css</h2>
-        <div class="demo"><button type="button" class="btn primary">حفظ</button><button type="button" class="btn">إلغاء</button>
-        <button type="button" class="btn danger">حذف</button><button type="button" class="btn link">مسح عوامل التصفية</button>
-        <button type="button" class="btn icon" aria-label="القائمة" title="القائمة"><span aria-hidden="true">☰</span></button>
-        <button type="button" class="btn primary" disabled>حفظ</button><button type="button" class="btn primary" aria-busy="true" disabled>حفظ</button></div></section>
-      <section><h2>Inputs — core.css .input, dga-dropdown, dga-date-field, dga-checkbox, dga-switch, dga-file-upload</h2>
-        <div class="fields">
-          <div><label for="c1">اسم الأصل <span class="req" aria-hidden="true">*</span></label><input type="text" id="c1" value="عمود إنارة – الكورنيش"><div class="hint counter">21 / 100</div></div>
-          <div><label for="c2">اسم الأصل <span class="req" aria-hidden="true">*</span></label><input type="text" id="c2" class="invalid" aria-invalid="true" aria-describedby="c2e"><div class="err" id="c2e">هذا الحقل مطلوب.</div></div>
-          <div><label for="c3">التصنيف</label><select id="c3"><option>اختر…</option></select></div>
-          <div><label for="c4">من تاريخ</label><div class="datefield" dir="ltr"><input type="text" id="c4" dir="ltr" placeholder="DD/MM/YYYY"><button type="button" class="date-btn" aria-label="فتح التقويم" title="فتح التقويم"><span aria-hidden="true">📅</span></button></div></div>
-          <div><label for="c5">كلمة المرور</label><div class="pw"><input type="password" id="c5" value="secret-demo"><button type="button" class="pw-toggle" aria-label="إظهار كلمة المرور" title="إظهار كلمة المرور"><span aria-hidden="true">👁</span></button></div></div>
-          <div><label for="c6">الملاحظات</label><input type="text" id="c6" disabled value="—"></div>
-        </div>
-        <div class="demo"><label class="checkbox"><input type="checkbox" checked><span>نشط</span></label><label class="switch"><input type="checkbox" role="switch" checked><span>نشط</span></label><label class="switch"><input type="checkbox" role="switch"><span>موقوف</span></label></div>
-        <div class="file-upload"><input type="file" id="c7" class="file-input" accept="image/jpeg,image/png" aria-describedby="c7h"><label for="c7" class="btn file-btn">اختيار صورة</label><p class="hint" id="c7h">JPG أو PNG، بحد أقصى 5 ميجابايت</p></div></section>
-      <section><h2>Data table + pagination — core.css .azm-table, dga-pagination</h2>
-        <table><thead><tr><th scope="col">رقم الأصل</th><th scope="col">اسم الأصل</th><th scope="col">الحالة</th></tr></thead><tbody>
-        <tr><td><a class="num" dir="ltr" href="#">GA-000008</a></td><td><bdi>عمود إنارة – الكورنيش</bdi></td><td><span class="badge s-good"><span class="shape" aria-hidden="true"></span><span>بحالة جيدة</span></span></td></tr>
-        <tr><td><a class="num" dir="ltr" href="#">GA-000007</a></td><td><bdi>Light Pole 12</bdi></td><td><span class="badge s-out"><span class="shape" aria-hidden="true"></span><span>خارج الخدمة</span></span></td></tr></tbody></table>
-        <nav class="row pager" aria-label="صفحة 2 من 8"><button type="button" class="btn">السابق</button><span>صفحة 2 من 8</span><button type="button" class="btn">التالي</button></nav></section>
-      <section><h2>Tags — dga-tag.css</h2>
-        <div class="demo"><span class="badge s-good"><span class="shape" aria-hidden="true"></span><span>بحالة جيدة</span></span><span class="badge s-maint"><span class="shape" aria-hidden="true"></span><span>يحتاج إلى صيانة</span></span><span class="badge s-out"><span class="shape" aria-hidden="true"></span><span>خارج الخدمة</span></span><span class="ustat on">نشط</span><span class="ustat off">موقوف</span></div></section>
-      <section><h2>Metric (KPI) + card — dga-metric.css, dga-card.css</h2>
-        <div class="metrics"><div class="metric"><div class="metric-head"><span class="metric-icon" aria-hidden="true">▦</span><span>إجمالي الأصول</span></div><div class="big">46</div></div>
-        <div class="card"><h2>الأصول حسب الحالة</h2><div class="bar-row"><span><span class="badge s-good"><span class="shape" aria-hidden="true"></span><span>بحالة جيدة</span></span></span><b>31</b><div class="bar" aria-hidden="true"><i class="w67"></i></div></div></div></div></section>
-      <section><h2>Notification — dga-inline-alert.css, dga-notification-toast.css</h2>
-        <div class="banner error" role="alert"><p>حدث خطأ. حاول مرة أخرى.</p><button type="button" class="btn">حاول مرة أخرى</button></div>
-        <div class="banner info" role="status">انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.</div>
-        <div class="banner warning" role="status">أضف تصنيفًا أولًا.</div>
-        <div id="toast-host"><div class="toast" role="status"><span class="toast-msg">تم حفظ الأصل.</span><button type="button" class="toast-close" aria-label="إغلاق الرسالة" title="إغلاق الرسالة">✕</button></div></div></section>
-      <section><h2>Breadcrumbs, tabs, loading, skeleton — dga-breadcrumbs, dga-tabs, dga-loading, dga-skeleton</h2>
-        <nav class="breadcrumbs" aria-label="مسار التنقل"><ol><li><a href="dashboard.ar.html">الرئيسية</a></li><li aria-current="page">الأصول</li></ol></nav>
-        <span class="seg"><a class="on" aria-current="page" href="#">قائمة</a><a href="#">خريطة</a></span>
-        <div class="loading" role="status"><span class="spinner" aria-hidden="true"></span><span>جارٍ التحميل…</span></div>
-        <div class="skeleton" aria-hidden="true"><div class="skeleton-line"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div></section>
-      <section><h2>Modal — dga-modal.css</h2>
-        <div class="dim"><div class="dialog" role="dialog" aria-modal="false" aria-labelledby="dl1"><h2 id="dl1">حذف الأصل</h2><p>حذف الأصل GA-000008 – عمود إنارة – الكورنيش؟ لن يظهر بعد ذلك في القائمة أو الخريطة أو لوحة المؤشرات.</p>
-        <div class="actions"><button type="button" class="btn danger">حذف</button><button type="button" class="btn">إلغاء</button></div></div></div></section>
-      </div>
-    </main>
-    <footer class="footer"><div class="footer-content"><span>GeoAssets — إدارة الأصول الجغرافية</span><span class="proto-note">نموذج أولي — CR-05 الجولة 1</span></div></footer>
+<header class="nav">
+  <a class="brand" href="map.ar.html"><span class="brand-mark" aria-hidden="true">G</span><span>GeoAssets — إدارة الأصول الجغرافية</span></a>
+  <nav aria-label="التنقل الرئيسي" class="nav-links-wrap"><ul class="nav-links"><li><a href="map.ar.html">لوحة المؤشرات</a></li><li><a href="#">إضافة أصل</a></li><li><a href="#">التصنيفات</a></li><li><a href="users.ar.html">المستخدمون</a></li></ul></nav>
+  <div class="nav-actions">
+    <a class="btn lang" href="components.en.html" lang="en">English</a>
+    <div class="user-menu">
+      <button type="button" class="btn user-btn" data-menu aria-expanded="false" aria-controls="user-pop"><span class="avatar" aria-hidden="true">س</span><span class="visually-hidden">قائمة المستخدم: </span><bdi>سارة العتيبي</bdi><span aria-hidden="true">▾</span></button>
+      <div class="menu-pop" id="user-pop" hidden><div class="who-line"><bdi>سارة العتيبي</bdi>مدير النظام</div><a href="login.ar.html">تسجيل الخروج</a></div>
+    </div>
+    <button type="button" class="btn icon menu-btn" data-menu aria-expanded="false" aria-controls="mobile-menu" aria-label="القائمة" title="القائمة"><span aria-hidden="true">☰</span></button>
   </div>
-</div>
+</header>
+<nav class="nav-mobile-links" id="mobile-menu" aria-label="القائمة" hidden><a href="map.ar.html">لوحة المؤشرات</a><a href="#">إضافة أصل</a><a href="#">التصنيفات</a><a href="users.ar.html">المستخدمون</a>
+  <a href="components.en.html" lang="en">English</a>
+  <div class="who-line"><bdi>سارة العتيبي</bdi> · مدير النظام</div><a href="login.ar.html">تسجيل الخروج</a></nav>
+
+<div class="stage faded" aria-hidden="true"></div>
+<div class="page-wrap"><main class="panel page-panel" id="main" tabindex="-1"><nav class="breadcrumbs" aria-label="مسار التنقل"><ol><li><a href="map.ar.html">الرئيسية</a></li><li aria-current="page">مكوّنات DGA المستخدمة</li></ol></nav>
+  <h1>مكوّنات DGA المستخدمة</h1>
+  <div class="sheet-demo">
+  <section><h2>Button</h2><div class="demo"><button type="button" class="btn primary">حفظ</button><button type="button" class="btn">إلغاء</button><button type="button" class="btn danger">حذف</button><button type="button" class="btn link">مسح عوامل التصفية</button><button type="button" class="btn primary" disabled>حفظ</button><button type="button" class="btn primary" aria-busy="true" disabled>حفظ</button></div></section>
+  <section><h2>Inputs</h2><div class="fields">
+    <div><label for="c1">اسم الأصل <span class="req" aria-hidden="true">*</span></label><input type="text" id="c1" value="عمود إنارة – الكورنيش"><div class="hint counter">21 / 100</div></div>
+    <div><label for="c2">اسم الأصل <span class="req" aria-hidden="true">*</span></label><input type="text" id="c2" class="invalid" aria-invalid="true" aria-describedby="c2e"><div class="err" id="c2e">هذا الحقل مطلوب.</div></div>
+    <div><label for="c3">التصنيف</label><select id="c3"><option>اختر…</option></select></div>
+    <div><label for="c4">من تاريخ</label><div class="datefield" dir="ltr"><input type="text" id="c4" dir="ltr" placeholder="DD/MM/YYYY"><button type="button" class="date-btn" aria-label="فتح التقويم" title="فتح التقويم"><span aria-hidden="true">📅</span></button></div></div>
+  </div></section>
+  <section><h2>Table</h2><table><thead><tr><th scope="col">رقم الأصل</th><th scope="col">اسم الأصل</th><th scope="col">الحالة</th></tr></thead><tbody>
+    <tr><td><span class="num" dir="ltr">GA-000008</span></td><td><bdi>عمود إنارة – الكورنيش</bdi></td><td><span class="badge s-good"><span class="shape" aria-hidden="true"></span><span>بحالة جيدة</span></span></td></tr>
+    <tr><td><span class="num" dir="ltr">GA-000007</span></td><td><bdi>Light Pole 12</bdi></td><td><span class="badge s-out"><span class="shape" aria-hidden="true"></span><span>خارج الخدمة</span></span></td></tr></tbody></table></section>
+  <section><h2>Tags</h2><div class="demo"><span class="badge s-good"><span class="shape" aria-hidden="true"></span><span>بحالة جيدة</span></span><span class="badge s-maint"><span class="shape" aria-hidden="true"></span><span>يحتاج إلى صيانة</span></span><span class="badge s-out"><span class="shape" aria-hidden="true"></span><span>خارج الخدمة</span></span><span class="ustat on">نشط</span><span class="ustat off">موقوف</span></div></section>
+  <section><h2>Metric (KPI)</h2><div class="metrics"><div class="kpi panel"><span class="metric-icon" aria-hidden="true">▦</span><div><div class="kpi-label">إجمالي الأصول</div><div class="big">46</div></div></div><div class="kpi panel"><div><div class="kpi-label"><span class="badge s-maint"><span class="shape" aria-hidden="true"></span><span>يحتاج إلى صيانة</span></span></div><div class="big">9</div></div></div></div></section>
+  <section><h2>Notification</h2><div class="banner error" role="alert"><p>حدث خطأ. حاول مرة أخرى.</p><button type="button" class="btn">حاول مرة أخرى</button></div><div class="banner info" role="status">انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.</div>
+    <div class="toast-demo"><div class="toast" role="status"><span class="toast-msg">تمت إضافة الأصل.</span><button type="button" class="toast-close" aria-label="إغلاق الرسالة" title="إغلاق الرسالة">✕</button></div></div></section>
+  <section><h2>Modal</h2><div class="dim"><div class="dialog" role="dialog" aria-modal="false" aria-labelledby="dl1"><h2 id="dl1">حذف الأصل</h2><p>حذف الأصل GA-000008 – عمود إنارة – الكورنيش؟ لن يظهر بعد ذلك في القائمة أو الخريطة أو لوحة المؤشرات.</p>
+    <div class="actions"><button type="button" class="btn danger">حذف</button><button type="button" class="btn">إلغاء</button></div></div></div></section>
+  </div></main></div>
 </body></html>

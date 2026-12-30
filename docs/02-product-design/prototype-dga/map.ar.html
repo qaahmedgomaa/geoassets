@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>لوحة المؤشرات — GeoAssets</title><link rel="stylesheet" href="css/index.css"><script src="proto.js" defer></script></head>
+<body><a class="skip" href="#main">تخطي إلى المحتوى</a>
+<header class="nav">
+  <a class="brand" href="map.ar.html"><span class="brand-mark" aria-hidden="true">G</span><span>GeoAssets — إدارة الأصول الجغرافية</span></a>
+  <nav aria-label="التنقل الرئيسي" class="nav-links-wrap"><ul class="nav-links"><li><a href="map.ar.html" aria-current="page">لوحة المؤشرات</a></li><li><a href="#">إضافة أصل</a></li><li><a href="#">التصنيفات</a></li><li><a href="users.ar.html">المستخدمون</a></li></ul></nav>
+  <div class="nav-actions">
+    <a class="btn lang" href="map.en.html" lang="en">English</a>
+    <div class="user-menu">
+      <button type="button" class="btn user-btn" data-menu aria-expanded="false" aria-controls="user-pop"><span class="avatar" aria-hidden="true">س</span><span class="visually-hidden">قائمة المستخدم: </span><bdi>سارة العتيبي</bdi><span aria-hidden="true">▾</span></button>
+      <div class="menu-pop" id="user-pop" hidden><div class="who-line"><bdi>سارة العتيبي</bdi>مدير النظام</div><a href="login.ar.html">تسجيل الخروج</a></div>
+    </div>
+    <button type="button" class="btn icon menu-btn" data-menu aria-expanded="false" aria-controls="mobile-menu" aria-label="القائمة" title="القائمة"><span aria-hidden="true">☰</span></button>
+  </div>
+</header>
+<nav class="nav-mobile-links" id="mobile-menu" aria-label="القائمة" hidden><a href="map.ar.html" aria-current="page">لوحة المؤشرات</a><a href="#">إضافة أصل</a><a href="#">التصنيفات</a><a href="users.ar.html">المستخدمون</a>
+  <a href="map.en.html" lang="en">English</a>
+  <div class="who-line"><bdi>سارة العتيبي</bdi> · مدير النظام</div><a href="login.ar.html">تسجيل الخروج</a></nav>
+
+<main class="overlay" id="main" tabindex="-1">
+  <h1 class="visually-hidden">لوحة المؤشرات</h1>
+  <div class="sheet">
+    <div class="sheet-handle"><button type="button" aria-expanded="true" aria-label="إظهار اللوحة أو إخفاؤها" title="إظهار اللوحة أو إخفاؤها"></button></div>
+    <div class="sheet-tabs seg" role="tablist" aria-label="لوحة المؤشرات"><button type="button" role="tab" id="tab-p-kpi" aria-controls="p-kpi" aria-selected="false" tabindex="-1">المؤشرات</button><button type="button" role="tab" id="tab-p-filters" aria-controls="p-filters" aria-selected="false" tabindex="-1">التصفية</button><button type="button" role="tab" id="tab-p-list" aria-controls="p-list" aria-selected="true" tabindex="0">قائمة</button><button type="button" role="tab" id="tab-p-details" aria-controls="p-details" aria-selected="false" tabindex="-1">التفاصيل</button></div>
+    <section class="kpi-strip" id="p-kpi" role="tabpanel" aria-labelledby="tab-p-kpi"><div class="kpi panel"><span class="metric-icon" aria-hidden="true">▦</span><div><div class="kpi-label">إجمالي الأصول</div><div class="big">46</div></div></div><div class="kpi panel"><div><div class="kpi-label"><span class="badge s-good"><span class="shape" aria-hidden="true"></span><span>بحالة جيدة</span></span></div><div class="big">31</div></div></div><div class="kpi panel"><div><div class="kpi-label"><span class="badge s-maint"><span class="shape" aria-hidden="true"></span><span>يحتاج إلى صيانة</span></span></div><div class="big">9</div></div></div><div class="kpi panel"><div><div class="kpi-label"><span class="badge s-out"><span class="shape" aria-hidden="true"></span><span>خارج الخدمة</span></span></div><div class="big">6</div></div></div></section>
+    <div class="col col-start">
+      <section class="panel" id="p-filters" role="tabpanel" aria-labelledby="h-filters">
+        <div class="panel-head"><h2 id="h-filters">التصفية</h2><button type="button" class="btn icon" data-collapse aria-expanded="false" aria-controls="b-filters" data-hide="طيّ اللوحة" data-show="توسيع اللوحة" aria-label="توسيع اللوحة" title="توسيع اللوحة"><span aria-hidden="true">+</span></button></div>
+        <div class="panel-body" id="b-filters" hidden><div class="filters-grid">
+          <div class="span2"><label for="q">ابحث باسم الأصل أو رقمه</label><input type="search" id="q" placeholder="ابحث باسم الأصل أو رقمه"></div>
+          <div><label for="c">التصنيف</label><select id="c"><option>الكل</option><option>أعمدة الإنارة</option><option>الأشجار</option></select></div>
+          <div><label for="s">الحالة</label><select id="s"><option>الكل</option><option>بحالة جيدة</option><option>يحتاج إلى صيانة</option><option>خارج الخدمة</option></select></div>
+          <div><label for="f">من تاريخ</label><div class="datefield" dir="ltr"><input type="text" id="f" dir="ltr" placeholder="DD/MM/YYYY"><button type="button" class="date-btn" aria-label="فتح التقويم" title="فتح التقويم"><span aria-hidden="true">📅</span></button></div></div><div><label for="to">إلى تاريخ</label><div class="datefield" dir="ltr"><input type="text" id="to" dir="ltr" placeholder="DD/MM/YYYY"><button type="button" class="date-btn" aria-label="فتح التقويم" title="فتح التقويم"><span aria-hidden="true">📅</span></button></div></div>
+          <div class="row span2"><button type="button" class="btn primary">تطبيق</button><button type="button" class="btn">مسح عوامل التصفية</button></div>
+        </div></div>
+      </section>
+      <section class="panel list is-active" id="p-list" role="tabpanel" aria-labelledby="h-list">
+        <div class="panel-head"><h2 id="h-list">قائمة <span class="hint">عدد الأصول: 46</span></h2><a class="btn primary" href="#">إضافة أصل</a><button type="button" class="btn icon" data-collapse aria-expanded="true" aria-controls="b-list" data-hide="طيّ اللوحة" data-show="توسيع اللوحة" aria-label="طيّ اللوحة" title="طيّ اللوحة"><span aria-hidden="true">−</span></button></div>
+        <div class="panel-body" id="b-list"><ul class="slist"><li><a href="#" data-asset="8" aria-current="true"><span class="nm"><bdi>عمود إنارة – الكورنيش</bdi></span><span class="badge s-good"><span class="shape" aria-hidden="true"></span><span>بحالة جيدة</span></span><span class="meta"><span class="num" dir="ltr">GA-000008</span> · <bdi>أعمدة الإنارة</bdi> · <span class="num" dir="ltr">29/12/2026</span></span></a></li><li><a href="#" data-asset="7" aria-current="false"><span class="nm"><bdi>Light Pole 12</bdi></span><span class="badge s-out"><span class="shape" aria-hidden="true"></span><span>خارج الخدمة</span></span><span class="meta"><span class="num" dir="ltr">GA-000007</span> · <bdi>أعمدة الإنارة</bdi> · <span class="num" dir="ltr">29/12/2026</span></span></a></li><li><a href="#" data-asset="6" aria-current="false"><span class="nm"><bdi>عمود إنارة – حي النخيل</bdi></span><span class="badge s-maint"><span class="shape" aria-hidden="true"></span><span>يحتاج إلى صيانة</span></span><span class="meta"><span class="num" dir="ltr">GA-000006</span> · <bdi>أعمدة الإنارة</bdi> · <span class="num" dir="ltr">28/12/2026</span></span></a></li><li><a href="#" data-asset="5" aria-current="false"><span class="nm"><bdi>شجرة نخيل – الحديقة العامة</bdi></span><span class="badge s-good"><span class="shape" aria-hidden="true"></span><span>بحالة جيدة</span></span><span class="meta"><span class="num" dir="ltr">GA-000005</span> · <bdi>الأشجار</bdi> · <span class="num" dir="ltr">27/12/2026</span></span></a></li><li><a href="#" data-asset="4" aria-current="false"><span class="nm"><bdi>لوحة إرشادية – الطريق الدائري</bdi></span><span class="badge s-maint"><span class="shape" aria-hidden="true"></span><span>يحتاج إلى صيانة</span></span><span class="meta"><span class="num" dir="ltr">GA-000004</span> · <bdi>اللوحات</bdi> · <span class="num" dir="ltr">27/12/2026</span></span></a></li><li><a href="#" data-asset="3" aria-current="false"><span class="nm"><bdi>عمود إنارة – الطريق الدائري</bdi></span><span class="badge s-good"><span class="shape" aria-hidden="true"></span><span>بحالة جيدة</span></span><span class="meta"><span class="num" dir="ltr">GA-000003</span> · <bdi>أعمدة الإنارة</bdi> · <span class="num" dir="ltr">26/12/2026</span></span></a></li></ul>
+          <div class="list-foot"><nav class="row pager" aria-label="صفحة 1 من 8"><button type="button" class="btn" disabled>السابق</button><span>صفحة 1 من 8</span><button type="button" class="btn">التالي</button></nav></div></div>
+      </section>
+    </div>
+    <div class="col col-end">
+      <section class="panel details" id="p-details" role="tabpanel" aria-labelledby="h-details" tabindex="-1">
+        <div class="panel-head"><h2 id="h-details"><bdi>عمود إنارة – الكورنيش</bdi></h2><button type="button" class="btn icon" data-collapse aria-expanded="true" aria-controls="b-details" data-hide="طيّ اللوحة" data-show="توسيع اللوحة" aria-label="طيّ اللوحة" title="طيّ اللوحة"><span aria-hidden="true">−</span></button></div>
+        <div class="panel-body" id="b-details">
+          <span class="badge s-good"><span class="shape" aria-hidden="true"></span><span>بحالة جيدة</span></span>
+          <div class="photo">الصورة: —</div>
+          <dl class="dl"><dt>رقم الأصل</dt><dd><span class="num" dir="ltr">GA-000008</span></dd><dt>التصنيف</dt><dd><bdi>أعمدة الإنارة</bdi></dd>
+          <dt>الإحداثيات</dt><dd><span class="num" dir="ltr">24.713600, 46.675300</span></dd><dt>تاريخ التسجيل</dt><dd><span class="num" dir="ltr">29/12/2026</span></dd>
+          <dt>الملاحظات</dt><dd>قرب البوابة الشمالية</dd></dl>
+          <div class="actions"><a class="btn primary" href="#">عرض التفاصيل</a><a class="btn" href="#">تعديل</a><button type="button" class="btn danger">حذف</button></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<div class="stage" role="region" aria-label="خريطة توضيحية (عنصر نائب)">
+  <button type="button" class="mk  m1 sel" data-asset="8" aria-label="عمود إنارة – الكورنيش — بحالة جيدة"></button><button type="button" class="mk out m2" data-asset="7" aria-label="Light Pole 12 — خارج الخدمة"></button><button type="button" class="mk maint m3" data-asset="6" aria-label="عمود إنارة – حي النخيل — يحتاج إلى صيانة"></button><button type="button" class="mk  m4" data-asset="5" aria-label="شجرة نخيل – الحديقة العامة — بحالة جيدة"></button><button type="button" class="mk maint m5" data-asset="4" aria-label="لوحة إرشادية – الطريق الدائري — يحتاج إلى صيانة"></button><button type="button" class="mk  m6" data-asset="3" aria-label="عمود إنارة – الطريق الدائري — بحالة جيدة"></button><button type="button" class="mk cluster m8" aria-label="عدد الأصول: 12">12</button>
+  <div class="map-controls"><button type="button" class="btn" aria-label="تكبير" title="تكبير">+</button><button type="button" class="btn" aria-label="تصغير" title="تصغير">−</button><button type="button" class="btn" aria-label="موقعي" title="موقعي">◎</button></div>
+  <span class="attribution">خريطة توضيحية (عنصر نائب)</span>
+</div>
+</body></html>

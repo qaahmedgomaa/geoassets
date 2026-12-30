@@ -40,7 +40,7 @@
   "axe": []
  },
  {
-  "file": "dashboard_ar_1440.png",
+  "file": "map_ar_1440.png",
   "font": true,
   "overflow": false,
   "errors": [
@@ -50,7 +50,7 @@
   "axe": []
  },
  {
-  "file": "dashboard_ar_375.png",
+  "file": "map_ar_375.png",
   "font": true,
   "overflow": false,
   "errors": [
@@ -60,7 +60,7 @@
   "axe": []
  },
  {
-  "file": "dashboard_en_1440.png",
+  "file": "map_en_1440.png",
   "font": true,
   "overflow": false,
   "errors": [
@@ -70,7 +70,7 @@
   "axe": []
  },
  {
-  "file": "dashboard_en_375.png",
+  "file": "map_en_375.png",
   "font": true,
   "overflow": false,
   "errors": [
@@ -80,7 +80,7 @@
   "axe": []
  },
  {
-  "file": "assets_ar_1440.png",
+  "file": "users_ar_1440.png",
   "font": true,
   "overflow": false,
   "errors": [
@@ -90,7 +90,7 @@
   "axe": []
  },
  {
-  "file": "assets_ar_375.png",
+  "file": "users_ar_375.png",
   "font": true,
   "overflow": false,
   "errors": [
@@ -100,7 +100,7 @@
   "axe": []
  },
  {
-  "file": "assets_en_1440.png",
+  "file": "users_en_1440.png",
   "font": true,
   "overflow": false,
   "errors": [
@@ -110,7 +110,7 @@
   "axe": []
  },
  {
-  "file": "assets_en_375.png",
+  "file": "users_en_375.png",
   "font": true,
   "overflow": false,
   "errors": [

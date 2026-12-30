@@ -5,13 +5,13 @@
   background: var(--color-surface-muted); color: var(--color-text-secondary); text-align: center; padding: var(--space-4);
 }
 .proto-note { font-size: var(--font-size-sm); color: var(--color-text-secondary); }
-.sheet section { margin-bottom: var(--space-6); }
-.sheet h2 { border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-2); }
-.sheet .demo { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-3); }
-.sheet .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 var(--size-gutter); }
-.sheet .dim { position: relative; inset: auto; min-height: 300px; border-radius: var(--radius-lg); z-index: 0; }
-.sheet #toast-host { position: static; transform: none; width: auto; margin-bottom: var(--space-3); }
-.sheet .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--size-gutter); }
+.sheet-demo section { margin-bottom: var(--space-6); }
+.sheet-demo h2 { border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-2); }
+.sheet-demo .demo { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-3); }
+.sheet-demo .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 var(--size-gutter); }
+.sheet-demo .dim { position: relative; inset: auto; min-height: 300px; border-radius: var(--radius-lg); z-index: 0; }
+.toast-demo { margin-bottom: var(--space-3); }
+.sheet-demo .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--size-gutter); }
 .index-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--size-gutter); }
 .index-grid img { width: 100%; border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
 .shots { display: flex; gap: var(--space-3); align-items: flex-start; flex-wrap: wrap; }
@@ -124,3 +124,4 @@
 .bar i.w98 { width: 98%; }
 .bar i.w99 { width: 99%; }
 .bar i.w100 { width: 100%; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); border: 0; white-space: nowrap; }
