@@ -1,19 +1,20 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Log in — GeoAssets</title><link rel="icon" href="img/logo/favicon.svg" type="image/svg+xml"><link rel="icon" href="img/logo/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="img/logo/favicon-16.png" sizes="16x16" type="image/png"><link rel="stylesheet" href="css/index.css"><script src="proto.js" defer></script></head>
 <body class="app"><a class="skip" href="#main">Skip to content</a>
-<div class="split">
-  <main class="split-form" id="main" tabindex="-1">
-    <div class="login-card">
-      <img class="login-logo" src="img/logo/geoassets-en.svg" alt="GeoAssets — Geographic Asset Management">
-      <div class="row"><h1 class="spacer">Log in</h1><a class="btn lang-top" href="scr01-inactive.ar.html" lang="ar">العربية</a></div>
-      <div class="banner error" role="alert">This account is inactive. Contact the system administrator.</div>
-      <form action="scr02-default.en.html" novalidate>
-        <div class="fld"><label for="u">Username <span class="req" aria-hidden="true">*</span></label><input type="text" id="u" aria-required="true" dir="ltr" autocomplete="username" value="n.shehri"></div>
-        <div class="fld"><label for="p">Password <span class="req" aria-hidden="true">*</span></label><div class="pw"><input type="password" id="p" autocomplete="current-password" aria-required="true"><button type="button" class="pw-toggle" aria-label="Show password" title="Show password"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 10s3-5.5 8.2-5.5 8.2 5.5 8.2 5.5-3 5.5-8.2 5.5S1.8 10 1.8 10z"/><circle cx="10" cy="10" r="2.5"/></g></svg></button></div></div>
-        <div class="actions"><button type="submit" class="btn primary full">Log in</button></div>
-      </form>
-    </div>
+<div class="login">
+  <svg class="ksa" viewBox="0 0 440 360" aria-hidden="true" focusable="false"><path d="M40 44 L150 20 L232 52 L300 108 L302 140 L322 168 L338 172 L334 192 L384 208 L394 232 L362 300 L252 334 L172 322 L152 302 L112 232 L72 150 Z" fill="rgba(27,131,84,.16)" stroke="#54C08A" stroke-width="1.5" stroke-linejoin="round"/><path d="M110 120 Q190 140 228 176 M228 176 Q300 168 336 182 M228 176 Q210 250 168 300" fill="none" stroke="#DBA102" stroke-width="1.5" stroke-dasharray="4 5"/><circle class="pulse" cx="228" cy="176" r="12" fill="none" stroke="#88D8AD" stroke-width="2"/><circle cx="228" cy="176" r="7" fill="#fff"/><circle cx="228" cy="176" r="12" fill="none" stroke="#fff" stroke-opacity=".5"/><circle cx="110" cy="120" r="5" fill="#88D8AD"/><circle cx="336" cy="182" r="5" fill="#88D8AD"/><circle cx="168" cy="300" r="5" fill="#88D8AD"/></svg>
+  <div class="login-copy"><p class="lc-head">All your field assets on one map.</p><p class="lc-lead">Register each asset at its location, follow its condition, and know what needs maintenance before it fails.</p></div>
+  <div class="sadu" aria-hidden="true"></div>
+  <main class="login-card" id="main" tabindex="-1">
+    <div class="login-top"><span class="brand"><img src="img/logo/geoassets-icon.svg" alt=""><span class="brand-text"><span class="brand-name">GeoAssets</span><span class="brand-sub">Geographic Asset Management</span></span></span>
+      <a class="lang-link" href="scr01-inactive.ar.html" lang="ar">العربية</a></div>
+    <div><h1>Log in</h1><p class="login-sub">Sign in with the account your system administrator created for you.</p></div>
+    <div class="banner error" role="alert">This account is inactive. Contact the system administrator.</div>
+    <form action="scr02-default.en.html" novalidate>
+      <div class="fld"><label for="u">Username <span class="req" aria-hidden="true">*</span></label><input type="text" id="u" aria-required="true" dir="ltr" autocomplete="username" value="n.shehri"></div>
+      <div class="fld"><label for="p">Password <span class="req" aria-hidden="true">*</span></label><div class="pw"><input type="password" id="p" autocomplete="current-password" aria-required="true"><button type="button" class="pw-toggle" aria-label="Show password" title="Show password"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 10s3-5.5 8.2-5.5 8.2 5.5 8.2 5.5-3 5.5-8.2 5.5S1.8 10 1.8 10z"/><circle cx="10" cy="10" r="2.5"/></g></svg></button></div></div>
+      <button type="submit" class="btn primary full">Log in</button>
+    </form>
   </main>
-  <div class="split-visual" aria-hidden="true"></div>
 </div>
 </body></html>

@@ -1,21 +1,25 @@
-// CR-05 prototype (DC-10): collapsible panels, user menu, phone menu, bottom-sheet tabs, item selection.
-// No framework; the only script of the prototype. Keyboard: every control is a real button / link; Esc closes menus;
-// sheet tabs follow the ARIA tabs pattern (arrow keys, Home / End).
+// CR-05 prototype round 3 (D-127): docked panel collapse, status filter on the dashboard map, user menu, phone menu,
+// bottom-sheet tabs and handle, dialogs (Esc), toast. No framework; the only script of the prototype; no inline style
+// (classes and ARIA attributes only). Keyboard: every control is a real button / link; Esc closes menus; sheet tabs
+// follow the ARIA tabs pattern (arrow keys, Home / End). Motion respects prefers-reduced-motion (CSS, tokens.css).
 document.addEventListener('DOMContentLoaded', () => {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  // collapsible panels
-  $$('[data-collapse]').forEach((b) => b.addEventListener('click', () => {
-    const body = document.getElementById(b.getAttribute('aria-controls')); const open = b.getAttribute('aria-expanded') !== 'true';
-    b.setAttribute('aria-expanded', String(open));
-    // 200 ms ease-out (CSS animation); instant with prefers-reduced-motion
-    const instant = reduce.matches;
-    body.classList.remove('anim-in', 'anim-out');
-    if (open) { body.hidden = false; if (!instant) { body.classList.add('anim-in'); body.addEventListener('animationend', () => body.classList.remove('anim-in'), { once: true }); } }
-    else if (instant) body.hidden = true;
-    else { body.classList.add('anim-out'); body.addEventListener('animationend', () => { body.classList.remove('anim-out'); body.hidden = true; }, { once: true }); }
-    b.setAttribute('aria-label', b.dataset[open ? 'hide' : 'show']); b.title = b.getAttribute('aria-label');
-    b.querySelector('span').textContent = open ? '−' : '+';
+  const dock = $('.dock');
+  // docked panel: collapse / expand from the footer button (aria-expanded; animated in CSS, instant with reduced motion)
+  const toggle = $('.dock-toggle');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open)); dock.classList.toggle('collapsed', !open);
+  });
+  // a scrolling panel area can be reached and scrolled with the keyboard (WCAG 2.1.1)
+  $$('.dock-body, .dock.wide .s-list').forEach((a) => { if (a.scrollHeight > a.clientHeight + 1 && !a.hasAttribute('tabindex')) a.tabIndex = 0; });
+  // dashboard: a status row filters the map by that status (the existing status filter, DC-15); again = all statuses
+  const stage = $('.stage'), live = $('#map-live');
+  $$('.srow').forEach((row) => row.addEventListener('click', () => {
+    const on = row.getAttribute('aria-pressed') !== 'true';
+    $$('.srow').forEach((r) => r.setAttribute('aria-pressed', String(r === row && on)));
+    if (on) stage.dataset.filter = row.dataset.filter; else delete stage.dataset.filter;
+    if (live) live.textContent = on ? live.dataset.one.replace('{s}', row.dataset.label) : live.dataset.all;
   }));
   // pop-up menus (user menu, phone menu)
   $$('[data-menu]').forEach((b) => {
@@ -25,12 +29,12 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { set(false); b.focus(); } });
     document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target) && !b.contains(e.target)) set(false); });
   });
-  // bottom sheet tabs (phones)
-  const tabs = $$('.sheet-tabs [role=tab]');
+  // bottom sheet (< 1024 px): tabs and the handle (shrink / expand)
+  const tabs = $$('.dock-tabs [role=tab]');
   const show = (t, focus) => {
     tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
       document.getElementById(x.getAttribute('aria-controls')).classList.toggle('is-active', on); });
-    $('.sheet')?.classList.remove('min'); if (focus) t.focus();
+    dock.classList.remove('min'); $('.dock-grip button')?.setAttribute('aria-expanded', 'true'); if (focus) t.focus();
   };
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => show(t));
@@ -42,20 +46,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (j !== null) { e.preventDefault(); show(tabs[j], true); }
     });
   });
-  const handle = $('.sheet-handle button');
-  handle?.addEventListener('click', () => { const min = !$('.sheet').classList.contains('min'); $('.sheet').classList.toggle('min', min); handle.setAttribute('aria-expanded', String(!min)); });
-  // select an asset in the list or on the map → details panel (static sample: the details show the first asset)
-  $$('[data-asset]').forEach((a) => a.addEventListener('click', (e) => {
-    e.preventDefault(); const id = a.dataset.asset;
-    $$('.slist a').forEach((x) => x.setAttribute('aria-current', String(x.dataset.asset === id)));
-    $$('.mk').forEach((x) => x.classList.toggle('sel', x.dataset.asset === id));
-    const det = $('#p-details'); det.hidden = false;
-    const tab = tabs.find((x) => x.getAttribute('aria-controls') === 'p-details'); if (tab && getComputedStyle(tab).display !== 'none') show(tab); else det.focus();
-  }));
+  const grip = $('.dock-grip button');
+  grip?.addEventListener('click', () => { const min = !dock.classList.contains('min'); dock.classList.toggle('min', min); grip.setAttribute('aria-expanded', String(!min)); });
   // dialogs (C-32): Esc = Cancel / Stay (design 4.9); focus stays inside because the page behind is inert
   const cancel = $('.dim [data-cancel]');
   if (cancel) document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); cancel.click(); } });
   // toast (C-21): closes with its button or by itself after about 5 s (design 4.0)
   const host = $('#toast-host');
-  if (host) { const close = () => host.remove(); $('.toast-close', host).addEventListener('click', close); setTimeout(close, 5000); }
+  if (host) { const close = () => { host.remove(); document.body.classList.remove('has-toast'); }; $('.toast-close', host).addEventListener('click', close); setTimeout(close, 5000); }
 });

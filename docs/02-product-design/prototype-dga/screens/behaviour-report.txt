@@ -1,27 +1,9 @@
-PASS en clamp KPI strip inside map area l 0 r 256 b 900
-PASS en drag filters 300 towards the map, 200 down moved 300,200
-PASS en clamp details inside map area (not under the top bar) top 56 l 1100 r 1440
-PASS en keyboard move list (3 x 16 towards the map, 64 down) 48,64
-PASS en moved with style.transform 3 panels have a transform
-PASS en positions kept after reload (sessionStorage) saved
-PASS en reset layout all cleared
-PASS en hide panels Show panels / hidden,hidden,hidden
-PASS en hidden panels not focusable next focus: reset-layout
-PASS en show panels (keyboard) Hide panels
-PASS en collapse animates then hides 
-PASS ar clamp KPI strip inside map area l 1184 r 1440 b 900
-PASS ar drag filters 300 towards the map, 200 down moved -300,200
-PASS ar clamp details inside map area (not under the top bar) top 56 l 0 r 340
-PASS ar keyboard move list (3 x 16 towards the map, 64 down) -48,64
-PASS ar moved with style.transform 3 panels have a transform
-PASS ar positions kept after reload (sessionStorage) saved
-PASS ar reset layout all cleared
-PASS ar hide panels إظهار البطاقات / hidden,hidden,hidden
-PASS ar hidden panels not focusable next focus: reset-layout
-PASS ar show panels (keyboard) إخفاء البطاقات
-PASS ar collapse animates then hides 
-PASS reduced motion: collapse instant, no transition 0s
-PASS 375: no drag handle; toggle hides the sheet handle visible false, sheet hidden
+PASS en collapse: aria-expanded=false, content hidden, button stays at the inline-start edge {"exp":"false","body":"hidden","head":"hidden","l":35,"r":79,"b":867,"inView":true}
+PASS en collapse is animated (transform in progress) matrix(1, 0, 0, 1, 0, 0)
+PASS en expand with the keyboard: aria-expanded=true, panel back in place {"exp":"true","body":"visible"}
+PASS en status row filters the map (only “needs maintenance” markers, popup hidden, announced) {"pressed":"true","shown":[true,true],"popup":"none","live":"The map now shows only: Needs maintenance","url":"http://127.0.0.1:5057/scr02-default.en.html"}
+PASS en same row again: all markers back {"pressed":"false","shown":9}
+PASS en status bar grows once on load 1 grow,1 grow,1 grow
 PASS en scr05-delete: focus starts on the safe button / first field, stays in the dialog, Esc = Cancel {"inDlg":true,"safe":true} tab:inside esc→scr05-admin.en.html
 PASS en scr06-nearby: focus starts on the safe button / first field, stays in the dialog, Esc = Cancel {"inDlg":true,"safe":true} tab:inside esc→scr06-filled.en.html
 PASS en scr06-discard: focus starts on the safe button / first field, stays in the dialog, Esc = Cancel {"inDlg":true,"safe":true} tab:inside esc→scr06-edit.en.html
@@ -29,8 +11,9 @@ PASS en scr07-delete: focus starts on the safe button / first field, stays in th
 PASS en scr08-deactivate: focus starts on the safe button / first field, stays in the dialog, Esc = Cancel {"inDlg":true,"safe":true} tab:inside esc→scr08-default.en.html
 PASS en scr07-add: focus starts on the safe button / first field, stays in the dialog, Esc = Cancel {"inDlg":true,"safe":true} tab:inside esc→scr07-admin.en.html
 PASS en scr08-create: focus starts on the safe button / first field, stays in the dialog, Esc = Cancel {"inDlg":true,"safe":true} tab:inside esc→scr08-default.en.html
-PASS en 375 sheet tabs: click and arrow keys tab-p-details
-PASS en toast below the top bar, above the panels, closes with ✕ toast 68-126, panel top 148
+PASS en 375 sheet tabs: click and arrow keys tab-s-details
+PASS en 375 sheet handle shrinks the sheet (aria-expanded=false); no collapse button 393 → 73
+PASS en toast below the top bar, above the panel, closes with ✕ toast 68-126, panel 140 → 72
 PASS en scr02-viewer: no Admin-only link or action (design 1.4) 0 admin links
 PASS en scr03-viewer: no Admin-only link or action (design 1.4) 0 admin links
 PASS en scr04-viewer: no Admin-only link or action (design 1.4) 0 admin links
@@ -38,6 +21,15 @@ PASS en scr05-viewer: no Admin-only link or action (design 1.4) 0 admin links
 PASS en scr07-viewer: no Admin-only link or action (design 1.4) 0 admin links
 PASS en language switch keeps the screen and state scr06-imgerr.ar.html
 PASS en 375 menu opens (focus on first link), Esc closes block scr02-default.en.html
+PASS en scr05-viewer at 1366 x 660: no page scroll, the inner area scrolls and is keyboard reachable {"page":0,"inner":true,"focusable":true}
+PASS en scr03-admin at 1366 x 660: no page scroll, the inner area scrolls and is keyboard reachable {"page":0,"inner":true,"focusable":true}
+PASS en scr06-filled at 1366 x 660: no page scroll, the inner area scrolls and is keyboard reachable {"page":0,"inner":true,"focusable":true}
+PASS ar collapse: aria-expanded=false, content hidden, button stays at the inline-start edge {"exp":"false","body":"hidden","head":"hidden","l":1361,"r":1405,"b":867,"inView":true}
+PASS ar collapse is animated (transform in progress) matrix(1, 0, 0, 1, 0, 0)
+PASS ar expand with the keyboard: aria-expanded=true, panel back in place {"exp":"true","body":"visible"}
+PASS ar status row filters the map (only “needs maintenance” markers, popup hidden, announced) {"pressed":"true","shown":[true,true],"popup":"none","live":"الخريطة تعرض الآن: يحتاج إلى صيانة فقط","url":"http://127.0.0.1:5057/scr02-default.ar.html"}
+PASS ar same row again: all markers back {"pressed":"false","shown":9}
+PASS ar status bar grows once on load 1 grow,1 grow,1 grow
 PASS ar scr05-delete: focus starts on the safe button / first field, stays in the dialog, Esc = Cancel {"inDlg":true,"safe":true} tab:inside esc→scr05-admin.ar.html
 PASS ar scr06-nearby: focus starts on the safe button / first field, stays in the dialog, Esc = Cancel {"inDlg":true,"safe":true} tab:inside esc→scr06-filled.ar.html
 PASS ar scr06-discard: focus starts on the safe button / first field, stays in the dialog, Esc = Cancel {"inDlg":true,"safe":true} tab:inside esc→scr06-edit.ar.html
@@ -45,8 +37,9 @@ PASS ar scr07-delete: focus starts on the safe button / first field, stays in th
 PASS ar scr08-deactivate: focus starts on the safe button / first field, stays in the dialog, Esc = Cancel {"inDlg":true,"safe":true} tab:inside esc→scr08-default.ar.html
 PASS ar scr07-add: focus starts on the safe button / first field, stays in the dialog, Esc = Cancel {"inDlg":true,"safe":true} tab:inside esc→scr07-admin.ar.html
 PASS ar scr08-create: focus starts on the safe button / first field, stays in the dialog, Esc = Cancel {"inDlg":true,"safe":true} tab:inside esc→scr08-default.ar.html
-PASS ar 375 sheet tabs: click and arrow keys tab-p-details
-PASS ar toast below the top bar, above the panels, closes with ✕ toast 68-126, panel top 148
+PASS ar 375 sheet tabs: click and arrow keys tab-s-details
+PASS ar 375 sheet handle shrinks the sheet (aria-expanded=false); no collapse button 393 → 73
+PASS ar toast below the top bar, above the panel, closes with ✕ toast 68-126, panel 140 → 72
 PASS ar scr02-viewer: no Admin-only link or action (design 1.4) 0 admin links
 PASS ar scr03-viewer: no Admin-only link or action (design 1.4) 0 admin links
 PASS ar scr04-viewer: no Admin-only link or action (design 1.4) 0 admin links
@@ -54,4 +47,8 @@ PASS ar scr05-viewer: no Admin-only link or action (design 1.4) 0 admin links
 PASS ar scr07-viewer: no Admin-only link or action (design 1.4) 0 admin links
 PASS ar language switch keeps the screen and state scr06-imgerr.en.html
 PASS ar 375 menu opens (focus on first link), Esc closes block scr02-default.ar.html
+PASS ar scr05-viewer at 1366 x 660: no page scroll, the inner area scrolls and is keyboard reachable {"page":0,"inner":true,"focusable":true}
+PASS ar scr03-admin at 1366 x 660: no page scroll, the inner area scrolls and is keyboard reachable {"page":0,"inner":true,"focusable":true}
+PASS ar scr06-filled at 1366 x 660: no page scroll, the inner area scrolls and is keyboard reachable {"page":0,"inner":true,"focusable":true}
+PASS reduced motion: collapse instant (no transition), no status bar animation 0s / none
 PASS CSP violations (production header) 0

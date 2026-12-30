@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>GeoAssets — تسجيل الدخول</title>
+</head>
+<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:#111927}
+a{color:#166A45}a:hover{color:#104631}
+button,input{font-family:inherit}
+:focus-visible{outline:2px solid #1B8354;outline-offset:2px}
+input:focus{border-color:#1B8354;box-shadow:0 0 0 3px rgba(27,131,84,.18);outline:none}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{from{transform:scale(.6);opacity:.7}to{transform:scale(2.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none;opacity:0}}
+</style>
+<div style="position:relative;width:100%;height:100vh;min-height:560px;overflow:hidden;background:#0A2A1E">
+  <img src="basemap-dark.svg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+
+  <svg aria-hidden="true" viewBox="0 0 440 360" style="position:absolute;left:7%;top:10vh;width:min(560px,58vh);height:auto;overflow:visible">
+    <path d="M40 44 L150 20 L232 52 L300 108 L302 140 L322 168 L338 172 L334 192 L384 208 L394 232 L362 300 L252 334 L172 322 L152 302 L112 232 L72 150 Z" fill="rgba(27,131,84,.16)" stroke="#54C08A" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M110 120 Q190 140 228 176 M228 176 Q300 168 336 182 M228 176 Q210 250 168 300" fill="none" stroke="#DBA102" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <circle class="pulse" cx="228" cy="176" r="12" fill="none" stroke="#88D8AD" stroke-width="2"/><circle cx="228" cy="176" r="7" fill="#fff"/><circle cx="228" cy="176" r="12" fill="none" stroke="#fff" stroke-opacity=".5"/>
+    <circle cx="110" cy="120" r="5" fill="#88D8AD"/><circle cx="336" cy="182" r="5" fill="#88D8AD"/><circle cx="168" cy="300" r="5" fill="#88D8AD"/>
+  </svg>
+
+  <div style="position:absolute;left:7%;bottom:8vh;width:520px;color:#fff">
+    <p style="margin:0;font-size:32px;line-height:44px;font-weight:600">كل أصولك الميدانية على خريطة واحدة.</p>
+    <p style="margin:12px 0 0;font-size:16px;line-height:26px;color:#B8EACB;max-width:440px">سجّل الأصل في موقعه، وتابع حالته، واعرف ما يحتاج إلى صيانة قبل أن يتعطل.</p>
+  </div>
+
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,#DBA102 0 14px,transparent 14px 20px,#1B8354 20px 34px,transparent 34px 40px);opacity:.55"></div>
+
+  <form style="position:absolute;right:8%;top:50%;transform:translateY(-50%);width:400px;box-sizing:border-box;background:#fff;border-radius:16px;padding:32px;box-shadow:0 24px 48px -12px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <span style="display:flex;align-items:center;gap:10px">
+        <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c6.6 0 12 5.2 12 11.7C28 22 16 30 16 30S4 22 4 13.7C4 7.2 9.4 2 16 2z" fill="#1B8354"/><rect x="10.5" y="13" width="3" height="6" rx="1" fill="#fff"/><rect x="14.5" y="9.5" width="3" height="9.5" rx="1" fill="#fff"/><rect x="18.5" y="11.5" width="3" height="7.5" rx="1" fill="#DBA102"/></svg>
+        <span style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:17px;font-weight:700">GeoAssets</span><span style="font-size:11px;color:#4D5761">إدارة الأصول الجغرافية</span></span>
+      </span>
+      <button type="button" lang="en" style="height:36px;padding:0 10px;border:0;background:transparent;font-size:14px;color:#166A45;font-weight:600;cursor:pointer">English</button>
+    </div>
+    <div>
+      <h1 style="margin:0;font-size:20px;line-height:30px;font-weight:600">تسجيل الدخول</h1>
+      <p style="margin:4px 0 0;font-size:14px;line-height:20px;color:#4D5761">ادخل بالحساب الذي أنشأه لك مسؤول النظام.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <label for="u" style="font-size:14px;font-weight:500;color:#1F2A37">اسم المستخدم</label>
+      <input id="u" autocomplete="username" value="sara.o" dir="ltr" style="height:44px;box-sizing:border-box;border:1px solid #6C727E;border-radius:8px;padding:0 12px;font-size:16px;color:#111927;text-align:right">
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <label for="p" style="font-size:14px;font-weight:500;color:#1F2A37">كلمة المرور</label>
+      <div style="position:relative">
+        <input id="p" type="password" autocomplete="current-password" style="width:100%;height:44px;box-sizing:border-box;border:1px solid #6C727E;border-radius:8px;padding:0 12px 0 48px;font-size:16px">
+        <button type="button" aria-label="إظهار كلمة المرور" style="position:absolute;left:2px;top:2px;width:40px;height:40px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4D5761" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      </div>
+    </div>
+    <button type="submit" style="height:44px;border:0;border-radius:8px;background:#1B8354;color:#fff;font-size:16px;font-weight:600;cursor:pointer">دخول</button>
+  </form>
+</div>
+</body>
+</html>
