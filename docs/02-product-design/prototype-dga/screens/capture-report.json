@@ -1,7 +1,7 @@
 [
  {
   "file": "login_ar_1440.png",
-  "font": true,
+  "maxText": "20px H1.spacer",
   "overflow": false,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
@@ -11,7 +11,7 @@
  },
  {
   "file": "login_ar_375.png",
-  "font": true,
+  "maxText": "20px H1.spacer",
   "overflow": false,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
@@ -21,7 +21,7 @@
  },
  {
   "file": "login_en_1440.png",
-  "font": true,
+  "maxText": "20px H1.spacer",
   "overflow": false,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
@@ -31,7 +31,7 @@
  },
  {
   "file": "login_en_375.png",
-  "font": true,
+  "maxText": "20px H1.spacer",
   "overflow": false,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
@@ -41,7 +41,7 @@
  },
  {
   "file": "map_ar_1440.png",
-  "font": true,
+  "maxText": "24px DIV.big",
   "overflow": false,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
@@ -51,7 +51,7 @@
  },
  {
   "file": "map_ar_375.png",
-  "font": true,
+  "maxText": "20px SPAN.",
   "overflow": false,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
@@ -61,7 +61,7 @@
  },
  {
   "file": "map_en_1440.png",
-  "font": true,
+  "maxText": "24px DIV.big",
   "overflow": false,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
@@ -71,7 +71,7 @@
  },
  {
   "file": "map_en_375.png",
-  "font": true,
+  "maxText": "20px SPAN.",
   "overflow": false,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
@@ -81,7 +81,7 @@
  },
  {
   "file": "users_ar_1440.png",
-  "font": true,
+  "maxText": "18px SPAN.brand-name",
   "overflow": false,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
@@ -91,7 +91,7 @@
  },
  {
   "file": "users_ar_375.png",
-  "font": true,
+  "maxText": "20px SPAN.",
   "overflow": false,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
@@ -101,7 +101,7 @@
  },
  {
   "file": "users_en_1440.png",
-  "font": true,
+  "maxText": "18px SPAN.brand-name",
   "overflow": false,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
@@ -111,7 +111,7 @@
  },
  {
   "file": "users_en_375.png",
-  "font": true,
+  "maxText": "20px SPAN.",
   "overflow": false,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
@@ -121,7 +121,7 @@
  },
  {
   "file": "components_ar_1440.png",
-  "font": true,
+  "maxText": "24px DIV.big",
   "overflow": false,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
@@ -131,7 +131,7 @@
  },
  {
   "file": "components_ar_375.png",
-  "font": true,
+  "maxText": "24px DIV.big",
   "overflow": false,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
@@ -141,7 +141,7 @@
  },
  {
   "file": "components_en_1440.png",
-  "font": true,
+  "maxText": "24px DIV.big",
   "overflow": false,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
@@ -151,7 +151,7 @@
  },
  {
   "file": "components_en_375.png",
-  "font": true,
+  "maxText": "24px DIV.big",
   "overflow": false,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
@@ -161,7 +161,7 @@
  },
  {
   "file": "logo_1440.png",
-  "font": true,
+  "maxText": "30px H1.",
   "overflow": false,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
@@ -171,7 +171,7 @@
  },
  {
   "file": "logo_375.png",
-  "font": true,
+  "maxText": "24px H1.",
   "overflow": false,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",

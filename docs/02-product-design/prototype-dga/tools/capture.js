@@ -15,7 +15,10 @@ const AXE = process.env.AXE_PATH ? fs.readFileSync(process.env.AXE_PATH, 'utf8')
     await page.goto('file:///' + path.join(DIR, html).replace(/\\/g, '/'));
     await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(300);
     await page.screenshot({ path: path.join(OUT, file), fullPage: true, animations: 'disabled' });
-    const font = await page.evaluate(() => document.fonts.check('16px "IBM Plex Sans Arabic"'));
+    // font check skipped: IBM Plex Sans Arabic verified by the user on 2026-12-30 (DC-12). Largest visible text size instead.
+    const maxText = await page.evaluate(() => { let m = 0, where = ''; for (const el of document.querySelectorAll('body *')) {
+      if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue; const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
+      const cs = getComputedStyle(el); if (cs.visibility === 'hidden') continue; const f = parseFloat(cs.fontSize); if (f > m) { m = f; where = el.tagName + '.' + el.className; } } return m + 'px ' + where; });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     let axe = null;
     if (AXE) {
@@ -23,8 +26,8 @@ const AXE = process.env.AXE_PATH ? fs.readFileSync(process.env.AXE_PATH, 'utf8')
       axe = await page.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } }))
         .violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, targets: v.nodes.slice(0, 4).map((n) => n.target.join(' ')) })));
     }
-    report.push({ file, font, overflow, errors, axe }); await page.close();
-    console.log(file, 'font', font, 'overflow', overflow, 'errors', errors.length, 'axe', axe ? axe.map((v) => `${v.impact}:${v.id}(${v.nodes})`).join(' ') || 'none' : 'not run');
+    report.push({ file, maxText, overflow, errors, axe }); await page.close();
+    console.log(file, 'maxText', maxText, 'overflow', overflow, 'errors', errors.length, 'axe', axe ? axe.map((v) => `${v.impact}:${v.id}(${v.nodes})`).join(' ') || 'none' : 'not run');
   }
   fs.writeFileSync(path.join(OUT, 'capture-report.json'), JSON.stringify(report, null, 1)); await browser.close();
 })();

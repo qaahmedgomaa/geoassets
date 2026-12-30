@@ -4,8 +4,14 @@
 <body><div class="stage faded" aria-hidden="true"></div>
 <header class="nav"><span class="brand"><img src="img/logo/geoassets-icon.svg" alt=""><span class="brand-text"><span class="brand-name">GeoAssets</span><span class="brand-sub">CR-05 DGA prototype</span></span></span></header>
 <div class="page-wrap"><main class="panel page-panel" id="main">
-<h1>CR-05 DGA prototype — round 1, new layout (DC-10, D-124), revision 2 (DC-11)</h1>
+<h1>CR-05 DGA prototype — round 1, new layout (DC-10, D-124), revision 3 (DC-11, DC-12)</h1>
 <div class="banner info" role="status"><p><strong>For the user's review.</strong> Layout change only: same features, data and permissions. The implementation on <code>feature/cr05-dga-b2</code> stays paused. Round 2 only after approval.</p></div>
+<section><h2>Revision 3 — your review 2, exact values (DC-12)</h2><ol>
+<li><b>Text scale (app screens):</b> body, cells, list items 14/20; labels, helper, table headers, meta 12/18; panel titles 16/24 600; page / section titles 18/28 600; KPI value 24/32 600, KPI label 12/18; login card title 20/30 600. Checked by <code>tools/capture.js</code>: the largest visible text on every app screen is ≤ 24 px. Not in the list, so unchanged: inputs (16), buttons, breadcrumb (14), tags, top-bar links.</li>
+<li><b>Map panels:</b> KPI cards 168 px, padding 12, gap 8; filters / list / details 340 px at 1440 (320 px from 1024 to 1279), padding 16; radius 12 px; shadow-lg. The list rows scroll inside the panel; the pager stays visible.</li>
+<li><b>Top bar:</b> 56 px on desktop (64 px below 1024, not specified — unchanged). Language and profile are compact buttons: 36 px visual face, 20 px icon, text-sm; the profile is a 32 px avatar + name, name hidden below 960 px. Both buttons are 44 px high hit areas (padding around the 36 px face) and stay in the bar on phones; the links go into the menu button.</li>
+<li>Font check removed from the capture: IBM Plex Sans Arabic verified by the user on 2026-12-30.</li>
+</ol></section>
 <section><h2>Revision 2 — changes from your round 1 review (DC-11)</h2><ol>
 <li><b>Top bar:</b> language switch + user menu at the inline end (far left in Arabic, far right in English), by <code>margin-inline-start: auto</code> — no fixed left / right.</li>
 <li><b>Map panels more compact:</b> width 320 / 296 px (was 400 / 360), spacing 12 / 16 px, text 14 px, metric value 18 px; KPI strip is a compact row at the start corner, not full width; the details panel starts at the top; 44 px touch targets kept.</li>

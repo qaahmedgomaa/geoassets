@@ -55,6 +55,13 @@ def head(lang, title, script=True):
             f'{FAV}<link rel="stylesheet" href="css/index.css">{js}</head>\n')
 
 
+# 20 px line icons (drawn here, decoration: aria-hidden)
+GLOBE = ('<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5">'
+         '<circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2.2 3.2 4.7 3.2 7.5S12.2 15.3 10 17.5M10 2.5C7.8 4.7 6.8 7.2 6.8 10s1 5.3 3.2 7.5"/></g></svg>')
+CHEVRON = ('<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5.5 7.75 10 12.25l4.5-4.5" fill="none" stroke="currentColor" '
+           'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+
 def nav(t, name, current):
     lang, other = t['_lang'], t['otherFile']
     links = [('map', 'mDash'), ('#', 'mAdd'), ('#', 'mCats'), ('users', 'mUsers')]
@@ -68,23 +75,21 @@ def nav(t, name, current):
   <a class="brand" href="map.{lang}.html"><img src="img/logo/geoassets-icon.svg" alt=""><span class="brand-text"><span class="brand-name">GeoAssets</span><span class="brand-sub">{t["app"].split(" — ", 1)[1]}</span></span></a>
   <nav aria-label="{t["mainNav"]}" class="nav-links-wrap"><ul class="nav-links">{items}</ul></nav>
   <div class="nav-actions">
-    <a class="btn lang" href="{name}.{other}.html" lang="{other}">{t["other"]}</a>
+    <a class="nav-btn lang" href="{name}.{other}.html" lang="{other}"><span class="face">{GLOBE}<span>{t["other"]}</span></span></a>
     <div class="user-menu">
-      <button type="button" class="btn user-btn" data-menu aria-expanded="false" aria-controls="user-pop"><span class="avatar" aria-hidden="true">س</span><span class="visually-hidden">{t["userMenu"]}: </span><bdi>{ME_AR}</bdi><span aria-hidden="true">▾</span></button>
+      <button type="button" class="nav-btn user-btn" data-menu aria-expanded="false" aria-controls="user-pop"><span class="face"><span class="avatar" aria-hidden="true">س</span><span class="visually-hidden">{t["userMenu"]}: </span><bdi class="user-name">{ME_AR}</bdi>{CHEVRON}</span></button>
       <div class="menu-pop" id="user-pop" hidden><div class="who-line"><bdi>{ME_AR}</bdi>{t["rAdmin"]}</div><a href="login.{lang}.html">{t["logout"]}</a></div>
     </div>
     <button type="button" class="btn icon menu-btn" data-menu aria-expanded="false" aria-controls="mobile-menu" aria-label="{t["menu"]}" title="{t["menu"]}"><span aria-hidden="true">☰</span></button>
   </div>
 </header>
-<nav class="nav-mobile-links" id="mobile-menu" aria-label="{t["menu"]}" hidden>{"".join(a(h, k) for h, k in links)}
-  <a href="{name}.{other}.html" lang="{other}">{t["other"]}</a>
-  <div class="who-line"><bdi>{ME_AR}</bdi> · {t["rAdmin"]}</div><a href="login.{lang}.html">{t["logout"]}</a></nav>
+<nav class="nav-mobile-links" id="mobile-menu" aria-label="{t["menu"]}" hidden>{"".join(a(h, k) for h, k in links)}</nav>
 '''
 
 
 def login(t):
     lang, other = t['_lang'], t['otherFile']
-    return head(lang, t['loginTitle'], script=False) + f'''<body><a class="skip" href="#main">{t["skip"]}</a>
+    return head(lang, t['loginTitle'], script=False) + f'''<body class="app"><a class="skip" href="#main">{t["skip"]}</a>
 <div class="split">
   <main class="split-form" id="main" tabindex="-1">
     <div class="login-card">
@@ -144,7 +149,7 @@ def mapscreen(t):
         f'<button type="button" role="tab" id="tab-{p}" aria-controls="{p}" aria-selected="{"true" if p == "p-list" else "false"}" tabindex="{0 if p == "p-list" else -1}">{t[k]}</button>'
         for p, k in tabs)
     cats = [('أعمدة الإنارة' if lang == 'ar' else 'Street lights'), ('الأشجار' if lang == 'ar' else 'Trees')]
-    return head(lang, t['mDash']) + f'''<body><a class="skip" href="#main">{t["skip"]}</a>
+    return head(lang, t['mDash']) + f'''<body class="app"><a class="skip" href="#main">{t["skip"]}</a>
 {nav(t, "map", "mDash")}
 <main class="overlay" id="main" tabindex="-1">
   <h1 class="visually-hidden">{t["mDash"]}</h1>
@@ -213,7 +218,7 @@ def users(t):
         f'<div class="hint"><span class="num" dir="ltr">{u[2]}</span> · {t[u[3]]}</div>'
         f'<div class="row"><button type="button" class="btn" aria-label="{t["edit"]} {nm(u)}">{t["edit"]}</button>{act_btn(u, "")}</div></li>'
         for u in USERS)
-    return head(lang, t['usersTitle']) + f'''<body><a class="skip" href="#main">{t["skip"]}</a>
+    return head(lang, t['usersTitle']) + f'''<body class="app"><a class="skip" href="#main">{t["skip"]}</a>
 {nav(t, "users", "mUsers")}
 <div class="stage faded" aria-hidden="true"></div>
 <div class="page-wrap">
@@ -252,7 +257,7 @@ def components(t):
   <section><h2>Modal</h2><div class="dim"><div class="dialog" role="dialog" aria-modal="false" aria-labelledby="dl1"><h2 id="dl1">{t["delAssetTitle"]}</h2><p>{msg11}</p>
     <div class="actions"><button type="button" class="btn danger">{t["del"]}</button><button type="button" class="btn">{t["cancel"]}</button></div></div></div></section>
   </div>'''
-    return head(lang, t['sheet']) + f'''<body><a class="skip" href="#main">{t["skip"]}</a>
+    return head(lang, t['sheet']) + f'''<body class="app"><a class="skip" href="#main">{t["skip"]}</a>
 {nav(t, "components", "")}
 <div class="stage faded" aria-hidden="true"></div>
 <div class="page-wrap"><main class="panel page-panel" id="main" tabindex="-1">{body}</main></div>
@@ -321,8 +326,14 @@ def index():
 <body><div class="stage faded" aria-hidden="true"></div>
 <header class="nav"><span class="brand"><img src="img/logo/geoassets-icon.svg" alt=""><span class="brand-text"><span class="brand-name">GeoAssets</span><span class="brand-sub">CR-05 DGA prototype</span></span></span></header>
 <div class="page-wrap"><main class="panel page-panel" id="main">
-<h1>CR-05 DGA prototype — round 1, new layout (DC-10, D-124), revision 2 (DC-11)</h1>
+<h1>CR-05 DGA prototype — round 1, new layout (DC-10, D-124), revision 3 (DC-11, DC-12)</h1>
 <div class="banner info" role="status"><p><strong>For the user's review.</strong> Layout change only: same features, data and permissions. The implementation on <code>feature/cr05-dga-b2</code> stays paused. Round 2 only after approval.</p></div>
+<section><h2>Revision 3 — your review 2, exact values (DC-12)</h2><ol>
+<li><b>Text scale (app screens):</b> body, cells, list items 14/20; labels, helper, table headers, meta 12/18; panel titles 16/24 600; page / section titles 18/28 600; KPI value 24/32 600, KPI label 12/18; login card title 20/30 600. Checked by <code>tools/capture.js</code>: the largest visible text on every app screen is ≤ 24 px. Not in the list, so unchanged: inputs (16), buttons, breadcrumb (14), tags, top-bar links.</li>
+<li><b>Map panels:</b> KPI cards 168 px, padding 12, gap 8; filters / list / details 340 px at 1440 (320 px from 1024 to 1279), padding 16; radius 12 px; shadow-lg. The list rows scroll inside the panel; the pager stays visible.</li>
+<li><b>Top bar:</b> 56 px on desktop (64 px below 1024, not specified — unchanged). Language and profile are compact buttons: 36 px visual face, 20 px icon, text-sm; the profile is a 32 px avatar + name, name hidden below 960 px. Both buttons are 44 px high hit areas (padding around the 36 px face) and stay in the bar on phones; the links go into the menu button.</li>
+<li>Font check removed from the capture: IBM Plex Sans Arabic verified by the user on 2026-12-30.</li>
+</ol></section>
 <section><h2>Revision 2 — changes from your round 1 review (DC-11)</h2><ol>
 <li><b>Top bar:</b> language switch + user menu at the inline end (far left in Arabic, far right in English), by <code>margin-inline-start: auto</code> — no fixed left / right.</li>
 <li><b>Map panels more compact:</b> width 320 / 296 px (was 400 / 360), spacing 12 / 16 px, text 14 px, metric value 18 px; KPI strip is a compact row at the start corner, not full width; the details panel starts at the top; 44 px touch targets kept.</li>
