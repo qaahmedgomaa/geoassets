@@ -871,4 +871,100 @@ def main():
     print(len(pages), 'pages written to', OUT)
 
 
+# ---------- single-file review copy (IN ADDITION to the multi-file prototype, which stays the reference) ----------
+# Built from the pages written above, never edited by hand. All CSS + JS inline, IBM Plex Sans Arabic as base64 woff2,
+# every image as a data URI stored once; hash navigation (#<page>, e.g. #scr05-admin.en). Not CSP-compliant by design.
+RV_BANNER = ('<div class="rv-banner" role="note"><p lang="en" dir="ltr">Review copy — single file for sharing. Not CSP-compliant by design; '
+             'the multi-file prototype is the reference.</p><p lang="ar" dir="rtl">نسخة للمراجعة — ملف واحد للمشاركة. لا تلتزم بسياسة أمان المحتوى (CSP) عن قصد؛ '
+             'النموذج متعدد الملفات هو المرجع.</p></div>')
+RV_CSS = """
+/* review copy only: banner at the top; fixed layers start below it */
+:root { --rb: 44px; }
+@media (max-width: 899px) { :root { --rb: 80px; } }
+@media (max-width: 599px) { :root { --rb: 116px; } }
+.rv-banner { position: fixed; inset: 0 0 auto 0; height: var(--rb); z-index: 45; overflow: hidden; display: flex; flex-direction: column;
+  justify-content: center; padding: 2px var(--space-4); background: var(--dga-warning-50); color: var(--dga-neutral-900);
+  border-bottom: 1px solid var(--dga-warning-200); font-size: 12px; line-height: 18px; font-weight: 600; }
+.rv-banner p { margin: 0; }
+body { padding-top: var(--rb); }
+.nav { top: var(--rb); }
+.stage, .overlay { top: calc(var(--nav-h) + var(--rb)); }
+.has-toast .overlay { top: calc(var(--nav-h) + 76px + var(--rb)); }
+#toast-host { top: calc(var(--nav-h) + var(--space-3) + var(--rb)); }
+.nav-mobile-links { top: calc(var(--nav-h) + var(--rb)); }
+.split { min-height: calc(100vh - var(--rb)); }
+.skip:focus { top: calc(var(--rb) + var(--space-2)); }
+@media (max-width: 599px) { .map-msg { padding: var(--space-1); } .map-msg .banner { padding: var(--space-3); padding-inline-start: var(--space-5); } } /* taller banner: less map height on phones */
+.rv-licence pre { overflow-wrap: anywhere; white-space: pre-wrap; font-size: 12px; line-height: 18px; background: var(--dga-neutral-50); padding: var(--space-3); border-radius: var(--radius-sm); }
+"""
+RV_JS = """
+(function () {
+  var T = {}; document.querySelectorAll('template[data-page]').forEach(function (t) { T[t.dataset.page] = t; });
+  var A = JSON.parse(document.getElementById('rv-assets').textContent);
+  var key = decodeURIComponent(location.hash.slice(1)); var anchor = null;
+  if (!T[key]) { anchor = key; key = 'index'; }
+  var t = T[key];
+  document.documentElement.lang = t.dataset.lang; document.documentElement.dir = t.dataset.dir;
+  document.title = t.dataset.title; document.body.className = t.dataset.bodyClass;
+  document.body.innerHTML = BANNER + t.innerHTML;
+  document.querySelectorAll('img[data-asset]').forEach(function (i) { i.src = A[i.dataset.asset]; });
+  if (anchor && document.getElementById(anchor)) document.getElementById(anchor).scrollIntoView();
+  // another page = a new hash: reload, so every page starts clean (in-page anchors such as #main are left alone)
+  window.addEventListener('hashchange', function () { if (T[decodeURIComponent(location.hash.slice(1))] || location.hash === '') location.reload(); });
+})();
+"""
+
+
+def review():
+    import base64, re as _re
+    b64 = lambda path: base64.b64encode(path.read_bytes()).decode('ascii')
+    mime = {'.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2'}
+    uri = lambda path: f'data:{mime[path.suffix]};base64,{b64(path)}'
+    # CSS: index.css imports in order; url() → data URIs
+    css = ''
+    for name in _re.findall(r"@import '\./([\w-]+\.css)';", (OUT / 'css/index.css').read_text(encoding='utf-8')):
+        c = (OUT / 'css' / name).read_text(encoding='utf-8')
+        c = _re.sub(r"url\('\./(fonts/[^']+)'\)", lambda m: f"url('{uri(OUT / 'css' / m.group(1))}')", c)
+        c = _re.sub(r"url\('\.\./(img/[^']+)'\)", lambda m: f"url('{uri(OUT / m.group(1))}')", c)
+        css += f'\n/* ---- css/{name} ---- */\n{c}'
+    css += RV_CSS
+    notice = (OUT / 'THIRD-PARTY-NOTICES.txt').read_text(encoding='utf-8')
+    assets = {f'img/{p.relative_to(OUT / "img").as_posix()}': uri(p) for p in (OUT / 'img').rglob('*') if p.suffix in mime}
+    keys = [p['file'][:-5] for p in json.loads((OUT / 'tools/pages.json').read_text(encoding='utf-8'))]
+    tpls = []
+    for k in keys:
+        doc = (OUT / f'{k}.html').read_text(encoding='utf-8')
+        lang, d = _re.search(r'<html lang="(\w+)" dir="(\w+)"', doc).groups()
+        title = _re.search(r'<title>(.*?)</title>', doc).group(1)
+        m = _re.search(r'<body(?: class="([^"]*)")?>(.*)</body>', doc, _re.S)
+        body = m.group(2)
+        body = _re.sub(r'(href|action)="([\w-]+(?:\.(?:ar|en))?)\.html"', r'\1="#\2"', body)
+        body = _re.sub(r'<a href="(screens/[^"]+)">([^<]*)</a>', r'<code>\1</code>', body)  # files beside the prototype: names only
+        body = _re.sub(r'src="(img/[^"]+)"', r'data-asset="\1"', body)
+        if k == 'index':
+            body = body.replace('<h1>CR-05 DGA prototype — round 2: all screens and states</h1>',
+                                '<h1>CR-05 DGA prototype — round 2: all screens and states (single-file review copy)</h1>'
+                                '<p>This file is generated by <code>tools/build.py</code> from the multi-file prototype in '
+                                '<code>docs/02-product-design/prototype-dga/</code>, which is the reference. Navigation inside the file: '
+                                '<code>#&lt;page&gt;</code>, for example <code>#scr05-admin.en</code>.</p>', 1)
+            body = body.replace('</main></div>', f'<section class="rv-licence"><h2>Licences</h2><p>MIT notice of the ported DGA component CSS and the OFL of '
+                                f'IBM Plex Sans Arabic (embedded in this file):</p><pre>{html.escape(notice)}</pre></section></main></div>', 1)
+        tpls.append(f'<template data-page="{k}" data-lang="{lang}" data-dir="{d}" data-title="{html.escape(title, quote=True)}" '
+                    f'data-body-class="{m.group(1) or ""}">{body}</template>')
+    js = (RV_JS.replace('BANNER', json.dumps(RV_BANNER, ensure_ascii=False))
+          + '\n' + (OUT / 'proto.js').read_text(encoding='utf-8') + '\n' + (OUT / 'drag.js').read_text(encoding='utf-8'))
+    fav = f'<link rel="icon" href="{assets["img/logo/favicon.svg"]}" type="image/svg+xml">'
+    out = (f'<!DOCTYPE html>\n<!--\nGeoAssets — CR-05 DGA prototype, single-file REVIEW COPY (generated by tools/build.py; do not edit).\n'
+           f'Not CSP-compliant by design; the multi-file prototype is the reference.\n\n{notice.replace("--", "—")}\n-->\n'
+           f'<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+           f'<title>GeoAssets — CR-05 prototype (review copy)</title>{fav}\n<style>\n/*\n{notice.replace("*/", "* /")}\n*/\n{css}\n</style>\n'
+           f'<script type="application/json" id="rv-assets">{json.dumps(assets)}</script>\n</head>\n<body>\n{RV_BANNER}\n'
+           + '\n'.join(tpls) + f'\n<script>\n{js}\n</script>\n</body></html>\n')
+    (OUT / 'review').mkdir(exist_ok=True)
+    f = OUT / 'review/GeoAssets-prototype-review.html'
+    f.write_text(out, encoding='utf-8', newline='\n')
+    print('review copy', f, f'{f.stat().st_size / 1024 / 1024:.2f} MiB')
+
+
 main()
+review()

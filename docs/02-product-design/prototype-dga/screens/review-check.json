@@ -1,0 +1,6046 @@
+{
+ "summary": {
+  "views": 464,
+  "axeViolations": 0,
+  "viewsWithOverlap": 0,
+  "viewsWithOverflow": 0,
+  "externalRequests": 0,
+  "viewsWithErrors": 0,
+  "bannerProblems": 0,
+  "fileSizeBytes": 2362839
+ },
+ "views": [
+  {
+   "view": "components-sheet.ar @1440",
+   "title": "مكوّنات DGA المستخدمة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "components-sheet.ar @375",
+   "title": "مكوّنات DGA المستخدمة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "components-sheet.en @1440",
+   "title": "DGA components used — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "components-sheet.en @375",
+   "title": "DGA components used — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "index @1440",
+   "title": "CR-05 DGA prototype — round 2",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "index @375",
+   "title": "CR-05 DGA prototype — round 2",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "logo @1440",
+   "title": "Logo sheet — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "logo @375",
+   "title": "Logo sheet — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr01-busy.ar @1440",
+   "title": "تسجيل الدخول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr01-busy.ar @375",
+   "title": "تسجيل الدخول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr01-busy.en @1440",
+   "title": "Log in — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr01-busy.en @375",
+   "title": "Log in — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr01-default.ar @1440",
+   "title": "تسجيل الدخول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr01-default.ar @375",
+   "title": "تسجيل الدخول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr01-default.en @1440",
+   "title": "Log in — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr01-default.en @375",
+   "title": "Log in — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr01-ended.ar @1440",
+   "title": "تسجيل الدخول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr01-ended.ar @375",
+   "title": "تسجيل الدخول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr01-ended.en @1440",
+   "title": "Log in — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr01-ended.en @375",
+   "title": "Log in — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr01-errors.ar @1440",
+   "title": "تسجيل الدخول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr01-errors.ar @375",
+   "title": "تسجيل الدخول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr01-errors.en @1440",
+   "title": "Log in — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr01-errors.en @375",
+   "title": "Log in — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr01-inactive.ar @1440",
+   "title": "تسجيل الدخول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr01-inactive.ar @375",
+   "title": "تسجيل الدخول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr01-inactive.en @1440",
+   "title": "Log in — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr01-inactive.en @375",
+   "title": "Log in — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr01-wrong.ar @1440",
+   "title": "تسجيل الدخول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr01-wrong.ar @375",
+   "title": "تسجيل الدخول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr01-wrong.en @1440",
+   "title": "Log in — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr01-wrong.en @375",
+   "title": "Log in — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-default.ar @1280",
+   "title": "لوحة المؤشرات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-default.ar @1440",
+   "title": "لوحة المؤشرات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-default.ar @375",
+   "title": "لوحة المؤشرات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-default.ar @960",
+   "title": "لوحة المؤشرات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-default.en @1280",
+   "title": "Dashboard — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-default.en @1440",
+   "title": "Dashboard — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-default.en @375",
+   "title": "Dashboard — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-default.en @960",
+   "title": "Dashboard — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-error.ar @1280",
+   "title": "لوحة المؤشرات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-error.ar @1440",
+   "title": "لوحة المؤشرات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-error.ar @375",
+   "title": "لوحة المؤشرات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-error.ar @960",
+   "title": "لوحة المؤشرات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-error.en @1280",
+   "title": "Dashboard — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-error.en @1440",
+   "title": "Dashboard — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-error.en @375",
+   "title": "Dashboard — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-error.en @960",
+   "title": "Dashboard — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-loading.ar @1280",
+   "title": "لوحة المؤشرات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-loading.ar @1440",
+   "title": "لوحة المؤشرات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-loading.ar @375",
+   "title": "لوحة المؤشرات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-loading.ar @960",
+   "title": "لوحة المؤشرات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-loading.en @1280",
+   "title": "Dashboard — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-loading.en @1440",
+   "title": "Dashboard — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-loading.en @375",
+   "title": "Dashboard — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-loading.en @960",
+   "title": "Dashboard — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-noassets.ar @1280",
+   "title": "لوحة المؤشرات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-noassets.ar @1440",
+   "title": "لوحة المؤشرات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-noassets.ar @375",
+   "title": "لوحة المؤشرات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-noassets.ar @960",
+   "title": "لوحة المؤشرات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-noassets.en @1280",
+   "title": "Dashboard — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-noassets.en @1440",
+   "title": "Dashboard — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-noassets.en @375",
+   "title": "Dashboard — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-noassets.en @960",
+   "title": "Dashboard — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-nocats.ar @1280",
+   "title": "لوحة المؤشرات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-nocats.ar @1440",
+   "title": "لوحة المؤشرات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-nocats.ar @375",
+   "title": "لوحة المؤشرات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-nocats.ar @960",
+   "title": "لوحة المؤشرات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-nocats.en @1280",
+   "title": "Dashboard — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-nocats.en @1440",
+   "title": "Dashboard — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-nocats.en @375",
+   "title": "Dashboard — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-nocats.en @960",
+   "title": "Dashboard — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-viewer.ar @1280",
+   "title": "لوحة المؤشرات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-viewer.ar @1440",
+   "title": "لوحة المؤشرات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-viewer.ar @375",
+   "title": "لوحة المؤشرات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-viewer.ar @960",
+   "title": "لوحة المؤشرات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-viewer.en @1280",
+   "title": "Dashboard — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-viewer.en @1440",
+   "title": "Dashboard — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-viewer.en @375",
+   "title": "Dashboard — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr02-viewer.en @960",
+   "title": "Dashboard — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-admin.ar @1280",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-admin.ar @1440",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-admin.ar @375",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-admin.ar @960",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-admin.en @1280",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-admin.en @1440",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-admin.en @375",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-admin.en @960",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-deleted.ar @1280",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-deleted.ar @1440",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-deleted.ar @375",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-deleted.ar @960",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-deleted.en @1280",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-deleted.en @1440",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-deleted.en @375",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-deleted.en @960",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-empty.ar @1280",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-empty.ar @1440",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-empty.ar @375",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-empty.ar @960",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-empty.en @1280",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-empty.en @1440",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-empty.en @375",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-empty.en @960",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-error.ar @1280",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-error.ar @1440",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-error.ar @375",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-error.ar @960",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-error.en @1280",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-error.en @1440",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-error.en @375",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-error.en @960",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-filtererr.ar @1280",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-filtererr.ar @1440",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-filtererr.ar @375",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-filtererr.ar @960",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-filtererr.en @1280",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-filtererr.en @1440",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-filtererr.en @375",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-filtererr.en @960",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-loading.ar @1280",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-loading.ar @1440",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-loading.ar @375",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-loading.ar @960",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-loading.en @1280",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-loading.en @1440",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-loading.en @375",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-loading.en @960",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-noresults.ar @1280",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-noresults.ar @1440",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-noresults.ar @375",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-noresults.ar @960",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-noresults.en @1280",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-noresults.en @1440",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-noresults.en @375",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-noresults.en @960",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-viewer.ar @1280",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-viewer.ar @1440",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-viewer.ar @375",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-viewer.ar @960",
+   "title": "قائمة الأصول — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-viewer.en @1280",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-viewer.en @1440",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-viewer.en @375",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr03-viewer.en @960",
+   "title": "Asset list — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-admin.ar @1280",
+   "title": "الخريطة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-admin.ar @1440",
+   "title": "الخريطة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-admin.ar @375",
+   "title": "الخريطة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-admin.ar @960",
+   "title": "الخريطة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-admin.en @1280",
+   "title": "Map — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-admin.en @1440",
+   "title": "Map — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-admin.en @375",
+   "title": "Map — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-admin.en @960",
+   "title": "Map — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-empty.ar @1280",
+   "title": "الخريطة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-empty.ar @1440",
+   "title": "الخريطة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-empty.ar @375",
+   "title": "الخريطة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-empty.ar @960",
+   "title": "الخريطة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-empty.en @1280",
+   "title": "Map — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-empty.en @1440",
+   "title": "Map — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-empty.en @375",
+   "title": "Map — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-empty.en @960",
+   "title": "Map — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-loading.ar @1280",
+   "title": "الخريطة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-loading.ar @1440",
+   "title": "الخريطة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-loading.ar @375",
+   "title": "الخريطة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-loading.ar @960",
+   "title": "الخريطة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-loading.en @1280",
+   "title": "Map — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-loading.en @1440",
+   "title": "Map — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-loading.en @375",
+   "title": "Map — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-loading.en @960",
+   "title": "Map — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-maperror.ar @1280",
+   "title": "الخريطة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-maperror.ar @1440",
+   "title": "الخريطة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-maperror.ar @375",
+   "title": "الخريطة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-maperror.ar @960",
+   "title": "الخريطة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-maperror.en @1280",
+   "title": "Map — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-maperror.en @1440",
+   "title": "Map — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-maperror.en @375",
+   "title": "Map — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-maperror.en @960",
+   "title": "Map — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-noresults.ar @1280",
+   "title": "الخريطة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-noresults.ar @1440",
+   "title": "الخريطة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-noresults.ar @375",
+   "title": "الخريطة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-noresults.ar @960",
+   "title": "الخريطة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-noresults.en @1280",
+   "title": "Map — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-noresults.en @1440",
+   "title": "Map — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-noresults.en @375",
+   "title": "Map — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-noresults.en @960",
+   "title": "Map — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-viewer.ar @1280",
+   "title": "الخريطة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-viewer.ar @1440",
+   "title": "الخريطة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-viewer.ar @375",
+   "title": "الخريطة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-viewer.ar @960",
+   "title": "الخريطة — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-viewer.en @1280",
+   "title": "Map — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-viewer.en @1440",
+   "title": "Map — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-viewer.en @375",
+   "title": "Map — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr04-viewer.en @960",
+   "title": "Map — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-added.ar @1280",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-added.ar @1440",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-added.ar @375",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-added.ar @960",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-added.en @1280",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-added.en @1440",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-added.en @375",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-added.en @960",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-admin.ar @1280",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-admin.ar @1440",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-admin.ar @375",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-admin.ar @960",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-admin.en @1280",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-admin.en @1440",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-admin.en @375",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-admin.en @960",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-delete.ar @1280",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-delete.ar @1440",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-delete.ar @375",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-delete.ar @960",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-delete.en @1280",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-delete.en @1440",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-delete.en @375",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-delete.en @960",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-error.ar @1280",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-error.ar @1440",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-error.ar @375",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-error.ar @960",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-error.en @1280",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-error.en @1440",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-error.en @375",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-error.en @960",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-loading.ar @1280",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-loading.ar @1440",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-loading.ar @375",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-loading.ar @960",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-loading.en @1280",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-loading.en @1440",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-loading.en @375",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-loading.en @960",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-maperror.ar @1280",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-maperror.ar @1440",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-maperror.ar @375",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-maperror.ar @960",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-maperror.en @1280",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-maperror.en @1440",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-maperror.en @375",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-maperror.en @960",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-noimage.ar @1280",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-noimage.ar @1440",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-noimage.ar @375",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-noimage.ar @960",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-noimage.en @1280",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-noimage.en @1440",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-noimage.en @375",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-noimage.en @960",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-saved.ar @1280",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-saved.ar @1440",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-saved.ar @375",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-saved.ar @960",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-saved.en @1280",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-saved.en @1440",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-saved.en @375",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-saved.en @960",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-viewer.ar @1280",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-viewer.ar @1440",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-viewer.ar @375",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-viewer.ar @960",
+   "title": "تفاصيل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-viewer.en @1280",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-viewer.en @1440",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-viewer.en @375",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr05-viewer.en @960",
+   "title": "Asset details — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-add.ar @1280",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-add.ar @1440",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-add.ar @375",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-add.ar @960",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-add.en @1280",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-add.en @1440",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-add.en @375",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-add.en @960",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-busy.ar @1280",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-busy.ar @1440",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-busy.ar @375",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-busy.ar @960",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-busy.en @1280",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-busy.en @1440",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-busy.en @375",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-busy.en @960",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-discard.ar @1280",
+   "title": "تعديل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-discard.ar @1440",
+   "title": "تعديل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-discard.ar @375",
+   "title": "تعديل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-discard.ar @960",
+   "title": "تعديل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-discard.en @1280",
+   "title": "Edit asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-discard.en @1440",
+   "title": "Edit asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-discard.en @375",
+   "title": "Edit asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-discard.en @960",
+   "title": "Edit asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-edit.ar @1280",
+   "title": "تعديل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-edit.ar @1440",
+   "title": "تعديل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-edit.ar @375",
+   "title": "تعديل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-edit.ar @960",
+   "title": "تعديل الأصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-edit.en @1280",
+   "title": "Edit asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-edit.en @1440",
+   "title": "Edit asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-edit.en @375",
+   "title": "Edit asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-edit.en @960",
+   "title": "Edit asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-errors.ar @1280",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-errors.ar @1440",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-errors.ar @375",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-errors.ar @960",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-errors.en @1280",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-errors.en @1440",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-errors.en @375",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-errors.en @960",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-filled.ar @1280",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-filled.ar @1440",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-filled.ar @375",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-filled.ar @960",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-filled.en @1280",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-filled.en @1440",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-filled.en @375",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-filled.en @960",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-imgerr.ar @1280",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-imgerr.ar @1440",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-imgerr.ar @375",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-imgerr.ar @960",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-imgerr.en @1280",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-imgerr.en @1440",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-imgerr.en @375",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-imgerr.en @960",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-maperror.ar @1280",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-maperror.ar @1440",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-maperror.ar @375",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-maperror.ar @960",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-maperror.en @1280",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-maperror.en @1440",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-maperror.en @375",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-maperror.en @960",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-nearby.ar @1280",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-nearby.ar @1440",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-nearby.ar @375",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-nearby.ar @960",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-nearby.en @1280",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-nearby.en @1440",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-nearby.en @375",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-nearby.en @960",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-nocats.ar @1280",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-nocats.ar @1440",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-nocats.ar @375",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-nocats.ar @960",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-nocats.en @1280",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-nocats.en @1440",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-nocats.en @375",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-nocats.en @960",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-nolocation.ar @1280",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-nolocation.ar @1440",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-nolocation.ar @375",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-nolocation.ar @960",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-nolocation.en @1280",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-nolocation.en @1440",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-nolocation.en @375",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-nolocation.en @960",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-outside.ar @1280",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-outside.ar @1440",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-outside.ar @375",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-outside.ar @960",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-outside.en @1280",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-outside.en @1440",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-outside.en @375",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-outside.en @960",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-servererr.ar @1280",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-servererr.ar @1440",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-servererr.ar @375",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-servererr.ar @960",
+   "title": "إضافة أصل — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-servererr.en @1280",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-servererr.en @1440",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-servererr.en @375",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr06-servererr.en @960",
+   "title": "Add asset — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-add.ar @1440",
+   "title": "التصنيفات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-add.ar @375",
+   "title": "التصنيفات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-add.en @1440",
+   "title": "Categories — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-add.en @375",
+   "title": "Categories — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-added.ar @1440",
+   "title": "التصنيفات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-added.ar @375",
+   "title": "التصنيفات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-added.en @1440",
+   "title": "Categories — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-added.en @375",
+   "title": "Categories — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-admin.ar @1440",
+   "title": "التصنيفات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-admin.ar @375",
+   "title": "التصنيفات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-admin.en @1440",
+   "title": "Categories — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-admin.en @375",
+   "title": "Categories — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-delete.ar @1440",
+   "title": "التصنيفات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-delete.ar @375",
+   "title": "التصنيفات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-delete.en @1440",
+   "title": "Categories — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-delete.en @375",
+   "title": "Categories — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-empty.ar @1440",
+   "title": "التصنيفات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-empty.ar @375",
+   "title": "التصنيفات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-empty.en @1440",
+   "title": "Categories — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-empty.en @375",
+   "title": "Categories — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-error.ar @1440",
+   "title": "التصنيفات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-error.ar @375",
+   "title": "التصنيفات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-error.en @1440",
+   "title": "Categories — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-error.en @375",
+   "title": "Categories — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-inuse.ar @1440",
+   "title": "التصنيفات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-inuse.ar @375",
+   "title": "التصنيفات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-inuse.en @1440",
+   "title": "Categories — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-inuse.en @375",
+   "title": "Categories — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-loading.ar @1440",
+   "title": "التصنيفات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-loading.ar @375",
+   "title": "التصنيفات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-loading.en @1440",
+   "title": "Categories — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-loading.en @375",
+   "title": "Categories — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-rename.ar @1440",
+   "title": "التصنيفات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-rename.ar @375",
+   "title": "التصنيفات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-rename.en @1440",
+   "title": "Categories — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-rename.en @375",
+   "title": "Categories — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-viewer.ar @1440",
+   "title": "التصنيفات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-viewer.ar @375",
+   "title": "التصنيفات — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-viewer.en @1440",
+   "title": "Categories — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr07-viewer.en @375",
+   "title": "Categories — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-create.ar @1440",
+   "title": "المستخدمون — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-create.ar @375",
+   "title": "المستخدمون — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-create.en @1440",
+   "title": "Users — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-create.en @375",
+   "title": "Users — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-created.ar @1440",
+   "title": "المستخدمون — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-created.ar @375",
+   "title": "المستخدمون — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-created.en @1440",
+   "title": "Users — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-created.en @375",
+   "title": "Users — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-deactivate.ar @1440",
+   "title": "المستخدمون — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-deactivate.ar @375",
+   "title": "المستخدمون — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-deactivate.en @1440",
+   "title": "Users — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-deactivate.en @375",
+   "title": "Users — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-deactivated.ar @1440",
+   "title": "المستخدمون — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-deactivated.ar @375",
+   "title": "المستخدمون — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-deactivated.en @1440",
+   "title": "Users — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-deactivated.en @375",
+   "title": "Users — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-default.ar @1440",
+   "title": "المستخدمون — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-default.ar @375",
+   "title": "المستخدمون — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-default.en @1440",
+   "title": "Users — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-default.en @375",
+   "title": "Users — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-editown.ar @1440",
+   "title": "المستخدمون — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-editown.ar @375",
+   "title": "المستخدمون — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-editown.en @1440",
+   "title": "Users — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-editown.en @375",
+   "title": "Users — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-error.ar @1440",
+   "title": "المستخدمون — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-error.ar @375",
+   "title": "المستخدمون — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-error.en @1440",
+   "title": "Users — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-error.en @375",
+   "title": "Users — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-loading.ar @1440",
+   "title": "المستخدمون — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-loading.ar @375",
+   "title": "المستخدمون — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-loading.en @1440",
+   "title": "Users — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-loading.en @375",
+   "title": "Users — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-reactivated.ar @1440",
+   "title": "المستخدمون — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-reactivated.ar @375",
+   "title": "المستخدمون — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-reactivated.en @1440",
+   "title": "Users — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-reactivated.en @375",
+   "title": "Users — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-refused.ar @1440",
+   "title": "المستخدمون — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-refused.ar @375",
+   "title": "المستخدمون — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-refused.en @1440",
+   "title": "Users — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-refused.en @375",
+   "title": "Users — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-saved.ar @1440",
+   "title": "المستخدمون — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-saved.ar @375",
+   "title": "المستخدمون — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-saved.en @1440",
+   "title": "Users — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr08-saved.en @375",
+   "title": "Users — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr09-denied.ar @1440",
+   "title": "ليس لديك صلاحية لفتح هذه الصفحة. — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr09-denied.ar @375",
+   "title": "ليس لديك صلاحية لفتح هذه الصفحة. — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr09-denied.en @1440",
+   "title": "You do not have permission to open this page. — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr09-denied.en @375",
+   "title": "You do not have permission to open this page. — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr09-nopage.ar @1440",
+   "title": "الصفحة غير موجودة. — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr09-nopage.ar @375",
+   "title": "الصفحة غير موجودة. — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr09-nopage.en @1440",
+   "title": "Page not found. — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr09-nopage.en @375",
+   "title": "Page not found. — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr09-notfound.ar @1440",
+   "title": "الأصل غير موجود. — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr09-notfound.ar @375",
+   "title": "الأصل غير موجود. — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr09-notfound.en @1440",
+   "title": "Asset not found. — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "view": "scr09-notfound.en @375",
+   "title": "Asset not found. — GeoAssets",
+   "banner": {
+    "visible": true,
+    "fits": true
+   },
+   "overflow": false,
+   "overlaps": [],
+   "external": [],
+   "errors": [],
+   "axe": []
+  }
+ ]
+}
