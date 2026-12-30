@@ -10,11 +10,11 @@ OUT = pathlib.Path(__file__).resolve().parents[1]
 EXTRA = {
     'ar': {'home': 'الرئيسية', 'breadcrumb': 'مسار التنقل', 'sheet': 'مكوّنات DGA المستخدمة', 'tKpi': 'المؤشرات', 'tDetails': 'التفاصيل',
            'collapse': 'طيّ اللوحة', 'expand': 'توسيع اللوحة', 'zoomIn': 'تكبير', 'zoomOut': 'تصغير', 'userMenu': 'قائمة المستخدم',
-           'sheetToggle': 'إظهار اللوحة أو إخفاؤها', 'mainNav': 'التنقل الرئيسي', 'proto': 'نموذج أولي — CR-05 الجولة 1 (تخطيط جديد)',
+           'sheetToggle': 'إظهار اللوحة أو إخفاؤها', 'hidePanels': 'إخفاء البطاقات', 'showPanels': 'إظهار البطاقات', 'resetLayout': 'استعادة الترتيب الافتراضي', 'move': 'نقل البطاقة', 'moveHint': 'اسحب أو استخدم مفاتيح الأسهم لنقل البطاقة. زر «استعادة الترتيب الافتراضي» يعيد كل البطاقات إلى أماكنها.', 'mainNav': 'التنقل الرئيسي', 'proto': 'نموذج أولي — CR-05 الجولة 1 (تخطيط جديد)',
            'sample': 'بيانات تجريبية', 'other': 'English', 'otherFile': 'en', 'mapAttr': 'خريطة توضيحية (عنصر نائب)'},
     'en': {'home': 'Home', 'breadcrumb': 'Breadcrumb', 'sheet': 'DGA components used', 'tKpi': 'Indicators', 'tDetails': 'Details',
            'collapse': 'Collapse panel', 'expand': 'Expand panel', 'zoomIn': 'Zoom in', 'zoomOut': 'Zoom out', 'userMenu': 'User menu',
-           'sheetToggle': 'Show or hide the panel', 'mainNav': 'Main navigation', 'proto': 'Prototype — CR-05 round 1 (new layout)',
+           'sheetToggle': 'Show or hide the panel', 'hidePanels': 'Hide panels', 'showPanels': 'Show panels', 'resetLayout': 'Reset layout', 'move': 'Move panel', 'moveHint': 'Drag, or use the arrow keys, to move the panel. “Reset layout” puts all panels back in their places.', 'mainNav': 'Main navigation', 'proto': 'Prototype — CR-05 round 1 (new layout)',
            'sample': 'Sample data', 'other': 'العربية', 'otherFile': 'ar', 'mapAttr': 'Illustrative map (placeholder)'},
 }
 ASSETS = [  # id, number, name, category EN, category AR, status, date, marker class
@@ -47,9 +47,9 @@ def badge(t, s):
     return f'<span class="badge {STATUS_CLS[s]}"><span class="shape" aria-hidden="true"></span><span>{t[s]}</span></span>'
 
 
-def head(lang, title, script=True):
+def head(lang, title, script=True, drag=False):
     d = 'rtl' if lang == 'ar' else 'ltr'
-    js = '<script src="proto.js" defer></script>' if script else ''
+    js = ('<script src="proto.js" defer></script>' if script else '') + ('<script src="drag.js" defer></script>' if drag else '')
     return (f'<!DOCTYPE html>\n<html lang="{lang}" dir="{d}"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} — GeoAssets</title>'
             f'{FAV}<link rel="stylesheet" href="css/index.css">{js}</head>\n')
@@ -62,9 +62,17 @@ CHEVRON = ('<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="f
            'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 
+GRIP = ('<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><g fill="currentColor">'
+        + ''.join(f'<circle cx="{x}" cy="{y}" r="1.5"/>' for x in (7, 13) for y in (5, 10, 15)) + '</g></svg>')
+EYE = ('<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5">'
+       '<rect x="2.5" y="3.5" width="6" height="5" rx="1"/><rect x="11.5" y="3.5" width="6" height="5" rx="1"/><rect x="2.5" y="11.5" width="15" height="5" rx="1"/></g></svg>')
+RESET = ('<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
+         '<path d="M4 10a6 6 0 1 0 1.8-4.3"/><path d="M4 3.5v3h3"/></g></svg>')
+
+
 def nav(t, name, current):
     lang, other = t['_lang'], t['otherFile']
-    links = [('map', 'mDash'), ('#', 'mAdd'), ('#', 'mCats'), ('users', 'mUsers')]
+    links = [('#', 'mDash'), ('#', 'mList'), ('map', 'mMap'), ('#', 'mAdd'), ('#', 'mCats'), ('users', 'mUsers')]  # 6 links (D-125; PRO-23 not approved)
 
     def a(h, k):
         href = f'{h}.{lang}.html' if h != '#' else '#'
@@ -130,6 +138,10 @@ def mapscreen(t):
         f'<span class="meta"><span class="num" dir="ltr">{a[1]}</span> · <bdi>{cat(a)}</bdi> · <span class="num" dir="ltr">{a[6]}</span></span></a></li>'
         for i, a in enumerate(ASSETS))
 
+    def handle(pid, name):
+        return (f'<button type="button" class="drag-handle" data-drag="{pid}" aria-label="{t["move"]}: {name}" title="{t["move"]}" '
+                f'aria-describedby="drag-hint">{GRIP}</button>')
+
     def collapse(pid, open_=True):
         lab = t['collapse'] if open_ else t['expand']
         return (f'<button type="button" class="btn icon" data-collapse aria-expanded="{"true" if open_ else "false"}" aria-controls="{pid}" data-hide="{t["collapse"]}" '
@@ -149,17 +161,19 @@ def mapscreen(t):
         f'<button type="button" role="tab" id="tab-{p}" aria-controls="{p}" aria-selected="{"true" if p == "p-list" else "false"}" tabindex="{0 if p == "p-list" else -1}">{t[k]}</button>'
         for p, k in tabs)
     cats = [('أعمدة الإنارة' if lang == 'ar' else 'Street lights'), ('الأشجار' if lang == 'ar' else 'Trees')]
-    return head(lang, t['mDash']) + f'''<body class="app"><a class="skip" href="#main">{t["skip"]}</a>
-{nav(t, "map", "mDash")}
+    return head(lang, t['mMap'], drag=True) + f'''<body class="app"><a class="skip" href="#main">{t["skip"]}</a>
+{nav(t, "map", "mMap")}
 <main class="overlay" id="main" tabindex="-1">
-  <h1 class="visually-hidden">{t["mDash"]}</h1>
+  <h1 class="visually-hidden">{t["mMap"]}</h1>
+  <p class="visually-hidden" id="drag-hint">{t["moveHint"]}</p>
+  <div class="map-tools"><button type="button" class="btn tool" id="toggle-panels" aria-pressed="false" data-hide="{t["hidePanels"]}" data-show="{t["showPanels"]}">{EYE}<span>{t["hidePanels"]}</span></button><button type="button" class="btn tool" id="reset-layout">{RESET}<span>{t["resetLayout"]}</span></button></div>
   <div class="sheet">
     <div class="sheet-handle"><button type="button" aria-expanded="true" aria-label="{t["sheetToggle"]}" title="{t["sheetToggle"]}"></button></div>
     <div class="sheet-tabs seg" role="tablist" aria-label="{t["mDash"]}">{tab_html}</div>
-    <section class="kpi-strip" id="p-kpi" role="tabpanel" aria-labelledby="tab-p-kpi">{kpi_html}</section>
+    <section class="kpi-strip float" id="p-kpi" role="tabpanel" aria-labelledby="tab-p-kpi">{handle("p-kpi", t["tKpi"])}{kpi_html}</section>
     <div class="col col-start">
-      <section class="panel" id="p-filters" role="tabpanel" aria-labelledby="h-filters">
-        <div class="panel-head"><h2 id="h-filters">{t["filters"]}</h2>{collapse("b-filters", False)}</div>
+      <section class="panel float" id="p-filters" role="tabpanel" aria-labelledby="h-filters">
+        <div class="panel-head">{handle("p-filters", t["filters"])}<h2 id="h-filters">{t["filters"]}</h2>{collapse("b-filters", False)}</div>
         <div class="panel-body" id="b-filters" hidden><div class="filters-grid">
           <div class="span2"><label for="q">{t["searchPh"]}</label><input type="search" id="q" placeholder="{t["searchPh"]}"></div>
           {sel("c", "category", cats)}
@@ -168,15 +182,15 @@ def mapscreen(t):
           <div class="row span2"><button type="button" class="btn primary">{t["apply"]}</button><button type="button" class="btn">{t["clear"]}</button></div>
         </div></div>
       </section>
-      <section class="panel list is-active" id="p-list" role="tabpanel" aria-labelledby="h-list">
-        <div class="panel-head"><h2 id="h-list">{t["vList"]} <span class="hint">{t["count"].replace("{n}", "46")}</span></h2><a class="btn primary" href="#">{t["mAdd"]}</a>{collapse("b-list")}</div>
+      <section class="panel list float is-active" id="p-list" role="tabpanel" aria-labelledby="h-list">
+        <div class="panel-head">{handle("p-list", t["vList"])}<h2 id="h-list">{t["vList"]} <span class="hint">{t["count"].replace("{n}", "46")}</span></h2><a class="btn primary" href="#">{t["mAdd"]}</a>{collapse("b-list")}</div>
         <div class="panel-body" id="b-list"><ul class="slist">{rows}</ul>
           <div class="list-foot"><nav class="row pager" aria-label="{page_label}"><button type="button" class="btn" disabled>{t["prev"]}</button><span>{page_label}</span><button type="button" class="btn">{t["next"]}</button></nav></div></div>
       </section>
     </div>
     <div class="col col-end">
-      <section class="panel details" id="p-details" role="tabpanel" aria-labelledby="h-details" tabindex="-1">
-        <div class="panel-head"><h2 id="h-details"><bdi>{html.escape(a[2])}</bdi></h2>{collapse("b-details")}</div>
+      <section class="panel details float" id="p-details" role="tabpanel" aria-labelledby="h-details" tabindex="-1">
+        <div class="panel-head">{handle("p-details", t["tDetails"])}<h2 id="h-details"><bdi>{html.escape(a[2])}</bdi></h2>{collapse("b-details")}</div>
         <div class="panel-body" id="b-details">
           {badge(t, a[5])}
           <div class="photo">{t["image"]}: {t["none"]}</div>
@@ -326,8 +340,18 @@ def index():
 <body><div class="stage faded" aria-hidden="true"></div>
 <header class="nav"><span class="brand"><img src="img/logo/geoassets-icon.svg" alt=""><span class="brand-text"><span class="brand-name">GeoAssets</span><span class="brand-sub">CR-05 DGA prototype</span></span></span></header>
 <div class="page-wrap"><main class="panel page-panel" id="main">
-<h1>CR-05 DGA prototype — round 1, new layout (DC-10, D-124), revision 3 (DC-11, DC-12)</h1>
+<h1>CR-05 DGA prototype — round 1, new layout (DC-10, D-124), revision 4 (DC-11, DC-12, DC-13)</h1>
 <div class="banner info" role="status"><p><strong>For the user's review.</strong> Layout change only: same features, data and permissions. The implementation on <code>feature/cr05-dga-b2</code> stays paused. Round 2 only after approval.</p></div>
+<section><h2>Revision 4 — your review 3 (DC-13, D-125)</h2><ol>
+<li><b>Bug fixed — panels overlapped</b> (EN: filters over the KPI cards): the map screen now uses fixed layout regions in one CSS grid with logical columns — KPI strip at the top (inline-start), filters + list in the inline-start column below it, details in the inline-end column; the column on the map-controls side stops above the controls. Checked by <code>tools/capture.js</code>: no two panels overlap, and no panel covers the top bar or the map controls, AR + EN at 1440, 1280, 960 and 375 (see <a href="screens/capture-report.json">capture-report.json</a>, field <code>overlaps</code>). Proof: <a href="screens/map_ar_1440.png">AR 1440</a>, <a href="screens/map_en_1440.png">EN 1440</a>.</li>
+<li><b>Dragging</b> (<code>drag.js</code>, separate self-hosted file): KPI strip, filters, list and details move by the grip handle in their header (pointer or arrow keys, Shift = bigger steps); they stay inside the map area. Moved with <code>element.style.transform</code> (CSSOM) only — no inline script, no <code>style=""</code>, no <code>setAttribute('style')</code>. Positions kept for the session (<code>sessionStorage</code>, in try / catch). <b>Reset layout</b> puts every panel back (WCAG 2.5.7 alternative).</li>
+<li><b>Animation:</b> show / hide and collapse use opacity + translate, 200 ms ease-out; with <code>prefers-reduced-motion: reduce</code> the change is instant.</li>
+<li><b>Show / hide toggle</b> on the map: “Hide panels” / “Show panels” (AR “إخفاء البطاقات” / “إظهار البطاقات”), <code>aria-pressed</code>, keyboard, visible focus; each panel keeps its own collapse button.</li>
+<li><b>Below 1024 px</b> (960, 375): bottom sheet as before, no dragging; the toggle hides / shows the sheet.</li>
+<li>KPI cards now 180 px (top of your 160–180 range): at 168 px the “Needs maintenance” tag wrapped onto two lines. From 1024 to 1279 px the KPI cards are 2 × 2 so the regions still fit.</li>
+<li>Sizes (D-125): top bar 56 px at all widths; inputs 16 px below 600 px, 14 px from 600 px; buttons, breadcrumb, top-bar links 14 px; status tags 12 px. 6 navigation links kept.</li>
+<li><b>Behaviour test</b> (<code>tools/behaviour.js</code>, page served with our production CSP header on 127.0.0.1:5057): 25 / 25 passed, AR + EN — pointer drag, clamping inside the map area (not under the top bar), keyboard moves, <code>style.transform</code> only, sessionStorage after reload, Reset layout, Hide / Show (mouse and keyboard, hidden panels not focusable), animated collapse, reduced motion = instant, 375 px no drag + toggle, <b>0 CSP violations</b>. Report: <a href="screens/behaviour-report.txt">behaviour-report.txt</a>.</li>
+</ol></section>
 <section><h2>Revision 3 — your review 2, exact values (DC-12)</h2><ol>
 <li><b>Text scale (app screens):</b> body, cells, list items 14/20; labels, helper, table headers, meta 12/18; panel titles 16/24 600; page / section titles 18/28 600; KPI value 24/32 600, KPI label 12/18; login card title 20/30 600. Checked by <code>tools/capture.js</code>: the largest visible text on every app screen is ≤ 24 px. Not in the list, so unchanged: inputs (16), buttons, breadcrumb (14), tags, top-bar links.</li>
 <li><b>Map panels:</b> KPI cards 168 px, padding 12, gap 8; filters / list / details 340 px at 1440 (320 px from 1024 to 1279), padding 16; radius 12 px; shadow-lg. The list rows scroll inside the panel; the pager stays visible.</li>
@@ -347,8 +371,9 @@ def index():
 <li><b>Admin / list screen (Users):</b> one large panel over the faded map: breadcrumb, title, primary action, DGA table (cards on phones).</li>
 </ul></section>
 <section><h2>Points for your review</h2><ul>
-<li><b>Navigation:</b> Dashboard, Asset list and Map become one main screen (KPI strip + list panel + map), so the top bar has 4 links (Dashboard = main screen, Add asset, Categories, Users) instead of 6. Alternative: keep 6 links, where Asset list and Map open the same screen with the list or the map in focus.</li>
-<li><b>Arabic logo name:</b> the Arabic lockup keeps the Latin “GeoAssets” with the Arabic subtitle from the catalog; an Arabic product name is the BO’s choice.</li>
+<li><b>Navigation:</b> 6 links kept (D-125). Merging Dashboard + Asset list + Map into one screen is proposal <b>PRO-23</b> — open for the BO. The prototype main screen is the <i>Map</i> link; the Dashboard and Asset list screens come in round 2.</li>
+<li><b>Arabic logo name: OPEN (BO decides, D-125).</b> “GeoAssets” in both languages until then.</li>
+<li><b>ARIA note:</b> the toggle uses <code>aria-pressed</code> as you asked, and its label also changes (Hide ↔ Show). The ARIA guidance prefers one of the two (a fixed label with <code>aria-pressed</code>, or a changing label without it), because a screen reader may say “Show panels, pressed”. Your choice; it is a one-line change.</li>
 <li><b>Prototype-only texts</b> (not yet in the app catalogs):<ul>{new_texts}</ul></li>
 <li><b>Check</b> (<code>tools/capture.js</code>): axe-core WCAG 2.0 / 2.1 A + AA on every page × width; report <a href="screens/capture-report.json">capture-report.json</a>.</li>
 </ul></section>

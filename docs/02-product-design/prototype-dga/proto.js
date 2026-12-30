@@ -2,11 +2,18 @@
 // No framework; the only script of the prototype. Keyboard: every control is a real button / link; Esc closes menus;
 // sheet tabs follow the ARIA tabs pattern (arrow keys, Home / End).
 document.addEventListener('DOMContentLoaded', () => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   // collapsible panels
   $$('[data-collapse]').forEach((b) => b.addEventListener('click', () => {
     const body = document.getElementById(b.getAttribute('aria-controls')); const open = b.getAttribute('aria-expanded') !== 'true';
-    b.setAttribute('aria-expanded', String(open)); body.hidden = !open;
+    b.setAttribute('aria-expanded', String(open));
+    // 200 ms ease-out (CSS animation); instant with prefers-reduced-motion
+    const instant = reduce.matches;
+    body.classList.remove('anim-in', 'anim-out');
+    if (open) { body.hidden = false; if (!instant) { body.classList.add('anim-in'); body.addEventListener('animationend', () => body.classList.remove('anim-in'), { once: true }); } }
+    else if (instant) body.hidden = true;
+    else { body.classList.add('anim-out'); body.addEventListener('animationend', () => { body.classList.remove('anim-out'); body.hidden = true; }, { once: true }); }
     b.setAttribute('aria-label', b.dataset[open ? 'hide' : 'show']); b.title = b.getAttribute('aria-label');
     b.querySelector('span').textContent = open ? '−' : '+';
   }));

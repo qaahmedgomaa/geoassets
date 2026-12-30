@@ -1,0 +1,25 @@
+PASS en clamp KPI strip inside map area l 0 r 780 b 900
+PASS en drag filters 300 towards the map, 200 down moved 300,200
+PASS en clamp details inside map area (not under the top bar) top 56 l 1100 r 1440
+PASS en keyboard move list (3 x 16 towards the map, 64 down) 48,64
+PASS en moved with style.transform 4 panels have a transform
+PASS en positions kept after reload (sessionStorage) saved
+PASS en reset layout all cleared
+PASS en hide panels Show panels / hidden,hidden,hidden,hidden
+PASS en hidden panels not focusable next focus: reset-layout
+PASS en show panels (keyboard) Hide panels
+PASS en collapse animates then hides 
+PASS ar clamp KPI strip inside map area l 660 r 1440 b 900
+PASS ar drag filters 300 towards the map, 200 down moved -300,200
+PASS ar clamp details inside map area (not under the top bar) top 56 l 0 r 340
+PASS ar keyboard move list (3 x 16 towards the map, 64 down) -48,64
+PASS ar moved with style.transform 4 panels have a transform
+PASS ar positions kept after reload (sessionStorage) saved
+PASS ar reset layout all cleared
+PASS ar hide panels إظهار البطاقات / hidden,hidden,hidden,hidden
+PASS ar hidden panels not focusable next focus: reset-layout
+PASS ar show panels (keyboard) إخفاء البطاقات
+PASS ar collapse animates then hides 
+PASS reduced motion: collapse instant, no transition 0s
+PASS 375: no drag handle; toggle hides the sheet handle visible false, sheet hidden
+PASS CSP violations (production header) 0

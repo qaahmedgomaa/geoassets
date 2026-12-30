@@ -3,6 +3,7 @@
   "file": "login_ar_1440.png",
   "maxText": "20px H1.spacer",
   "overflow": false,
+  "overlaps": null,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
    "Failed to load resource: net::ERR_FAILED"
@@ -13,6 +14,7 @@
   "file": "login_ar_375.png",
   "maxText": "20px H1.spacer",
   "overflow": false,
+  "overlaps": null,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
    "Failed to load resource: net::ERR_FAILED"
@@ -23,6 +25,7 @@
   "file": "login_en_1440.png",
   "maxText": "20px H1.spacer",
   "overflow": false,
+  "overlaps": null,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
    "Failed to load resource: net::ERR_FAILED"
@@ -33,6 +36,7 @@
   "file": "login_en_375.png",
   "maxText": "20px H1.spacer",
   "overflow": false,
+  "overlaps": null,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
    "Failed to load resource: net::ERR_FAILED"
@@ -43,6 +47,29 @@
   "file": "map_ar_1440.png",
   "maxText": "24px DIV.big",
   "overflow": false,
+  "overlaps": [],
+  "errors": [
+   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "axe": []
+ },
+ {
+  "file": "map_ar_1280.png",
+  "maxText": "24px DIV.big",
+  "overflow": false,
+  "overlaps": [],
+  "errors": [
+   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "axe": []
+ },
+ {
+  "file": "map_ar_960.png",
+  "maxText": "20px SPAN.",
+  "overflow": false,
+  "overlaps": [],
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
    "Failed to load resource: net::ERR_FAILED"
@@ -53,6 +80,7 @@
   "file": "map_ar_375.png",
   "maxText": "20px SPAN.",
   "overflow": false,
+  "overlaps": [],
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
    "Failed to load resource: net::ERR_FAILED"
@@ -63,6 +91,29 @@
   "file": "map_en_1440.png",
   "maxText": "24px DIV.big",
   "overflow": false,
+  "overlaps": [],
+  "errors": [
+   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "axe": []
+ },
+ {
+  "file": "map_en_1280.png",
+  "maxText": "24px DIV.big",
+  "overflow": false,
+  "overlaps": [],
+  "errors": [
+   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "axe": []
+ },
+ {
+  "file": "map_en_960.png",
+  "maxText": "20px SPAN.",
+  "overflow": false,
+  "overlaps": [],
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
    "Failed to load resource: net::ERR_FAILED"
@@ -73,6 +124,7 @@
   "file": "map_en_375.png",
   "maxText": "20px SPAN.",
   "overflow": false,
+  "overlaps": [],
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
    "Failed to load resource: net::ERR_FAILED"
@@ -83,6 +135,7 @@
   "file": "users_ar_1440.png",
   "maxText": "18px SPAN.brand-name",
   "overflow": false,
+  "overlaps": null,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
    "Failed to load resource: net::ERR_FAILED"
@@ -93,6 +146,7 @@
   "file": "users_ar_375.png",
   "maxText": "20px SPAN.",
   "overflow": false,
+  "overlaps": null,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
    "Failed to load resource: net::ERR_FAILED"
@@ -103,6 +157,7 @@
   "file": "users_en_1440.png",
   "maxText": "18px SPAN.brand-name",
   "overflow": false,
+  "overlaps": null,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
    "Failed to load resource: net::ERR_FAILED"
@@ -113,6 +168,7 @@
   "file": "users_en_375.png",
   "maxText": "20px SPAN.",
   "overflow": false,
+  "overlaps": null,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
    "Failed to load resource: net::ERR_FAILED"
@@ -123,6 +179,7 @@
   "file": "components_ar_1440.png",
   "maxText": "24px DIV.big",
   "overflow": false,
+  "overlaps": null,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
    "Failed to load resource: net::ERR_FAILED"
@@ -133,6 +190,7 @@
   "file": "components_ar_375.png",
   "maxText": "24px DIV.big",
   "overflow": false,
+  "overlaps": null,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
    "Failed to load resource: net::ERR_FAILED"
@@ -143,6 +201,7 @@
   "file": "components_en_1440.png",
   "maxText": "24px DIV.big",
   "overflow": false,
+  "overlaps": null,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
    "Failed to load resource: net::ERR_FAILED"
@@ -153,6 +212,7 @@
   "file": "components_en_375.png",
   "maxText": "24px DIV.big",
   "overflow": false,
+  "overlaps": null,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
    "Failed to load resource: net::ERR_FAILED"
@@ -163,6 +223,7 @@
   "file": "logo_1440.png",
   "maxText": "30px H1.",
   "overflow": false,
+  "overlaps": null,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
    "Failed to load resource: net::ERR_FAILED"
@@ -173,6 +234,7 @@
   "file": "logo_375.png",
   "maxText": "24px H1.",
   "overflow": false,
+  "overlaps": null,
   "errors": [
    "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
    "Failed to load resource: net::ERR_FAILED"
