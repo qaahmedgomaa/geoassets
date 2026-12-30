@@ -52,7 +52,7 @@ def head(lang, title, script=True):
     js = '<script src="proto.js" defer></script>' if script else ''
     return (f'<!DOCTYPE html>\n<html lang="{lang}" dir="{d}"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} — GeoAssets</title>'
-            f'<link rel="stylesheet" href="css/index.css">{js}</head>\n')
+            f'{FAV}<link rel="stylesheet" href="css/index.css">{js}</head>\n')
 
 
 def nav(t, name, current):
@@ -65,7 +65,7 @@ def nav(t, name, current):
         return f'<a href="{href}"{cur}>{t[k]}</a>'
     items = ''.join(f'<li>{a(h, k)}</li>' for h, k in links)
     return f'''<header class="nav">
-  <a class="brand" href="map.{lang}.html"><span class="brand-mark" aria-hidden="true">G</span><span>{t["app"]}</span></a>
+  <a class="brand" href="map.{lang}.html"><img src="img/logo/geoassets-icon.svg" alt=""><span class="brand-text"><span class="brand-name">GeoAssets</span><span class="brand-sub">{t["app"].split(" — ", 1)[1]}</span></span></a>
   <nav aria-label="{t["mainNav"]}" class="nav-links-wrap"><ul class="nav-links">{items}</ul></nav>
   <div class="nav-actions">
     <a class="btn lang" href="{name}.{other}.html" lang="{other}">{t["other"]}</a>
@@ -88,8 +88,8 @@ def login(t):
 <div class="split">
   <main class="split-form" id="main" tabindex="-1">
     <div class="login-card">
+      <img class="login-logo" src="img/logo/geoassets-{lang}.svg" alt="{t["app"]}">
       <div class="row"><h1 class="spacer">{t["loginTitle"]}</h1><a class="btn lang-top" href="login.{other}.html" lang="{other}">{t["other"]}</a></div>
-      <p class="lead">{t["app"]}</p>
       <form action="map.{lang}.html" novalidate>
         <label for="u">{t["username"]} <span class="req" aria-hidden="true">*</span></label>
         <input type="text" id="u" dir="ltr" autocomplete="username" aria-required="true" value="sara.o">
@@ -102,7 +102,7 @@ def login(t):
       <p class="login-foot">{t["proto"]}</p>
     </div>
   </main>
-  <div class="split-visual" aria-hidden="true"><div class="brand-line"><span class="brand-mark">G</span><span>GeoAssets</span></div></div>
+  <div class="split-visual" aria-hidden="true"></div>
 </div>
 </body></html>
 '''
@@ -260,11 +260,52 @@ def components(t):
 '''
 
 
+FAV = ('<link rel="icon" href="img/logo/favicon.svg" type="image/svg+xml"><link rel="icon" href="img/logo/favicon-32.png" sizes="32x32" type="image/png">'
+       '<link rel="icon" href="img/logo/favicon-16.png" sizes="16x16" type="image/png">')
+
+
+def logo_sheet():
+    v = [('geoassets-ar.svg', 'Full — Arabic, on light', 'light', 'h52'), ('geoassets-en.svg', 'Full — English, on light', 'light', 'h52'),
+         ('geoassets-ar-white.svg', 'Full — Arabic, on dark (white)', 'dark', 'h52'), ('geoassets-en-white.svg', 'Full — English, on dark (white)', 'dark', 'h52'),
+         ('geoassets-icon.svg', 'Icon only, on light', 'light', 'h64'), ('geoassets-icon-white.svg', 'Icon only, on dark (white)', 'dark', 'h64')]
+    cells = ''.join(f'<figure class="logo-cell {bg}"><img class="{h}" src="img/logo/{f}" alt="{lab}"><figcaption>{lab}<br><code>img/logo/{f}</code></figcaption></figure>'
+                    for f, lab, bg, h in v)
+    favs = ''.join(f'<figure class="logo-cell light"><div class="fav-row"><img src="img/logo/favicon-{n}.png" alt="Favicon {n} px, actual size" width="{n}" height="{n}">'
+                   f'<img class="pixel" src="img/logo/favicon-{n}.png" alt="Favicon {n} px, enlarged 4 times" width="{n * 4}" height="{n * 4}"></div>'
+                   f'<figcaption>Favicon {n} × {n} px — actual size and 4×<br><code>img/logo/favicon-{n}.png</code></figcaption></figure>' for n in (32, 16))
+    return f'''<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Logo sheet — GeoAssets</title>
+{FAV}<link rel="stylesheet" href="css/index.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<div class="stage faded" aria-hidden="true"></div>
+<div class="page-wrap"><main class="panel page-panel" id="main" tabindex="-1">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Prototype index</a></li><li aria-current="page">Logo sheet</li></ol></nav>
+<h1>GeoAssets logo sheet (DC-11)</h1>
+<p>An original mark for GeoAssets, drawn by <code>tools/logo.py</code>: a map pin (location) holding three rising bars (asset data), on a small gold ground line. DGA primary greens, neutral text, a touch of gold (decoration only). It is not based on the DGA logo or any government emblem. The wordmark is IBM Plex Sans Arabic Bold (OFL-1.1), embedded in the full SVG files so they look the same everywhere.</p>
+<section><h2>Variants</h2><div class="logo-grid">{cells}</div></section>
+<section><h2>Favicon</h2><p>A rounded green square with a white pin. The bars are left out at 16 and 32 px because they would blur. Files: <code>img/logo/favicon.svg</code> and PNG 32 / 16.</p><div class="logo-grid">{favs}</div></section>
+<section><h2>Minimum size and clear space</h2><ul>
+<li>Full logo: minimum height <b>32 px</b> on screen (the subtitle is still readable). Below that, use the icon only.</li>
+<li>Icon: minimum <b>20 px</b> high in the interface; 16 px only as the favicon variant.</li>
+<li>Clear space on every side: at least the width of the pin's white circle (about ⅓ of the icon height).</li>
+<li>On dark or photo backgrounds use the white variants. Do not recolour, stretch, rotate or add effects, and do not place the mark inside another emblem.</li></ul>
+<figure class="logo-cell light"><div class="logo-min"><img class="h32" src="img/logo/geoassets-en.svg" alt="English full logo at its minimum height, 32 px"><img class="h32" src="img/logo/geoassets-ar.svg" alt="Arabic full logo at its minimum height, 32 px"><img class="h20" src="img/logo/geoassets-icon.svg" alt="Icon at its minimum height, 20 px"></div>
+<figcaption>Minimum sizes at actual size: full EN / AR 32 px, icon 20 px</figcaption></figure></section>
+<section><h2>Where it is used</h2><ul><li>Top bar: icon + wordmark as HTML text (follows the page language and font).</li><li>Login card: the full logo in the page language.</li><li>Favicon: every prototype page.</li></ul></section>
+<section><h2>Open point</h2><p>The Arabic lockup keeps the Latin name “GeoAssets” with the Arabic subtitle from the app catalog. An Arabic product name (for example a transliteration) is not in the input; that is the BO’s choice.</p></section>
+</main></div>
+</body></html>
+'''
+
+
 def index():
     names = [('login', 'SCR-01 Login — split screen', 'تسجيل الدخول'),
              ('map', 'Main screen — full-screen map, top navigation, floating panels (KPI strip, filters, list, details)', 'الشاشة الرئيسية'),
              ('users', 'Admin / list screen — Users (panel over the faded map)', 'المستخدمون'),
              ('components', 'Component sheet', 'ورقة المكوّنات')]
+    logo_card = ('<section class="card"><h2>Logo sheet (DC-11)</h2><p>All logo variants, favicon and minimum sizes.</p>'
+                 '<p class="row"><a class="btn primary" href="logo.html">Open the logo sheet</a></p><div class="shots">'
+                 '<a href="screens/logo_1440.png"><img src="screens/logo_1440.png" alt="Logo sheet — 1440 px"></a><a href="screens/logo_375.png" class="narrow"><img src="screens/logo_375.png" alt="Logo sheet — 375 px"></a></div></section>\n')
     cards = ''
     for n, en, ar in names:
         shots = ''.join(f'<a href="screens/{n}_{l}_{w}.png" class="{"narrow" if w == 375 else ""}"><img src="screens/{n}_{l}_{w}.png" alt="{en} — {l.upper()} {w} px"></a>'
@@ -276,24 +317,32 @@ def index():
                         for k in EXTRA['en'] if k not in ('other', 'otherFile', 'proto', 'sample', 'sheet'))
     return f'''<!DOCTYPE html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CR-05 DGA prototype — round 1 (new layout)</title><link rel="stylesheet" href="css/index.css"></head>
+<title>CR-05 DGA prototype — round 1 (new layout)</title>{FAV}<link rel="stylesheet" href="css/index.css"></head>
 <body><div class="stage faded" aria-hidden="true"></div>
-<header class="nav"><span class="brand"><span class="brand-mark" aria-hidden="true">G</span><span>GeoAssets — CR-05 DGA prototype</span></span></header>
+<header class="nav"><span class="brand"><img src="img/logo/geoassets-icon.svg" alt=""><span class="brand-text"><span class="brand-name">GeoAssets</span><span class="brand-sub">CR-05 DGA prototype</span></span></span></header>
 <div class="page-wrap"><main class="panel page-panel" id="main">
-<h1>CR-05 DGA prototype — round 1, new layout (DC-10, D-124)</h1>
+<h1>CR-05 DGA prototype — round 1, new layout (DC-10, D-124), revision 2 (DC-11)</h1>
 <div class="banner info" role="status"><p><strong>For the user's review.</strong> Layout change only: same features, data and permissions. The implementation on <code>feature/cr05-dga-b2</code> stays paused. Round 2 only after approval.</p></div>
-<section><h2>What is new</h2><ul>
-<li><b>Login:</b> split screen — an original abstract contour / pin illustration (<code>img/login-geo.svg</code>, drawn by <code>tools/art.py</code>; no web images, no logos, emblems, banners or entity names) and the DGA form card (RTL: form on the right; LTR mirrored). 375 px: the illustration becomes a short band above the form.</li>
-<li><b>Main screen:</b> full-screen map as the base layer (static original <code>img/map-base.svg</code>, no live tiles); DGA navigation header (product name, links, language switch, user menu; no side drawer); floating opaque panels (white, shadow-lg, radius-xl): KPI strip, filters + search, asset list (structured list + pagination), details of the selected asset. Panels collapse (− / +), follow a logical Tab order and never cover the map controls (bottom-right; the map is not mirrored). Below 1024 px: one bottom sheet with tabs (Indicators · Filters · List · Details) and a handle; the top bar becomes a menu button.</li>
+<section><h2>Revision 2 — changes from your round 1 review (DC-11)</h2><ol>
+<li><b>Top bar:</b> language switch + user menu at the inline end (far left in Arabic, far right in English), by <code>margin-inline-start: auto</code> — no fixed left / right.</li>
+<li><b>Map panels more compact:</b> width 320 / 296 px (was 400 / 360), spacing 12 / 16 px, text 14 px, metric value 18 px; KPI strip is a compact row at the start corner, not full width; the details panel starts at the top; 44 px touch targets kept.</li>
+<li><b>Login:</b> the form is a self-contained card (max 400 px, radius-xl, shadow-lg) on a neutral background.</li>
+<li><b>Login illustration</b> (<code>img/login-geo.svg</code>, <code>tools/art.py</code>): simplified outline of the Kingdom (hand-reduced, illustrative — not an official boundary) with a map grid, unnamed pins and dashed routes from a hub, a Sadu-inspired band (zigzags and diamonds), a generic line-art skyline; DGA greens, neutral, a touch of gold. No emblem, flag, DGA or government logo, entity name or web photo.</li>
+<li><b>New GeoAssets logo</b> (<code>img/logo/</code>, <code>tools/logo.py</code>): pin + data bars mark with a wordmark; full AR / EN, icon only, favicon 32 / 16, on light / on dark. Used in the top bar, the login card and the favicon. <a href="logo.html">Logo sheet</a>.</li>
+</ol></section>
+<section><h2>Layout (round 1, DC-10)</h2><ul>
+<li><b>Login:</b> split screen, illustration + form card (RTL: form on the right; LTR mirrored). 375 px: the illustration becomes a short band above the form.</li>
+<li><b>Main screen:</b> full-screen static map (original <code>img/map-base.svg</code>, no live tiles); DGA navigation header (no side drawer); floating white panels: KPI strip, filters + search, asset list (structured list + pagination), details of the selected asset. Panels collapse (− / +), follow a logical Tab order and never cover the map controls (bottom-right; the map is not mirrored). Below 1024 px: a bottom sheet with tabs (Indicators · Filters · List · Details); the top bar becomes a menu button.</li>
 <li><b>Admin / list screen (Users):</b> one large panel over the faded map: breadcrumb, title, primary action, DGA table (cards on phones).</li>
 </ul></section>
 <section><h2>Points for your review</h2><ul>
 <li><b>Navigation:</b> Dashboard, Asset list and Map become one main screen (KPI strip + list panel + map), so the top bar has 4 links (Dashboard = main screen, Add asset, Categories, Users) instead of 6. Alternative: keep 6 links, where Asset list and Map open the same screen with the list or the map in focus.</li>
+<li><b>Arabic logo name:</b> the Arabic lockup keeps the Latin “GeoAssets” with the Arabic subtitle from the catalog; an Arabic product name is the BO’s choice.</li>
 <li><b>Prototype-only texts</b> (not yet in the app catalogs):<ul>{new_texts}</ul></li>
 <li><b>Check</b> (<code>tools/capture.js</code>): axe-core WCAG 2.0 / 2.1 A + AA on every page × width; report <a href="screens/capture-report.json">capture-report.json</a>.</li>
 </ul></section>
 <div class="index-grid">
-{cards}</div>
+{cards}{logo_card}</div>
 </main></div>
 </body></html>
 '''
@@ -304,6 +353,7 @@ def main():
         t = load(lang)
         for name, fn in (('login', login), ('map', mapscreen), ('users', users), ('components', components)):
             (OUT / f'{name}.{lang}.html').write_text(fn(t), encoding='utf-8', newline='\n')
+    (OUT / 'logo.html').write_text(logo_sheet(), encoding='utf-8', newline='\n')
     (OUT / 'index.html').write_text(index(), encoding='utf-8', newline='\n')
     print('written to', OUT)
 

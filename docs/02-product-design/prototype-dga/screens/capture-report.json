@@ -158,5 +158,25 @@
    "Failed to load resource: net::ERR_FAILED"
   ],
   "axe": []
+ },
+ {
+  "file": "logo_1440.png",
+  "font": true,
+  "overflow": false,
+  "errors": [
+   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "axe": []
+ },
+ {
+  "file": "logo_375.png",
+  "font": true,
+  "overflow": false,
+  "errors": [
+   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  "axe": []
  }
 ]
