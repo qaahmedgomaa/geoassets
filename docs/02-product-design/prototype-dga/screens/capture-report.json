@@ -1,244 +1,4652 @@
-[
- {
-  "file": "login_ar_1440.png",
-  "maxText": "20px H1.spacer",
-  "overflow": false,
-  "overlaps": null,
-  "errors": [
-   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-   "Failed to load resource: net::ERR_FAILED"
-  ],
-  "axe": []
+{
+ "summary": {
+  "views": 464,
+  "axeViolations": 0,
+  "viewsWithOverlap": 0,
+  "viewsWithOverflow": 0,
+  "viewsWithErrors": 0,
+  "maxText": "24px (app pages)"
  },
- {
-  "file": "login_ar_375.png",
-  "maxText": "20px H1.spacer",
-  "overflow": false,
-  "overlaps": null,
-  "errors": [
-   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-   "Failed to load resource: net::ERR_FAILED"
-  ],
-  "axe": []
- },
- {
-  "file": "login_en_1440.png",
-  "maxText": "20px H1.spacer",
-  "overflow": false,
-  "overlaps": null,
-  "errors": [
-   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-   "Failed to load resource: net::ERR_FAILED"
-  ],
-  "axe": []
- },
- {
-  "file": "login_en_375.png",
-  "maxText": "20px H1.spacer",
-  "overflow": false,
-  "overlaps": null,
-  "errors": [
-   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-   "Failed to load resource: net::ERR_FAILED"
-  ],
-  "axe": []
- },
- {
-  "file": "map_ar_1440.png",
-  "maxText": "24px DIV.big",
-  "overflow": false,
-  "overlaps": [],
-  "errors": [
-   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-   "Failed to load resource: net::ERR_FAILED"
-  ],
-  "axe": []
- },
- {
-  "file": "map_ar_1280.png",
-  "maxText": "24px DIV.big",
-  "overflow": false,
-  "overlaps": [],
-  "errors": [
-   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-   "Failed to load resource: net::ERR_FAILED"
-  ],
-  "axe": []
- },
- {
-  "file": "map_ar_960.png",
-  "maxText": "20px SPAN.",
-  "overflow": false,
-  "overlaps": [],
-  "errors": [
-   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-   "Failed to load resource: net::ERR_FAILED"
-  ],
-  "axe": []
- },
- {
-  "file": "map_ar_375.png",
-  "maxText": "20px SPAN.",
-  "overflow": false,
-  "overlaps": [],
-  "errors": [
-   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-   "Failed to load resource: net::ERR_FAILED"
-  ],
-  "axe": []
- },
- {
-  "file": "map_en_1440.png",
-  "maxText": "24px DIV.big",
-  "overflow": false,
-  "overlaps": [],
-  "errors": [
-   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-   "Failed to load resource: net::ERR_FAILED"
-  ],
-  "axe": []
- },
- {
-  "file": "map_en_1280.png",
-  "maxText": "24px DIV.big",
-  "overflow": false,
-  "overlaps": [],
-  "errors": [
-   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-   "Failed to load resource: net::ERR_FAILED"
-  ],
-  "axe": []
- },
- {
-  "file": "map_en_960.png",
-  "maxText": "20px SPAN.",
-  "overflow": false,
-  "overlaps": [],
-  "errors": [
-   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-   "Failed to load resource: net::ERR_FAILED"
-  ],
-  "axe": []
- },
- {
-  "file": "map_en_375.png",
-  "maxText": "20px SPAN.",
-  "overflow": false,
-  "overlaps": [],
-  "errors": [
-   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-   "Failed to load resource: net::ERR_FAILED"
-  ],
-  "axe": []
- },
- {
-  "file": "users_ar_1440.png",
-  "maxText": "18px SPAN.brand-name",
-  "overflow": false,
-  "overlaps": null,
-  "errors": [
-   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-   "Failed to load resource: net::ERR_FAILED"
-  ],
-  "axe": []
- },
- {
-  "file": "users_ar_375.png",
-  "maxText": "20px SPAN.",
-  "overflow": false,
-  "overlaps": null,
-  "errors": [
-   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-   "Failed to load resource: net::ERR_FAILED"
-  ],
-  "axe": []
- },
- {
-  "file": "users_en_1440.png",
-  "maxText": "18px SPAN.brand-name",
-  "overflow": false,
-  "overlaps": null,
-  "errors": [
-   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-   "Failed to load resource: net::ERR_FAILED"
-  ],
-  "axe": []
- },
- {
-  "file": "users_en_375.png",
-  "maxText": "20px SPAN.",
-  "overflow": false,
-  "overlaps": null,
-  "errors": [
-   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-   "Failed to load resource: net::ERR_FAILED"
-  ],
-  "axe": []
- },
- {
-  "file": "components_ar_1440.png",
-  "maxText": "24px DIV.big",
-  "overflow": false,
-  "overlaps": null,
-  "errors": [
-   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-   "Failed to load resource: net::ERR_FAILED"
-  ],
-  "axe": []
- },
- {
-  "file": "components_ar_375.png",
-  "maxText": "24px DIV.big",
-  "overflow": false,
-  "overlaps": null,
-  "errors": [
-   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-   "Failed to load resource: net::ERR_FAILED"
-  ],
-  "axe": []
- },
- {
-  "file": "components_en_1440.png",
-  "maxText": "24px DIV.big",
-  "overflow": false,
-  "overlaps": null,
-  "errors": [
-   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-   "Failed to load resource: net::ERR_FAILED"
-  ],
-  "axe": []
- },
- {
-  "file": "components_en_375.png",
-  "maxText": "24px DIV.big",
-  "overflow": false,
-  "overlaps": null,
-  "errors": [
-   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-   "Failed to load resource: net::ERR_FAILED"
-  ],
-  "axe": []
- },
- {
-  "file": "logo_1440.png",
-  "maxText": "30px H1.",
-  "overflow": false,
-  "overlaps": null,
-  "errors": [
-   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-   "Failed to load resource: net::ERR_FAILED"
-  ],
-  "axe": []
- },
- {
-  "file": "logo_375.png",
-  "maxText": "24px H1.",
-  "overflow": false,
-  "overlaps": null,
-  "errors": [
-   "Access to XMLHttpRequest at 'file:///C:/Users/Lenovo/Desktop/geoassets-starter/geoassets/docs/02-product-design/prototype-dga/css/index.css' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-   "Failed to load resource: net::ERR_FAILED"
-  ],
-  "axe": []
- }
-]
+ "views": [
+  {
+   "file": "components-sheet_ar_1440.png",
+   "page": "components-sheet.ar.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "components-sheet_ar_375.png",
+   "page": "components-sheet.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "components-sheet_en_1440.png",
+   "page": "components-sheet.en.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "components-sheet_en_375.png",
+   "page": "components-sheet.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "index_1440.png",
+   "page": "index.html",
+   "width": 1440,
+   "maxText": "18px H1.",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "index_375.png",
+   "page": "index.html",
+   "width": 375,
+   "maxText": "18px H1.",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "logo_1440.png",
+   "page": "logo.html",
+   "width": 1440,
+   "maxText": "30px H1.",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "logo_375.png",
+   "page": "logo.html",
+   "width": 375,
+   "maxText": "24px H1.",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr01-busy_ar_1440.png",
+   "page": "scr01-busy.ar.html",
+   "width": 1440,
+   "maxText": "20px H1.spacer",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr01-busy_ar_375.png",
+   "page": "scr01-busy.ar.html",
+   "width": 375,
+   "maxText": "20px H1.spacer",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr01-busy_en_1440.png",
+   "page": "scr01-busy.en.html",
+   "width": 1440,
+   "maxText": "20px H1.spacer",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr01-busy_en_375.png",
+   "page": "scr01-busy.en.html",
+   "width": 375,
+   "maxText": "20px H1.spacer",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr01-default_ar_1440.png",
+   "page": "scr01-default.ar.html",
+   "width": 1440,
+   "maxText": "20px H1.spacer",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr01-default_ar_375.png",
+   "page": "scr01-default.ar.html",
+   "width": 375,
+   "maxText": "20px H1.spacer",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr01-default_en_1440.png",
+   "page": "scr01-default.en.html",
+   "width": 1440,
+   "maxText": "20px H1.spacer",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr01-default_en_375.png",
+   "page": "scr01-default.en.html",
+   "width": 375,
+   "maxText": "20px H1.spacer",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr01-ended_ar_1440.png",
+   "page": "scr01-ended.ar.html",
+   "width": 1440,
+   "maxText": "20px H1.spacer",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr01-ended_ar_375.png",
+   "page": "scr01-ended.ar.html",
+   "width": 375,
+   "maxText": "20px H1.spacer",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr01-ended_en_1440.png",
+   "page": "scr01-ended.en.html",
+   "width": 1440,
+   "maxText": "20px H1.spacer",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr01-ended_en_375.png",
+   "page": "scr01-ended.en.html",
+   "width": 375,
+   "maxText": "20px H1.spacer",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr01-errors_ar_1440.png",
+   "page": "scr01-errors.ar.html",
+   "width": 1440,
+   "maxText": "20px H1.spacer",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr01-errors_ar_375.png",
+   "page": "scr01-errors.ar.html",
+   "width": 375,
+   "maxText": "20px H1.spacer",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr01-errors_en_1440.png",
+   "page": "scr01-errors.en.html",
+   "width": 1440,
+   "maxText": "20px H1.spacer",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr01-errors_en_375.png",
+   "page": "scr01-errors.en.html",
+   "width": 375,
+   "maxText": "20px H1.spacer",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr01-inactive_ar_1440.png",
+   "page": "scr01-inactive.ar.html",
+   "width": 1440,
+   "maxText": "20px H1.spacer",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr01-inactive_ar_375.png",
+   "page": "scr01-inactive.ar.html",
+   "width": 375,
+   "maxText": "20px H1.spacer",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr01-inactive_en_1440.png",
+   "page": "scr01-inactive.en.html",
+   "width": 1440,
+   "maxText": "20px H1.spacer",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr01-inactive_en_375.png",
+   "page": "scr01-inactive.en.html",
+   "width": 375,
+   "maxText": "20px H1.spacer",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr01-wrong_ar_1440.png",
+   "page": "scr01-wrong.ar.html",
+   "width": 1440,
+   "maxText": "20px H1.spacer",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr01-wrong_ar_375.png",
+   "page": "scr01-wrong.ar.html",
+   "width": 375,
+   "maxText": "20px H1.spacer",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr01-wrong_en_1440.png",
+   "page": "scr01-wrong.en.html",
+   "width": 1440,
+   "maxText": "20px H1.spacer",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr01-wrong_en_375.png",
+   "page": "scr01-wrong.en.html",
+   "width": 375,
+   "maxText": "20px H1.spacer",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-default_ar_1280.png",
+   "page": "scr02-default.ar.html",
+   "width": 1280,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-default_ar_1440.png",
+   "page": "scr02-default.ar.html",
+   "width": 1440,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-default_ar_375.png",
+   "page": "scr02-default.ar.html",
+   "width": 375,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-default_ar_960.png",
+   "page": "scr02-default.ar.html",
+   "width": 960,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-default_en_1280.png",
+   "page": "scr02-default.en.html",
+   "width": 1280,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-default_en_1440.png",
+   "page": "scr02-default.en.html",
+   "width": 1440,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-default_en_375.png",
+   "page": "scr02-default.en.html",
+   "width": 375,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-default_en_960.png",
+   "page": "scr02-default.en.html",
+   "width": 960,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-error_ar_1280.png",
+   "page": "scr02-error.ar.html",
+   "width": 1280,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-error_ar_1440.png",
+   "page": "scr02-error.ar.html",
+   "width": 1440,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-error_ar_375.png",
+   "page": "scr02-error.ar.html",
+   "width": 375,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-error_ar_960.png",
+   "page": "scr02-error.ar.html",
+   "width": 960,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-error_en_1280.png",
+   "page": "scr02-error.en.html",
+   "width": 1280,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-error_en_1440.png",
+   "page": "scr02-error.en.html",
+   "width": 1440,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-error_en_375.png",
+   "page": "scr02-error.en.html",
+   "width": 375,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-error_en_960.png",
+   "page": "scr02-error.en.html",
+   "width": 960,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-loading_ar_1280.png",
+   "page": "scr02-loading.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-loading_ar_1440.png",
+   "page": "scr02-loading.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-loading_ar_375.png",
+   "page": "scr02-loading.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-loading_ar_960.png",
+   "page": "scr02-loading.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-loading_en_1280.png",
+   "page": "scr02-loading.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-loading_en_1440.png",
+   "page": "scr02-loading.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-loading_en_375.png",
+   "page": "scr02-loading.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-loading_en_960.png",
+   "page": "scr02-loading.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-noassets_ar_1280.png",
+   "page": "scr02-noassets.ar.html",
+   "width": 1280,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-noassets_ar_1440.png",
+   "page": "scr02-noassets.ar.html",
+   "width": 1440,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-noassets_ar_375.png",
+   "page": "scr02-noassets.ar.html",
+   "width": 375,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-noassets_ar_960.png",
+   "page": "scr02-noassets.ar.html",
+   "width": 960,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-noassets_en_1280.png",
+   "page": "scr02-noassets.en.html",
+   "width": 1280,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-noassets_en_1440.png",
+   "page": "scr02-noassets.en.html",
+   "width": 1440,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-noassets_en_375.png",
+   "page": "scr02-noassets.en.html",
+   "width": 375,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-noassets_en_960.png",
+   "page": "scr02-noassets.en.html",
+   "width": 960,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-nocats_ar_1280.png",
+   "page": "scr02-nocats.ar.html",
+   "width": 1280,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-nocats_ar_1440.png",
+   "page": "scr02-nocats.ar.html",
+   "width": 1440,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-nocats_ar_375.png",
+   "page": "scr02-nocats.ar.html",
+   "width": 375,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-nocats_ar_960.png",
+   "page": "scr02-nocats.ar.html",
+   "width": 960,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-nocats_en_1280.png",
+   "page": "scr02-nocats.en.html",
+   "width": 1280,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-nocats_en_1440.png",
+   "page": "scr02-nocats.en.html",
+   "width": 1440,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-nocats_en_375.png",
+   "page": "scr02-nocats.en.html",
+   "width": 375,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-nocats_en_960.png",
+   "page": "scr02-nocats.en.html",
+   "width": 960,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-viewer_ar_1280.png",
+   "page": "scr02-viewer.ar.html",
+   "width": 1280,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-viewer_ar_1440.png",
+   "page": "scr02-viewer.ar.html",
+   "width": 1440,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-viewer_ar_375.png",
+   "page": "scr02-viewer.ar.html",
+   "width": 375,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-viewer_ar_960.png",
+   "page": "scr02-viewer.ar.html",
+   "width": 960,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-viewer_en_1280.png",
+   "page": "scr02-viewer.en.html",
+   "width": 1280,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-viewer_en_1440.png",
+   "page": "scr02-viewer.en.html",
+   "width": 1440,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-viewer_en_375.png",
+   "page": "scr02-viewer.en.html",
+   "width": 375,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr02-viewer_en_960.png",
+   "page": "scr02-viewer.en.html",
+   "width": 960,
+   "maxText": "24px DIV.big",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-admin_ar_1280.png",
+   "page": "scr03-admin.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-admin_ar_1440.png",
+   "page": "scr03-admin.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-admin_ar_375.png",
+   "page": "scr03-admin.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-admin_ar_960.png",
+   "page": "scr03-admin.ar.html",
+   "width": 960,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-admin_en_1280.png",
+   "page": "scr03-admin.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-admin_en_1440.png",
+   "page": "scr03-admin.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-admin_en_375.png",
+   "page": "scr03-admin.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-admin_en_960.png",
+   "page": "scr03-admin.en.html",
+   "width": 960,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-deleted_ar_1280.png",
+   "page": "scr03-deleted.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-deleted_ar_1440.png",
+   "page": "scr03-deleted.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-deleted_ar_375.png",
+   "page": "scr03-deleted.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-deleted_ar_960.png",
+   "page": "scr03-deleted.ar.html",
+   "width": 960,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-deleted_en_1280.png",
+   "page": "scr03-deleted.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-deleted_en_1440.png",
+   "page": "scr03-deleted.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-deleted_en_375.png",
+   "page": "scr03-deleted.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-deleted_en_960.png",
+   "page": "scr03-deleted.en.html",
+   "width": 960,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-empty_ar_1280.png",
+   "page": "scr03-empty.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-empty_ar_1440.png",
+   "page": "scr03-empty.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-empty_ar_375.png",
+   "page": "scr03-empty.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-empty_ar_960.png",
+   "page": "scr03-empty.ar.html",
+   "width": 960,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-empty_en_1280.png",
+   "page": "scr03-empty.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-empty_en_1440.png",
+   "page": "scr03-empty.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-empty_en_375.png",
+   "page": "scr03-empty.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-empty_en_960.png",
+   "page": "scr03-empty.en.html",
+   "width": 960,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-error_ar_1280.png",
+   "page": "scr03-error.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-error_ar_1440.png",
+   "page": "scr03-error.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-error_ar_375.png",
+   "page": "scr03-error.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-error_ar_960.png",
+   "page": "scr03-error.ar.html",
+   "width": 960,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-error_en_1280.png",
+   "page": "scr03-error.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-error_en_1440.png",
+   "page": "scr03-error.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-error_en_375.png",
+   "page": "scr03-error.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-error_en_960.png",
+   "page": "scr03-error.en.html",
+   "width": 960,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-filtererr_ar_1280.png",
+   "page": "scr03-filtererr.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-filtererr_ar_1440.png",
+   "page": "scr03-filtererr.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-filtererr_ar_375.png",
+   "page": "scr03-filtererr.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-filtererr_ar_960.png",
+   "page": "scr03-filtererr.ar.html",
+   "width": 960,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-filtererr_en_1280.png",
+   "page": "scr03-filtererr.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-filtererr_en_1440.png",
+   "page": "scr03-filtererr.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-filtererr_en_375.png",
+   "page": "scr03-filtererr.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-filtererr_en_960.png",
+   "page": "scr03-filtererr.en.html",
+   "width": 960,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-loading_ar_1280.png",
+   "page": "scr03-loading.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-loading_ar_1440.png",
+   "page": "scr03-loading.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-loading_ar_375.png",
+   "page": "scr03-loading.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-loading_ar_960.png",
+   "page": "scr03-loading.ar.html",
+   "width": 960,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-loading_en_1280.png",
+   "page": "scr03-loading.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-loading_en_1440.png",
+   "page": "scr03-loading.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-loading_en_375.png",
+   "page": "scr03-loading.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-loading_en_960.png",
+   "page": "scr03-loading.en.html",
+   "width": 960,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-noresults_ar_1280.png",
+   "page": "scr03-noresults.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-noresults_ar_1440.png",
+   "page": "scr03-noresults.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-noresults_ar_375.png",
+   "page": "scr03-noresults.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-noresults_ar_960.png",
+   "page": "scr03-noresults.ar.html",
+   "width": 960,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-noresults_en_1280.png",
+   "page": "scr03-noresults.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-noresults_en_1440.png",
+   "page": "scr03-noresults.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-noresults_en_375.png",
+   "page": "scr03-noresults.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-noresults_en_960.png",
+   "page": "scr03-noresults.en.html",
+   "width": 960,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-viewer_ar_1280.png",
+   "page": "scr03-viewer.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-viewer_ar_1440.png",
+   "page": "scr03-viewer.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-viewer_ar_375.png",
+   "page": "scr03-viewer.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-viewer_ar_960.png",
+   "page": "scr03-viewer.ar.html",
+   "width": 960,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-viewer_en_1280.png",
+   "page": "scr03-viewer.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-viewer_en_1440.png",
+   "page": "scr03-viewer.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-viewer_en_375.png",
+   "page": "scr03-viewer.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr03-viewer_en_960.png",
+   "page": "scr03-viewer.en.html",
+   "width": 960,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-admin_ar_1280.png",
+   "page": "scr04-admin.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-admin_ar_1440.png",
+   "page": "scr04-admin.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-admin_ar_375.png",
+   "page": "scr04-admin.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-admin_ar_960.png",
+   "page": "scr04-admin.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-admin_en_1280.png",
+   "page": "scr04-admin.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-admin_en_1440.png",
+   "page": "scr04-admin.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-admin_en_375.png",
+   "page": "scr04-admin.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-admin_en_960.png",
+   "page": "scr04-admin.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-empty_ar_1280.png",
+   "page": "scr04-empty.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-empty_ar_1440.png",
+   "page": "scr04-empty.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-empty_ar_375.png",
+   "page": "scr04-empty.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-empty_ar_960.png",
+   "page": "scr04-empty.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-empty_en_1280.png",
+   "page": "scr04-empty.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-empty_en_1440.png",
+   "page": "scr04-empty.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-empty_en_375.png",
+   "page": "scr04-empty.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-empty_en_960.png",
+   "page": "scr04-empty.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-loading_ar_1280.png",
+   "page": "scr04-loading.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-loading_ar_1440.png",
+   "page": "scr04-loading.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-loading_ar_375.png",
+   "page": "scr04-loading.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-loading_ar_960.png",
+   "page": "scr04-loading.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-loading_en_1280.png",
+   "page": "scr04-loading.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-loading_en_1440.png",
+   "page": "scr04-loading.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-loading_en_375.png",
+   "page": "scr04-loading.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-loading_en_960.png",
+   "page": "scr04-loading.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-maperror_ar_1280.png",
+   "page": "scr04-maperror.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-maperror_ar_1440.png",
+   "page": "scr04-maperror.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-maperror_ar_375.png",
+   "page": "scr04-maperror.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-maperror_ar_960.png",
+   "page": "scr04-maperror.ar.html",
+   "width": 960,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-maperror_en_1280.png",
+   "page": "scr04-maperror.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-maperror_en_1440.png",
+   "page": "scr04-maperror.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-maperror_en_375.png",
+   "page": "scr04-maperror.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-maperror_en_960.png",
+   "page": "scr04-maperror.en.html",
+   "width": 960,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-noresults_ar_1280.png",
+   "page": "scr04-noresults.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-noresults_ar_1440.png",
+   "page": "scr04-noresults.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-noresults_ar_375.png",
+   "page": "scr04-noresults.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-noresults_ar_960.png",
+   "page": "scr04-noresults.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-noresults_en_1280.png",
+   "page": "scr04-noresults.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-noresults_en_1440.png",
+   "page": "scr04-noresults.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-noresults_en_375.png",
+   "page": "scr04-noresults.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-noresults_en_960.png",
+   "page": "scr04-noresults.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-viewer_ar_1280.png",
+   "page": "scr04-viewer.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-viewer_ar_1440.png",
+   "page": "scr04-viewer.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-viewer_ar_375.png",
+   "page": "scr04-viewer.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-viewer_ar_960.png",
+   "page": "scr04-viewer.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-viewer_en_1280.png",
+   "page": "scr04-viewer.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-viewer_en_1440.png",
+   "page": "scr04-viewer.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-viewer_en_375.png",
+   "page": "scr04-viewer.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr04-viewer_en_960.png",
+   "page": "scr04-viewer.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-added_ar_1280.png",
+   "page": "scr05-added.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-added_ar_1440.png",
+   "page": "scr05-added.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-added_ar_375.png",
+   "page": "scr05-added.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-added_ar_960.png",
+   "page": "scr05-added.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-added_en_1280.png",
+   "page": "scr05-added.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-added_en_1440.png",
+   "page": "scr05-added.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-added_en_375.png",
+   "page": "scr05-added.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-added_en_960.png",
+   "page": "scr05-added.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-admin_ar_1280.png",
+   "page": "scr05-admin.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-admin_ar_1440.png",
+   "page": "scr05-admin.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-admin_ar_375.png",
+   "page": "scr05-admin.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-admin_ar_960.png",
+   "page": "scr05-admin.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-admin_en_1280.png",
+   "page": "scr05-admin.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-admin_en_1440.png",
+   "page": "scr05-admin.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-admin_en_375.png",
+   "page": "scr05-admin.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-admin_en_960.png",
+   "page": "scr05-admin.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-delete_ar_1280.png",
+   "page": "scr05-delete.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-delete_ar_1440.png",
+   "page": "scr05-delete.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-delete_ar_375.png",
+   "page": "scr05-delete.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-delete_ar_960.png",
+   "page": "scr05-delete.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-delete_en_1280.png",
+   "page": "scr05-delete.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-delete_en_1440.png",
+   "page": "scr05-delete.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-delete_en_375.png",
+   "page": "scr05-delete.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-delete_en_960.png",
+   "page": "scr05-delete.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-error_ar_1280.png",
+   "page": "scr05-error.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-error_ar_1440.png",
+   "page": "scr05-error.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-error_ar_375.png",
+   "page": "scr05-error.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-error_ar_960.png",
+   "page": "scr05-error.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-error_en_1280.png",
+   "page": "scr05-error.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-error_en_1440.png",
+   "page": "scr05-error.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-error_en_375.png",
+   "page": "scr05-error.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-error_en_960.png",
+   "page": "scr05-error.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-loading_ar_1280.png",
+   "page": "scr05-loading.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-loading_ar_1440.png",
+   "page": "scr05-loading.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-loading_ar_375.png",
+   "page": "scr05-loading.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-loading_ar_960.png",
+   "page": "scr05-loading.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-loading_en_1280.png",
+   "page": "scr05-loading.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-loading_en_1440.png",
+   "page": "scr05-loading.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-loading_en_375.png",
+   "page": "scr05-loading.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-loading_en_960.png",
+   "page": "scr05-loading.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-maperror_ar_1280.png",
+   "page": "scr05-maperror.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-maperror_ar_1440.png",
+   "page": "scr05-maperror.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-maperror_ar_375.png",
+   "page": "scr05-maperror.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-maperror_ar_960.png",
+   "page": "scr05-maperror.ar.html",
+   "width": 960,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-maperror_en_1280.png",
+   "page": "scr05-maperror.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-maperror_en_1440.png",
+   "page": "scr05-maperror.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-maperror_en_375.png",
+   "page": "scr05-maperror.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-maperror_en_960.png",
+   "page": "scr05-maperror.en.html",
+   "width": 960,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-noimage_ar_1280.png",
+   "page": "scr05-noimage.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-noimage_ar_1440.png",
+   "page": "scr05-noimage.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-noimage_ar_375.png",
+   "page": "scr05-noimage.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-noimage_ar_960.png",
+   "page": "scr05-noimage.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-noimage_en_1280.png",
+   "page": "scr05-noimage.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-noimage_en_1440.png",
+   "page": "scr05-noimage.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-noimage_en_375.png",
+   "page": "scr05-noimage.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-noimage_en_960.png",
+   "page": "scr05-noimage.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-saved_ar_1280.png",
+   "page": "scr05-saved.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-saved_ar_1440.png",
+   "page": "scr05-saved.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-saved_ar_375.png",
+   "page": "scr05-saved.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-saved_ar_960.png",
+   "page": "scr05-saved.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-saved_en_1280.png",
+   "page": "scr05-saved.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-saved_en_1440.png",
+   "page": "scr05-saved.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-saved_en_375.png",
+   "page": "scr05-saved.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-saved_en_960.png",
+   "page": "scr05-saved.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-viewer_ar_1280.png",
+   "page": "scr05-viewer.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-viewer_ar_1440.png",
+   "page": "scr05-viewer.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-viewer_ar_375.png",
+   "page": "scr05-viewer.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-viewer_ar_960.png",
+   "page": "scr05-viewer.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-viewer_en_1280.png",
+   "page": "scr05-viewer.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-viewer_en_1440.png",
+   "page": "scr05-viewer.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-viewer_en_375.png",
+   "page": "scr05-viewer.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr05-viewer_en_960.png",
+   "page": "scr05-viewer.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-add_ar_1280.png",
+   "page": "scr06-add.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-add_ar_1440.png",
+   "page": "scr06-add.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-add_ar_375.png",
+   "page": "scr06-add.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-add_ar_960.png",
+   "page": "scr06-add.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-add_en_1280.png",
+   "page": "scr06-add.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-add_en_1440.png",
+   "page": "scr06-add.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-add_en_375.png",
+   "page": "scr06-add.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-add_en_960.png",
+   "page": "scr06-add.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-busy_ar_1280.png",
+   "page": "scr06-busy.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-busy_ar_1440.png",
+   "page": "scr06-busy.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-busy_ar_375.png",
+   "page": "scr06-busy.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-busy_ar_960.png",
+   "page": "scr06-busy.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-busy_en_1280.png",
+   "page": "scr06-busy.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-busy_en_1440.png",
+   "page": "scr06-busy.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-busy_en_375.png",
+   "page": "scr06-busy.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-busy_en_960.png",
+   "page": "scr06-busy.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-discard_ar_1280.png",
+   "page": "scr06-discard.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-discard_ar_1440.png",
+   "page": "scr06-discard.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-discard_ar_375.png",
+   "page": "scr06-discard.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-discard_ar_960.png",
+   "page": "scr06-discard.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-discard_en_1280.png",
+   "page": "scr06-discard.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-discard_en_1440.png",
+   "page": "scr06-discard.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-discard_en_375.png",
+   "page": "scr06-discard.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-discard_en_960.png",
+   "page": "scr06-discard.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-edit_ar_1280.png",
+   "page": "scr06-edit.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-edit_ar_1440.png",
+   "page": "scr06-edit.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-edit_ar_375.png",
+   "page": "scr06-edit.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-edit_ar_960.png",
+   "page": "scr06-edit.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-edit_en_1280.png",
+   "page": "scr06-edit.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-edit_en_1440.png",
+   "page": "scr06-edit.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-edit_en_375.png",
+   "page": "scr06-edit.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-edit_en_960.png",
+   "page": "scr06-edit.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-errors_ar_1280.png",
+   "page": "scr06-errors.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-errors_ar_1440.png",
+   "page": "scr06-errors.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-errors_ar_375.png",
+   "page": "scr06-errors.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-errors_ar_960.png",
+   "page": "scr06-errors.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-errors_en_1280.png",
+   "page": "scr06-errors.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-errors_en_1440.png",
+   "page": "scr06-errors.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-errors_en_375.png",
+   "page": "scr06-errors.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-errors_en_960.png",
+   "page": "scr06-errors.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-filled_ar_1280.png",
+   "page": "scr06-filled.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-filled_ar_1440.png",
+   "page": "scr06-filled.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-filled_ar_375.png",
+   "page": "scr06-filled.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-filled_ar_960.png",
+   "page": "scr06-filled.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-filled_en_1280.png",
+   "page": "scr06-filled.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-filled_en_1440.png",
+   "page": "scr06-filled.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-filled_en_375.png",
+   "page": "scr06-filled.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-filled_en_960.png",
+   "page": "scr06-filled.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-imgerr_ar_1280.png",
+   "page": "scr06-imgerr.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-imgerr_ar_1440.png",
+   "page": "scr06-imgerr.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-imgerr_ar_375.png",
+   "page": "scr06-imgerr.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-imgerr_ar_960.png",
+   "page": "scr06-imgerr.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-imgerr_en_1280.png",
+   "page": "scr06-imgerr.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-imgerr_en_1440.png",
+   "page": "scr06-imgerr.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-imgerr_en_375.png",
+   "page": "scr06-imgerr.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-imgerr_en_960.png",
+   "page": "scr06-imgerr.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-maperror_ar_1280.png",
+   "page": "scr06-maperror.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-maperror_ar_1440.png",
+   "page": "scr06-maperror.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-maperror_ar_375.png",
+   "page": "scr06-maperror.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-maperror_ar_960.png",
+   "page": "scr06-maperror.ar.html",
+   "width": 960,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-maperror_en_1280.png",
+   "page": "scr06-maperror.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-maperror_en_1440.png",
+   "page": "scr06-maperror.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-maperror_en_375.png",
+   "page": "scr06-maperror.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-maperror_en_960.png",
+   "page": "scr06-maperror.en.html",
+   "width": 960,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-nearby_ar_1280.png",
+   "page": "scr06-nearby.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-nearby_ar_1440.png",
+   "page": "scr06-nearby.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-nearby_ar_375.png",
+   "page": "scr06-nearby.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-nearby_ar_960.png",
+   "page": "scr06-nearby.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-nearby_en_1280.png",
+   "page": "scr06-nearby.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-nearby_en_1440.png",
+   "page": "scr06-nearby.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-nearby_en_375.png",
+   "page": "scr06-nearby.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-nearby_en_960.png",
+   "page": "scr06-nearby.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-nocats_ar_1280.png",
+   "page": "scr06-nocats.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-nocats_ar_1440.png",
+   "page": "scr06-nocats.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-nocats_ar_375.png",
+   "page": "scr06-nocats.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-nocats_ar_960.png",
+   "page": "scr06-nocats.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-nocats_en_1280.png",
+   "page": "scr06-nocats.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-nocats_en_1440.png",
+   "page": "scr06-nocats.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-nocats_en_375.png",
+   "page": "scr06-nocats.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-nocats_en_960.png",
+   "page": "scr06-nocats.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-nolocation_ar_1280.png",
+   "page": "scr06-nolocation.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-nolocation_ar_1440.png",
+   "page": "scr06-nolocation.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-nolocation_ar_375.png",
+   "page": "scr06-nolocation.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-nolocation_ar_960.png",
+   "page": "scr06-nolocation.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-nolocation_en_1280.png",
+   "page": "scr06-nolocation.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-nolocation_en_1440.png",
+   "page": "scr06-nolocation.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-nolocation_en_375.png",
+   "page": "scr06-nolocation.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-nolocation_en_960.png",
+   "page": "scr06-nolocation.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-outside_ar_1280.png",
+   "page": "scr06-outside.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-outside_ar_1440.png",
+   "page": "scr06-outside.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-outside_ar_375.png",
+   "page": "scr06-outside.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-outside_ar_960.png",
+   "page": "scr06-outside.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-outside_en_1280.png",
+   "page": "scr06-outside.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-outside_en_1440.png",
+   "page": "scr06-outside.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-outside_en_375.png",
+   "page": "scr06-outside.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-outside_en_960.png",
+   "page": "scr06-outside.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-servererr_ar_1280.png",
+   "page": "scr06-servererr.ar.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-servererr_ar_1440.png",
+   "page": "scr06-servererr.ar.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-servererr_ar_375.png",
+   "page": "scr06-servererr.ar.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-servererr_ar_960.png",
+   "page": "scr06-servererr.ar.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-servererr_en_1280.png",
+   "page": "scr06-servererr.en.html",
+   "width": 1280,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-servererr_en_1440.png",
+   "page": "scr06-servererr.en.html",
+   "width": 1440,
+   "maxText": "20px SPAN.",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-servererr_en_375.png",
+   "page": "scr06-servererr.en.html",
+   "width": 375,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr06-servererr_en_960.png",
+   "page": "scr06-servererr.en.html",
+   "width": 960,
+   "maxText": "20px BUTTON.btn",
+   "overflow": false,
+   "overlaps": [],
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-add_ar_1440.png",
+   "page": "scr07-add.ar.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-add_ar_375.png",
+   "page": "scr07-add.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-add_en_1440.png",
+   "page": "scr07-add.en.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-add_en_375.png",
+   "page": "scr07-add.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-added_ar_1440.png",
+   "page": "scr07-added.ar.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-added_ar_375.png",
+   "page": "scr07-added.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-added_en_1440.png",
+   "page": "scr07-added.en.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-added_en_375.png",
+   "page": "scr07-added.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-admin_ar_1440.png",
+   "page": "scr07-admin.ar.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-admin_ar_375.png",
+   "page": "scr07-admin.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-admin_en_1440.png",
+   "page": "scr07-admin.en.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-admin_en_375.png",
+   "page": "scr07-admin.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-delete_ar_1440.png",
+   "page": "scr07-delete.ar.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-delete_ar_375.png",
+   "page": "scr07-delete.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-delete_en_1440.png",
+   "page": "scr07-delete.en.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-delete_en_375.png",
+   "page": "scr07-delete.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-empty_ar_1440.png",
+   "page": "scr07-empty.ar.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-empty_ar_375.png",
+   "page": "scr07-empty.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-empty_en_1440.png",
+   "page": "scr07-empty.en.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-empty_en_375.png",
+   "page": "scr07-empty.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-error_ar_1440.png",
+   "page": "scr07-error.ar.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-error_ar_375.png",
+   "page": "scr07-error.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-error_en_1440.png",
+   "page": "scr07-error.en.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-error_en_375.png",
+   "page": "scr07-error.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-inuse_ar_1440.png",
+   "page": "scr07-inuse.ar.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-inuse_ar_375.png",
+   "page": "scr07-inuse.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-inuse_en_1440.png",
+   "page": "scr07-inuse.en.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-inuse_en_375.png",
+   "page": "scr07-inuse.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-loading_ar_1440.png",
+   "page": "scr07-loading.ar.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-loading_ar_375.png",
+   "page": "scr07-loading.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-loading_en_1440.png",
+   "page": "scr07-loading.en.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-loading_en_375.png",
+   "page": "scr07-loading.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-rename_ar_1440.png",
+   "page": "scr07-rename.ar.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-rename_ar_375.png",
+   "page": "scr07-rename.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-rename_en_1440.png",
+   "page": "scr07-rename.en.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-rename_en_375.png",
+   "page": "scr07-rename.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-viewer_ar_1440.png",
+   "page": "scr07-viewer.ar.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-viewer_ar_375.png",
+   "page": "scr07-viewer.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-viewer_en_1440.png",
+   "page": "scr07-viewer.en.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr07-viewer_en_375.png",
+   "page": "scr07-viewer.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-create_ar_1440.png",
+   "page": "scr08-create.ar.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-create_ar_375.png",
+   "page": "scr08-create.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-create_en_1440.png",
+   "page": "scr08-create.en.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-create_en_375.png",
+   "page": "scr08-create.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-created_ar_1440.png",
+   "page": "scr08-created.ar.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-created_ar_375.png",
+   "page": "scr08-created.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-created_en_1440.png",
+   "page": "scr08-created.en.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-created_en_375.png",
+   "page": "scr08-created.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-deactivate_ar_1440.png",
+   "page": "scr08-deactivate.ar.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-deactivate_ar_375.png",
+   "page": "scr08-deactivate.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-deactivate_en_1440.png",
+   "page": "scr08-deactivate.en.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-deactivate_en_375.png",
+   "page": "scr08-deactivate.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-deactivated_ar_1440.png",
+   "page": "scr08-deactivated.ar.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-deactivated_ar_375.png",
+   "page": "scr08-deactivated.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-deactivated_en_1440.png",
+   "page": "scr08-deactivated.en.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-deactivated_en_375.png",
+   "page": "scr08-deactivated.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-default_ar_1440.png",
+   "page": "scr08-default.ar.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-default_ar_375.png",
+   "page": "scr08-default.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-default_en_1440.png",
+   "page": "scr08-default.en.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-default_en_375.png",
+   "page": "scr08-default.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-editown_ar_1440.png",
+   "page": "scr08-editown.ar.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-editown_ar_375.png",
+   "page": "scr08-editown.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-editown_en_1440.png",
+   "page": "scr08-editown.en.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-editown_en_375.png",
+   "page": "scr08-editown.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-error_ar_1440.png",
+   "page": "scr08-error.ar.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-error_ar_375.png",
+   "page": "scr08-error.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-error_en_1440.png",
+   "page": "scr08-error.en.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-error_en_375.png",
+   "page": "scr08-error.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-loading_ar_1440.png",
+   "page": "scr08-loading.ar.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-loading_ar_375.png",
+   "page": "scr08-loading.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-loading_en_1440.png",
+   "page": "scr08-loading.en.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-loading_en_375.png",
+   "page": "scr08-loading.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-reactivated_ar_1440.png",
+   "page": "scr08-reactivated.ar.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-reactivated_ar_375.png",
+   "page": "scr08-reactivated.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-reactivated_en_1440.png",
+   "page": "scr08-reactivated.en.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-reactivated_en_375.png",
+   "page": "scr08-reactivated.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-refused_ar_1440.png",
+   "page": "scr08-refused.ar.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-refused_ar_375.png",
+   "page": "scr08-refused.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-refused_en_1440.png",
+   "page": "scr08-refused.en.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-refused_en_375.png",
+   "page": "scr08-refused.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-saved_ar_1440.png",
+   "page": "scr08-saved.ar.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-saved_ar_375.png",
+   "page": "scr08-saved.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-saved_en_1440.png",
+   "page": "scr08-saved.en.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr08-saved_en_375.png",
+   "page": "scr08-saved.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr09-denied_ar_1440.png",
+   "page": "scr09-denied.ar.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr09-denied_ar_375.png",
+   "page": "scr09-denied.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr09-denied_en_1440.png",
+   "page": "scr09-denied.en.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr09-denied_en_375.png",
+   "page": "scr09-denied.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr09-nopage_ar_1440.png",
+   "page": "scr09-nopage.ar.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr09-nopage_ar_375.png",
+   "page": "scr09-nopage.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr09-nopage_en_1440.png",
+   "page": "scr09-nopage.en.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr09-nopage_en_375.png",
+   "page": "scr09-nopage.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr09-notfound_ar_1440.png",
+   "page": "scr09-notfound.ar.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr09-notfound_ar_375.png",
+   "page": "scr09-notfound.ar.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr09-notfound_en_1440.png",
+   "page": "scr09-notfound.en.html",
+   "width": 1440,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  },
+  {
+   "file": "scr09-notfound_en_375.png",
+   "page": "scr09-notfound.en.html",
+   "width": 375,
+   "maxText": "18px SPAN.brand-name",
+   "overflow": false,
+   "overlaps": null,
+   "errors": [],
+   "axe": []
+  }
+ ]
+}

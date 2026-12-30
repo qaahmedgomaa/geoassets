@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><title>Sample photo (illustration)</title>
+<rect width="320" height="200" fill="#DCEFE4"/><rect y="150" width="320" height="50" fill="#C9D3C2"/>
+<rect x="0" y="146" width="320" height="6" fill="#A9B4A3"/><circle cx="262" cy="44" r="18" fill="#F8E7B0"/>
+<rect x="148" y="40" width="8" height="112" fill="#4D5761"/><path d="M152 44 q0-12 30-12 h12 v8 h-12 q-22 0-22 8z" fill="#4D5761"/>
+<rect x="186" y="38" width="22" height="8" rx="3" fill="#384250"/><path d="M188 46 h18 l-4 6 h-10z" fill="#FFF4C2"/>
+<rect x="138" y="148" width="28" height="6" rx="2" fill="#384250"/>
+<path d="M40 150 q14-40 28 0z" fill="#86B79B"/><path d="M60 150 q12-30 24 0z" fill="#6FA587"/></svg>

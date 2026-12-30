@@ -52,4 +52,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const det = $('#p-details'); det.hidden = false;
     const tab = tabs.find((x) => x.getAttribute('aria-controls') === 'p-details'); if (tab && getComputedStyle(tab).display !== 'none') show(tab); else det.focus();
   }));
+  // dialogs (C-32): Esc = Cancel / Stay (design 4.9); focus stays inside because the page behind is inert
+  const cancel = $('.dim [data-cancel]');
+  if (cancel) document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); cancel.click(); } });
+  // toast (C-21): closes with its button or by itself after about 5 s (design 4.0)
+  const host = $('#toast-host');
+  if (host) { const close = () => host.remove(); $('.toast-close', host).addEventListener('click', close); setTimeout(close, 5000); }
 });

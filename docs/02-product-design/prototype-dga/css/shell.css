@@ -303,3 +303,84 @@ html[dir='rtl'] .slist a[aria-current='true'] { box-shadow: inset -4px 0 0 var(-
 .logo-cell .h64 { height: 64px; } .logo-cell .h52 { height: 52px; } .logo-min .h32 { height: 32px; } .logo-min .h20 { height: 20px; }
 .fav-row, .logo-min { display: flex; align-items: flex-end; gap: var(--space-5); flex-wrap: wrap; }
 .fav-row .pixel { image-rendering: pixelated; }
+
+/* ---------- Round 2 (D-126): every screen and state in the approved shell ---------- */
+/* regions: full-height inline-start column; wide column (list) over the middle and inline-end columns */
+.col-start.full { grid-row: 1 / 3; }
+.col-wide { grid-column: 2 / 4; grid-row: 1 / 3; max-height: calc(100% - 64px); } /* stops above the map tools */
+.col-wide > .panel.list { flex: 0 1 auto; }
+.panel.list .table-scroll { overflow: auto; min-height: 0; flex: 1; }
+.table-scroll { overflow-x: auto; max-width: 100%; }
+.col > .panel.float { overflow-y: auto; min-height: 0; flex: 0 1 auto; }
+/* dashboard: one KPI card (Total) in the strip */
+.kpi-strip.one { grid-template-columns: 28px 220px; }
+.kpi-strip.one > .drag-handle { grid-row: auto; }
+.kpi .state-loading .loading { margin: 0; }
+.kpi .state-loading .skeleton { display: none; }
+.dash-none { color: var(--color-text-secondary); margin: 0; }
+/* map: popup next to the marker (C-36) in the middle region; messages over the map (C-27 overlay, C-33 error) */
+.map-popup { grid-column: 2; grid-row: 2; justify-self: center; align-self: start; width: min(320px, 100%); }
+.map-popup .panel-head .btn.icon { margin-inline-end: -12px; }
+.popup-grid { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-3); align-items: start; }
+.popup-grid .meta { color: var(--color-text-secondary); margin-bottom: var(--space-2); }
+.photo.thumb { height: 72px; margin: 0; border-radius: var(--radius-sm); }
+.photo.thumb img { object-fit: cover; }
+.map-popup .actions { margin-top: var(--space-3); }
+.map-msg { grid-column: 2; grid-row: 1 / 3; justify-self: center; align-self: center; width: min(380px, 100%); padding: var(--space-4); z-index: 2; }
+.map-msg .empty { padding: var(--space-2); }
+.map-msg .banner { margin: 0; }
+.stage.map-failed { background: repeating-linear-gradient(45deg, var(--dga-neutral-100) 0 10px, var(--dga-neutral-50) 10px 20px); }
+.legend-list { display: grid; gap: var(--space-2); margin: 0 0 var(--space-2); padding: 0; list-style: none; border: 0; background: none; }
+.result-count { margin: var(--space-2) 0 0; }
+.view-switch { display: flex; margin-bottom: var(--space-1); }
+.view-switch a { font-size: var(--font-size-sm); }
+.mk.pin { width: 24px; height: 24px; border-width: 3px; background: var(--color-primary); }
+.mk.pin.bad { background: var(--color-danger); }
+.m9 { left: 66%; top: 64%; }
+/* fields inside panels and dialogs */
+.panel .fld label, .dialog .fld label { margin: var(--space-3) 0 var(--space-1); }
+.app h3 { font-size: var(--font-size-md); line-height: 24px; font-weight: var(--font-weight-semibold); margin: var(--space-5) 0 var(--space-1); }
+.app h3.sub { font-size: var(--font-size-sm); line-height: 20px; margin: var(--space-4) 0 var(--space-1); }
+.panel-body > h3.sub:first-child { margin-top: 0; }
+.panel .dl { grid-template-columns: 112px minmax(0, 1fr); gap: var(--space-1) var(--space-2); }
+.panel .dl.ro { margin-bottom: var(--space-2); padding: var(--space-2) var(--space-3); background: var(--dga-neutral-50); border-radius: var(--radius-sm); }
+.dialog .dl.ro { margin-top: var(--space-3); grid-template-columns: 112px minmax(0, 1fr); }
+.panel .row + .hint, .panel .err + .row, .panel .banner + .row { margin-top: var(--space-2); }
+.panel .banner { margin: var(--space-2) 0; }
+.form-actions { margin-top: var(--space-4); }
+.form-photo { height: 160px; margin: var(--space-2) 0 var(--space-1); }
+.detail-photo { height: 200px; margin: 0; }
+.back-link { display: inline-flex; align-items: center; min-height: var(--size-touch); font-size: var(--font-size-sm); }
+.title-line { margin: var(--space-1) 0 var(--space-2); }
+.detail-actions { margin: 0 0 var(--space-3); }
+.state-loading .loading { margin: 0 0 var(--space-3); }
+/* toast (C-21, DR-03 / 5.9): top centre under the top bar; panels and pages start below it, so it covers nothing */
+#toast-host { top: calc(var(--nav-h) + var(--space-3)); }
+.has-toast .overlay { top: calc(var(--nav-h) + 76px); }
+.has-toast .page-panel { margin-top: calc(var(--nav-h) + 84px); }
+/* dialogs (C-32): centred, max 480 px on desktop (design 4.9) */
+.dialog { width: 480px; }
+.dialog table { margin-top: var(--space-2); }
+.login-card .banner { margin: var(--space-4) 0 0; }
+/* message pages (C-29), index */
+.msg-page { padding: var(--space-7) var(--space-4); }
+.msg-page h1 { margin: 0 0 var(--space-4); }
+.index-page { margin-top: var(--space-5); }
+.index-page td { height: auto; }
+.nowrap { white-space: nowrap; }
+@media (max-width: 1023px) {
+  .kpi-strip.one { grid-template-columns: minmax(0, 1fr); }
+  .map-msg { position: absolute; top: 64px; left: var(--space-3); right: 80px; width: auto; } /* left of the map controls */
+  .has-toast .overlay { top: calc(var(--nav-h) + 76px); }
+  .sheet .map-popup.is-active { display: block; }
+  .col > .panel.float { overflow-y: auto; }
+}
+/* line icons: always 20 px (WCAG target size comes from the button, not the glyph) */
+.ico { width: 20px; height: 20px; flex: none; }
+.map-controls .btn .ico { display: block; margin: auto; }
+.panel .dl dt { margin-top: 0; }
+.m8 { left: 41%; top: 74%; } /* sample cluster: away from the popup region */
+@media (max-width: 1023px) {
+  .kpi-strip { align-self: stretch; }
+  .sheet-tabs [role='tab'] { white-space: normal; text-align: center; line-height: 18px; }
+}
