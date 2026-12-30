@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assets — GeoAssets</title><link rel="stylesheet" href="css/index.css"><script src="proto.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button type="button" class="btn icon menu-btn" aria-label="Menu" title="Menu" aria-expanded="false" aria-controls="main-menu"><span aria-hidden="true">☰</span></button>
+  <span class="brand"><span class="brand-mark" aria-hidden="true">G</span><span>GeoAssets — Geographic Asset Management</span></span>
+  <span class="who"><bdi>سارة العتيبي</bdi><span>Admin</span></span>
+  <a class="btn lang-top" href="assets.ar.html" lang="ar">العربية</a>
+  <a class="btn logout-top" href="login.en.html">Log out</a>
+</header>
+<div class="layout">
+  <div class="backdrop" aria-hidden="true"></div>
+  <nav id="main-menu" class="side" aria-label="Menu">
+    <div class="drawer-close"><button type="button" class="btn icon" aria-label="Close menu" title="Close menu"><span aria-hidden="true">✕</span></button></div>
+    <a href="dashboard.en.html">Dashboard</a><a href="assets.en.html" aria-current="page">Asset list</a><a href="assets.en.html">Map</a><a href="#">Add asset</a><a href="#">Categories</a><a href="#">Users</a>
+    <div class="drawer-extra"><div class="hint"><bdi>سارة العتيبي</bdi></div>
+      <a class="side-action" href="assets.ar.html" lang="ar">العربية</a>
+      <a class="side-action" href="login.en.html">Log out</a></div>
+  </nav>
+  <div class="main-col">
+    <main class="content" id="main" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="dashboard.en.html">Home</a></li><li aria-current="page">Assets</li></ol></nav>
+      <div class="row title-row"><h1 class="spacer">Assets</h1>
+        <span class="seg"><a class="on" aria-current="page" href="#">List</a><a href="#map">Map</a></span>
+        <a class="btn primary" href="#">Add asset</a></div>
+      <div class="row filters-row"><button type="button" class="btn filters-toggle" aria-expanded="false" aria-controls="filters">Filters</button></div>
+      <div class="filters" id="filters">
+        <div class="f-q"><label for="q">Search by asset name or number</label><input type="search" id="q" placeholder="Search by asset name or number"></div>
+        <div><label for="c">Category</label><select id="c"><option>All</option><option>Street lights</option><option>Trees</option></select></div>
+        <div><label for="s">Status</label><select id="s"><option>All</option><option>Good</option><option>Needs maintenance</option><option>Out of service</option></select></div>
+        <div><label for="f">From date</label><div class="datefield" dir="ltr"><input type="text" id="f" dir="ltr" placeholder="DD/MM/YYYY"><button type="button" class="date-btn" aria-label="Open calendar" title="Open calendar"><span aria-hidden="true">📅</span></button></div></div><div><label for="to">To date</label><div class="datefield" dir="ltr"><input type="text" id="to" dir="ltr" placeholder="DD/MM/YYYY"><button type="button" class="date-btn" aria-label="Open calendar" title="Open calendar"><span aria-hidden="true">📅</span></button></div></div>
+        <div class="row f-actions"><button type="button" class="btn primary">Apply</button><button type="button" class="btn">Clear filters</button></div>
+      </div>
+      <p class="hint">Assets: 46</p>
+      <table class="only-desktop"><thead><tr><th scope="col">Asset number</th><th scope="col">Asset name</th><th scope="col">Category</th><th scope="col">Status</th><th scope="col">Registration date</th></tr></thead><tbody><tr><td><a class="num" dir="ltr" href="#">GA-000008</a></td><td><bdi>عمود إنارة – الكورنيش</bdi></td><td><bdi>Street lights</bdi></td><td><span class="badge s-good"><span class="shape" aria-hidden="true"></span><span>Good</span></span></td><td><span class="num" dir="ltr">29/12/2026</span></td></tr><tr><td><a class="num" dir="ltr" href="#">GA-000007</a></td><td><bdi>Light Pole 12</bdi></td><td><bdi>Street lights</bdi></td><td><span class="badge s-out"><span class="shape" aria-hidden="true"></span><span>Out of service</span></span></td><td><span class="num" dir="ltr">29/12/2026</span></td></tr><tr><td><a class="num" dir="ltr" href="#">GA-000006</a></td><td><bdi>عمود إنارة – حي النخيل</bdi></td><td><bdi>Street lights</bdi></td><td><span class="badge s-maint"><span class="shape" aria-hidden="true"></span><span>Needs maintenance</span></span></td><td><span class="num" dir="ltr">28/12/2026</span></td></tr><tr><td><a class="num" dir="ltr" href="#">GA-000005</a></td><td><bdi>شجرة نخيل – حديقة الملك عبدالله</bdi></td><td><bdi>Trees</bdi></td><td><span class="badge s-good"><span class="shape" aria-hidden="true"></span><span>Good</span></span></td><td><span class="num" dir="ltr">27/12/2026</span></td></tr><tr><td><a class="num" dir="ltr" href="#">GA-000004</a></td><td><bdi>لوحة إرشادية – طريق الملك فهد</bdi></td><td><bdi>Signs</bdi></td><td><span class="badge s-maint"><span class="shape" aria-hidden="true"></span><span>Needs maintenance</span></span></td><td><span class="num" dir="ltr">27/12/2026</span></td></tr><tr><td><a class="num" dir="ltr" href="#">GA-000003</a></td><td><bdi>عمود إنارة – طريق الملك فهد</bdi></td><td><bdi>Street lights</bdi></td><td><span class="badge s-good"><span class="shape" aria-hidden="true"></span><span>Good</span></span></td><td><span class="num" dir="ltr">26/12/2026</span></td></tr></tbody></table>
+      <ul class="cards only-mobile"><li class="item"><div class="row"><a class="num" dir="ltr" href="#">GA-000008</a><span class="spacer"></span><span class="badge s-good"><span class="shape" aria-hidden="true"></span><span>Good</span></span></div><div><bdi>عمود إنارة – الكورنيش</bdi></div><div class="hint"><bdi>Street lights</bdi> · <span class="num" dir="ltr">29/12/2026</span></div></li><li class="item"><div class="row"><a class="num" dir="ltr" href="#">GA-000007</a><span class="spacer"></span><span class="badge s-out"><span class="shape" aria-hidden="true"></span><span>Out of service</span></span></div><div><bdi>Light Pole 12</bdi></div><div class="hint"><bdi>Street lights</bdi> · <span class="num" dir="ltr">29/12/2026</span></div></li><li class="item"><div class="row"><a class="num" dir="ltr" href="#">GA-000006</a><span class="spacer"></span><span class="badge s-maint"><span class="shape" aria-hidden="true"></span><span>Needs maintenance</span></span></div><div><bdi>عمود إنارة – حي النخيل</bdi></div><div class="hint"><bdi>Street lights</bdi> · <span class="num" dir="ltr">28/12/2026</span></div></li><li class="item"><div class="row"><a class="num" dir="ltr" href="#">GA-000005</a><span class="spacer"></span><span class="badge s-good"><span class="shape" aria-hidden="true"></span><span>Good</span></span></div><div><bdi>شجرة نخيل – حديقة الملك عبدالله</bdi></div><div class="hint"><bdi>Trees</bdi> · <span class="num" dir="ltr">27/12/2026</span></div></li><li class="item"><div class="row"><a class="num" dir="ltr" href="#">GA-000004</a><span class="spacer"></span><span class="badge s-maint"><span class="shape" aria-hidden="true"></span><span>Needs maintenance</span></span></div><div><bdi>لوحة إرشادية – طريق الملك فهد</bdi></div><div class="hint"><bdi>Signs</bdi> · <span class="num" dir="ltr">27/12/2026</span></div></li><li class="item"><div class="row"><a class="num" dir="ltr" href="#">GA-000003</a><span class="spacer"></span><span class="badge s-good"><span class="shape" aria-hidden="true"></span><span>Good</span></span></div><div><bdi>عمود إنارة – طريق الملك فهد</bdi></div><div class="hint"><bdi>Street lights</bdi> · <span class="num" dir="ltr">26/12/2026</span></div></li></ul>
+      <nav class="row pager" aria-label="Page 1 of 8"><button type="button" class="btn" disabled>Previous</button><span>Page 1 of 8</span><button type="button" class="btn">Next</button></nav>
+      <h2 id="map">Map</h2>
+      <div class="legend" aria-label="Status legend"><span class="badge s-good"><span class="shape" aria-hidden="true"></span><span>Good</span></span><span class="badge s-maint"><span class="shape" aria-hidden="true"></span><span>Needs maintenance</span></span><span class="badge s-out"><span class="shape" aria-hidden="true"></span><span>Out of service</span></span></div>
+      <div class="map-ph">Map area (placeholder in the prototype)</div>
+      <p class="proto-note">Sample data</p>
+    </main>
+    <footer class="footer"><div class="footer-content"><span>GeoAssets — Geographic Asset Management</span><span class="proto-note">Prototype — CR-05 round 1</span></div></footer>
+  </div>
+</div>
+</body></html>

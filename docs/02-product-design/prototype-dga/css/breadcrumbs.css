@@ -1,0 +1,21 @@
+/* Breadcrumbs + page header — ported from @platformscode/core 0.0.52 dga-breadcrumbs.css (MIT): .dga-breadcrumb
+   (flex, gap 4, items neutral 700, chevron separator 16 px, turned in RTL). Deviation: the current page uses
+   neutral 600 (7.36:1); DGA's neutral 400 is 2.51:1 and fails WCAG 1.4.3. Links only to existing screens (D-121). */
+.breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); list-style: none; margin: 0 0 var(--space-3); padding: 0; font-size: var(--font-size-sm); line-height: 20px; }
+.breadcrumbs li { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--dga-neutral-600); min-width: 0; overflow-wrap: anywhere; }
+.breadcrumbs li + li::before { /* chevron: 6 px rotated square edge, neutral 500 (decoration) */
+  content: ''; width: 6px; height: 6px; margin-inline: var(--space-1) var(--space-2);
+  border: solid var(--dga-neutral-500); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); flex-shrink: 0;
+}
+html[dir='rtl'] .breadcrumbs li + li::before { transform: rotate(135deg); }
+.breadcrumbs a { color: var(--dga-neutral-700); text-decoration: none; display: inline-flex; align-items: center; min-height: 24px; }
+.breadcrumbs a:hover { color: var(--color-text); text-decoration: underline; }
+.breadcrumbs [aria-current='page'] { color: var(--dga-neutral-600); }
+
+/* Page header: breadcrumb, title (display sm 30/38 semibold; display xs 24/32 on phones), actions at the end */
+.title-row { margin-bottom: var(--space-5); align-items: center; }
+.title-row h1 { margin: 0; flex: 1 1 auto; min-width: fit-content; }
+/* A short title is never narrower than itself (the actions wrap); a long title wraps (BUG-05, NFR-03). */
+.back { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--size-touch); color: var(--color-primary); font-weight: var(--font-weight-medium); }
+.back:hover { color: var(--color-primary-hover); }
+.details-title { margin-top: var(--space-1); }

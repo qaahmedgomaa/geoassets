@@ -1,0 +1,144 @@
+/* Screen rules of the GeoAssets app (copied from web/src/styles/base.css on feature/cr05-dga-b2), used by the
+   CR-05 DGA prototype. Our own CSS; tokens only. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+button, input, select, textarea { font: inherit; }
+a { color: var(--color-primary); }
+:focus-visible { outline: var(--size-focus-ring) solid var(--color-focus); outline-offset: 2px; } /* DR-24 */
+h1 { font-size: var(--font-size-display-sm); line-height: 38px; font-weight: var(--font-weight-semibold); margin: 0 0 var(--space-4); }
+h2 { font-size: var(--font-size-xl); line-height: 30px; font-weight: var(--font-weight-semibold); margin: 0 0 var(--space-3); }
+@media (max-width: 599px) { h1 { font-size: var(--font-size-display-xs); line-height: 32px; } h2 { font-size: var(--font-size-lg); line-height: 28px; } }
+
+/* DR-02: user-entered text wraps and never widens the page */
+bdi, td, dd, dt, h1, h2, h3, .banner, .err, .hint, label, .card p, li { overflow-wrap: anywhere; }
+
+/* C-25 SkipLink (DR-28) */
+.skip {
+  position: absolute; inset-inline-start: var(--space-2); top: -60px; z-index: 50;
+  background: var(--color-surface); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); box-shadow: var(--elevation-1);
+}
+.skip:focus { top: var(--space-2); }
+
+.row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.spacer { flex: 1; min-width: 0; }
+.full { width: 100%; }
+
+/* Desktop-only / phone-only blocks (after .row, so they win over its display) */
+.only-mobile { display: none; }
+@media (max-width: 599px) { .only-desktop { display: none; } .only-mobile { display: block; } }
+
+/* SCR-01 Login: one centred card, max 440 px, under the DGA header */
+.login-wrap { max-width: 440px; margin: var(--space-7) auto; padding: 0 var(--space-4); }
+.login-wrap h1 { margin: 0; }
+.login-wrap .actions { margin-top: var(--space-4); }
+
+/* C-20 FilterBar (DGA data-table filter area: white panel, radius 16, padding 16): one row on desktop; a panel
+   behind "Filters (n)" below 1024 px (DR-35) */
+.filters {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: var(--space-3) var(--space-4); align-items: end;
+  margin-bottom: var(--space-4); padding: var(--space-4); background: var(--color-surface);
+  border: 1px solid var(--color-border); border-radius: var(--radius-xl);
+}
+.filters label { margin: 0 0 var(--space-1); font-size: var(--font-size-sm); line-height: 20px; }
+.filters > * { min-width: 0; }
+.filters .f-actions { grid-column: 1 / -1; }
+.filters-row { margin-bottom: var(--space-2); }
+.filters-toggle { display: none; }
+@media (max-width: 1023px) {
+  .filters { grid-template-columns: 1fr 1fr; display: none; }
+  .filters.open { display: grid; }
+  .filters .f-q { grid-column: 1 / -1; }
+  .filters-toggle { display: inline-flex; }
+}
+
+/* C-33 MapView / C-37 LocationPicker (ADR-02). The map itself is never mirrored (design 5.7). */
+.map {
+  position: relative; direction: ltr; height: 460px; overflow: hidden;
+  border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-placeholder-bg);
+}
+.map.small { height: 220px; }
+.map.pick { height: 300px; cursor: crosshair; }
+.map.invalid { border-color: var(--color-danger); }
+.map:focus-within { outline: var(--size-focus-ring) solid var(--color-focus); outline-offset: 2px; }
+.map-wrap { position: relative; }
+.map-wrap .crosshair {
+  position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; transform: translate(-50%, -50%); /* the map centre, both directions */
+  pointer-events: none; z-index: 1;
+  background:
+    linear-gradient(var(--color-text), var(--color-text)) center / 2px 100% no-repeat,
+    linear-gradient(var(--color-text), var(--color-text)) center / 100% 2px no-repeat;
+  opacity: .7;
+}
+.picker .row { margin: var(--space-2) 0; }
+.hidden { display: none; }
+@media (max-width: 599px) {
+  .map { height: 380px; }
+}
+
+/* SCR-05 Asset details */
+.dl { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--space-2) var(--space-4); margin: 0; }
+.dl dt { color: var(--color-text-secondary); }
+.dl dd { margin: 0; overflow-wrap: anywhere; }
+.dl dd.notes { white-space: pre-line; }
+.photo {
+  width: 100%; height: 220px; background: var(--color-placeholder-bg); border-radius: var(--radius-xl);
+  display: flex; align-items: center; justify-content: center; color: var(--color-placeholder-text);
+  overflow: hidden; margin-bottom: var(--space-3);
+}
+.photo img { width: 100%; height: 100%; object-fit: contain; } /* BUG-08: the whole photo, never cropped */
+.bottom-actions { margin-top: var(--space-3); }
+@media (max-width: 599px) {
+  .dl { grid-template-columns: minmax(0, 1fr); }
+  .dl dt { margin-top: var(--space-2); }
+}
+
+/* SCR-06 asset form (T-21, design 4.8) */
+.form-grid { margin-bottom: var(--space-4); }
+.form-photo { height: 180px; }
+.form-actions { margin-top: var(--space-2); }
+.dialog table.nearby { margin-top: var(--space-2); }
+.dialog table.nearby th, .dialog table.nearby td { text-align: start; }
+
+/* SCR-04 Map view (T-22): the map fills the content area; MSG-13 / MSG-14 lie over it (C-27 overlay). */
+.map.full { height: calc(100vh - 390px); min-height: 360px; }   /* under the header, title, filter bar, count and legend (T-23) */
+.map-overlay { position: absolute; inset: var(--space-4) var(--space-4) auto; z-index: 1; max-width: 480px; margin-inline: auto; }
+.map-failed {                                                    /* C-33 error state (DR-07, BUG-13): frame + card */
+  background: repeating-linear-gradient(45deg, var(--color-placeholder-bg) 0 10px, var(--color-surface-muted) 10px 20px);
+}
+.overlay-msg {
+  position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); max-width: 80%;
+  background: var(--color-surface); color: var(--color-text); text-align: center; overflow-wrap: anywhere;
+  padding: var(--space-4) var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--elevation-1);
+}
+.overlay-msg .actions { justify-content: center; }
+
+/* SCR-04 (T-23): C-35 legend — a row above the map, wraps, never cut (DR-06); C-36 popup — next to the marker from
+   600 px, a bottom sheet on phones; "View details" is a 44 px target (DR-30). */
+.legend {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-4); margin-bottom: var(--space-2);
+  padding: var(--space-2) var(--space-3); background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); font-size: var(--font-size-sm);
+}
+.popup {
+  position: absolute; z-index: var(--z-map-popup); width: 240px; max-height: calc(100% - 16px); overflow-y: auto;
+  padding: var(--space-3); display: grid; gap: 2px;
+  justify-items: start; background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); box-shadow: var(--dga-shadow-xl); font-size: var(--font-size-sm); overflow-wrap: anywhere;
+}
+.popup:focus-visible { outline: var(--size-focus-ring) solid var(--color-focus); outline-offset: 2px; }
+.popup a { display: inline-flex; align-items: center; min-height: var(--size-touch); }
+.popup .thumb {
+  width: 100%; height: 90px; margin-bottom: var(--space-1); display: flex; align-items: center; justify-content: center;
+  overflow: hidden; background: var(--color-placeholder-bg); color: var(--color-placeholder-text); border-radius: var(--radius-sm);
+}
+.popup .thumb img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 599px) {
+  .popup { left: 0 !important; right: 0; bottom: 0; top: auto !important; max-height: 70%; overflow-y: auto; width: auto; border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+}

@@ -1,0 +1,47 @@
+/* C-22 Banner = DGA inline alert, C-21 Toast = DGA notification toast — ported from @platformscode/core 0.0.52 (MIT):
+   dga-inline-alert.css (.alert radius 8, padding 16 / 24, 1 px border, 8 px colour bar at the start edge,
+   .alert--<type>-bg tints) and dga-notification-toast.css (white, radius 8, padding 16 / 24, 8 px bar, max 484 px).
+   Deviations: the bar sits on the start edge in both directions (DGA: left only); text neutral 900 on the tints
+   (>= 13:1); toast keeps our position and behaviour (DC-01, DC-03: success only, below the title row). */
+.banner {
+  position: relative; overflow: hidden; border: 1px solid; border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5); padding-inline-start: calc(var(--space-5) + 8px); margin-bottom: var(--space-4);
+  color: var(--dga-neutral-900);
+}
+.banner::after { content: ''; position: absolute; top: 0; bottom: 0; inset-inline-start: 0; width: 8px; }
+.banner.error { background: var(--dga-error-25); border-color: var(--dga-error-200); }
+.banner.error::after { background: var(--dga-error-600); }
+.banner.info { background: var(--dga-info-25); border-color: var(--dga-info-200); }
+.banner.info::after { background: var(--dga-info-600); }
+.banner.warning { background: var(--dga-warning-25); border-color: var(--dga-warning-200); }
+.banner.warning::after { background: var(--dga-warning-600); }
+.banner.success { background: var(--dga-success-25); border-color: var(--dga-success-200); }
+.banner.success::after { background: var(--dga-success-600); }
+.banner p { margin: 0 0 var(--space-3); }
+.banner p:last-child { margin-bottom: 0; }
+
+#toast-host {
+  position: fixed; top: 112px; left: 50%; transform: translateX(-50%); z-index: var(--z-toast);
+  width: max-content; max-width: min(484px, calc(100vw - 32px));
+}
+.toast {
+  position: relative; overflow: hidden; display: flex; align-items: flex-start; gap: var(--space-3);
+  width: max-content; max-width: 100%; margin-inline: auto;
+  background: var(--color-surface); color: var(--color-text); border: 1px solid var(--dga-success-200);
+  padding: var(--space-3) var(--space-3); padding-inline-start: calc(var(--space-5) + 8px);
+  border-radius: var(--radius-lg); box-shadow: var(--elevation-2); overflow-wrap: anywhere;
+  animation: toast-in var(--motion-base) var(--motion-easing);
+}
+.toast::after { content: ''; position: absolute; top: 0; bottom: 0; inset-inline-start: 0; width: 8px; background: var(--dga-success-600); }
+.toast::before { /* success icon: check in a success 50 circle (decoration, the text carries the message) */
+  content: '✓'; display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: var(--radius-full);
+  background: var(--dga-success-50); color: var(--dga-success-700); font-weight: var(--font-weight-bold);
+}
+.toast .toast-msg { flex: 1; min-width: 0; padding-block: var(--space-1); font-weight: var(--font-weight-medium); }
+.toast .toast-close {
+  flex-shrink: 0; min-width: 32px; min-height: 32px; border: 0; border-radius: var(--radius-sm);
+  background: transparent; color: var(--color-text); font-size: var(--font-size-md); cursor: pointer;
+}
+.toast .toast-close:hover { background: var(--dga-neutral-100); }
+.toast .toast-close:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }

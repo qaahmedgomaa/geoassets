@@ -1,0 +1,37 @@
+/* C-17 DataTable, C-18 ListCard, C-19 Pager — ported from @platformscode/core 0.0.52 (MIT): core.css
+   div.table-wrapper .azm-table (header 48 px, neutral 100, dividers neutral 300, cell padding 8 / 16, row hover
+   neutral 50) and dga-pagination.css. Deviations: cell text = text primary (DGA cells use primary 600);
+   rows min 56 px (DGA 64) so long Arabic names stay readable at 1366 px; Pager keeps DQ-02 (Previous · page x of y · Next). */
+table {
+  width: 100%; border-collapse: separate; border-spacing: 0; background: var(--color-surface);
+  border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden;
+}
+th, td { text-align: start; vertical-align: middle; padding: var(--space-2) var(--space-4); }
+th {
+  height: 48px; background: var(--color-surface-muted); color: var(--color-text-secondary);
+  font-size: var(--font-size-xs); line-height: 18px; font-weight: var(--font-weight-medium);
+  border-bottom: 1px solid var(--color-border);
+}
+th + th { border-inline-start: 1px solid var(--color-border); }
+td { height: 56px; border-bottom: 1px solid var(--color-border); color: var(--color-text); }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: var(--color-row-hover); }
+tr.click, .item.click { cursor: pointer; }
+.num { white-space: nowrap; unicode-bidi: isolate; }
+ul.cards { list-style: none; margin: 0; padding: 0; }
+.item {
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+  padding: var(--space-4); margin-bottom: var(--space-2); overflow-wrap: anywhere;
+}
+.item .row + .hint, .item .hint + .row { margin-top: var(--space-2); }
+/* Pager: DGA pagination row — centred, gap 8, buttons subtle; current position text in the middle */
+.pager { justify-content: center; gap: var(--space-2); margin-top: var(--space-4); }
+.pager .btn { border-color: transparent; }
+.pager .btn:hover { background: var(--dga-neutral-100); }
+.pager .btn:disabled { background: transparent; border-color: transparent; }
+.pager > span {
+  position: relative; padding: var(--space-2) var(--space-3); font-weight: var(--font-weight-medium);
+}
+.pager > span::after { /* .pagination__item--active::after: 3 px pill, primary 600 */
+  content: ''; position: absolute; inset-inline: var(--space-1); bottom: 0; height: 3px; border-radius: var(--radius-full); background: var(--color-primary);
+}

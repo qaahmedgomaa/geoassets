@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGA components used — GeoAssets</title><link rel="stylesheet" href="css/index.css"><script src="proto.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button type="button" class="btn icon menu-btn" aria-label="Menu" title="Menu" aria-expanded="false" aria-controls="main-menu"><span aria-hidden="true">☰</span></button>
+  <span class="brand"><span class="brand-mark" aria-hidden="true">G</span><span>GeoAssets — Geographic Asset Management</span></span>
+  <span class="who"><bdi>سارة العتيبي</bdi><span>Admin</span></span>
+  <a class="btn lang-top" href="components.ar.html" lang="ar">العربية</a>
+  <a class="btn logout-top" href="login.en.html">Log out</a>
+</header>
+<div class="layout">
+  <div class="backdrop" aria-hidden="true"></div>
+  <nav id="main-menu" class="side" aria-label="Menu">
+    <div class="drawer-close"><button type="button" class="btn icon" aria-label="Close menu" title="Close menu"><span aria-hidden="true">✕</span></button></div>
+    <a href="dashboard.en.html">Dashboard</a><a href="assets.en.html">Asset list</a><a href="assets.en.html">Map</a><a href="#">Add asset</a><a href="#">Categories</a><a href="#">Users</a>
+    <div class="drawer-extra"><div class="hint"><bdi>سارة العتيبي</bdi></div>
+      <a class="side-action" href="components.ar.html" lang="ar">العربية</a>
+      <a class="side-action" href="login.en.html">Log out</a></div>
+  </nav>
+  <div class="main-col">
+    <main class="content" id="main" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="dashboard.en.html">Home</a></li><li aria-current="page">DGA components used</li></ol></nav>
+      <div class="row title-row"><h1 class="spacer">DGA components used</h1></div>
+      <div class="sheet">
+      <section><h2>Button — dga-button.css</h2>
+        <div class="demo"><button type="button" class="btn primary">Save</button><button type="button" class="btn">Cancel</button>
+        <button type="button" class="btn danger">Delete</button><button type="button" class="btn link">Clear filters</button>
+        <button type="button" class="btn icon" aria-label="Menu" title="Menu"><span aria-hidden="true">☰</span></button>
+        <button type="button" class="btn primary" disabled>Save</button><button type="button" class="btn primary" aria-busy="true" disabled>Save</button></div></section>
+      <section><h2>Inputs — core.css .input, dga-dropdown, dga-date-field, dga-checkbox, dga-switch, dga-file-upload</h2>
+        <div class="fields">
+          <div><label for="c1">Asset name <span class="req" aria-hidden="true">*</span></label><input type="text" id="c1" value="عمود إنارة – الكورنيش"><div class="hint counter">21 / 100</div></div>
+          <div><label for="c2">Asset name <span class="req" aria-hidden="true">*</span></label><input type="text" id="c2" class="invalid" aria-invalid="true" aria-describedby="c2e"><div class="err" id="c2e">This field is required.</div></div>
+          <div><label for="c3">Category</label><select id="c3"><option>Choose…</option></select></div>
+          <div><label for="c4">From date</label><div class="datefield" dir="ltr"><input type="text" id="c4" dir="ltr" placeholder="DD/MM/YYYY"><button type="button" class="date-btn" aria-label="Open calendar" title="Open calendar"><span aria-hidden="true">📅</span></button></div></div>
+          <div><label for="c5">Password</label><div class="pw"><input type="password" id="c5" value="secret-demo"><button type="button" class="pw-toggle" aria-label="Show password" title="Show password"><span aria-hidden="true">👁</span></button></div></div>
+          <div><label for="c6">Notes</label><input type="text" id="c6" disabled value="—"></div>
+        </div>
+        <div class="demo"><label class="checkbox"><input type="checkbox" checked><span>Active</span></label><label class="switch"><input type="checkbox" role="switch" checked><span>Active</span></label><label class="switch"><input type="checkbox" role="switch"><span>Inactive</span></label></div>
+        <div class="file-upload"><input type="file" id="c7" class="file-input" accept="image/jpeg,image/png" aria-describedby="c7h"><label for="c7" class="btn file-btn">Choose photo</label><p class="hint" id="c7h">JPG or PNG, max 5 MB</p></div></section>
+      <section><h2>Data table + pagination — core.css .azm-table, dga-pagination</h2>
+        <table><thead><tr><th scope="col">Asset number</th><th scope="col">Asset name</th><th scope="col">Status</th></tr></thead><tbody>
+        <tr><td><a class="num" dir="ltr" href="#">GA-000008</a></td><td><bdi>عمود إنارة – الكورنيش</bdi></td><td><span class="badge s-good"><span class="shape" aria-hidden="true"></span><span>Good</span></span></td></tr>
+        <tr><td><a class="num" dir="ltr" href="#">GA-000007</a></td><td><bdi>Light Pole 12</bdi></td><td><span class="badge s-out"><span class="shape" aria-hidden="true"></span><span>Out of service</span></span></td></tr></tbody></table>
+        <nav class="row pager" aria-label="Page 2 of 8"><button type="button" class="btn">Previous</button><span>Page 2 of 8</span><button type="button" class="btn">Next</button></nav></section>
+      <section><h2>Tags — dga-tag.css</h2>
+        <div class="demo"><span class="badge s-good"><span class="shape" aria-hidden="true"></span><span>Good</span></span><span class="badge s-maint"><span class="shape" aria-hidden="true"></span><span>Needs maintenance</span></span><span class="badge s-out"><span class="shape" aria-hidden="true"></span><span>Out of service</span></span><span class="ustat on">Active</span><span class="ustat off">Inactive</span></div></section>
+      <section><h2>Metric (KPI) + card — dga-metric.css, dga-card.css</h2>
+        <div class="metrics"><div class="metric"><div class="metric-head"><span class="metric-icon" aria-hidden="true">▦</span><span>Total assets</span></div><div class="big">46</div></div>
+        <div class="card"><h2>Assets by status</h2><div class="bar-row"><span><span class="badge s-good"><span class="shape" aria-hidden="true"></span><span>Good</span></span></span><b>31</b><div class="bar" aria-hidden="true"><i class="w67"></i></div></div></div></div></section>
+      <section><h2>Notification — dga-inline-alert.css, dga-notification-toast.css</h2>
+        <div class="banner error" role="alert"><p>Something went wrong. Try again.</p><button type="button" class="btn">Try again</button></div>
+        <div class="banner info" role="status">Your session has ended. Please log in again.</div>
+        <div class="banner warning" role="status">Add a category first.</div>
+        <div id="toast-host"><div class="toast" role="status"><span class="toast-msg">Asset saved.</span><button type="button" class="toast-close" aria-label="Close message" title="Close message">✕</button></div></div></section>
+      <section><h2>Breadcrumbs, tabs, loading, skeleton — dga-breadcrumbs, dga-tabs, dga-loading, dga-skeleton</h2>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="dashboard.en.html">Home</a></li><li aria-current="page">Assets</li></ol></nav>
+        <span class="seg"><a class="on" aria-current="page" href="#">List</a><a href="#">Map</a></span>
+        <div class="loading" role="status"><span class="spinner" aria-hidden="true"></span><span>Loading…</span></div>
+        <div class="skeleton" aria-hidden="true"><div class="skeleton-line"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div></section>
+      <section><h2>Modal — dga-modal.css</h2>
+        <div class="dim"><div class="dialog" role="dialog" aria-modal="false" aria-labelledby="dl1"><h2 id="dl1">Delete asset</h2><p>Delete asset GA-000008 – عمود إنارة – الكورنيش? It will no longer appear in the list, map or dashboard.</p>
+        <div class="actions"><button type="button" class="btn danger">Delete</button><button type="button" class="btn">Cancel</button></div></div></div></section>
+      </div>
+    </main>
+    <footer class="footer"><div class="footer-content"><span>GeoAssets — Geographic Asset Management</span><span class="proto-note">Prototype — CR-05 round 1</span></div></footer>
+  </div>
+</div>
+</body></html>

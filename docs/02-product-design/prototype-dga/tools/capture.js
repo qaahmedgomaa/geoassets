@@ -1,0 +1,29 @@
+// CR-05 DGA prototype round 1: screenshots (1440 / 375 px, AR + EN) and an axe-core check (WCAG 2.0 / 2.1 A + AA)
+// of every page. axe-core is not a project dependency: pass its path in AXE_PATH (optional). Playwright from the root
+// node_modules (PLAYWRIGHT_PATH). Run: node docs/02-product-design/prototype-dga/tools/capture.js
+const path = require('path'); const fs = require('fs');
+const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
+const DIR = path.resolve(__dirname, '..'); const OUT = path.join(DIR, 'screens'); fs.mkdirSync(OUT, { recursive: true });
+const AXE = process.env.AXE_PATH ? fs.readFileSync(process.env.AXE_PATH, 'utf8') : null;
+(async () => {
+  const browser = await chromium.launch(); const report = [];
+  for (const name of ['login', 'dashboard', 'assets', 'components']) for (const lang of ['ar', 'en']) for (const width of [1440, 375]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 } }); const errors = [];
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); }); page.on('pageerror', (e) => errors.push(String(e)));
+    await page.goto('file:///' + path.join(DIR, `${name}.${lang}.html`).replace(/\\/g, '/'));
+    await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(300);
+    const file = `${name}_${lang}_${width}.png`;
+    await page.screenshot({ path: path.join(OUT, file), fullPage: true, animations: 'disabled' });
+    const font = await page.evaluate(() => document.fonts.check('16px "IBM Plex Sans Arabic"'));
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    let axe = null;
+    if (AXE) {
+      await page.evaluate(AXE);
+      axe = await page.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } }))
+        .violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, targets: v.nodes.slice(0, 4).map((n) => n.target.join(' ')) })));
+    }
+    report.push({ file, font, overflow, errors, axe }); await page.close();
+    console.log(file, 'font', font, 'overflow', overflow, 'errors', errors.length, 'axe', axe ? axe.map((v) => `${v.impact}:${v.id}(${v.nodes})`).join(' ') || 'none' : 'not run');
+  }
+  fs.writeFileSync(path.join(OUT, 'capture-report.json'), JSON.stringify(report, null, 1)); await browser.close();
+})();

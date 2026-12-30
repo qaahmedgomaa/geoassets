@@ -1,0 +1,26 @@
+/* C-12 StatusBadge, C-13 UserStatusBadge — ported from @platformscode/core 0.0.52 dga-tag.css (MIT):
+   .tag (radius 4, padding 0 12, gap 4, height 24 md), --success / --warning / --error / --neutral (50 fill, 200
+   border, 800 text: 7.2–8.0:1), .tag--rounded. Our shape icon stays inside (BR-02: never colour alone).
+   Deviation: min-height instead of height, so a long label wraps between words (DR-39). */
+.badge, .ustat {
+  display: inline-flex; align-items: center; gap: var(--space-1-5); min-height: 24px; padding: var(--space-0-5) var(--space-3);
+  border: 1px solid; border-radius: var(--radius-sm); font-size: var(--font-size-sm); line-height: 20px;
+  font-weight: var(--font-weight-medium); overflow-wrap: normal; word-break: normal; vertical-align: middle;
+}
+.shape { display: inline-block; width: 10px; height: 10px; flex-shrink: 0; }
+.s-good { color: var(--dga-success-800); background: var(--dga-success-50); border-color: var(--dga-success-200); }
+.s-maint { color: var(--dga-warning-800); background: var(--dga-warning-50); border-color: var(--dga-warning-200); }
+.s-out { color: var(--dga-error-800); background: var(--dga-error-50); border-color: var(--dga-error-200); }
+.s-good .shape { background: var(--color-status-good); border-radius: 50%; }
+.s-maint .shape {
+  width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent;
+  border-bottom: 10px solid var(--color-status-maint);
+}
+.s-out .shape { background: var(--color-status-out); }
+/* legend: shapes and names without the tag frame (C-35) */
+.legend .badge { border: 0; background: none; padding: 0; color: var(--color-text); }
+.ustat { border-radius: var(--radius-full); }
+.ustat.on { color: var(--dga-success-800); background: var(--dga-success-50); border-color: var(--dga-success-200); }
+.ustat.off { color: var(--dga-neutral-800); background: var(--dga-neutral-50); border-color: var(--dga-neutral-300); }
+.ustat.on::before { content: '✓'; }
+.ustat.off::before { content: '–'; }

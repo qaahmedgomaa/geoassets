@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — GeoAssets</title><link rel="stylesheet" href="css/index.css"><script src="proto.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button type="button" class="btn icon menu-btn" aria-label="Menu" title="Menu" aria-expanded="false" aria-controls="main-menu"><span aria-hidden="true">☰</span></button>
+  <span class="brand"><span class="brand-mark" aria-hidden="true">G</span><span>GeoAssets — Geographic Asset Management</span></span>
+  <span class="who"><bdi>سارة العتيبي</bdi><span>Admin</span></span>
+  <a class="btn lang-top" href="dashboard.ar.html" lang="ar">العربية</a>
+  <a class="btn logout-top" href="login.en.html">Log out</a>
+</header>
+<div class="layout">
+  <div class="backdrop" aria-hidden="true"></div>
+  <nav id="main-menu" class="side" aria-label="Menu">
+    <div class="drawer-close"><button type="button" class="btn icon" aria-label="Close menu" title="Close menu"><span aria-hidden="true">✕</span></button></div>
+    <a href="dashboard.en.html" aria-current="page">Dashboard</a><a href="assets.en.html">Asset list</a><a href="assets.en.html">Map</a><a href="#">Add asset</a><a href="#">Categories</a><a href="#">Users</a>
+    <div class="drawer-extra"><div class="hint"><bdi>سارة العتيبي</bdi></div>
+      <a class="side-action" href="dashboard.ar.html" lang="ar">العربية</a>
+      <a class="side-action" href="login.en.html">Log out</a></div>
+  </nav>
+  <div class="main-col">
+    <main class="content" id="main" tabindex="-1">
+      <div class="row title-row"><h1 class="spacer">Dashboard</h1></div>
+      <div class="kpis"><div class="metric"><div class="metric-head"><span class="metric-icon" aria-hidden="true">▦</span><span>Total assets</span></div><div class="big">46</div></div><div class="metric"><div class="metric-head"><span class="badge s-good"><span class="shape" aria-hidden="true"></span><span>Good</span></span></div><div class="big">31</div></div><div class="metric"><div class="metric-head"><span class="badge s-maint"><span class="shape" aria-hidden="true"></span><span>Needs maintenance</span></span></div><div class="big">9</div></div><div class="metric"><div class="metric-head"><span class="badge s-out"><span class="shape" aria-hidden="true"></span><span>Out of service</span></span></div><div class="big">6</div></div></div>
+      <div class="grid2">
+        <section class="card"><h2>Assets by status</h2><div class="bar-row"><span><span class="badge s-good"><span class="shape" aria-hidden="true"></span><span>Good</span></span></span><b>31</b><div class="bar" aria-hidden="true"><i class="w67"></i></div></div><div class="bar-row"><span><span class="badge s-maint"><span class="shape" aria-hidden="true"></span><span>Needs maintenance</span></span></span><b>9</b><div class="bar" aria-hidden="true"><i class="w20"></i></div></div><div class="bar-row"><span><span class="badge s-out"><span class="shape" aria-hidden="true"></span><span>Out of service</span></span></span><b>6</b><div class="bar" aria-hidden="true"><i class="w13"></i></div></div></section>
+        <section class="card"><h2>Assets by category</h2><div class="bar-row"><span><bdi>Street lights</bdi></span><b>24</b><div class="bar" aria-hidden="true"><i class="w52"></i></div></div><div class="bar-row"><span><bdi>Trees</bdi></span><b>14</b><div class="bar" aria-hidden="true"><i class="w30"></i></div></div><div class="bar-row"><span><bdi>Signs</bdi></span><b>8</b><div class="bar" aria-hidden="true"><i class="w17"></i></div></div></section>
+      </div>
+      <p class="proto-note">Sample data</p>
+    </main>
+    <footer class="footer"><div class="footer-content"><span>GeoAssets — Geographic Asset Management</span><span class="proto-note">Prototype — CR-05 round 1</span></div></footer>
+  </div>
+</div>
+</body></html>

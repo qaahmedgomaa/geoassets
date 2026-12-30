@@ -1,0 +1,21 @@
+/* CR-05 DGA prototype style sheet: ported DGA component CSS (@platformscode/core 0.0.52, MIT — THIRD-PARTY-NOTICES.txt)
+   + our screen rules. No reset, no `:focus { outline: 0 }`, no external url(). Same files as web/src/styles/dga/ on
+   branch feature/cr05-dga-b2. */
+@import './fonts.css';
+@import './tokens.css';
+@import './layout.css';
+@import './button.css';
+@import './form.css';
+@import './table.css';
+@import './tag.css';
+@import './card.css';
+@import './header.css';
+@import './drawer.css';
+@import './breadcrumbs.css';
+@import './tabs.css';
+@import './alert.css';
+@import './modal.css';
+@import './loading.css';
+@import './footer.css';
+@import './app.css';
+@import './prototype.css';

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CR-05 DGA prototype — round 1</title><link rel="stylesheet" href="css/index.css"></head>
+<body>
+<header class="topbar"><span class="brand"><span class="brand-mark" aria-hidden="true">G</span><span>GeoAssets — CR-05 DGA prototype, round 1</span></span></header>
+<main class="content" id="main">
+<h1>CR-05 DGA prototype — round 1</h1>
+<div class="banner info" role="status"><p><strong>Status: for the user's review.</strong> Design only: the implementation on branch <code>feature/cr05-dga-b2</code> is paused. Round 2 (remaining screens) only after approval.</p></div>
+<section class="card"><h2>How it is built</h2>
+<ul>
+<li>Static HTML + our own CSS (<code>css/</code>), no framework. One small script (<code>proto.js</code>) opens the side drawer and the filter panel below 1024 px.</li>
+<li>Component CSS ported from the official <code>@platformscode/core</code> 0.0.52 (MIT, notice in <a href="THIRD-PARTY-NOTICES.txt">THIRD-PARTY-NOTICES.txt</a>): no reset, no <code>:focus { outline: 0 }</code>, no <code>@import</code> of external files, no external URL. Each CSS file names its source file and its deviations.</li>
+<li>IBM Plex Sans Arabic self-hosted (<code>css/fonts/</code>, official IBM files, OFL-1.1).</li>
+<li>Our accessibility rules win over DGA values where DGA fails WCAG 2.1 AA or our rules: controls 44 px, control borders neutral 500, visible 3 px focus ring, readable breadcrumb and link-hover colours.</li>
+<li>Texts from the app catalogs (<code>web/src/i18n</code>); sample data. Width checks: 1440 px and 375 px, Arabic and English.</li>
+<li>Check (<code>tools/capture.js</code>): axe-core WCAG 2.0 / 2.1 A + AA on all 16 page × width views: <strong>0 violations</strong>; font loaded; no horizontal scroll. Report: <a href="screens/capture-report.json">capture-report.json</a>.</li>
+</ul></section>
+<div class="index-grid">
+<section class="card"><h2>SCR-01 Login</h2><p lang="ar" dir="rtl">تسجيل الدخول</p>
+<p class="row"><a class="btn primary" href="login.ar.html" lang="ar">العربية (RTL)</a><a class="btn" href="login.en.html">English (LTR)</a></p>
+<p class="hint">Screenshots: AR 1440 · AR 375 · EN 1440 · EN 375</p><div class="shots"><a href="screens/login_ar_1440.png" class=""><img src="screens/login_ar_1440.png" alt="SCR-01 Login — AR 1440 px"></a><a href="screens/login_ar_375.png" class="narrow"><img src="screens/login_ar_375.png" alt="SCR-01 Login — AR 375 px"></a><a href="screens/login_en_1440.png" class=""><img src="screens/login_en_1440.png" alt="SCR-01 Login — EN 1440 px"></a><a href="screens/login_en_375.png" class="narrow"><img src="screens/login_en_375.png" alt="SCR-01 Login — EN 375 px"></a></div></section>
+<section class="card"><h2>SCR-02 Dashboard (KPI / metric cards)</h2><p lang="ar" dir="rtl">لوحة المؤشرات</p>
+<p class="row"><a class="btn primary" href="dashboard.ar.html" lang="ar">العربية (RTL)</a><a class="btn" href="dashboard.en.html">English (LTR)</a></p>
+<p class="hint">Screenshots: AR 1440 · AR 375 · EN 1440 · EN 375</p><div class="shots"><a href="screens/dashboard_ar_1440.png" class=""><img src="screens/dashboard_ar_1440.png" alt="SCR-02 Dashboard (KPI / metric cards) — AR 1440 px"></a><a href="screens/dashboard_ar_375.png" class="narrow"><img src="screens/dashboard_ar_375.png" alt="SCR-02 Dashboard (KPI / metric cards) — AR 375 px"></a><a href="screens/dashboard_en_1440.png" class=""><img src="screens/dashboard_en_1440.png" alt="SCR-02 Dashboard (KPI / metric cards) — EN 1440 px"></a><a href="screens/dashboard_en_375.png" class="narrow"><img src="screens/dashboard_en_375.png" alt="SCR-02 Dashboard (KPI / metric cards) — EN 375 px"></a></div></section>
+<section class="card"><h2>SCR-03 Asset list (+ map area placeholder)</h2><p lang="ar" dir="rtl">قائمة الأصول</p>
+<p class="row"><a class="btn primary" href="assets.ar.html" lang="ar">العربية (RTL)</a><a class="btn" href="assets.en.html">English (LTR)</a></p>
+<p class="hint">Screenshots: AR 1440 · AR 375 · EN 1440 · EN 375</p><div class="shots"><a href="screens/assets_ar_1440.png" class=""><img src="screens/assets_ar_1440.png" alt="SCR-03 Asset list (+ map area placeholder) — AR 1440 px"></a><a href="screens/assets_ar_375.png" class="narrow"><img src="screens/assets_ar_375.png" alt="SCR-03 Asset list (+ map area placeholder) — AR 375 px"></a><a href="screens/assets_en_1440.png" class=""><img src="screens/assets_en_1440.png" alt="SCR-03 Asset list (+ map area placeholder) — EN 1440 px"></a><a href="screens/assets_en_375.png" class="narrow"><img src="screens/assets_en_375.png" alt="SCR-03 Asset list (+ map area placeholder) — EN 375 px"></a></div></section>
+<section class="card"><h2>Component sheet</h2><p lang="ar" dir="rtl">ورقة المكوّنات</p>
+<p class="row"><a class="btn primary" href="components.ar.html" lang="ar">العربية (RTL)</a><a class="btn" href="components.en.html">English (LTR)</a></p>
+<p class="hint">Screenshots: AR 1440 · AR 375 · EN 1440 · EN 375</p><div class="shots"><a href="screens/components_ar_1440.png" class=""><img src="screens/components_ar_1440.png" alt="Component sheet — AR 1440 px"></a><a href="screens/components_ar_375.png" class="narrow"><img src="screens/components_ar_375.png" alt="Component sheet — AR 375 px"></a><a href="screens/components_en_1440.png" class=""><img src="screens/components_en_1440.png" alt="Component sheet — EN 1440 px"></a><a href="screens/components_en_375.png" class="narrow"><img src="screens/components_en_375.png" alt="Component sheet — EN 375 px"></a></div></section>
+</div>
+</main>
+<footer class="footer"><div class="footer-content"><span>GeoAssets</span><span class="proto-note">Prototype — CR-05 round 1</span></div></footer>
+</body></html>
