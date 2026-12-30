@@ -1,0 +1,22 @@
+CR-05 prototype — glass panels (DC-14): contrast at rest, 2026-12-30
+Panel background at rest: white at 80 % + backdrop blur 8 px. WCAG AA target for all text: 4.5:1.
+
+Text that sits directly on the panel background (not on its own opaque background such as a button or a tag):
+  #161616 text, #1F2A37 KPI value, #384250 labels / meta / KPI label, #4D5761 disabled pager button (palest).
+
+1) Worst case per pixel (blur ignored — blur only averages towards lighter, so this is the safe side)
+   Palest text #4D5761 over 80 % white composited on:
+     map land #F3F1EA 7.19   blocks #E4E2D9 7.00   road casing #D9D6CC 6.86   sea #D6E6F2 7.03
+     ring road #FCE9B8 7.10  park #DFF0DF 7.12
+     marker good #067647 5.50   maint #DC6803 5.83   out #B42318 5.24   cluster #1B8354 5.65
+     selected-marker ring #161616 4.79   <- darkest thing a dragged panel can cover
+   Minimum opacity for 4.5:1 in that worst case: 78 %.  Chosen: 80 % (no raise needed).
+   Darker texts at 80 %, worst case: #384250 6.63, #1F2A37 9.46, #161616 11.78.
+
+2) Real render (tools/glass-check.js): list panel dragged over the selected marker and the busiest marker area,
+   panel content hidden for the reading, darkest pixel inside the panel:
+     EN rgb(226,237,232) -> #4D5761 6.14:1      AR rgb(228,238,233) -> #4D5761 6.21:1
+   Screenshots: glass_busiest_en_1440.png, glass_busiest_ar_1440.png
+
+Final value: 80 % at rest, 96 % on hover / focus-within. Opaque when backdrop-filter is not supported,
+with prefers-reduced-transparency, and in the bottom sheet below 1024 px.

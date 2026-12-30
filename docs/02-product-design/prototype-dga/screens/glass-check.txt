@@ -1,0 +1,13 @@
+PASS en rest: 80 % white + blur(8px) rgba(255, 255, 255, 0.8) blur(8px)
+PASS en hover: 96 % rgba(255, 255, 255, 0.96)
+PASS en focus-within: 96 %; KPI card at rest 80 % rgba(255, 255, 255, 0.96) / rgba(255, 255, 255, 0.8)
+PASS en transition includes 150 ms background 0.2s, 0.2s, 0s, 0.15s, 0.15s
+PASS en busiest area: palest text #4D5761 on darkest backdrop pixel rgb(226,237,232) 6.14:1 (screenshot screens/glass_busiest_en_1440.png)
+PASS ar rest: 80 % white + blur(8px) rgba(255, 255, 255, 0.8) blur(8px)
+PASS ar hover: 96 % rgba(255, 255, 255, 0.96)
+PASS ar focus-within: 96 %; KPI card at rest 80 % rgba(255, 255, 255, 0.96) / rgba(255, 255, 255, 0.8)
+PASS ar transition includes 150 ms background 0.2s, 0.2s, 0s, 0.15s, 0.15s
+PASS ar busiest area: palest text #4D5761 on darkest backdrop pixel rgb(228,238,233) 6.21:1 (screenshot screens/glass_busiest_ar_1440.png)
+PASS prefers-reduced-transparency: opaque rgb(255, 255, 255) none
+PASS reduced motion: no transition 0s
+PASS 375 bottom sheet opaque, no blur rgb(255, 255, 255) / rgb(255, 255, 255) / none

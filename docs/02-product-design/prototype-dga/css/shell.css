@@ -179,6 +179,31 @@ html[dir='rtl'] .slist a[aria-current='true'] { box-shadow: inset -4px 0 0 var(-
   .panel-body.anim-in, .panel-body.anim-out { animation: none; }
 }
 
+/* ---------- Glass panels (DC-14): desktop only; opaque without backdrop-filter, with reduced transparency, and in the
+   bottom sheet (< 1024 px). Rest 80 % white: palest panel text #4D5761 = 4.79:1 even over the darkest thing a panel can
+   cover (#161616 selection ring), 6.86:1 or more over the map itself — see screens/glass-contrast.txt. ---------- */
+:root { --glass-rest: rgba(255, 255, 255, .80); --glass-active: rgba(255, 255, 255, .96); }
+@media (min-width: 1024px) {
+  @supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+    .float.panel, .kpi-strip .kpi.panel, .kpi-strip > .drag-handle {
+      background: var(--glass-rest); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      border-color: var(--dga-neutral-200); box-shadow: none;
+    }
+    .float.panel { transition: opacity .2s ease-out, translate .2s ease-out, visibility 0s linear 0s, background-color .15s ease-out, box-shadow .15s ease-out; }
+    .kpi-strip .kpi.panel, .kpi-strip > .drag-handle { transition: background-color .15s ease-out, box-shadow .15s ease-out; }
+    .float.panel:hover, .float.panel:focus-within, .float.panel.dragging,
+    .kpi-strip .kpi.panel:hover, .kpi-strip:focus-within .kpi.panel, .kpi-strip:focus-within > .drag-handle, .kpi-strip > .drag-handle:hover,
+    .kpi-strip.dragging .kpi.panel, .kpi-strip.dragging > .drag-handle { background: var(--glass-active); box-shadow: var(--dga-shadow-lg); }
+    .float.panel.dragging { box-shadow: var(--dga-shadow-xl); }
+  }
+}
+@media (min-width: 1024px) and (prefers-reduced-transparency: reduce) {
+  .float.panel, .kpi-strip .kpi.panel, .kpi-strip > .drag-handle { background: var(--color-surface); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: var(--dga-shadow-lg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .float.panel, .kpi-strip .kpi.panel, .kpi-strip > .drag-handle { transition: none; }
+}
+
 /* ---------- Admin page over the faded map ---------- */
 .page-panel { position: relative; z-index: 2; max-width: var(--size-container); margin: calc(var(--nav-h) + var(--space-5)) auto var(--space-6); padding: var(--space-5) var(--space-6) var(--space-6); }
 .page-panel .title-row { margin-bottom: var(--space-4); }
